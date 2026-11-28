@@ -210,6 +210,18 @@ def classify_category(name, description, readme, project_type, categories):
     opening = re.sub(r"\s+", " ", body).strip()
     if target_review(name, description, readme)["state"] == "review":
         return {"state": "target_review", "category_id": "", "subcategory_ids": [], "scores": {}, "evidence": {}}
+    # Homebrew distribution is a utility, not a networking client or a plugin.
+    # Match an explicit store/browser/catalog purpose, never a feature list.
+    store = re.search(
+        r"\b(?:homebrew\s*(?:&|and)?\s*(?:app\s+)?(?:store|shop|browser|catalog(?:ue)?|downloader)(?:\s+client)?|"
+        r"(?:store|shop|browser|catalog(?:ue)?)\s+(?:for|of)\s+homebrew|"
+        r"tienda\s+(?:de\s+)?homebrew|cliente\s+homebrew\b[^.\n]{0,100}\bcat[aá]logos?)\b",
+        primary + "\n" + opening, re.I)
+    if store and project_type == "homebrew" and "utilities" in taxonomy:
+        return {"state": "suggested", "category_id": "utilities",
+                "subcategory_ids": ["other"] if "other" in taxonomy["utilities"] else [],
+                "scores": {"utilities": 12},
+                "evidence": {"utilities": [{"match": store.group(0), "source": "product_purpose"}]}}
     # Explicit product purpose outranks secondary features in a description.
     # Keep ambiguous multi-purpose descriptions on the normal scoring path.
     purpose = re.split(r"[:;]|\bwith\b|\bfeatures?\b", str(description), maxsplit=1, flags=re.I)[0]

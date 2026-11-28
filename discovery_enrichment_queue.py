@@ -12,6 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
+CATEGORY_REVISION = 2
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -237,6 +238,8 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
     """Rotate by last attempt; prefer nearly complete candidates among equal age."""
     now = now or now_utc()
     rows = []
+    requested = operator_priority(now) if prioritize_publication else set()
+    category_rechecks = set()
     index = (state.get("publication_queue") or {}).get("records", {})
     for key, record in state["records"].items():
         hint = index.get(key, {})
@@ -249,8 +252,19 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
         if prioritize_publication and (hint.get("state") == "DUPLICATE" or
                 (hint.get("state") == "RETRY_LATER" and hint.get("retry_at") and not migration)):
             continue
-        if not due(record, now) and not migration:
+        # One bounded maintainer recheck after a taxonomy rule change, only for
+        # a previously inspected, verified package with missing category.
+        category = result.get("category") or {}
+        category_recheck = (prioritize_publication and key in requested
+            and record.get("state") == "pending" and hint.get("state") == "PROMISING"
+            and result.get("state") == "inspected" and (result.get("vpk") or {}).get("state") == "verified"
+            and category.get("state") == "missing"
+            and category.get("classifier_revision", 1) < CATEGORY_REVISION
+            and publication_priority(candidates[key], now))
+        if not due(record, now) and not migration and not category_recheck:
             continue
+        if category_recheck:
+            category_rechecks.add(key)
         readiness = record.get("result", {}).get("readiness", {})
         present = readiness.get("required_present", 0)
         # Never-attempted first, then oldest attempted: no candidate monopolizes retries.
@@ -266,9 +280,8 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
         rows = priority + [row for row in rows if row[2] not in keys]
         # Reserve at most one slot for a requested, unattempted promising candidate.
         # The ordinary due/duplicate/feedback filters above still apply.
-        requested = operator_priority(now)
         selected = next((row for row in rows if row[2] in requested
-                         and state["records"][row[2]].get("attempts", 0) == 0
+                         and (state["records"][row[2]].get("attempts", 0) == 0 or row[2] in category_rechecks)
                          and publication_priority(candidates[row[2]], now)
                          and index.get(row[2], {}).get("state", "PROMISING") == "PROMISING"), None)
         if selected is not None:

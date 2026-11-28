@@ -197,6 +197,7 @@ def inspect(entry, taxonomy, official, retired, max_files):
     category = classify_category(repo.get("name") or app.get("name", ""),
                                  repo.get("description") or app.get("description", ""),
                                  purpose_readme, entry.get("project_type"), taxonomy)
+    category["classifier_revision"] = queue.CATEGORY_REVISION
     return {"key": entry["key"], "project": entry["project"], "ref": ref,
             "title": identity, "category": category,
             "requirements": resolve_requirements(requirements),

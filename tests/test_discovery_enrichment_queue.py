@@ -58,6 +58,28 @@ class QueueTests(unittest.TestCase):
             state["records"]["gh:3"]["attempts"] = 1
             self.assertEqual(chosen(), ["gh:1", "gh:2"])
 
+    def test_operator_priority_rechecks_stale_missing_category_once(self):
+        key = "gh:3"
+        entry = {"key": key, "platform": "github", "project_type": "homebrew",
+                 "project": "dev/demo", "app_draft": {"version_date": "2020-01-01", "size": 100,
+                 "description": "Demo", "links": [{"type": "Download",
+                 "url": "https://github.com/dev/demo/releases/download/v1/demo.vpk"}]}}
+        candidates = {key: entry}
+        state = q.reconcile(q.empty_state(), candidates)
+        result = {"state": "inspected", "vpk": {"state": "verified"},
+                  "category": {"state": "missing"}}
+        q.checkpoint(state, key, result, self.now)
+        state["publication_queue"] = {"records": {key: {"state": "PROMISING"}}}
+        def chosen():
+            return [k for k, _ in q.choose(state, candidates, 1, self.now, prioritize_publication=True)]
+        with patch.object(q, "operator_priority", return_value={key}):
+            self.assertEqual(chosen(), [key])
+            result["category"]["classifier_revision"] = q.CATEGORY_REVISION
+            self.assertEqual(chosen(), [])
+            result["category"].pop("classifier_revision")
+            state["publication_queue"]["records"][key]["state"] = "DUPLICATE"
+            self.assertEqual(chosen(), [])
+
     def test_operator_priority_expires(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "priority.json"

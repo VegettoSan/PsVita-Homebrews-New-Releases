@@ -7,6 +7,8 @@ BUILD = re.compile(r"\b(?:build(?:ing)?|compil(?:e|ing|ation)|development|develo
 RUNTIME = re.compile(r"\b(?:firmware|henkaku|enso|kubridge|fd_fix|fdfix|shacccg|nonpdrm|repatch|psm runtime|plugin[s]?|game (?:files|data|assets|copy)|data files|original (?:game|files|assets|copy)|storage|free space|memory card|internet connection|wi-fi|wifi|bios|roms?)\b|(?:ux0|ur0|uma0):", re.I)
 NECESSITY = re.compile(r"\b(?:requires?|required|must|needs?|necessary|mandatory|install|copy|place|extract|put|enable|make sure|have)\b", re.I)
 OPTIONAL = re.compile(r"\b(?:optional|not required|no need|not necessary|recommended but|if you want)\b", re.I)
+FEATURE_HEADER = re.compile(r"^(?:key |main |new )?(?:features?|what['’]s new|highlights|novedades|caracter[ií]sticas(?: principales)?|funcionalidades)\b", re.I)
+FEATURE_DESCRIPTION = re.compile(r"\b(?:detects?|checks?|audits?|lists?|shows?|displays?|offers?|identifies?)\b[^.\n]{0,120}\b(?:required|necessary|missing|installed)\s+plugins?\b", re.I)
 NONE = re.compile(r"^(?:none|no (?:additional |special )?requirements|no (?:additional )?plugins required|no additional dependencies)[.!]?$", re.I)
 
 
@@ -31,20 +33,27 @@ def extract_requirements(text, source, ref=""):
             continue
         if heading:
             level = len(heading.group(1))
-            if BUILD.search(heading.group(2)):
+            if FEATURE_HEADER.search(heading.group(2).strip("* ")):
+                section = "features"
+                section_level = level
+            elif BUILD.search(heading.group(2)):
                 section = "build"
                 section_level = level
             elif not section_level or level <= section_level:
                 section = ""
                 section_level = level
             continue
+        line = re.sub(r"^(?:>\s*)+", "", line)
         line = re.sub(r"^(?:[-*+]\s+|\d+\.\s+)", "", line)
         line = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"\1 (\2)", line)
         line = re.sub(r"[*\x60]", "", line).strip()
+        line = re.sub(r"^EN:\s*", "", line, flags=re.I)
         inline = re.match(r"^(?:(?:runtime|system|game)\s+)?requirements?\s*:\s*(.+)$", line, re.I)
         if inline:
             line = inline.group(1).strip()
-        if not line or len(line) > 500 or line.startswith(("!", "<", "|")) or section == "build" or BUILD.search(line) or OPTIONAL.search(line):
+        if not line or len(line) > 500 or line.startswith(("!", "<", "|")) or section in {"build", "features"} or BUILD.search(line) or OPTIONAL.search(line):
+            continue
+        if section not in {"requirements", "install"} and not inline and FEATURE_DESCRIPTION.search(line):
             continue
         explicit_none = bool(NONE.fullmatch(line)) and (section == "requirements" or inline)
         runtime = RUNTIME.search(line) and (section == "requirements" or inline or NECESSITY.search(line))

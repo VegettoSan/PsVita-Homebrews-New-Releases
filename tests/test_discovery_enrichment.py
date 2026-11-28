@@ -157,6 +157,21 @@ class TaxonomyTests(unittest.TestCase):
         self.assertEqual(result["category_id"], "plugins")
         self.assertEqual(result["subcategory_ids"], ["input"])
 
+    def test_homebrew_store_uses_official_utility_other(self):
+        taxonomy = self.taxonomy + [{"id": "utilities", "subcategories": [{"id": "other"}]},
+                                    {"id": "networking", "subcategories": [{"id": "client"}]}]
+        cases = [
+            ("Modern PS5-inspired Homebrew & Store Client for PlayStation Vita",
+             "# PS Vita Hub\n\nCliente homebrew moderno para PlayStation Vita basado en los catálogos de PSVitaAlive.\n\n## Features\n- kernel plugin"),
+            ("Homebrew Store for PSVITA linked with VitaDB.", ""),
+            ("", "Cliente homebrew moderno para PlayStation Vita basado en los catálogos públicos."),
+        ]
+        for desc, readme in cases:
+            with self.subTest(desc=desc):
+                result = classify_category("Demo", desc, readme, "homebrew", taxonomy)
+                self.assertEqual((result["category_id"], result["subcategory_ids"]), ("utilities", ["other"]))
+        self.assertEqual(classify_category("Demo", "PS Vita project", "## Features\n- homebrew store", "homebrew", taxonomy)["state"], "missing")
+
     def test_taxonomy_only(self):
         result = classify_category("", "Game port of a first-person shooter", "", "homebrew",
                                    [{"id": "ports", "subcategories": []}])
@@ -293,6 +308,14 @@ class RequirementsTests(unittest.TestCase):
         result = self.result("## Requirements\nNone\n- kuBridge plugin\n- kuBridge plugin")
         self.assertEqual(result["state"], "review")
         self.assertEqual(result["value"], "- kuBridge plugin")
+
+    def test_release_features_are_not_runtime_requirements(self):
+        reboot = "After installing or updating, you MUST reboot your PS Vita once so SceShell loads the daemon ur0:tai/demo.suprx."
+        detector = "Automatic Port Plugin Dependency Detector: Detects required plugins (kubridge, fd_fix), offers an Install required plugin button."
+        text = "# Changelog\n## v1.0\n> **EN:** " + reboot + "\n### What's New (English)\n- " + detector + "\n- Checks free storage in ux0: before downloading.\n"
+        self.assertEqual(self.result(text)["value"], "- " + reboot)
+        self.assertEqual(self.result(detector)["value"], "- no data")
+        self.assertEqual(self.result("## Características principales\n- Install required plugin button\n## Requirements\n- kuBridge plugin")["value"], "- kuBridge plugin")
 
     def test_document_scope(self):
         self.assertTrue(relevant_document("docs/INSTALL.md"))
