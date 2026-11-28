@@ -1,6 +1,101 @@
 [
   {
     "platform": "github",
+    "repo": "xesf/manhunt-releases",
+    "release_id": "461800469",
+    "tag": "v0.10.7",
+    "name": "v0.10.7",
+    "url": "https://github.com/xesf/manhunt-releases/releases/tag/v0.10.7",
+    "published": "2026-11-28T19:22:59Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "\n- Manhunt 1 padlocks (approved deviation from the original, which opens them with the crowbar only): a padlock that needs the crowbar (`Gen_Padlock` of trainyard and estate_ext, derelict, zoo; not the van doors, not subway's `Gen_Lock`, which already answers a shot) also breaks when a gun bullet or a damaging melee blow (not the fists) hits it. It runs what the crowbar use runs: the lock animation, `OnUseableUsed` and `OnUseableAnimFinished`, so the level script goes on. `make check-padlock-shot` fires one round at each of trainyard's second padlock and estate_ext's padlock.\n- Manhunt 1 AI: the sub-pack's goal sort now includes the hunt objective (AISubpack_UpdateGoals 0x510FC0; the hunt objective's priority by state, 0x50A6D0). A hunter with a guard or goto goal whose priority is above the hunt state he would enter keeps the goal: prison's Hunter_Rabbit4 (guard goal gRabbit4Shoot, HIGH) stays at the tower post and fights as a guard instead of searching the prison, and attic's Piggsy (gPiggsyGoGate, VERYHIGH) leaves for the gate on alert too. The alert Piggsy dropped by hand when an execution ended is no longer dropped. `--debug ai-goal-sort-off` restores the old behaviour for a comparison.\n- Manhunt 1 executions: a hunter behind a door or wall is no victim (Player_CanExecuteVictim 0x46BB00 tests a line between the two at 1 m height against the world). With the player chainsaw the press at the chain door was spent charging an execution on a Cerberus guard standing behind it.\n- Manhunt 1 attic: the player chainsaw cuts a door or wall pressed against it and no longer plays a gunshot. The obstructed-gun test skips the chainsaw (Ped_UpdateWeaponObstructed 0x4A6EE0 leaves CT 108 out), so a cut at Piggsy_Chain_Door01 from under 0.9 m was swallowed; its fire sound was the nail gun's, now the engine loop revs instead.\n- Manhunt 1 estate_ext: a smashed pane drops its glass shard (the `SPAWN Shard_(CT)` key of `Bow_Breakable_Window_Glass`, made by the break handler 0x431560); the shard lies where a ray straight down from the pane meets the ground and is picked up like any weapon.\n- Manhunt 1 subway: the exit station's cops (`aiexitstation`, listed by no `AIAssociate*` call) stay frozen on their posts while the player is on the tracks or in the power station, as the active-area gate of the original does (0x51E310, the exact mode, on by default for this level; `--debug ai-areagate=0` turns it off). Before, the gunfire 140 m away woke them and they stood at the landing when the train arrived.\n- Manhunt 1 AI: at most three hunters plan a graph path per AI frame, the others keep their old route and ask again on the next frame. One gun shot in mansion_int alerts 26 hunters at once, and their once-a-second replans all fell on the same frame (25 to 35 ms frame drops every second while the alert lasted; the replan peak is now about a third of that). `--debug frame-log=1` now gives the real time of every frame (it printed 0.00).\n- Camera: a forced look-at (CameraForceLookAtEntity) turns the camera while a camera spline plays, as the original's camera update does after the spline pose (0x58F5E0, then Camera_ApplyForcedLookAt 0x58CE20). The attic scene where Piggsy falls down the shaft (FOLLOW2 spline with a look-at on Piggsy2) kept the camera pitched at the floor of the lower room instead of looking up the shaft.\n- Manhunt 1 ramirez: Ramirez's two cutscene lines (the search shout of the opening cutscene and the \"slice that punk\" line) are spoken; `AIEntitySpecificSpeechAnim` played only the animation.\n- Manhunt 1 ramirez: the exit gate (`CJ_RAM_GATE_L_(D)` / `_R_`, a basic entity with swing-door physics, the only ones in the game) now blocks the player while it is locked; it had no collision, so he could walk through it before Ramirez was dead. The level still ends at the `tLevelEnd` box in front of it.\n- Manhunt 1 journo_streets: telling the Journalist to wait sends her to the nearest dark spot within 9 m of where she stands (she walks there), not back to her home node at the start of the level; with no dark node near she stays where she is, and a standing buddy looks again every 4 seconds, as the buddy objective does in the original (manhunt.exe 0x54D3D0 / 0x54D450 / 0x4060C0).\n- Manhunt 1 hunters no longer circle in front of a closed gate (jury_turf hArena at the JT_Gate doors): a replan whose way ahead is blocked by the door leaf starts from the next graph node when the hunter is already past the first one, instead of walking back to it every second, so he reaches the gate and pushes it open.\n- Speech subtitles and help boxes wrap their text once, not every frame (the word-wrap split is remembered): the text cost per frame halves, the longest tutorial box from 0.67 to 0.17 ms.\n- Button pictures and names follow the pad in use: a Sony pad shows PlayStation faces, any other pad (Steam Deck, Xbox, generic) the Xbox ones; before, every pad on macOS, Linux and Windows showed the PlayStation set.\n\n- The reticle dot (a firearm out, not aiming) also shows after the right pad stick turned the camera, as it does after mouse motion, and stays until a restart; the original has no pad latch (its left or right stick clears the flag), so the dot never showed on a pad or on the Vita. A deviation by request: a pad player uses the right stick as the look input.\n\n\nThe Windows and Linux x86_64 builds are untested on real hardware.\n",
+    "assets": [
+      {
+        "name": "manhunt-v0.10.7-linux-x86_64.tar.gz",
+        "size": 3861062,
+        "download_url": "https://github.com/xesf/manhunt-releases/releases/download/v0.10.7/manhunt-v0.10.7-linux-x86_64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "manhunt-v0.10.7-macos-x86_64.tar.gz",
+        "size": 3123559,
+        "download_url": "https://github.com/xesf/manhunt-releases/releases/download/v0.10.7/manhunt-v0.10.7-macos-x86_64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "manhunt-v0.10.7-vita.vpk",
+        "size": 1891445,
+        "download_url": "https://github.com/xesf/manhunt-releases/releases/download/v0.10.7/manhunt-v0.10.7-vita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "manhunt-v0.10.7-windows-x86_64.zip",
+        "size": 3591418,
+        "download_url": "https://github.com/xesf/manhunt-releases/releases/download/v0.10.7/manhunt-v0.10.7-windows-x86_64.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "xesf",
+    "homebrew_name": "Manhunt",
+    "homebrew_icon": "https://archive.org/download/manhunt-1-2-ps-vita-port/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Builds of an unofficial, from-scratch reimplementation of the engine of Manhunt (2003) for macOS and the PS Vita.",
+    "homebrew_long_description": "Builds of an unofficial, from-scratch reimplementation of the engine of Manhunt (2003) for macOS and the PS Vita.",
+    "homebrew_id": "manhunt",
+    "homebrew_authors": [
+      "xesf"
+    ],
+    "homebrew_version": "0.10.6",
+    "catalog_apps": [
+      {
+        "id": "manhunt",
+        "name": "Manhunt",
+        "icon": "https://archive.org/download/manhunt-1-2-ps-vita-port/icon0.png",
+        "category": "ports",
+        "description": "Builds of an unofficial, from-scratch reimplementation of the engine of Manhunt (2003) for macOS and the PS Vita.",
+        "long_description": "Builds of an unofficial, from-scratch reimplementation of the engine of Manhunt (2003) for macOS and the PS Vita.",
+        "version": "0.10.6",
+        "version_date": "2026-11-27",
+        "author_ids": [
+          "xesf"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/manhunt-1-2-ps-vita-port/manhunt%20v0.10.6.vpk",
+            "size": 1884691,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/manhunt-1-2-ps-vita-port/Game%20Files%20for%20PSVA.zip",
+            "size": 2040109466,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "manhunt"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/xesf/manhunt-releases"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.10.6 → release v0.10.7",
+    "catalog_version": "0.10.6",
+    "archive_current_link": "https://archive.org/download/manhunt-1-2-ps-vita-port/manhunt%20v0.10.6.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
     "repo": "FWGS/xash3d-fwgs",
     "release_id": "461645979",
     "tag": "continuous",
@@ -1008,101 +1103,6 @@
     "catalog_update_detail": "PSVitaAlive 0.9.1",
     "catalog_version": "0.9.1",
     "archive_current_link": "https://archive.org/download/NFSUG2_VITA/nfs-underground-2%20v0.9.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "xesf/manhunt-releases",
-    "release_id": "460693958",
-    "tag": "v0.10.6",
-    "name": "v0.10.6",
-    "url": "https://github.com/xesf/manhunt-releases/releases/tag/v0.10.6",
-    "published": "2026-11-27T14:21:37Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "\n- Manhunt 1: with a gun out and not aiming, the reticle dot now stays after the mouse stops moving, as in the original; it goes only when a pad stick (left or right) is pushed, and it is not cleared by walking with the keys. Before, it showed only on frames with look input.\n- Manhunt 2 performance: characters are posed and skinned and the hunters' perception and moves run on the helper cores, the world and static props are drawn as joined meshes (about 2.5 times fewer draws), and the collision queries reject triangles early; on the Mac the main thread of A01 to A03 takes about half the time. `perf_log=1` in Options.ini (or `--debug perf-log=1`) logs per-phase times, frame times and draw counts every 5 s, also on the Vita; `batch_cell=`, `jobs=0` and `perf_off=nobatch` switch the parts for A/B tests, `make perf-mh2` runs the workload.\n- Manhunt 1 AI: the alert-others shout (ALERT_OTHERS) is no longer heard as a noise. As in the original, a hunter who hears it queues an alert, and a frame later his sub-pack gets a confirmed high sighting of the player at his real position, but only when the shouting hunter is in combat, the listener is not, and the two belong to different leaders; before, any hunter in reach just went to investigate.\n- Manhunt 1 AI: hunters no longer start a chase on a medium sighting. The original confirms the player only with a high vision sense (all points of him in view inside 13.5 m, a face inside 4 m, anything inside 6 m with most points visible); a medium sighting at 17 m only sends the hunter to investigate (before, a hunter in Investigate fired at 17 m in the frame he saw the player). A pack member at medium sight within 4 m still starts the chase.\n\n\nThe Windows and Linux x86_64 builds are untested on real hardware.\n",
-    "assets": [
-      {
-        "name": "manhunt-v0.10.6-linux-x86_64.tar.gz",
-        "size": 3842741,
-        "download_url": "https://github.com/xesf/manhunt-releases/releases/download/v0.10.6/manhunt-v0.10.6-linux-x86_64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "manhunt-v0.10.6-macos-x86_64.tar.gz",
-        "size": 3109105,
-        "download_url": "https://github.com/xesf/manhunt-releases/releases/download/v0.10.6/manhunt-v0.10.6-macos-x86_64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "manhunt-v0.10.6-vita.vpk",
-        "size": 1884691,
-        "download_url": "https://github.com/xesf/manhunt-releases/releases/download/v0.10.6/manhunt-v0.10.6-vita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "manhunt-v0.10.6-windows-x86_64.zip",
-        "size": 3577765,
-        "download_url": "https://github.com/xesf/manhunt-releases/releases/download/v0.10.6/manhunt-v0.10.6-windows-x86_64.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "xesf",
-    "homebrew_name": "Manhunt",
-    "homebrew_icon": "https://archive.org/download/manhunt-1-2-ps-vita-port/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Builds of an unofficial, from-scratch reimplementation of the engine of Manhunt (2003) for macOS and the PS Vita.",
-    "homebrew_long_description": "Builds of an unofficial, from-scratch reimplementation of the engine of Manhunt (2003) for macOS and the PS Vita.",
-    "homebrew_id": "manhunt",
-    "homebrew_authors": [
-      "xesf"
-    ],
-    "homebrew_version": "0.10.6",
-    "catalog_apps": [
-      {
-        "id": "manhunt",
-        "name": "Manhunt",
-        "icon": "https://archive.org/download/manhunt-1-2-ps-vita-port/icon0.png",
-        "category": "ports",
-        "description": "Builds of an unofficial, from-scratch reimplementation of the engine of Manhunt (2003) for macOS and the PS Vita.",
-        "long_description": "Builds of an unofficial, from-scratch reimplementation of the engine of Manhunt (2003) for macOS and the PS Vita.",
-        "version": "0.10.6",
-        "version_date": "2026-11-27",
-        "author_ids": [
-          "xesf"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/manhunt-1-2-ps-vita-port/manhunt%20v0.10.6.vpk",
-            "size": 1884691,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/manhunt-1-2-ps-vita-port/Game%20Files%20for%20PSVA.zip",
-            "size": 2040109466,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "manhunt"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/xesf/manhunt-releases"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.10.6",
-    "catalog_version": "0.10.6",
-    "archive_current_link": "https://archive.org/download/manhunt-1-2-ps-vita-port/manhunt%20v0.10.6.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -48452,902 +48452,6 @@
       }
     ],
     "archive_current_link": "https://archive.org/download/psvitaalive-evie/evie.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "anas-halid/HYPERFIGHT-VITA",
-    "release_id": "101402486",
-    "tag": "Release",
-    "name": "1.0 Release",
-    "url": "https://github.com/anas-halid/HYPERFIGHT-VITA/releases/tag/Release",
-    "published": "2023-04-30T11:12:06Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "### Port of HyperFight Version : 3.1.1\r\n\r\nAll the original works of the game and accreditation belongs to joh-dev [joh]\r\n\r\nCheck out his game on Steam : https://store.steampowered.com/app/1005870/HYPERFIGHT/\r\n\r\nPorted to PS Vita by Anas Halideen\r\n\r\n**Controls :**\r\n\r\n**_Move Left/Right :_** Left Joystick (left/right)\r\n**_Jump:_** Left Joystick (Up)\r\n**_Ground Dash:_** (when not already dashing): Left Joystick/Dpad (Double tap Left or Right)\r\n**_Air Dash:_** (when not already dashing): Left Joystick/Dpad (Double tap Left or Right while in air)\r\n**_Normal Attack/Menu Select:_** Cross (PS)\r\n**_Special Attack:_** Circle (PS)\r\n**_Super Attack_**: Square (PS)\r\n**_Start:_** Start\r\n\r\n\r\n**Notes :** \r\n\r\nIt will take a little while for the screen to boot, but once it does boot, the game should run flawlessly.\r\n\r\nlocal 2 player option obviously won't work [ unless I can get Godot Vita to run with vita ad-hoc play ]\r\n\r\nSpecial Thanks to SonicMastr for creating Godot 3.5 compatibility for the PS Vita",
-    "assets": [
-      {
-        "name": "HYPERFIGHT.vpk",
-        "size": 27141519,
-        "download_url": "https://github.com/anas-halid/HYPERFIGHT-VITA/releases/download/Release/HYPERFIGHT.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "anas-halid",
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive v.1.0 → release Release",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "HYPERFIGHT Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-hyperfight-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of HYPERFIGHT for PSVITA.",
-    "homebrew_long_description": "Port of HYPERFIGHT for PSVITA.\nHYPERFIGHT is a 2D one-hit fighting game, made with Godot 3.2 and GodotSteam.\n\n- PsVitaAlive -",
-    "homebrew_id": "hyperfight-vita",
-    "homebrew_authors": [
-      "anashalideen"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "hyperfight-vita",
-        "name": "HYPERFIGHT Vita",
-        "icon": "https://archive.org/download/psvitaalive-hyperfight-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of HYPERFIGHT for PSVITA.",
-        "long_description": "Port of HYPERFIGHT for PSVITA.\nHYPERFIGHT is a 2D one-hit fighting game, made with Godot 3.2 and GodotSteam.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2023-04-30",
-        "author_ids": [
-          "anashalideen"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-hyperfight-vita/hyperfight-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/anas-halid/HYPERFIGHT-VITA/releases"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/anas-halid/HYPERFIGHT-VITA"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-hyperfight-vita/hyperfight-vita.vpk",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "LumenTuoma/RTDink",
-    "release_id": "100975059",
-    "tag": "1.3.1",
-    "name": "PS Vita Release Hotfix",
-    "url": "https://github.com/Nyabsi/RTDink/releases/tag/1.3.1",
-    "published": "2023-04-26T15:27:08Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Below you can download the latest version of Dink Smallwood HD for Playstation Vita\r\n\r\n**NOTICE**\r\n\r\n- The path of the data files has changed to `ux0:data/Dink Smallwood HD/` rather than `ux0:data/proton` \r\n- the TITLEID of the application has changed and is now `DINK54321` rather than `RTDINK123`.\r\n- If you want MIDI Audio to work please download [Timidity from here](http://www.libsdl.org/projects/mixer/timidity/timidity.tar.gz) and unpack it to `ux0:data/timidity`\r\n\r\n**NEW**\r\n\r\n- Fix crash which happens when trying to load save.\r\n\r\n**LAST UPDATE**\r\n\r\n- Now you can move using the left analog stick of your Playstation Vita\r\n- MIDI Audio works using Timidity\r\n- Livearea assets\r\n- Other performance improvements.",
-    "assets": [
-      {
-        "name": "RTDink.vpk",
-        "size": 2830265,
-        "download_url": "https://github.com/Nyabsi/RTDink/releases/download/1.3.1/RTDink.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Nyabsi",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.3.1",
-    "catalog_version": "v.1.3.1",
-    "homebrew_name": "RTDink",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-rtdink/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Dink Smallwood HD for PSVITA.",
-    "homebrew_long_description": "Port of Dink Smallwood HD for PSVITA.\nThe game centers on Dink, a pig farmer-turned-hero who embarks on various quests throughout his world. The game features isometric, Diablo-like gameplay, including weapons, items, and magic. The game has a satirical off-color slant, including everything from a fiercely abusive uncle to a town that worships ducks. Dink is never freed from the grievances of being a pig farmer, a fact he is far too often reminded of by his nemesis, Milder Flatstomp.\n\n- PsVitaAlive -",
-    "homebrew_id": "rtdink",
-    "homebrew_authors": [
-      "nyabsi",
-      "nabsiya"
-    ],
-    "homebrew_version": "v.1.3.1",
-    "catalog_apps": [
-      {
-        "id": "rtdink",
-        "name": "RTDink",
-        "icon": "https://archive.org/download/psvitaalive-rtdink/icon0.png",
-        "category": "ports",
-        "description": "Port of Dink Smallwood HD for PSVITA.",
-        "long_description": "Port of Dink Smallwood HD for PSVITA.\nThe game centers on Dink, a pig farmer-turned-hero who embarks on various quests throughout his world. The game features isometric, Diablo-like gameplay, including weapons, items, and magic. The game has a satirical off-color slant, including everything from a fiercely abusive uncle to a town that worships ducks. Dink is never freed from the grievances of being a pig farmer, a fact he is far too often reminded of by his nemesis, Milder Flatstomp.\n\n- PsVitaAlive -",
-        "version": "v.1.3.1",
-        "version_date": "2023-04-26",
-        "author_ids": [
-          "nyabsi",
-          "nabsiya"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-rtdink/rtdink.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Official Website",
-            "url": "http://www.dinknetwork.com/forum.cgi?MID=207184&Posts=1"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Nyabsi/RTDink/releases/tag/1.3.1"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/LumenTuoma/RTDink"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-rtdink/rtdink.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "MEGAgameBoy/Super-Mario-Boom-PS-Vita-Port",
-    "release_id": "97724803",
-    "tag": "1.0",
-    "name": "Super Mario Boom PS Vita port v1.0",
-    "url": "https://github.com/MEGAgameBoy/Super-Mario-Boom-PS-Vita-Port/releases/tag/1.0",
-    "published": "2023-04-01T10:04:11Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "First release",
-    "assets": [
-      {
-        "name": "smb1.0.VPK",
-        "size": 18229085,
-        "download_url": "https://github.com/MEGAgameBoy/Super-Mario-Boom-PS-Vita-Port/releases/download/1.0/smb1.0.VPK",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "MEGAgameBoy",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.0",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "Super Mario BOOM",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-super-mario-boom/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Super Mario BOOM for PSVITA.",
-    "homebrew_long_description": "This is a port of Super Mario BOOM for the PS Vita.\nSuper Mario BOOM is a non-serious Mario fan game project that was created to be an April fools joke in 2016 and now in 2023 with this port.\nThe gag in this game is that everything violently explodes when something happens.\nOriginal game by HypernovaTX.\n\n- PsVitaAlive -",
-    "homebrew_id": "super-mario-boom",
-    "homebrew_authors": [
-      "megagameboy"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "super-mario-boom",
-        "name": "Super Mario BOOM",
-        "icon": "https://archive.org/download/psvitaalive-super-mario-boom/icon0.png",
-        "category": "ports",
-        "description": "Port of Super Mario BOOM for PSVITA.",
-        "long_description": "This is a port of Super Mario BOOM for the PS Vita.\nSuper Mario BOOM is a non-serious Mario fan game project that was created to be an April fools joke in 2016 and now in 2023 with this port.\nThe gag in this game is that everything violently explodes when something happens.\nOriginal game by HypernovaTX.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2023-04-01",
-        "author_ids": [
-          "megagameboy"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-super-mario-boom/super-mario-boom.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/MEGAgameBoy/Super-Mario-Boom-PS-Vita-Port/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/MEGAgameBoy/Super-Mario-Boom-PS-Vita-Port/releases/tag/1.0"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/MEGAgameBoy/Super-Mario-Boom-PS-Vita-Port"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-super-mario-boom/super-mario-boom.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/rrm-vita",
-    "release_id": "96938973",
-    "tag": "v.1.0",
-    "name": "v.1.0",
-    "url": "https://github.com/Rinnegatamante/rrm-vita/releases/tag/v.1.0",
-    "published": "2023-03-26T15:36:56Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "",
-    "assets": [
-      {
-        "name": "rrm.vpk",
-        "size": 1956020,
-        "download_url": "https://github.com/Rinnegatamante/rrm-vita/releases/download/v.1.0/rrm.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.0",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "Real-Time Racing Manager Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-real-time-racing-manager-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Real-Time Racing Manager for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of Real-Time Racing Manager for the PS Vita.\nThe port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-    "homebrew_id": "real-time-racing-manager-vita",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "real-time-racing-manager-vita",
-        "name": "Real-Time Racing Manager Vita",
-        "icon": "https://archive.org/download/psvitaalive-real-time-racing-manager-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Real-Time Racing Manager for PSVITA.",
-        "long_description": "This is a wrapper/port of Real-Time Racing Manager for the PS Vita.\nThe port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2023-03-26",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-real-time-racing-manager-vita/real-time-racing-manager-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/rrm-vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/rrm-vita/releases/tag/v.1.0"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Rinnegatamante/rrm-vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-real-time-racing-manager-vita/real-time-racing-manager-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/seven-vita",
-    "release_id": "96044012",
-    "tag": "v.1.1",
-    "name": "v.1.1",
-    "url": "https://github.com/Rinnegatamante/seven-vita/releases/tag/v.1.1",
-    "published": "2023-03-17T22:09:29Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Slightly improved levels loading times.\r\n- Improved rendering logic. Now rendering is faster.\r\n- Solved a bug potentially causing sporadic GPU crashes.\r\n- Slightly reduced memory usage and CPU workload.",
-    "assets": [
-      {
-        "name": "billion.vpk",
-        "size": 2828595,
-        "download_url": "https://github.com/Rinnegatamante/seven-vita/releases/download/v.1.1/billion.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "datafiles.zip",
-        "size": 5435,
-        "download_url": "https://github.com/Rinnegatamante/seven-vita/releases/download/v.1.1/datafiles.zip",
-        "content_type": "application/x-zip-compressed"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.1",
-    "catalog_version": "v.1.1",
-    "homebrew_name": "7 Billion Humans Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-7-billion-humans-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of 7 Billion Humans for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of 7 Billion Humans for the PS Vita.\nThe port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-    "homebrew_id": "7-billion-humans-vita",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.1",
-    "catalog_apps": [
-      {
-        "id": "7-billion-humans-vita",
-        "name": "7 Billion Humans Vita",
-        "icon": "https://archive.org/download/psvitaalive-7-billion-humans-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of 7 Billion Humans for PSVITA.",
-        "long_description": "This is a wrapper/port of 7 Billion Humans for the PS Vita.\nThe port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-        "version": "v.1.1",
-        "version_date": "2023-03-17",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-7-billion-humans-vita/7-billion-humans-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/seven-vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/seven-vita/releases/tag/v.1.1"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Rinnegatamante/seven-vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-7-billion-humans-vita/7-billion-humans-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "v-atamanenko/gof2-vita",
-    "tag": "v1.0",
-    "name": "Galaxy On Fire 2 — PSVita Port v1.0",
-    "url": "https://github.com/v-atamanenko/gof2-vita/releases/tag/v1.0",
-    "published": "2023-03-12T18:29:08Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Please read the repository readme for installation instructions.",
-    "assets": [
-      {
-        "name": "GalaxyOnFire2_v1.0.vpk",
-        "size": 57418076,
-        "download_url": "https://github.com/v-atamanenko/gof2-vita/releases/download/v1.0/GalaxyOnFire2_v1.0.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "v-atamanenko",
-    "release_id": "95323852",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.0",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "Galaxy on Fire 2 Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-galaxy-on-fire-2-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Galaxy on Fire 2 port for PSVITA.",
-    "homebrew_long_description": "A loader for an Xperia Play edition of a popular spaceflight simulation video game. Please read the installation instructions on GitHub.\n\n- PsVitaAlive -",
-    "homebrew_id": "galaxy-on-fire-2-vita",
-    "homebrew_authors": [
-      "danil-linad",
-      "gl33ntwine",
-      "pg-team"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "galaxy-on-fire-2-vita",
-        "name": "Galaxy on Fire 2 Vita",
-        "icon": "https://archive.org/download/psvitaalive-galaxy-on-fire-2-vita/icon0.png",
-        "category": "ports",
-        "description": "Galaxy on Fire 2 port for PSVITA.",
-        "long_description": "A loader for an Xperia Play edition of a popular spaceflight simulation video game. Please read the installation instructions on GitHub.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2023-03-12",
-        "author_ids": [
-          "danil-linad",
-          "gl33ntwine",
-          "pg-team"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-galaxy-on-fire-2-vita/galaxy-on-fire-2-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/v-atamanenko/gof2-vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/v-atamanenko/gof2-vita/releases/tag/v1.0"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/v-atamanenko/gof2-vita/"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-galaxy-on-fire-2-vita/galaxy-on-fire-2-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "jtothebell/fake-08",
-    "release_id": "95286248",
-    "tag": "v0.0.2.20",
-    "name": "Sound and text improvements",
-    "url": "https://github.com/jtothebell/fake-08/releases/tag/v0.0.2.20",
-    "published": "2023-03-11T15:09:59Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "All Platforms\r\n\r\n- Add support for new `stat` values (46-56) for audio (thanks @fringd )\r\n- Rewrite text rendering to support custom fonts and most remaining P8SCII control codes (audio control codes are parsed, but not played) and speed up text rendering (probably only noticeable on slow platforms like Bittboy and 3ds)\r\n- Add a corssfade between notes to more closely match PICO-8 behavior and fix some audio clipping (thanks @fringd )\r\n- Add custom instrument support (thanks @fringd )\r\n- add `inext` function to z8lua\r\n\r\nLibretro platforms\r\n\r\n- Add support for analog input to emulate the mouse (thanks for the suggestion and start of implementation @medeirosT)\r\n- Add support for loading carts from memory in addition to the file system (may help with loading carts on Android devices with scoped storage)",
-    "assets": [
-      {
-        "name": "Android-Libretro.zip",
-        "size": 1046898,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/Android-Libretro.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "FAKE-08.3dsx",
-        "size": 1138244,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/FAKE-08.3dsx",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "FAKE-08.cia",
-        "size": 757696,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/FAKE-08.cia",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "FAKE-08.nro",
-        "size": 7990036,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/FAKE-08.nro",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "FAKE-08.rpx",
-        "size": 1312201,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/FAKE-08.rpx",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "FAKE08-Bittboy.zip",
-        "size": 976469,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/FAKE08-Bittboy.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "FAKE08-MiyooMini.zip",
-        "size": 347867,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/FAKE08-MiyooMini.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fake08_gcw0.opk",
-        "size": 286720,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/fake08_gcw0.opk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "fake_08.vpk",
-        "size": 1531484,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/fake_08.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "MiyooMini-libretro.zip",
-        "size": 317921,
-        "download_url": "https://github.com/jtothebell/fake-08/releases/download/v0.0.2.20/MiyooMini-libretro.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "jtothebell",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.0.0.2.20",
-    "catalog_version": "v.0.0.2.20",
-    "homebrew_name": "FAKE-08",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-fake-08/icon0.png",
-    "homebrew_category": "emulators",
-    "homebrew_description": "Multiplatform Pico 8 player.",
-    "homebrew_long_description": "A Pico 8 player for homebrew consoles. Not related to or supported by Lexaloffle Software.\n\nNote: this download is hosted on an external server, not GitHub, and may stop working if that server goes down or changes without the catalog knowing.",
-    "homebrew_id": "fake-08",
-    "homebrew_authors": [
-      "jtothebell"
-    ],
-    "homebrew_version": "v.0.0.2.20",
-    "catalog_apps": [
-      {
-        "id": "fake-08",
-        "name": "FAKE-08",
-        "icon": "https://archive.org/download/psvitaalive-fake-08/icon0.png",
-        "category": "emulators",
-        "description": "Multiplatform Pico 8 player.",
-        "long_description": "A Pico 8 player for homebrew consoles. Not related to or supported by Lexaloffle Software.\n\nNote: this download is hosted on an external server, not GitHub, and may stop working if that server goes down or changes without the catalog knowing.",
-        "version": "v.0.0.2.20",
-        "version_date": "2023-03-11",
-        "author_ids": [
-          "jtothebell"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-fake-08/fake-08.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/jtothebell/fake-08/releases"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/jtothebell/fake-08"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-fake-08/fake-08.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "TheOfficialFloW/conduit_vita",
-    "tag": "v1.0",
-    "name": "The Conduit HD Vita v1.0",
-    "url": "https://github.com/TheOfficialFloW/conduit_vita/releases/tag/v1.0",
-    "published": "2023-03-11T11:14:46Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "",
-    "assets": [
-      {
-        "name": "CONDUIT.vpk",
-        "size": 2356853,
-        "download_url": "https://github.com/TheOfficialFloW/conduit_vita/releases/download/v1.0/CONDUIT.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "TheOfficialFloW",
-    "release_id": "95281371",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.0",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "The Conduit HD Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-the-conduit-hd-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of The Conduit HD for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of The Conduit HD for the PS Vita.\nThe port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-    "homebrew_id": "the-conduit-hd-vita",
-    "homebrew_authors": [
-      "aap",
-      "theflow",
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "the-conduit-hd-vita",
-        "name": "The Conduit HD Vita",
-        "icon": "https://archive.org/download/psvitaalive-the-conduit-hd-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of The Conduit HD for PSVITA.",
-        "long_description": "This is a wrapper/port of The Conduit HD for the PS Vita.\nThe port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2023-03-11",
-        "author_ids": [
-          "aap",
-          "theflow",
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-the-conduit-hd-vita/the-conduit-hd-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/TheOfficialFloW/conduit_vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/TheOfficialFloW/conduit_vita/releases/tag/v1.0"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/TheOfficialFloW/conduit_vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-the-conduit-hd-vita/the-conduit-hd-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/anomaly-we_vita",
-    "release_id": "94910279",
-    "tag": "v.1.2",
-    "name": "v.1.2",
-    "url": "https://github.com/Rinnegatamante/anomaly-we_vita/releases/tag/v.1.2",
-    "published": "2023-03-08T10:34:34Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Added configurable settings and related configurator app (Anti-Aliasing, Framecap).\r\n- Bound Start to pause game.\r\n- Bound L Trigger to mission goals showup.\r\n- Bound R Trigger to fast forward.\r\n- Reworked Livearea assets (Thanks to Once13one).",
-    "assets": [
-      {
-        "name": "anomaly.vpk",
-        "size": 3314006,
-        "download_url": "https://github.com/Rinnegatamante/anomaly-we_vita/releases/download/v.1.2/anomaly.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.2",
-    "catalog_version": "v.1.2",
-    "homebrew_name": "Anomaly WE Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-anomaly-we-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Anomaly: Warzone Earth HD for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of Anomaly: Warzone Earth HD for PSVITA.\nThe port works by loading the official Android ARMv6 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as it is.\n\n- PsVitaAlive -",
-    "homebrew_id": "anomaly-we-vita",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.2",
-    "catalog_apps": [
-      {
-        "id": "anomaly-we-vita",
-        "name": "Anomaly WE Vita",
-        "icon": "https://archive.org/download/psvitaalive-anomaly-we-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Anomaly: Warzone Earth HD for PSVITA.",
-        "long_description": "This is a wrapper/port of Anomaly: Warzone Earth HD for PSVITA.\nThe port works by loading the official Android ARMv6 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as it is.\n\n- PsVitaAlive -",
-        "version": "v.1.2",
-        "version_date": "2023-03-08",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-anomaly-we-vita/anomaly-we-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/anomaly-we_vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/anomaly-we_vita/releases/tag/v.1.2"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Rinnegatamante/anomaly-we_vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-anomaly-we-vita/anomaly-we-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/anomaly-defenders_vita",
-    "release_id": "94826776",
-    "tag": "v.1.1",
-    "name": "v.1.1",
-    "url": "https://github.com/Rinnegatamante/anomaly-defenders_vita/releases/tag/v.1.1",
-    "published": "2023-03-07T20:00:57Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Bound Start button to pause game.\r\n- Bound L Trigger to time freeze.\r\n- Bound R Trigget to fast forward.\r\n- Added configurable settings and related configurator app (Graphics Quality, Textures Quality, Anti-Aliasing).\r\n- Reworked Livearea assets (Thanks to Once13one).",
-    "assets": [
-      {
-        "name": "anomaly_defenders.vpk",
-        "size": 11636659,
-        "download_url": "https://github.com/Rinnegatamante/anomaly-defenders_vita/releases/download/v.1.1/anomaly_defenders.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.1",
-    "catalog_version": "v.1.1",
-    "homebrew_name": "Anomaly Defenders Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-anomaly-defenders-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Anomaly Defenders for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of Anomaly Defenders for PSVITA.\nThe port works by loading the official Android ARMv6 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as it is.\n\n- PsVitaAlive -",
-    "homebrew_id": "anomaly-defenders-vita",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.1",
-    "catalog_apps": [
-      {
-        "id": "anomaly-defenders-vita",
-        "name": "Anomaly Defenders Vita",
-        "icon": "https://archive.org/download/psvitaalive-anomaly-defenders-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Anomaly Defenders for PSVITA.",
-        "long_description": "This is a wrapper/port of Anomaly Defenders for PSVITA.\nThe port works by loading the official Android ARMv6 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as it is.\n\n- PsVitaAlive -",
-        "version": "v.1.1",
-        "version_date": "2023-03-07",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-anomaly-defenders-vita/anomaly-defenders-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/anomaly-defenders_vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/anomaly-defenders_vita/releases/tag/v.1.1"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Rinnegatamante/anomaly-defenders_vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-anomaly-defenders-vita/anomaly-defenders-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/anomaly-korea_vita",
-    "release_id": "94569304",
-    "tag": "v.1.2",
-    "name": "v.1.2",
-    "url": "https://github.com/Rinnegatamante/anomaly-korea_vita/releases/tag/v.1.2",
-    "published": "2023-03-05T22:24:30Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Added intro video playback when the game is launched.\r\n- Added configurable options and a companion app to edit those settings (Framecap, Graphics Quality and Antialiasing).\r\n- Clusterized shaders in subfolders. Now loading times should be faster.\r\n- Reworked Livearea assets (Thanks to Once13one).\r\n- Disabled game logs (Slight performance boost).\r\n- Bind L to mission goals showup.\r\n- Bind R to fast forward.",
-    "assets": [
-      {
-        "name": "anomaly_korea.vpk",
-        "size": 7712528,
-        "download_url": "https://github.com/Rinnegatamante/anomaly-korea_vita/releases/download/v.1.2/anomaly_korea.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.2",
-    "catalog_version": "v.1.2",
-    "homebrew_name": "Anomaly Korea Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-anomaly-korea-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Anomaly: Korea for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of Anomaly: Korea for PSVITA.\nThe port works by loading the official Android ARMv6 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as it is.\n\n- PsVitaAlive -",
-    "homebrew_id": "anomaly-korea-vita",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.2",
-    "catalog_apps": [
-      {
-        "id": "anomaly-korea-vita",
-        "name": "Anomaly Korea Vita",
-        "icon": "https://archive.org/download/psvitaalive-anomaly-korea-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Anomaly: Korea for PSVITA.",
-        "long_description": "This is a wrapper/port of Anomaly: Korea for PSVITA.\nThe port works by loading the official Android ARMv6 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as it is.\n\n- PsVitaAlive -",
-        "version": "v.1.2",
-        "version_date": "2023-03-05",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-anomaly-korea-vita/anomaly-korea-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/anomaly-korea_vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/anomaly-korea_vita/releases/tag/v.1.2"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Rinnegatamante/anomaly-korea_vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-anomaly-korea-vita/anomaly-korea-vita.vpk",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
     "archive_media_item": ""
