@@ -66,8 +66,17 @@ class QueueTests(unittest.TestCase):
                  "url": "https://github.com/dev/demo/releases/download/v1/demo.vpk"}]}}
         candidates = {key: entry}
         state = q.reconcile(q.empty_state(), candidates)
-        result = {"state": "inspected", "vpk": {"state": "verified"},
+        url = entry["app_draft"]["links"][0]["url"]
+        result = {"state": "inspected",
+                  "vpk": {"state": "verified", "tag": "v1", "url": url,
+                          "asset_id": 123, "bytes_read": 100, "sha256": "a"*64},
+                  "publication_preflight": {"state": "verified", "checked_at": self.now.isoformat(),
+                      "asset": {"state": "selected", "tag": "v1", "url": url,
+                                "asset_id": 123, "size": 100, "digest": "sha256:" + "a"*64}},
                   "category": {"state": "missing"}}
+        # A current source proof isolates taxonomy rechecks from the independent
+        # migration path for outdated release evidence.
+        self.assertTrue(q.source_proof_matches(result, self.now))
         q.checkpoint(state, key, result, self.now)
         state["publication_queue"] = {"records": {key: {"state": "PROMISING"}}}
         def chosen():
