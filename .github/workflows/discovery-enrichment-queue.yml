@@ -165,7 +165,25 @@ jobs:
             echo "::notice::Cross-repository token unavailable; scheduled importer remains enabled."
             exit 0
           fi
-          gh api --method POST repos/VegettoSan/PSVitaAlive/dispatches -f event_type=orbit_enrichment_ready
+          # Pin both committed inputs to the exact same immutable checkpoint.
+          # The receiver independently validates the bytes and all candidates.
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          def committed(name):
+              return subprocess.check_output(["git", "show", f"{sha}:data/discovery/{name}"])
+          candidates = committed("candidates.json")
+          state = committed("enrichment_state.json")
+          hints = (json.loads(state).get("publication_queue") or {}).get("records") or {}
+          ready = sum(isinstance(v, dict) and v.get("state") == "READY_TO_PUBLISH" for v in hints.values())
+          payload = {"event_type": "orbit_enrichment_ready", "client_payload": {
+              "orbit_sha": sha, "candidates_sha256": hashlib.sha256(candidates).hexdigest(),
+              "state_sha256": hashlib.sha256(state).hexdigest(), "ready_count": ready}}
+          Path("/tmp/orbit-dispatch.json").write_text(json.dumps(payload), encoding="utf-8")
+          print(f"Dispatching Orbit checkpoint {sha}; ready={ready}")
+          PY
+          gh api --method POST repos/VegettoSan/PSVitaAlive/dispatches --input /tmp/orbit-dispatch.json
       - name: Save queue checkpoint
         if: always()
         uses: actions/upload-artifact@v4
