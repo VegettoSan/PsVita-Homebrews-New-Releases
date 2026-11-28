@@ -337,6 +337,72 @@
   },
   {
     "platform": "github",
+    "repo": "gt5juanpiquer-star/PSVitaHub",
+    "release_id": "461538787",
+    "tag": "v1.0.0",
+    "name": "PS Vita Hub v1.0.0",
+    "url": "https://github.com/gt5juanpiquer-star/PSVitaHub/releases/tag/v1.0.0",
+    "published": "2026-11-28T12:20:26Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Changelog — PS Vita Hub\n\n## v1.0.0 (2026-11-28)\n\n> **⚠️ IMPORTANTE / IMPORTANT — REINICIO OBLIGATORIO / REBOOT REQUIRED**\n>\n> **ES:** Después de instalar o actualizar a **PS Vita Hub v1.0.0**, **es obligatorio reiniciar tu PS Vita una vez** para que `SceShell` cargue el nuevo daemon `ur0:tai/psvitahub_daemon.suprx` de 64 bits (soporte ZIP64 >2 GB, supresión total de errores `C2` en LiveArea y respaldo de desinstalación).\n>\n> **EN:** After installing or updating to **PS Vita Hub v1.0.0**, **you MUST reboot your PS Vita once** so `SceShell` loads the updated 64-bit `ur0:tai/psvitahub_daemon.suprx` daemon (ZIP64 >2 GB extraction, LiveArea `C2` error suppression, and SceShell uninstall fallback).\n\n---\n\n### Novedades (Español)\n- **Detector automático de requisitos de plugins por port**:\n  - Analiza automáticamente los metadatos de cada port buscando plugins necesarios (`kubridge.skprx`, `fd_fix.skprx`, `repatch.skprx`, `capunlocker.skprx`, `itls.skprx`/`itls.suprx`, `sharpscale.skprx`, `ioplus.skprx`) y comprueba en tiempo real tu `config.txt` activo (`ur0:tai/` o `ux0:tai/`).\n  - En el **Game Hub** muestra píldoras en verde (`✓`) si ya está activo o en ámbar si falta, con botón directo **«Instalar plugin requerido»** (descarga en `ur0:tai/` y copia de seguridad `.bak` automática).\n- **Comprobación inteligente de espacio libre en `ux0:` antes de descargar**:\n  - Verifica el espacio libre real con `sceIoDevctl` (`×1.15` para `.pkg`/`.vpk` simples y `tamaño_vpk + tamaño_zip × 2.2` para ports con `Data Files`), mostrando un modal claro estilo PS5 si falta espacio antes de iniciar la cola.\n- **Selector de ordenación y navegación 100% con botones en todos los listados**:\n  - Píldora interactiva **«Ordenar: Recientes / A–Z / Mayor tamaño / Menor tamaño / Instalados»** en **Ports**, **Utilidades**, **Explorar** y **Búsqueda**, manejable tanto por toque táctil como completamente con cruceta (`↑`/`↓`/`←`/`→` + `✕`).\n  - `L` y `R` reservados estrictamente para cambiar entre pestañas superiores en todas las vistas.\n- **Soporte para catálogos JSON personalizados (`custom_sources.json`)**:\n  - Genera automáticamente la plantilla `ux0:data/PSVitaHub/custom_sources.json` al iniciar, descarga/cachéa cada fuente externa, fusiona sus juegos y portadas en la caché persistente y muestra el número de fuentes activas en el menú `•••` (`SELECT`).\n- **Extracción nativa 64 bits ZIP64 para Data Files > 2 GB y corrección de error `C2`**:\n  - Nuevo backend nativo de 64 bits (`SceIofilemgr` `SceOff` + `unzOpen2_64`) tanto en `psvitahub_daemon.suprx` como en `PSVitaHub.self` que elimina el límite de 2 GiB en ports grandes (*Resident Evil Code: Veronica X*, *Super Mario Galaxy*, *GTA: San Andreas*, *NFS Underground 2*, etc.).\n  - Hook `ExportFilePatched` endurecido para suprimir cualquier aviso de error `C2` en la bandeja nativa de notificaciones de LiveArea.\n- **Fluidez 60 FPS sin bloqueos ni pulsaciones perdidas**:\n  - Escritura de `index.bin` completamente sin bloqueo de mutex, aislamiento de hilos secundarios en CPU 1 y CPU 2 con pausa automática durante la navegación, traslado del escaneo de `ux0:`/`bgdl` fuera del hilo principal y lectura completa del buffer de 16 paquetes del mando.\n- **Desinstalación completa fiable**:\n  - Corrección de `ScePafInit` / `ScePromoterUtil`, respaldo automático de borrado de burbuja desde `SceShell` (`psvitahub_daemon.suprx`), borrado recursivo seguro sin agotar descriptores y limpieza completa de carpetas `ux0:data/<port>/` (incluyendo prefijo de Title ID como `ux0:data/recvx/`).\n\n---\n\n### What's New (English)\n- **Automatic Port Plugin Dependency Detector**: Detects required plugins (`kubridge.skprx`, `fd_fix.skprx`, `repatch.skprx`, `capunlocker.skprx`, `itls`, `sharpscale.skprx`, `ioplus.skprx`), audits your active `config.txt` in real time, shows green/amber pills in Game Hub, and offers a 1-click **\"Install required plugin\"** button with `.bak` backup.\n- **Pre-Download `ux0:` Free Space Check**: Validates free storage (`×1.15` for simple `.pkg`/`.vpk`, `vpk + zip × 2.2` for Data Files ports) and displays a PS5 insufficient-space modal before queueing.\n- **Catalog Sorting & Full Button Navigation**: Interactive **Sort** selector (*Latest / A–Z / Largest / Smallest / Installed*) and filter chips across **Ports**, **Utilities**, **Browse**, and **Search**, 100% navigable via D-Pad/buttons and Touch (`L`/`R` strictly switch tabs).\n- **Custom JSON Catalog Sources (`custom_sources.json`)**: Auto-creates `ux0:data/PSVitaHub/custom_sources.json`, caches and merges custom JSON feeds and cover art, and displays active custom source count in the `•••` (`SELECT`) menu.\n- **64-bit ZIP64 Extraction (>2 GB Data Files) & LiveArea `C2` Fix**: Native 64-bit `SceIofilemgr` `unzOpen2_64` eliminates the 2 GiB `ftell` overflow in both the app and `SceShell` daemon, and suppresses `C2` LiveArea export popups.\n- **Locked 60 FPS Responsiveness**: Lock-free `index.bin` writes, CPU 1/2 background worker isolation with automatic pause while navigating, zero main-thread SD2Vita polling, and full 16-packet controller ring-buffer capture.\n- **Reliable Complete Uninstaller**: Fixed `ScePafInit` + `SceShell` daemon `ScePromoterUtil` fallback, FD-safe recursive removal, and full Port Data Files cleanup (`ux0:data/<folder>/`).\n",
+    "assets": [
+      {
+        "name": "PSVitaHub.vpk",
+        "size": 3376002,
+        "download_url": "https://github.com/gt5juanpiquer-star/PSVitaHub/releases/download/v1.0.0/PSVitaHub.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "gt5juanpiquer-star",
+    "homebrew_name": "PS Vita Hub",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/psvitahub/d40920f3dfdefd693032a880f21d5cf641607009adbd5edf591fc8a8e3c9f4fb.png",
+    "homebrew_category": "utilities",
+    "homebrew_description": "PS Vita Hub — Modern PS5-inspired Homebrew & Store Client for PlayStation Vita",
+    "homebrew_long_description": "Cliente homebrew moderno de nueva generación para **PlayStation Vita** basado en los catálogos de **PSVitaAlive**, renderizado de forma nativa a **960×544 / 60 FPS** con aceleración por hardware (**VitaGL**).",
+    "homebrew_id": "psvitahub",
+    "homebrew_authors": [
+      "gt5juanpiquer-star"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "psvitahub",
+        "name": "PS Vita Hub",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/psvitahub/d40920f3dfdefd693032a880f21d5cf641607009adbd5edf591fc8a8e3c9f4fb.png",
+        "category": "utilities",
+        "description": "PS Vita Hub — Modern PS5-inspired Homebrew & Store Client for PlayStation Vita",
+        "long_description": "Cliente homebrew moderno de nueva generación para **PlayStation Vita** basado en los catálogos de **PSVitaAlive**, renderizado de forma nativa a **960×544 / 60 FPS** con aceleración por hardware (**VitaGL**).",
+        "version": "1.0.0",
+        "version_date": "2026-11-28",
+        "author_ids": [
+          "gt5juanpiquer-star"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/gt5juanpiquer-star/PSVitaHub"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/gt5juanpiquer-star/PSVitaHub/releases/download/v1.0.0/PSVitaHub.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.0",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "CBOC-Vita-Lab/strikers-charged-vita",
     "release_id": "461357387",
     "tag": "v2.0.1",
@@ -774,6 +840,78 @@
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "noxgp/fnaf2_ps_vita",
+    "release_id": "461155698",
+    "tag": "v1.0.2",
+    "name": "FNAF 2 for PS Vita v1.0.2 – Update 2",
+    "url": "https://github.com/noxgp/fnaf2_ps_vita/releases/tag/v1.0.2",
+    "published": "2026-11-27T23:31:32Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Update 2 of the unofficial PS Vita port of Five Nights at Freddy's 2. This update fixes the bugs you reported on GitHub and Reddit, and every option in the Options menu that can work on the Vita now works.\r\n\r\n⚠️ **This VPK does not include the game.** You need your own copy of the FNaF 2 Android APK (v2.0.7 recommended, v2.0.6 also works).\r\n\r\n## What's new in v1.0.2\r\n\r\n### Bug fixes\r\n- **Office touch controls:** turning left now works anywhere on the left side of the screen. Before, after looking right, only the very top and bottom of the left side turned the view back.\r\n- **Mask and Toy Bonnie:** when you put the mask on, Toy Bonnie now stays in front of you while the screen flickers dark, then leaves, like on Android. Before, he vanished instantly.\r\n- **Subtitles:** the text is drawn in front of its dark background again, so it's fully readable.\r\n- **Select + Start:** now only mutes the phone call, and only while the mute button is on screen. It no longer turns the view left.\r\n\r\n### Options menu\r\n- **Display Mode:** 4:3 now keeps the original aspect ratio with black borders. Stretch fills the whole screen.\r\n- **Vibrations:** rumble on DualShock controllers on PS TV. The handheld Vita has no vibration motor.\r\n- **Joystick Size:** now also changes how far the arrow buttons push the joystick in the minigames.\r\n- **Perspective, Subtitles and Forced Subtitles:** working.\r\n\r\n### Other\r\n- The title screen shows the port credit and the update number in the top-right corner.\r\n- **Data Tool:** the Windows script no longer closes on its own and works with any APK file name.\r\n\r\n**Already on v1.0 or v1.0.1?** Just install the new VPK over the old one. Your game data and saves stay the same.\r\n\r\n## Downloads\r\n- `FNaF2_Vita_v1.0.2.vpk`: the game engine. Install it on your Vita.\r\n- `FNaF2_Vita_DataTool.zip`: turns your APK into the game data for the Vita. It also checks your APK version.\r\n\r\n## Installation\r\nYou need a Vita with HENkaku/Ensō and VitaShell, and a PC with Python 3.8+ and ffmpeg.\r\n\r\n1. **Prepare the game data.** Download `FNaF2_Vita_DataTool.zip` and extract it.\r\n   - **Windows:** drag your APK onto `Prepare-Game-Data.cmd`.\r\n   - **Linux/macOS:** run\r\n     ```\r\n     ./prepare-game-data.sh /path/to/fnaf2.apk\r\n     ```\r\n   It shows your APK version and creates `fnaf2_data/game/` in a minute or two.\r\n2. **Copy the data to the Vita.** Copy the `game` folder to `ux0:data/fnaf2/`, so you have `ux0:data/fnaf2/game/application.ccn`. Watch out for a nested `game/game` folder.\r\n3. **Install the VPK.** Install `FNaF2_Vita_v1.0.2.vpk` with VitaShell.\r\n\r\nIf the game says *\"Game data not found\"*, check the path from step 2. If it gets stuck on the first screen, rebuild the data with this Data Tool.\r\n\r\nThe generated `game` folder contains the game's files. Keep it for yourself, and don't upload or share it.\r\n\r\nFull instructions and controls are in the [README](https://github.com/noxgp/fnaf2_ps_vita#readme).\r\n\r\n## Controls\r\n| Where | Button | Action |\r\n|---|---|---|\r\n| Office | ← / → | Look left / right |\r\n| Office | □ / ○ | Left / right vent light |\r\n| Office | ✕ | Hallway flashlight |\r\n| Office | L | Freddy mask |\r\n| Office | R | Open / close the camera monitor |\r\n| Office | Select + Start | Mute the phone call |\r\n| Cameras | Arrows | Switch cameras |\r\n| Cameras | ✕ | Camera flashlight |\r\n| Cameras | △ | Wind the music box |\r\n| Minigames | Arrows / left stick | Move |\r\n\r\nTouch works everywhere, like on Android.\r\n\r\n## What works\r\n- All nights, Custom Night, minigames, cutscenes and endings\r\n- All options that can work on the Vita, and subtitles\r\n- Touch controls, matched to the curved office view\r\n- Vibration on PS TV\r\n- Saves to `ux0:data/fnaf2/save`\r\n\r\n## Known limitations\r\n- Survival Kit unlocks are Google Play purchases and can't be bought\r\n- No vibration on the handheld Vita (no motor)\r\n- Japanese, Chinese and Korean subtitles don't display\r\n\r\n## Found a bug?\r\nOpen an [issue](https://github.com/noxgp/fnaf2_ps_vita/issues) with your APK version and attach `log.txt`.\r\n\r\n*Five Nights at Freddy's 2 © Scott Cawthon. Non-commercial fan project, not affiliated with Scott Cawthon or Clickteam. Please support the official release.*",
+    "assets": [
+      {
+        "name": "FNaF2_Vita_DataTool.zip",
+        "size": 7552,
+        "download_url": "https://github.com/noxgp/fnaf2_ps_vita/releases/download/v1.0.2/FNaF2_Vita_DataTool.zip",
+        "content_type": "application/x-zip-compressed"
+      },
+      {
+        "name": "FNaF2_Vita_v1.0.2.vpk",
+        "size": 989682,
+        "download_url": "https://github.com/noxgp/fnaf2_ps_vita/releases/download/v1.0.2/FNaF2_Vita_v1.0.2.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "noxgp",
+    "homebrew_name": "Five Nights at Freddy's 2",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/fnaf2-ps-vita/b599b8cc9ebc76ad2e1cbdf4012ce37a5e083654abbee4fbe3fb787a9dcd2c83.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial PS Vita port of FNaF 2 (Android 2.0.6)",
+    "homebrew_long_description": "An unofficial PS Vita port of **Five Nights at Freddy's 2** (Android version 2.0.7, also works with 2.0.6).",
+    "homebrew_id": "fnaf2-ps-vita",
+    "homebrew_authors": [
+      "noxgp"
+    ],
+    "homebrew_version": "1.0.2",
+    "catalog_apps": [
+      {
+        "id": "fnaf2-ps-vita",
+        "name": "Five Nights at Freddy's 2",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/fnaf2-ps-vita/b599b8cc9ebc76ad2e1cbdf4012ce37a5e083654abbee4fbe3fb787a9dcd2c83.png",
+        "category": "ports",
+        "description": "Unofficial PS Vita port of FNaF 2 (Android 2.0.6)",
+        "long_description": "An unofficial PS Vita port of **Five Nights at Freddy's 2** (Android version 2.0.7, also works with 2.0.6).",
+        "version": "1.0.2",
+        "version_date": "2026-11-27",
+        "author_ids": [
+          "noxgp"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/noxgp/fnaf2_ps_vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/noxgp/fnaf2_ps_vita/releases/download/v1.0.2/FNaF2_Vita_v1.0.2.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.2",
+    "catalog_version": "1.0.2",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
