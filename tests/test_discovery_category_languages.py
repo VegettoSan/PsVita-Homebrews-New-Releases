@@ -1,0 +1,84 @@
+"""Regression fixtures, no network or publication."""
+import unittest
+
+from discovery_enrichment import classify_category, readme_purpose
+from discovery_category_languages import normalize
+
+
+IDS = {
+    "games": ["platformer", "puzzle", "racing", "rpg", "board", "card", "rhythm", "strategy"],
+    "ports": ["rpg", "racing", "other"], "emulators": ["other"],
+    "utilities": ["file-manager", "terminal", "calculator", "notes", "other"],
+    "system": ["diagnostics", "recovery"], "media": ["video-player", "music-player"],
+    "networking": ["messaging", "ftp", "web-browser"], "plugins": ["input", "other"],
+    "customization": ["themes", "fonts"], "modding": ["translation", "textures"],
+    "development": ["development-tools", "libraries"], "demos": ["proof-of-concept", "graphics-demo"],
+    "education": ["learning", "mathematics", "language"], "accessibility": ["visual", "assistive-tools"],
+    "preservation": ["archival", "preservation-tools"],
+}
+TAXONOMY = [{"id": cid, "subcategories": [{"id": sid} for sid in subs]}
+            for cid, subs in IDS.items()]
+
+
+class MultilingualClassifierTest(unittest.TestCase):
+    def classify(self, description, readme="", kind="homebrew", taxonomy=TAXONOMY):
+        return classify_category("", description, readme, kind, taxonomy)
+
+    def test_all_categories_and_languages(self):
+        cases = [
+            ("Juego de plataformas para PS Vita", "games", "platformer"),
+            ("Port de un juego de rol para PS Vita", "ports", "rpg"),
+            ("Émulateur de console pour PS Vita", "emulators", None),
+            ("Plugin de kernel para PS Vita", "plugins", None),
+            ("Gerenciador de arquivos para PS Vita", "utilities", "file-manager"),
+            ("Diagnóstico del sistema para PS Vita", "system", "diagnostics"),
+            ("Lettore video per PS Vita", "media", "video-player"),
+            ("Navigateur web pour PS Vita", "networking", "web-browser"),
+            ("Gestore di temi per PS Vita", "customization", "themes"),
+            ("Parche de traducción para PS Vita", "modding", "translation"),
+            ("Entwicklungswerkzeug für PS Vita", "development", "development-tools"),
+            ("Prova de conceito para PS Vita", "demos", "proof-of-concept"),
+            ("Образовательное приложение для PS Vita", "education", "learning"),
+            ("Lecteur d'écran pour PS Vita", "accessibility", "visual"),
+            ("Arquivo histórico de software para PS Vita", "preservation", "archival"),
+            ("PS Vita 音楽プレーヤー", "media", "music-player"),
+            ("PS Vita 文件管理器", "utilities", "file-manager"),
+            ("Offline encyclopedia for PS Vita", "education", None),
+        ]
+        for description, cid, sid in cases:
+            with self.subTest(description=description):
+                result = self.classify(description)
+                self.assertEqual(result["state"], "suggested")
+                self.assertEqual(result["category_id"], cid)
+                if sid:
+                    self.assertIn(sid, result["subcategory_ids"])
+
+    def test_non_purpose_sections_and_negation(self):
+        for header in ("Requisitos", "Características", "Dependências", "Fonctionnalités",
+                       "Requisiti", "Funktionen", "Требования", "インストール", "依赖"):
+            with self.subTest(header=header):
+                result = self.classify("Proyecto PS Vita", "# Proyecto\n## " + header + "\nGestor de archivos")
+                self.assertEqual(result["state"], "missing")
+        for description in ("No es un gestor de archivos", "Requiere un gestor de archivos",
+                            "Android to PS Vita port of an unknown project"):
+            with self.subTest(description=description):
+                self.assertNotEqual(self.classify(description)["state"], "suggested")
+
+    def test_conflicts_and_canonical_taxonomy(self):
+        self.assertEqual(self.classify("Gestor de archivos y reproductor de música")["state"], "ambiguous")
+        self.assertEqual(self.classify("Gestor de archivos", taxonomy=[])["state"], "missing")
+        result = self.classify("Gestor de archivos", taxonomy=[{"id": "utilities", "subcategories": []}])
+        self.assertEqual(result["subcategory_ids"], [])
+        self.assertNotEqual(self.classify("Port de un juego para PS Vita", kind="patch")["category_id"], "ports")
+        self.assertNotEqual(self.classify("Port de un editor para PS Vita")["category_id"], "ports")
+        self.assertEqual(self.classify("Emulador de terminal para PS Vita")["category_id"], "utilities")
+        self.assertEqual(self.classify("Port de un juego de rol para PS Vita")["category_id"], "ports")
+
+    def test_normalization_keeps_non_latin_scripts(self):
+        self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
+        self.assertEqual(normalize("プレーヤー"), "プレーヤー")
+        self.assertEqual(normalize("й"), "й")
+
+
+if __name__ == "__main__":
+    unittest.main()

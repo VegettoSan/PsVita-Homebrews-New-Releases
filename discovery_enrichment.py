@@ -6,6 +6,8 @@ from __future__ import annotations
 
 import re
 import struct
+
+from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose
 from pathlib import PurePosixPath
 
 TITLE = r"[A-Z0-9]{9}"
@@ -187,6 +189,9 @@ def readme_purpose(readme):
             continue
         if re.match(r"^#{1,6}\s*(?:features?|installation|install|building|build|usage|requirements|dependencies|credits|changelog|notes|supported platforms|screenshots|theme support|controls|download|license)\b", line, re.I):
             break
+        heading = re.match(r"^#{1,6}\s*(.+)$", line)
+        if heading and STOP_HEADING.match(normalize(heading.group(1))):
+            break
         if re.match(r"^(?:[-*+]|\d+\.)\s+", line):
             continue
         line = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
@@ -268,14 +273,14 @@ def reviewed_game_port(description, opening):
     return None
 
 
-def classify_category(name, description, readme, project_type, categories):
+def _classify_category_v5(name, description, readme, project_type, categories):
     taxonomy = {c["id"]: {s["id"] for s in c.get("subcategories", [])}
                 for c in categories if isinstance(c, dict) and "id" in c}
     primary = (str(name) + "\n" + str(description)).replace("_", " ").replace("-", " ")
     body = readme_purpose(readme)
     # Some READMEs begin with HTML banners/navigation and a horizontal rule.
     # Use their explicitly labelled description as additional purpose evidence.
-    section = re.search(r"(?im)^#{1,6}[^\w\n]*description\s*$\n(.*?)(?=^#{1,6}\s|\Z)",
+    section = re.search(rf"(?im)^#{{1,6}}[^\w\n]*(?:{DESCRIPTION_HEADING}|descripción|descrição|descrição|описание)\s*$\n(.*?)(?=^#{{1,6}}\s|\Z)",
                         str(readme)[:12000], re.S | re.M)
     if section:
         body += "\n" + readme_purpose(section.group(1))
@@ -461,3 +466,41 @@ def classify_category(name, description, readme, project_type, categories):
             if sid in taxonomy[cid] and re.search(pattern, sub_text, re.I)]
     return {"state": "suggested", "category_id": cid, "subcategory_ids": subs[:5],
             "scores": scores, "evidence": evidence}
+
+
+def classify_category(name, description, readme, project_type, categories):
+    """V6: keep V5 decisions, add bounded multilingual purpose evidence.
+
+    Never promote target-review or ambiguous V5 results. A previously missing
+    result may be resolved only by a unique, explicit purpose. Conflicting
+    new purposes are review-only, not an excuse to pick a category.
+    """
+    baseline = _classify_category_v5(name, description, readme, project_type, categories)
+    if baseline["state"] not in {"missing", "suggested"}:
+        return baseline
+    opening = readme_purpose(readme)
+    proposals = propose(description, opening, project_type, categories)
+    if not proposals:
+        return baseline
+    if baseline["state"] == "suggested":
+        cid = baseline["category_id"]
+        # Do not disturb established V5 classifications; only enrich an empty
+        # genre/subcategory when the localized purpose agrees and is unique.
+        if set(proposals) == {cid} and not baseline["subcategory_ids"]:
+            baseline["subcategory_ids"] = proposals[cid]["subcategory_ids"]
+            if baseline["subcategory_ids"]:
+                baseline["evidence"].setdefault(cid, []).extend(proposals[cid]["evidence"])
+        return baseline
+    scores = {cid: 10 for cid in proposals}
+    evidence = {cid: data["evidence"] for cid, data in proposals.items()}
+    if len(proposals) != 1:
+        return {"state": "ambiguous", "category_id": "", "subcategory_ids": [],
+                "scores": scores, "evidence": evidence}
+    cid, data = next(iter(proposals.items()))
+    if any(other != cid and score >= 5 for other, score in baseline["scores"].items()):
+        return {"state": "ambiguous", "category_id": "", "subcategory_ids": [],
+                "scores": {**baseline["scores"], **scores},
+                "evidence": {**baseline["evidence"], **evidence}}
+    return {"state": "suggested", "category_id": cid,
+            "subcategory_ids": data["subcategory_ids"], "scores": scores,
+            "evidence": evidence}

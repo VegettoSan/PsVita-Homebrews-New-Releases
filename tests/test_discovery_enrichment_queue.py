@@ -199,7 +199,7 @@ class QueueTests(unittest.TestCase):
         state["records"][key]["category_recovery_revision"] = 4
         q.publication_snapshot(state, candidates, [], {}, port_taxonomy, now=self.now)
         self.assertEqual(q.recover_cached_categories(state, candidates, port_taxonomy, self.now), [key])
-        self.assertEqual(result["category"]["classifier_revision"], 5)
+        self.assertEqual(result["category"]["classifier_revision"], q.CATEGORY_REVISION)
         self.assertEqual(q.publication_snapshot(state, candidates, [], {}, port_taxonomy, now=self.now)["counts"], {"READY_TO_PUBLISH": 1})
         self.assertEqual(state["records"][key]["attempts"], 1)
         entry["app_draft"]["description"] = "Native IPTV player for PS Vita"
