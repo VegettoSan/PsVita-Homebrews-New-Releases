@@ -200,6 +200,10 @@ def propose(description, opening, project_type, taxonomy):
             if cid == "emulators" and re.search(r"\b(?:emulador de terminal|emulateur de terminal|emulatore di terminale)\b", part):
                 continue
             hit = pattern.search(part)
+            if (hit and cid == "games" and
+                    re.search(r"\b(?:juego|jogo|jeu|gioco) original\b", hit.group()) and
+                    not re.match(r"^" + _PREFIX + r"(?:juego|jogo|jeu|gioco) original\b", part)):
+                continue
             if hit:
                 matches.setdefault(cid, []).append({"match": hit.group(), "source": source})
                 if sid:
@@ -218,3 +222,120 @@ def foreign_target(description, opening):
         r"(?:el |o |le |il )?(?:pc|windows|linux|macos|desktop|ordenador|computador)\b"
     )
     return any(re.search(pattern, part) for _, part in purpose_segments(description, opening))
+
+
+# Strong product identity is distinct from mentions of original game assets.
+# Only a leading directional declaration can trigger this override. The game
+# subject must have its own corroboration; a platform/name alone is insufficient.
+_VITA = r"(?:ps\s*vita|playstation vita)"
+_PORT = r"(?:port|portage|porting|adaptacion|adaptacao|adaptation|portierung|conversion)"
+_NATIVE = r"(?:native|nativ[oa]|natif|native|nativa|inofficial|unofficial|no oficial)"
+_PREFIX = r"(?:(?:this is|it is|es|este es|se trata de|c'est|e um|e uma|si tratta di)\s+)?(?:(?:an?|the|un|una|um|uma|une|le|il|ein|eine)\s+)?(?:" + _NATIVE + r"\s+){0,2}"
+_DECLARATION = re.compile(
+    r"^" + _PREFIX + r"(?:(?:" + _VITA + r"|vita)\s+" + _PORT + r"\s+(?:of|de|del|do|du|di|von)\s+"
+    r"|"+ _PORT + r"(?:\s+" + _NATIVE + r")?\s+(?:de|del|do|du|di|von|of)\s+)"
+    r"(?P<subject>[^,;.!?\n]{2,150})"
+)
+_DIRECTION = re.compile(r"\b(?:para|pour|per|fur|for|to|sur)\s+(?:la |a |the )?" + _VITA + r"\b")
+_VITA_PREFIX = re.compile(r"\b(?:vita|ps\s*vita|playstation vita)\s+" + _PORT + r"\b")
+_AUXILIARY = re.compile(
+    r"\b(?:save editor|level editor|asset builder|asset extractor|data extractor|"
+    r"file manager|music player|video player|web browser|emulator|emulador|emulateur|"
+    r"emulatore|editor|gestor|gerenciador|gestionnaire|gestore|launcher|"
+    r"plugin|patch|parche|texture pack|paquete de texturas|biblioteca|library|"
+    r"sdk|compiler|debugger|utility|herramienta|ferramenta|outil|strumento|"
+    r"mod manager|companion|tool|extractor|instalador|installer|servidor|server|client|cliente)\b"
+)
+_GAME_CONTEXT = re.compile(
+    r"\b(?:rogue\s*like|rogue\s*lite|jrpg|arpg|rpg|videojuego|video game|"
+    r"gameplay|jugabilidad|jogabilidade|jouabilite|giocabilita|"
+    r"(?:original|commercial|pc|android|ios|windows|steam) game (?:data|assets|files)|"
+    r"(?:data|assets|files) (?:of|from) (?:the |your )?original game|"
+    r"(?:datos|archivos|recursos) (?:de interfaz )?(?:del|de tu|do|du|di) (?:juego|jogo|jeu|gioco) original|"
+    r"(?:datos|archivos) (?:del|de tu) (?:juego|copia de steam)|"
+    r"(?:original game|juego original|jogo original|jeu original|gioco originale) (?:data|files|assets)|"
+    r"(?:game's|game s) (?:original |ui )?(?:data|assets|files)|"
+    r"in game (?:guide|menus|combat)|"
+    r"(?:juego|jogo|jeu|gioco|game) (?:de rol|de estrategia|de plataformas|de carreras|de accion|de rpg|de role|di ruolo))\b"
+)
+# Reviewed title/engine evidence corroborates only an explicit port declaration
+# in source prose. This is not a repo allowlist or publication approval.
+_REVIEWED_ENGINE = re.compile(r"\bopenyamm\b")
+_REVIEWED_GAME = re.compile(r"\bmight and magic (?:vi|vii|viii)\b")
+_ORIGINAL_REFERENCE = re.compile(
+    r"\b(?:(?:del|do|du|di|of the|from the) (?:juego|jogo|jeu|gioco|game) original|"
+    r"(?:the )?original game(?:'s)? (?:data|assets|files)|"
+    r"(?:datos|archivos|recursos) (?:de interfaz )?del juego original)\b"
+)
+
+
+def _clean_prose(raw):
+    # Keep text of Markdown links, not target URLs or code. Remove parenthetical
+    # implementation disclaimers without losing the affirmative port clause.
+    raw = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(raw)[:3600])
+    raw = re.sub(r"\([^()\n]{0,220}\)", " ", raw)
+    return normalize(re.sub(r"[\x60*#]", "", raw))
+
+
+def strong_game_port(description, opening, project_type, taxonomy):
+    if project_type != "homebrew":
+        return None
+    allowed = next(({s["id"] for s in row.get("subcategories", [])}
+                    for row in taxonomy if row.get("id") == "ports"), None)
+    if allowed is None:
+        return None
+    sources = [("primary_metadata", _clean_prose(description)),
+               ("primary_readme", _clean_prose(opening))]
+    combined = "\n".join(raw for _, raw in sources)
+    # Do not infer a port from a companion product's description plus an
+    # upstream game's README. A leading auxiliary purpose vetoes the override.
+    for _, raw in sources:
+        first = next((p.strip() for p in re.split(r"[\n.!?;]+", raw)
+                      if p.strip()), "")
+        if re.match(r"^" + _PREFIX + _AUXILIARY.pattern, first):
+            return None
+    claims = []
+    for source, raw in sources:
+        for clause in re.split(r"[\n.!?;]+", raw):
+            clause = clause.strip()
+            # Also accept a short product-name prefix, but never "editor for
+            # a port": the post-colon text must itself be a declaration.
+            options = [clause]
+            named = re.match(r"^([^:,.!?]{1,70}?)\s+(?:is|es|e|est)\s+(.+)$", clause)
+            if named and not _AUXILIARY.search(named.group(1)):
+                options.append(named.group(2))
+            if ":" in clause:
+                label, rest = clause.split(":", 1)
+                if len(label) <= 80 and not _AUXILIARY.search(label):
+                    options.append(rest.strip())
+            for part in options:
+                if NEGATIVE.search(part) or DEPENDENCY.search(part):
+                    continue
+                hit = _DECLARATION.search(part)
+                if not hit or _AUXILIARY.search(hit.group("subject")):
+                    continue
+                if _DIRECTION.search(hit.group()) or _VITA_PREFIX.search(hit.group()):
+                    claims.append((source, hit.group(), hit.group("subject")))
+    if not claims:
+        return None
+    affirmative = "\n".join(part for part in re.split(r"[\n.!?;]+", combined)
+                            if not NEGATIVE.search(part))
+    context = _GAME_CONTEXT.search(affirmative)
+    reviewed = _REVIEWED_ENGINE.search(combined) and _REVIEWED_GAME.search(combined)
+    if not context and not reviewed:
+        return None
+    # An explicit separate tool/emulator declaration remains a conflict, not
+    # a reason to reinterpret that product as a game.
+    for _, raw in sources:
+        for clause in re.split(r"[\n.!?;]+", raw):
+            if re.match(r"^" + _PREFIX + _AUXILIARY.pattern, clause.strip()):
+                return None
+    genres = {sid for sid, pattern in PORT_GENRES.items() if re.search(pattern, combined)}
+    if reviewed:
+        genres.add("rpg")
+    evidence = [{"match": match, "source": source} for source, match, _ in claims[:4]]
+    evidence.append({"match": context.group() if context else "OpenYAMM + Might and Magic VI/VII/VIII",
+                     "source": "independent_game_context"})
+    return {"state": "suggested", "category_id": "ports",
+            "subcategory_ids": sorted(genres & allowed)[:5],
+            "scores": {"ports": 15}, "evidence": {"ports": evidence}}
