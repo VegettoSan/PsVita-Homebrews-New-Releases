@@ -159,7 +159,7 @@ def publication_blockers(entry, result, allowed, now):
     if not (vpk.get("artwork") or {}).get("icon"):
         blockers.append("ICON_PENDING")
     if cat.get("state") != "suggested":
-        blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW"}
+        blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW", "distribution_review": "DISTRIBUTION_REVIEW"}
                         .get(cat.get("state"), "CATEGORY_MISSING"))
     elif cat.get("category_id") not in allowed:
         blockers.append("CATEGORY_INVALID")
@@ -319,6 +319,12 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
             stored.get("topics", []) if use_stored else [], entry.get("project_type"), taxonomy)
         if proposed.get("state") != "suggested" and apps and index.get(key, {}).get("blockers") == ["CATEGORY_MISSING"]:
             result["category_similarity_advice"] = similarity_advice(description, long_description, apps, taxonomy)
+        if proposed.get("state") == "distribution_review":
+            proposed["classifier_revision"] = CATEGORY_REVISION
+            result["category"] = proposed
+            record["state"] = "review"
+            record["next_at"] = (now + timedelta(days=7)).isoformat()
+            continue
         cid = proposed.get("category_id")
         if proposed.get("state") != "suggested" or any(
                 k != cid and score >= 5 for k, score in (category.get("scores") or {}).items()):
@@ -466,7 +472,7 @@ def checkpoint(state, key, result, now=None, quota=None):
     elif status in {"candidate_error", "internal_error", "partial"} or vpk.get("state") in {"retry", "deferred", "internal_error"}:
         stage = "retry"
         delay = timedelta(hours=min(72, 2 ** min(attempts, 6)))
-    elif title.get("state") in {"collision", "retired", "ambiguous"} or category.get("state") == "target_review":
+    elif title.get("state") in {"collision", "retired", "ambiguous"} or category.get("state") in {"target_review", "distribution_review"}:
         stage = "review"
         delay = timedelta(days=7)
     elif readiness.get("metadata_complete") and vpk.get("state") == "verified":

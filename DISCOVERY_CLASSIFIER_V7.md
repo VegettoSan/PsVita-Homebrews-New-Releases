@@ -7,3 +7,5 @@
 - Automatic publication gates unchanged. No canonical catalog writes, no automatic correction of previously registered apps.
 
 - The PR pilot now produces a read-only category audit artifact from the committed candidate/checkpoint files. It reports suggestions separately from candidates that actually pass the cached recovery gates, including source freshness. No candidate state or catalog is changed by this audit.
+
+- The live audit exposed Formula Legends' explicit non-distribution statement. Such explicit source restrictions now route to human review, never automatic publication. This is a conservative safety hold, not a general license or rights verifier. Additional reviewed port subjects are backed by their original README introductions (GT Racing editions, Real Soccer editions, Shrek Kart, Hero of Sparta II, H.A.W.X, Feanor, Mushihimesama, Raptor). No repository-name approvals.

@@ -108,7 +108,12 @@ class MultilingualClassifierTest(unittest.TestCase):
         from discovery_purpose import root_purpose, similarity_advice
         for desc in ("iOS to PSVita port of The Sims 3", "iOS to PS Vita port of Real Racing HD",
                      "iOS to PS Vita port of Ubisoft Rayman Fiesta Run",
-                     "Native port of Temple Run for PlayStation Vita"):
+                     "Native port of Temple Run for PlayStation Vita",
+                     "An unofficial, native **iOS-to-PS Vita wrapper port** of *Temple Run* v1.5",
+                     "Android to PS Vita port of Gameloft\x27s GT Racing Hyundai Edition",
+                     "iOS to PS Vita port of H.A.W.X",
+                     "An unofficial PlayStation Vita port of iOS Mushihimesama",
+                     "Raptor Vita Port is a native PS Vita port of Raptor: Call of the Shadows"):
             with self.subTest(desc=desc):
                 # Publisher prefix is optional; only explicit port claims count.
                 result = self.classify(desc)
@@ -130,6 +135,14 @@ class MultilingualClassifierTest(unittest.TestCase):
         advice = similarity_advice("Manage encrypted files folders directories", "", apps, TAXONOMY)
         self.assertEqual(advice[0]["app_id"], "sample")
         self.assertEqual(result["state"], "missing")
+
+    def test_explicit_distribution_restrictions_require_review(self):
+        from discovery_enrichment import classify_source_purpose
+        for phrase in ("Not for distribution.", "No redistribuir.", "Do not redistribute."):
+            result = classify_source_purpose("", "Formula 1 inspired racer for PS Vita",
+                phrase, "", [], "homebrew", TAXONOMY)
+            self.assertEqual(result["state"], "distribution_review")
+            self.assertEqual(result["category_id"], "")
 
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")

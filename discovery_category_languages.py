@@ -357,13 +357,21 @@ _REVIEWED_SUBJECTS = (
     (r"(?:pro evolution soccer 2011|pes 2011)", None),
     (r"costume quest", "rpg"),
     (r"(?:openrct2|rollercoaster tycoon 2)", "simulation"),
+    (r"gt racing\s*:?\s*(?:motor academy hd|hyundai edition)", "racing"),
+    (r"real soccer (?:2009|2010)", None),
+    (r"shrek kart", "racing"),
+    (r"hero of sparta ii", "action"),
+    (r"(?:tom clancy[\x27s ]+)?hawx", "simulation"),
+    (r"(?:the )?chronicles of inotia\s*:?\s*legend of feanor", "rpg"),
+    (r"(?:mushihimesama|bug princess)", "shooter"),
+    (r"raptor\s*:?\s*call of the shadows", "shooter"),
 )
 _REVIEWED_PREFIX = re.compile(
     r"^" + _PREFIX + r"(?:(?:android|ios|windows|pc|linux|psp)\s+to\s+"
     + _VITA + r"\s+(?:wrapper\s+)?port\s+of\s+|"
     + r"(?:unofficial\s+)?(?:vita|ps\s*vita|playstation vita)\s+(?:wrapper\s+)?port\s+of\s+|"
     + r"(?:native\s+)?port\s+of\s+)"
-    + r"(?:(?:the\s+)?(?:android|ios)\s+version\s+of\s+)?(?:ubisoft\s+)?"
+    + r"(?:(?:the\s+)?(?:android|ios)\s+version\s+of\s+|(?:android|ios)\s+)?(?:ubisoft\s+|gameloft(?:\x27s)?\s+)?"
 )
 
 def reviewed_subject_port(description, opening, kind, taxonomy):
@@ -374,11 +382,16 @@ def reviewed_subject_port(description, opening, kind, taxonomy):
     if allowed is None:
         return None
     for source, raw in (("primary_metadata", description), ("primary_readme", opening)):
-        clean = _clean_prose(raw).replace("ios to", "ios to")
+        clean = _clean_prose(raw)
+        clean = re.sub(r"\bh\s*\.\s*a\s*\.\s*w\s*\.\s*x\b", "hawx", clean)
+        clean = re.sub(r"\b(unofficial|native)\s*,\s*(?=native|unofficial)", r"\1 ", clean)
         for part in re.split(r"[\n.!?;]+", clean):
             part = part.strip()
             if NEGATIVE.search(part) or DEPENDENCY.search(part) or _AUXILIARY.search(part):
                 continue
+            named = re.match(r"^([^:,.!?]{1,70}?)\s+(?:is|es|e|est)\s+(.+)$", part)
+            if named and not _AUXILIARY.search(named.group(1)):
+                part = named.group(2)
             prefix = _REVIEWED_PREFIX.match(part)
             if not prefix or not re.search(r"\b(?:vita|ps\s*vita|playstation vita)\b", part):
                 continue

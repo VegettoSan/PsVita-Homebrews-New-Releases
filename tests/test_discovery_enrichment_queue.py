@@ -224,6 +224,13 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [key])
         self.assertEqual(result["category"]["classification_source"], "cached_inspected_source")
         entry["app_draft"]["description"] = "Native IPTV player for PS Vita"
+        entry["app_draft"]["long_description"] = "An IPTV player for PS Vita. Not for distribution."
+        state, result = fixture()
+        q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [])
+        self.assertEqual(result["category"]["state"], "distribution_review")
+        self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)["counts"], {"NEEDS_REVIEW": 1})
+        entry["app_draft"].pop("long_description")
         for change in ("expired", "ambiguous", "duplicate", "conflicting", "invalid_crc", "review"):
             with self.subTest(change=change):
                 state, result = fixture()

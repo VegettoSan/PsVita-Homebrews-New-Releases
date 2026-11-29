@@ -538,6 +538,17 @@ def classify_category(name, description, readme, project_type, categories):
 def classify_source_purpose(name, description, opening, release_intro, topics, project_type, categories):
     """Separate primary source prose from supplemental release/topic evidence."""
     from discovery_purpose import purpose_text
+    restriction = re.search(
+        r"\b(?:not for (?:public )?(?:re)?distribution|do not (?:re)?distribute|"
+        r"no (?:redistribution|re distribution) (?:allowed|permitted)|"
+        r"no (?:redistribuir|distribuir)|prohibida (?:su |la )?(?:re)?distribucion|"
+        r"nao (?:redistribuir|distribuir)|ne pas (?:redistribuer|distribuer))\b",
+        normalize(description + "\n" + opening + "\n" + release_intro))
+    if restriction:
+        return {"state": "distribution_review", "category_id": "", "subcategory_ids": [],
+                "scores": {}, "evidence": {"distribution": [
+                    {"match": restriction.group(), "source": "developer_source"}]},
+                "source_topics": []}
     primary = classify_category(name, description, opening, project_type, categories)
     # A matched release can provide a missing product introduction, not an
     # override of conflicting or established project identity.
