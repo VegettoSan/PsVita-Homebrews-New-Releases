@@ -5,3 +5,5 @@
 - Category-only candidates receive priority inside the existing bounded revision lane; no increases to request or binary budgets.
 - Reviewed game subjects are corroboration only for explicit directional product declarations; no repository-name allowlist. Initial sources: MetalSyntax/Temple-Run-iOS-vita, The-Sims-3-iOS-vita, The-Sims-Medieval-iOS-vita, Rayman-Fiesta-Run-vita, Real-Racing-HD-vita, PES-2011-iOS-vita; ggdrn/CostumeQuestVita; Paxrisen/OpenRCT2Vita. Genres must use official IDs. Soccer falls back to other because ports has no sports ID. Uncertain/auxiliary projects remain pending.
 - Automatic publication gates unchanged. No canonical catalog writes, no automatic correction of previously registered apps.
+
+- The PR pilot now produces a read-only category audit artifact from the committed candidate/checkpoint files. It reports suggestions separately from candidates that actually pass the cached recovery gates, including source freshness. No candidate state or catalog is changed by this audit.
