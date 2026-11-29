@@ -1520,6 +1520,78 @@
   },
   {
     "platform": "github",
+    "repo": "NathanKneT/DuskOnVita",
+    "release_id": "461236622",
+    "tag": "v0.9.1",
+    "name": "DuskOnVita 0.9.1",
+    "url": "https://github.com/NathanKneT/DuskOnVita/releases/tag/v0.9.1",
+    "published": "2026-11-28T02:15:09Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# DuskOnVita 0.9.1\n\nA fix update to 0.9.0: the grey areas some players got after playing for a while are fixed.\nDuskOnVita is an unofficial, open-source port of The Legend of Zelda: Twilight Princess (GameCube)\nto the PS Vita, built on Dusklight. **No game data is included: you need your own dump of the\nGameCube disc.** Not affiliated with or endorsed by Nintendo, Sony, the Dusklight team or the\nzeldaret project.\n\n## Fixes\n\n- **Grey areas after playing for a while.** After many area changes in one session, the areas you\n  entered next could lose their walls and floors and show plain grey, with Link and the HUD still\n  drawn, until the game was restarted (a player's report on 0.9.0: past Faron Woods, then the\n  twilight castle's sewers and tower). The cause, found on a PS Vita 1000: the port leaked kernel\n  semaphores, hundreds at every area change, through the tables behind the game's mutexes,\n  conditions and message queues, which kept an entry for every heap and file that ever existed.\n  Around the 24th area change the process could make no more kernel objects, the shader compiler\n  (`libshacccg.suprx`) failed with an internal error, and every new shader failed after it. Now an\n  entry is released when the heap or file that held it goes, and the log writes the tables' size at\n  every area change. On the console the tables stayed level from one area change to the next,\n  and on the route that used to break at the 24th area change, 41 area changes and 290 new\n  shaders went by with no compiler failure.\n- If the shader compiler still fails on a shader, that shader is not compiled again in the session\n  (what needs it stays undrawn until a restart), and the compiler is no longer reloaded after such a\n  failure.\n- **GPU texture memory after many area changes.** The 32 MiB of texture memory kept up to 14 MiB\n  of textures nothing drew any more (frame-buffer copies this port never writes, and earlier areas'\n  textures). Now those copies take no memory, textures nothing draws any more are let go after an\n  area change, and a texture that finds no room is made again as soon as there is room. On the\n  console, 41 area changes with the texture memory cut to 12 MiB gave no failure.\n- The log (`ux0:data/twilight-vita/runtime.jsonl`) writes the texture memory and the size of those\n  tables at every area change, and what the shader compiler did; if you still see grey surfaces,\n  that file says why.\n\n## Speed\n\nThe same as 0.9.0. On the console, over a 15-minute route with an empty shader cache, frame times\nand shader compile times matched a 0.9.0 build's on the same route (0.52 s against 0.50 s for each\nnew shader). The table in the 0.9.0 release notes still holds.\n\n## Known issues\n\nUnchanged from 0.9.0, except the grey areas:\n\n- The first visit to an area stalls while its shaders compile, about 0.5 s for each new one. They\n  are cached: later visits don't stall. No prepared shader set ships with the release.\n- In the enemy areas of Hyrule Field about a quarter of the sound buffers are produced late. No\n  crackle was heard in testing, but it can happen there.\n- The minimap in play is not drawn (the map screens are; the minimap is planned for 0.10); neither\n  are Link's real-time shadow, water effects, bloom, depth of field and heat haze.\n- Ordon village's widest views stay slow (10 to 12.5 FPS).\n- Some textures flicker.\n- Not supported: mods, texture packs and the randomizer; RVZ, WIA, WBFS and NKit disc images\n  (convert them to ISO); remapping buttons beyond the confirm button.\n- Not tested: the story past Ordon and a full playthrough, sleep and resume, the USA and Japanese\n  discs. Save before you put the Vita to sleep.\n\n## Coming next\n\nThe [roadmap](https://github.com/NathanKneT/DuskOnVita/blob/main/docs/ROADMAP.md) has the list and\nwhere each item stands.\n\n## Install\n\nInstall `DuskOnVita.vpk` over 0.9.0 with VitaShell, or update it from VitaDB Downloader: your\nsaves and settings stay. A first install: the steps are in the\n[README](https://github.com/NathanKneT/DuskOnVita#install).\n\n## Files\n\n- `DuskOnVita.vpk`, SHA-256 `dadc0a8cf7e4227ff850a217501568cdf889f6a73ba232a2c61f1cca26cad96b`\n- Built from this tag (commit 3b61763) with `tools/vita_perf_build.sh build-release\n  -DTWV_APP_NAME=DuskOnVita -DTWV_VERSION=00.91` in the VitaSDK image pinned in\n  `tools/vita_build.sh`.\n- The VPK carries `LICENSE`, `NOTICE` and the license texts. vitaGL, vitaShaRK and SceShaccCgExt\n  are LGPL: this repository at this tag is the source of everything else in the program and its\n  build recipe, so it can be rebuilt and relinked.\n",
+    "assets": [
+      {
+        "name": "DuskOnVita.vpk",
+        "size": 11891454,
+        "download_url": "https://github.com/NathanKneT/DuskOnVita/releases/download/v0.9.1/DuskOnVita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256.txt",
+        "size": 81,
+        "download_url": "https://github.com/NathanKneT/DuskOnVita/releases/download/v0.9.1/SHA256.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "NathanKneT",
+    "homebrew_name": "DuskOnVita",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/duskonvita/333bca95a1c0c32f2d9d2fd00bdb1f39812a39302ececfeba433da013d2092b0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Independent, unofficial PS Vita port built on Dusklight.",
+    "homebrew_long_description": "A fan port of **The Legend of Zelda: Twilight Princess** to the PlayStation Vita. Unofficial, and very much a work in progress.",
+    "homebrew_id": "duskonvita",
+    "homebrew_authors": [
+      "nathanknet"
+    ],
+    "homebrew_version": "0.9.1",
+    "catalog_apps": [
+      {
+        "id": "duskonvita",
+        "name": "DuskOnVita",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/duskonvita/333bca95a1c0c32f2d9d2fd00bdb1f39812a39302ececfeba433da013d2092b0.png",
+        "category": "ports",
+        "description": "Independent, unofficial PS Vita port built on Dusklight.",
+        "long_description": "A fan port of **The Legend of Zelda: Twilight Princess** to the PlayStation Vita. Unofficial, and very much a work in progress.",
+        "version": "0.9.1",
+        "version_date": "2026-11-28",
+        "author_ids": [
+          "nathanknet"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/NathanKneT/DuskOnVita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/NathanKneT/DuskOnVita/releases/download/v0.9.1/DuskOnVita.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.9.1",
+    "catalog_version": "0.9.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "SaNch0sE/azahar-vita-mh4u",
     "release_id": "461175770",
     "tag": "0.4.7-beta",
@@ -1693,6 +1765,100 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "sapouni/MMMerge-Vita",
+    "release_id": "461096293",
+    "tag": "asset-builder-v0.3.0",
+    "name": "Windows Asset Builder 0.3.0",
+    "url": "https://github.com/sapouni/MMMerge-Vita/releases/tag/asset-builder-v0.3.0",
+    "published": "2026-11-27T21:59:23Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "Windows tool for creating the Vita game data from installed English GOG copies of Might and Magic VI, VII and VIII. Extract the entire ZIP and run the Asset Builder. The five generated archives go in `ux0:data/openyamm/assets`.\n\nSee the [builder and installation guide](https://github.com/sapouni/MMMerge-Vita#windows-asset-builder). The engine and bgfx ZIPs are the archived 01.51 developer source snapshots.\n\n### SHA-256\n\n- `7dd44b3e79b63c4de5c19a90a9a39de2da187c0d338c1738506d45db840df120`  MMMerge-Vita-Asset-Builder-0.3.0-Windows.zip\n- `390888d816c0751c180e514b9ac0624d0ddc6e065f3d622d976ace577410c943`  MMMerge-Vita-01.51-engine-source.zip\n- `a71474d30bacd794408a7a01d491e1ae383d16b832b866d7eb11f2ecf4430875`  MMMerge-Vita-01.51-bgfx-source.zip",
+    "assets": [
+      {
+        "name": "MMMerge-Vita-01.51-bgfx-source.zip",
+        "size": 668439,
+        "download_url": "https://github.com/sapouni/MMMerge-Vita/releases/download/asset-builder-v0.3.0/MMMerge-Vita-01.51-bgfx-source.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "MMMerge-Vita-01.51-engine-source.zip",
+        "size": 2496338,
+        "download_url": "https://github.com/sapouni/MMMerge-Vita/releases/download/asset-builder-v0.3.0/MMMerge-Vita-01.51-engine-source.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "MMMerge-Vita-Asset-Builder-0.3.0-Windows.zip",
+        "size": 155864420,
+        "download_url": "https://github.com/sapouni/MMMerge-Vita/releases/download/asset-builder-v0.3.0/MMMerge-Vita-Asset-Builder-0.3.0-Windows.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "sapouni",
+    "stable_release": {
+      "platform": "github",
+      "repo": "sapouni/MMMerge-Vita",
+      "tag": "v01.56",
+      "release_id": "462308520",
+      "published": "2026-11-29T11:48:31Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "MMMerge-Vita-01.56.vpk",
+          "size": 48391635,
+          "download_url": "https://github.com/sapouni/MMMerge-Vita/releases/download/v01.56/MMMerge-Vita-01.56.vpk",
+          "content_type": "application/octet-stream"
+        }
+      ]
+    },
+    "homebrew_name": "MMMerge Vita",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/mmmerge-vita/77d980dbc2f3b52074c4949f23413638de0eb951296f8d02e3c3e44297325e31.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "MMMerge Vita: Might and Magic VI, VII and VIII on PlayStation Vita through OpenYAMM. Custom controls, touch aiming, adventure modes, an in-game guide and a Windows asset builder.",
+    "homebrew_long_description": "Downloads · Install · Build game data · Controls · Credits",
+    "homebrew_id": "mmmerge-vita",
+    "homebrew_authors": [
+      "sapouni"
+    ],
+    "homebrew_version": "01.56",
+    "catalog_apps": [
+      {
+        "id": "mmmerge-vita",
+        "name": "MMMerge Vita",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/mmmerge-vita/77d980dbc2f3b52074c4949f23413638de0eb951296f8d02e3c3e44297325e31.png",
+        "category": "ports",
+        "description": "MMMerge Vita: Might and Magic VI, VII and VIII on PlayStation Vita through OpenYAMM. Custom controls, touch aiming, adventure modes, an in-game guide and a Windows asset builder.",
+        "long_description": "Downloads · Install · Build game data · Controls · Credits",
+        "version": "01.56",
+        "version_date": "2026-11-29",
+        "author_ids": [
+          "sapouni"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/sapouni/MMMerge-Vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/sapouni/MMMerge-Vita/releases/download/v01.56/MMMerge-Vita-01.56.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 01.56 → release asset-builder-v0.3.0 · Revisión manual: release sin VPK",
+    "catalog_version": "01.56",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -2705,7 +2871,7 @@
     ],
     "author": "MetalSyntax",
     "homebrew_name": "Prince of Persia Warrior Within",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/prince-of-persia-warrior-within-vita/93c0df7ba002db6b564e9bf5448d9f83cac6312ce7981665caf49d9c91cc0178.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-prince-of-persia-warrior-within-vita/icon0.png",
     "homebrew_category": "media",
     "homebrew_description": "Android to PS Vita port of Prince fo Persia Warrior Within for iOS",
     "homebrew_long_description": "Prince of Persia: Warrior Within · PS Vita Port",
@@ -2718,7 +2884,7 @@
       {
         "id": "prince-of-persia-warrior-within-vita",
         "name": "Prince of Persia Warrior Within",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/prince-of-persia-warrior-within-vita/93c0df7ba002db6b564e9bf5448d9f83cac6312ce7981665caf49d9c91cc0178.png",
+        "icon": "https://archive.org/download/psvitaalive-prince-of-persia-warrior-within-vita/icon0.png",
         "category": "media",
         "description": "Android to PS Vita port of Prince fo Persia Warrior Within for iOS",
         "long_description": "Prince of Persia: Warrior Within · PS Vita Port",
@@ -2736,7 +2902,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/MetalSyntax/Prince-of-Persia-Warrior-Within-vita/releases/download/v1.1.1/princeofpersiawarriorwithin.vpk",
+            "url": "https://archive.org/download/psvitaalive-prince-of-persia-warrior-within-vita/prince-of-persia-warrior-within-vita%20v1.1.1.vpk",
             "recommended": true
           }
         ]
@@ -2745,10 +2911,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 1.1.1",
     "catalog_version": "1.1.1",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-prince-of-persia-warrior-within-vita/prince-of-persia-warrior-within-vita%20v1.1.1.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -8561,7 +8727,7 @@
     ],
     "author": "MetalSyntax",
     "homebrew_name": "The Sims Medieval",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/the-sims-medieval-ios-vita/c6104b8bd8a3fcb3a21cedede18311f457e744f4ccea511f2781959fe86bd658.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-the-sims-medieval-ios-vita/icon0.png",
     "homebrew_category": "ports",
     "homebrew_description": "iOS to PSVita Port of The Sims Medieval",
     "homebrew_long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *The Sims Medieval* for iPad (v1.0.1, 32-bit ARMv7 Mach-O). A custom Mach-O loader runs the original executable on the Vita, while Apple's UIKit and Foundation calls are replaced by a high-level emulation (HLE) layer and rendering goes through vitaGL.",
@@ -8574,7 +8740,7 @@
       {
         "id": "the-sims-medieval-ios-vita",
         "name": "The Sims Medieval",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/the-sims-medieval-ios-vita/c6104b8bd8a3fcb3a21cedede18311f457e744f4ccea511f2781959fe86bd658.png",
+        "icon": "https://archive.org/download/psvitaalive-the-sims-medieval-ios-vita/icon0.png",
         "category": "ports",
         "description": "iOS to PSVita Port of The Sims Medieval",
         "long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *The Sims Medieval* for iPad (v1.0.1, 32-bit ARMv7 Mach-O). A custom Mach-O loader runs the original executable on the Vita, while Apple's UIKit and Foundation calls are replaced by a high-level emulation (HLE) layer and rendering goes through vitaGL.",
@@ -8592,7 +8758,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/MetalSyntax/The-Sims-Medieval-iOS-vita/releases/download/v0.1/simsmedieval.vpk",
+            "url": "https://archive.org/download/psvitaalive-the-sims-medieval-ios-vita/the-sims-medieval-ios-vita%20v0.1.vpk",
             "recommended": true
           }
         ]
@@ -8601,10 +8767,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.1",
     "catalog_version": "0.1",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-the-sims-medieval-ios-vita/the-sims-medieval-ios-vita%20v0.1.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -8627,7 +8793,7 @@
     ],
     "author": "MetalSyntax",
     "homebrew_name": "The Sims 3",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/the-sims-3-ios-vita/274bce26f8bb1e0022b09279198ca577fc84e8ebd7763c430cb1bcfc5307453b.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-the-sims-3-ios-vita/icon0.png",
     "homebrew_category": "ports",
     "homebrew_description": "iOS to PSVita Port of The Sims 3",
     "homebrew_long_description": "Work-in-progress port of the iOS version of The Sims 3 (v1.3.86) to the PS Vita, using a custom Mach-O loader and Objective-C runtime. Not playable yet: it has not been run on hardware.",
@@ -8640,7 +8806,7 @@
       {
         "id": "the-sims-3-ios-vita",
         "name": "The Sims 3",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/the-sims-3-ios-vita/274bce26f8bb1e0022b09279198ca577fc84e8ebd7763c430cb1bcfc5307453b.png",
+        "icon": "https://archive.org/download/psvitaalive-the-sims-3-ios-vita/icon0.png",
         "category": "ports",
         "description": "iOS to PSVita Port of The Sims 3",
         "long_description": "Work-in-progress port of the iOS version of The Sims 3 (v1.3.86) to the PS Vita, using a custom Mach-O loader and Objective-C runtime. Not playable yet: it has not been run on hardware.",
@@ -8658,7 +8824,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/MetalSyntax/The-Sims-3-iOS-vita/releases/download/v0.1/thesims3ios.vpk",
+            "url": "https://archive.org/download/psvitaalive-the-sims-3-ios-vita/the-sims-3-ios-vita%20v0.1.vpk",
             "recommended": true
           }
         ]
@@ -8667,10 +8833,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.1",
     "catalog_version": "0.1",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-the-sims-3-ios-vita/the-sims-3-ios-vita%20v0.1.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -8759,7 +8925,7 @@
     ],
     "author": "MetalSyntax",
     "homebrew_name": "Temple Run",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/temple-run-ios-vita/47656dfe8aacc22ab231bd56cfc8c360f57b24c94f0679d50fc8e7ec76f4e9bc.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-temple-run-ios-vita/icon0.png",
     "homebrew_category": "ports",
     "homebrew_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Temple Run* v1.5 (originally developed by **Imangi Studios**).",
     "homebrew_long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Temple Run* v1.5 (originally developed by **Imangi Studios**).",
@@ -8772,7 +8938,7 @@
       {
         "id": "temple-run-ios-vita",
         "name": "Temple Run",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/temple-run-ios-vita/47656dfe8aacc22ab231bd56cfc8c360f57b24c94f0679d50fc8e7ec76f4e9bc.png",
+        "icon": "https://archive.org/download/psvitaalive-temple-run-ios-vita/icon0.png",
         "category": "ports",
         "description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Temple Run* v1.5 (originally developed by **Imangi Studios**).",
         "long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Temple Run* v1.5 (originally developed by **Imangi Studios**).",
@@ -8790,7 +8956,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/MetalSyntax/Temple-Run-iOS-vita/releases/download/v0.1/templerun.vpk",
+            "url": "https://archive.org/download/psvitaalive-temple-run-ios-vita/temple-run-ios-vita%20v0.1.vpk",
             "recommended": true
           }
         ]
@@ -8799,10 +8965,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.1",
     "catalog_version": "0.1",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-temple-run-ios-vita/temple-run-ios-vita%20v0.1.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -13213,7 +13379,7 @@
     ],
     "author": "stevenjc2009-byte",
     "homebrew_name": "VitaRay",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitaray/983e0c5df03c2e94a4716110cdcee41df63f6d8a2312ee042fef5bd7294f38e0.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-vitaray/icon0.png",
     "homebrew_category": "demos",
     "homebrew_description": "Path-traced Cornell box for the PS Vita",
     "homebrew_long_description": "A simple real-time path tracer for the PS Vita.",
@@ -13226,7 +13392,7 @@
       {
         "id": "vitaray",
         "name": "VitaRay",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitaray/983e0c5df03c2e94a4716110cdcee41df63f6d8a2312ee042fef5bd7294f38e0.png",
+        "icon": "https://archive.org/download/psvitaalive-vitaray/icon0.png",
         "category": "demos",
         "description": "Path-traced Cornell box for the PS Vita",
         "long_description": "A simple real-time path tracer for the PS Vita.",
@@ -13244,7 +13410,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/stevenjc2009-byte/vitaray/releases/download/v1.0.0/VitaRay.vpk",
+            "url": "https://archive.org/download/psvitaalive-vitaray/vitaray%20v1.0.0.vpk",
             "recommended": true
           }
         ]
@@ -13253,10 +13419,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 1.0.0",
     "catalog_version": "1.0.0",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vitaray/vitaray%20v1.0.0.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -13639,6 +13805,186 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "MetalSyntax/Real-Soccer-2010-vita",
+    "release_id": "440614796",
+    "tag": "v1.0.0",
+    "name": "Real Soccer 2010 (PS Vita) — Beta Release v1.0",
+    "url": "https://github.com/MetalSyntax/Real-Soccer-2010-vita/releases/tag/v1.0.0",
+    "published": "2026-11-10T16:28:35Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Real Soccer 2010 (PS Vita) — Beta Release v1.0\n\nFirst public release of the native iOS **Mach-O loader** port of *Real Soccer 2010* (Gameloft) for the PlayStation Vita. On real hardware the game boots to the main menu and friendly matches can be played from kick-off, with music, sound effects and physical controls.\n\n---\n\n## 📦 Release Package Contents\n\n1. **`realsoccer10.vpk`** (v01.00): PlayStation Vita application package with the Mach-O loader, Objective-C runtime, vitaGL renderer, OpenAL/AudioQueue audio layer and physical input handling.\n2. **`rebase.bin`**: **29,256** rebase words for the 1.1.0 executable (offsets only, no game code).\n3. **`binds.bin`**: **1,488** import slots that map the executable's Apple framework imports to the loader.\n4. **`nib.txt`**: the window/view layout of `MainWindow.nib`, precompiled (class and outlet names only).\n5. **`controls.txt`**: button → touch mapping, editable over FTP.\n\n---\n\n## 🛠️ What is rebase.bin?\n\n`RSoccer10` is a non-PIE armv6 executable linked at a fixed address and without relocations. The loader maps it at `0x98000000`, and `rebase.bin` lists the **29,256** words in its code and data that hold absolute addresses and must be moved to the new base. `binds.bin` lists the **1,488** import slots (417 symbols) to bind. Both are generated from your executable with:\n\n```bash\npython3 -I tools/ios_prep.py game_app/RSoccer10 ux0_data/realsoccer10   # run by tools/stage_data.sh\n```\n\nThey only match **Real Soccer 2010 1.1.0**.\n\n---\n\n## 🚀 Player Installation Guide\n\n1. **PS Vita requirements**:\n   - Custom Firmware (**Enso 3.60 / 3.65** recommended).\n   - `kubridge.skprx` under `*KERNEL` in `ur0:tai/config.txt`.\n   - `libshacccg.suprx` in `ur0:data/` (obtainable via **ShaRKBR33D**).\n\n2. **Game assets**:\n   - Extract `Payload/RSoccer10.app/` from your decrypted iOS **1.1.0** `.ipa` (FairPlay `cryptid 0`).\n   - Convert its four `.m4a` music tracks to `.ogg` with the same name (otherwise there is no music):\n     ```bash\n     for f in RSoccer10.app/*.m4a; do ffmpeg -i \"$f\" -vn -ac 2 -c:a vorbis -strict -2 -q:a 5 \"${f%.*}.ogg\"; done\n     ```\n   - Layout:\n     ```text\n     ux0:data/realsoccer10/\n     ├── game_app/      (contents of RSoccer10.app + the .ogg files)\n     ├── rebase.bin     (from this release)\n     ├── binds.bin      (from this release)\n     ├── nib.txt        (from this release)\n     ├── controls.txt   (from this release)\n     ├── Documents/     (created on first launch, save games)\n     └── logs/          (created on first launch, one log per run)\n     ```\n\n3. **Install the VPK**: transfer and install `realsoccer10.vpk` with VitaShell.\n\n---\n\n## 🎮 Controls\n\n| PS Vita Input | Action |\n| :--- | :--- |\n| **Front Touchscreen** | iPhone touch screen (menus, HUD) |\n| **Left Stick / D-Pad** | Move the player (virtual pad) and phone tilt |\n| **Cross (✖)** | B — shoot |\n| **Square (◼)** | A — pass |\n| **Circle (●)** | Back |\n| **Triangle (▲) / R** | Top-right match buttons |\n| **Start** | Tap the screen center |\n| **L** | Shake the phone (throw-in) |\n\nTouch points can be edited in `ux0:data/realsoccer10/controls.txt`. Throw-in: hold the left stick fully to one side to aim, then press **L**.\n\n---\n\n## 📋 Changelog (v1.0)\n\n- **Loader**: own Mach-O loader + Objective-C runtime (shared by the iOS ports) → **29,256** rebase words, **1,488** import slots, 0 unimplemented, 8 global constructors.\n- **Rebase**: sizes, GL enums and field offsets were rebased as pointers (`bad_alloc` in `new CGlobal` / `new CFMath`, black screen, crash in `InitializeLight`) → `ios_prep.py` classifies literals by use (allocator/GL arguments, register offsets) and handles 12-byte symbol stubs.\n- **Display**: picture upside down → `UIDevice orientation` now matches the landscape-right rotation.\n- **Audio**: no sound (`alGetError` without a context, untranslated iOS music paths) and no music (`AudioFileGetPropertyInfo` answered for unsupported properties) → fixed; OGG reads use a 64 KB buffer and queued buffers are stopped before unqueueing.\n- **Matches**: crash in `CAnimationManager::ReleaseMeshAndTex` (uninitialized fields) → `operator new` returns zeroed memory as on iOS.\n- **Matches**: main thread froze right after kick-off → `GlRenderer::Init` overflowed vitaGL's 32-level modelview stack; the loader keeps its own 128-level matrix stacks.\n- **Matches**: crash ~30 s in (`CFormationPool::Update`) → ball trajectory overflowed its 300-frame array in `CFootBall::SetBallOutTo_Reflect`; patched to stop at 299 frames.\n- **Graphics**: flashes with vitaGL's native `GL_FIXED` and `DRAW_SPEEDHACK` → `GL_FIXED` converted on CPU, only for the drawn range and enabled arrays; speedhack removed.\n- **Graphics**: one-frame flashes from fixed-point skinning overflow in player/shadow matrices → 3D draws whose modelview scale exceeds 16.0 are dropped.\n- **Graphics**: texture env mode is now tracked per texture unit (multitexture pitch).\n- **Controls**: virtual pad on the left stick (`STICK`), up to 9 touches, and `SHAKE` (accelerometer jolt) for throw-ins.\n- **Menus**: \"More games\" (IGP) disabled — it switched the screen to portrait.\n\n---\n\n## ⚠️ Known Issues\n\n- The one-frame flash fix and the throw-in (`SHAKE`) control are in this build but have not been confirmed on console yet.\n- Some match scenes drop to 10–15 fps.\n- vitaGL does not implement `GL_SPOT_*`; spotlight parameters are ignored.\n- Intro video is skipped.\n- GameKit multiplayer, \"More games\" and Gameloft Live are disabled.\n- No trophies yet.\n\nInstallation and build instructions: see [README.md](README.md).\n",
+    "assets": [
+      {
+        "name": "binds.bin",
+        "size": 54880,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2010-vita/releases/download/v1.0.0/binds.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "controls.txt",
+        "size": 936,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2010-vita/releases/download/v1.0.0/controls.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "nib.txt",
+        "size": 152,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2010-vita/releases/download/v1.0.0/nib.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "realsoccer10.vpk",
+        "size": 2055297,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2010-vita/releases/download/v1.0.0/realsoccer10.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "rebase.bin",
+        "size": 117032,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2010-vita/releases/download/v1.0.0/rebase.bin",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "Real Soccer 2010",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/real-soccer-2010-vita/a008afdbd17952b862144071968202fa14594580e7e85b22c2150fdc84fd94f2.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "iOS to PS Vita port of Real Soccer 2010",
+    "homebrew_long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Real Soccer 2010* (originally developed by **Gameloft**, iPhone, 2009).",
+    "homebrew_id": "real-soccer-2010-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "real-soccer-2010-vita",
+        "name": "Real Soccer 2010",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/real-soccer-2010-vita/a008afdbd17952b862144071968202fa14594580e7e85b22c2150fdc84fd94f2.png",
+        "category": "ports",
+        "description": "iOS to PS Vita port of Real Soccer 2010",
+        "long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Real Soccer 2010* (originally developed by **Gameloft**, iPhone, 2009).",
+        "version": "1.0.0",
+        "version_date": "2026-11-10",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/Real-Soccer-2010-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/Real-Soccer-2010-vita/releases/download/v1.0.0/realsoccer10.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.0",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "MetalSyntax/Real-Soccer-2009-vita",
+    "release_id": "440614705",
+    "tag": "v1.0.0",
+    "name": "Real Soccer 2009 (PS Vita) — Beta Release v1.0",
+    "url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/tag/v1.0.0",
+    "published": "2026-11-10T16:28:31Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Real Soccer 2009 (PS Vita) — Beta Release v1.0\n\nFirst public release of the native iOS **Mach-O loader** port of *Real Soccer 2009* (Gameloft, iPhone) for the PlayStation Vita. On real hardware the game boots to the menus and matches can be played (~25 fps in a match), with music, sound effects and physical controls.\n\n---\n\n## 📦 Release Package Contents\n\n1. **`realsoccer09.vpk`** (v01.00): PlayStation Vita application package with the Mach-O loader, Objective-C runtime, vitaGL renderer, OpenAL/AudioQueue audio layer and physical input handling.\n2. **`rebase.bin`**: the **13,219** absolute pointers of the executable that must be moved to the load address.\n3. **`binds.bin`**: the **835** import slots (305 symbols) of the executable and the Apple framework symbol each one calls.\n4. **`nib.txt`**: `MainWindow.nib` precompiled to text (class and outlet names only).\n5. **`controls.txt`**: button → touch mapping, editable over FTP.\n\nNone of these files contain game code or assets.\n\n---\n\n## 🛠️ What are rebase.bin and binds.bin?\n\n`RF09` is a non-PIE armv6 executable linked at a fixed address and without relocations. The loader maps it at `0x98000000`; `rebase.bin` lists the words that hold absolute addresses and must be moved to the new base, and `binds.bin` maps each import slot to the loader's native implementation. Both are generated from your own executable with `tools/ios_prep.py` (run by `tools/stage_data.sh`) and only match **Real Soccer 2009 1.5.7**.\n\n---\n\n## 🚀 Player Installation Guide\n\n1. **PS Vita requirements**:\n   - Custom Firmware (**Enso 3.60 / 3.65** recommended).\n   - `kubridge.skprx` under `*KERNEL` in `ur0:tai/config.txt`.\n   - `libshacccg.suprx` in `ur0:data/` (obtainable via **ShaRKBR33D**).\n\n2. **Game assets**:\n   - Extract `Payload/RF09.app/` from your decrypted iOS **1.5.7** `.ipa` (FairPlay `cryptid 0`).\n   - Convert its seven `.m4a` music tracks to `.ogg` with the same name (otherwise there is no music):\n     ```bash\n     for f in RF09.app/*.m4a; do ffmpeg -i \"$f\" -vn -ac 2 -c:a vorbis -strict -2 -q:a 5 \"${f%.*}.ogg\"; done\n     ```\n   - Layout:\n     ```text\n     ux0:data/realsoccer09/\n     ├── game_app/      (contents of RF09.app + the .ogg files)\n     ├── rebase.bin     (from this release)\n     ├── binds.bin      (from this release)\n     ├── nib.txt        (from this release)\n     ├── controls.txt   (from this release)\n     ├── Documents/     (created on first launch, save games)\n     └── logs/          (created on first launch)\n     ```\n\n3. **Install the VPK**: transfer and install `realsoccer09.vpk` with VitaShell.\n\n---\n\n## 🎮 Controls\n\n| PS Vita Input | Action |\n| :--- | :--- |\n| **Front Touchscreen** | iPhone touch screen (menus, HUD) |\n| **Left Stick / D-Pad** | Move the player (virtual pad) and phone tilt |\n| **Cross (✖)** | B — shoot |\n| **Square (◼)** | A — pass |\n| **Circle (●)** | Back |\n| **Triangle (▲)** | Top-right match button |\n| **Start** | Tap the screen center |\n| **Select + Start (hold 2 s)** | Rotate the picture |\n\nTouch points can be edited in `ux0:data/realsoccer09/controls.txt`.\n\n---\n\n## 📋 Changelog (v1.0)\n\n- **Loader**: Mach-O loader + Objective-C runtime shared with the other iOS ports → **13,219** rebase words, **835** import slots, all resolved.\n- **Rebase**: 12-byte symbol stubs, allocation sizes, GL enums and zlib tables were rebased as pointers (crash in the first constructor, `bad_alloc` in `GameInit`, `inflate` failures, white textures) → `ios_prep.py` classifies literals by use.\n- **Matches**: black screen when entering a match → own 128-level matrix stacks and fixed `AudioFileStream` for `m_match_intro`.\n- **Audio**: sound effects reloaded endlessly (`alGetError` without a context) and errors when pausing → fixed; OGG music with a 64 KB read buffer.\n- **Controls**: virtual pad on the left stick with a 0.35 radial dead zone (stick drift was blocking real touches).\n\n---\n\n## ⚠️ Known Issues\n\n- Short hitch when entering the pause menu (audio fix included in this build, not yet confirmed on console).\n- Some match scenes drop below 25 fps.\n- GameKit multiplayer, \"More games\" and Gameloft Live are disabled.\n- No trophies yet.\n",
+    "assets": [
+      {
+        "name": "binds.bin",
+        "size": 30065,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/binds.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "controls.txt",
+        "size": 584,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/controls.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "nib.txt",
+        "size": 152,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/nib.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "realsoccer09.vpk",
+        "size": 1724096,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/realsoccer09.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "rebase.bin",
+        "size": 52884,
+        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/rebase.bin",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "Real Soccer 2009",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/real-soccer-2009-vita/5259db867c60dfcedd61cdd7e8e7a8f1dee90d455670ae72afa901c6c71f5ac7.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "iOS to PS Vita port of Real Soccer 2009",
+    "homebrew_long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Real Soccer 2009* (iOS v1.5.7, originally developed by",
+    "homebrew_id": "real-soccer-2009-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "real-soccer-2009-vita",
+        "name": "Real Soccer 2009",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/real-soccer-2009-vita/5259db867c60dfcedd61cdd7e8e7a8f1dee90d455670ae72afa901c6c71f5ac7.png",
+        "category": "ports",
+        "description": "iOS to PS Vita port of Real Soccer 2009",
+        "long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Real Soccer 2009* (iOS v1.5.7, originally developed by",
+        "version": "1.0.0",
+        "version_date": "2026-11-10",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/realsoccer09.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.0",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -14446,6 +14792,78 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "koalabuttz/bsky-vita",
+    "release_id": "437713648",
+    "tag": "v1.0.1",
+    "name": "bsky-vita v1.0.1",
+    "url": "https://github.com/koalabuttz/bsky-vita/releases/tag/v1.0.1",
+    "published": "2026-11-07T17:05:42Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**bsky-vita v1.0.1** improves image loading, feed recovery, emoji rendering, and sign-in usability.\n\n## Changes\n\n- Fix the device freeze after posting an image ([#4](https://github.com/koalabuttz/bsky-vita/pull/4)).\n- Bundle Noto Color Emoji and render supported Unicode 18 emoji consistently across user text ([#7](https://github.com/koalabuttz/bsky-vita/pull/7)).\n- Make image loading consistent across timelines, threads, profiles, and search. Add loading/error placeholders, bounded retries, manual image retry, and safer texture-cache eviction.\n- Automatically retry temporary feed failures. Add **Refresh** and **Retry now**, preserve existing posts during failed refreshes, keep pagination cursors for recovery, and ignore stale responses.\n- Add **Show password / Hide password** and preserve app-password text when reopening the keyboard.\n- Fix empty notifications remaining stuck on the loading screen.\n- Harden session teardown, OAuth cancellation, and media memory handling.\n- Add an isolated Vita3K regression suite with screenshots, request logs, and JSON results ([#8](https://github.com/koalabuttz/bsky-vita/pull/8)).\n\nThanks to [Ashex](https://github.com/Ashex) for the image-posting and emoji contributions.\n\n## Install or update\n\nDownload **bsky-vita.vpk** below and install it with **VitaShell** on a homebrew-enabled Vita. The fonts, font license, and video shaders are included; no extra asset copying is required. The Vita package version is **01.01**.\n\n## Validation and known limitations\n\n- 62 host tests passed.\n- The merged application passed all 14 automated Vita3K regression tests, including feed/image recovery and locally cached H.264 video playback controls.\n- The v1.0.1 release VPK passed the Vita3K login-form/password-visibility smoke test.\n- OAuth has been tested and confirmed working by the maintainer.\n\nEarlier image-cache stress runs intermittently reported a native crash under Vita3K; its cause remains unresolved. The stress test remains enabled and passed in the latest complete run. Automated tests do not establish physical-Vita graphics/decoder behavior, Bluesky video downloading, or audible audio correctness. See the [Vita3K test guide](https://github.com/koalabuttz/bsky-vita/blob/v1.0.1/tools/vita3k/README.md) for coverage and limitations.\n\n**Full changelog:** [v1.0.0 → v1.0.1](https://github.com/koalabuttz/bsky-vita/compare/v1.0.0...v1.0.1)\n",
+    "assets": [
+      {
+        "name": "bsky-vita.vpk",
+        "size": 15161295,
+        "download_url": "https://github.com/koalabuttz/bsky-vita/releases/download/v1.0.1/bsky-vita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 80,
+        "download_url": "https://github.com/koalabuttz/bsky-vita/releases/download/v1.0.1/SHA256SUMS",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "koalabuttz",
+    "homebrew_name": "BskyVita",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/bsky-vita/7f7094e661f480191a2f9f79e466c4a83a01c3a7b92a5e65737ab6d7915679f0.png",
+    "homebrew_category": "networking",
+    "homebrew_description": "Bluesky (AT Protocol) homebrew client for PlayStation Vita",
+    "homebrew_long_description": "A native **Bluesky** (AT Protocol) client for the **PlayStation Vita**, written in Rust. Browse your timeline and custom feeds, post threads with images and alt text, watch video in colour, send DMs, and sign in with OAuth.",
+    "homebrew_id": "bsky-vita",
+    "homebrew_authors": [
+      "koalabuttz"
+    ],
+    "homebrew_version": "1.0.1",
+    "catalog_apps": [
+      {
+        "id": "bsky-vita",
+        "name": "BskyVita",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/bsky-vita/7f7094e661f480191a2f9f79e466c4a83a01c3a7b92a5e65737ab6d7915679f0.png",
+        "category": "networking",
+        "description": "Bluesky (AT Protocol) homebrew client for PlayStation Vita",
+        "long_description": "A native **Bluesky** (AT Protocol) client for the **PlayStation Vita**, written in Rust. Browse your timeline and custom feeds, post threads with images and alt text, watch video in colour, send DMs, and sign in with OAuth.",
+        "version": "1.0.1",
+        "version_date": "2026-11-07",
+        "author_ids": [
+          "koalabuttz"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/koalabuttz/bsky-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/koalabuttz/bsky-vita/releases/download/v1.0.1/bsky-vita.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.1",
+    "catalog_version": "1.0.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -16017,6 +16435,78 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "MetalSyntax/Hero-of-Sparta-II-vita",
+    "release_id": "434170770",
+    "tag": "v1.0.0",
+    "name": "Hero of Sparta II (PS Vita) v1.0",
+    "url": "https://github.com/MetalSyntax/Hero-of-Sparta-II-vita/releases/tag/v1.0.0",
+    "published": "2026-11-04T16:31:27Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Hero of Sparta II (PS Vita) — Release v1.0\n\nFirst public release of the native iOS **Mach-O loader** port of *Hero of Sparta II* (Gameloft) for the PlayStation Vita. The game is playable from the intro trailer through the menus and levels, with correct 3D graphics, music and sound, fullscreen 16:9 output, hidden on-screen controls and a full physical button mapping.\n\n---\n\n## 📦 Release Package Contents\n\n1. **`heroofspartaii.vpk`** (v01.00): PlayStation Vita application package with the Mach-O loader, vitaGL renderer, hardware video decoder and physical input handling.\n2. **`rebase.bin`**: binary relocation table (**39,357** absolute 32-bit pointers) for the iOS ARM executable `HOS2` of *Hero of Sparta II* 1.0.2.\n\n---\n\n## 🚀 Highlights\n\n### 🎨 Graphics\n- GLES 1.x over **vitaGL** (`SOFTFP_ABI=1`), 320×480 iOS framebuffer rotated onto the 960×544 screen.\n- **Fullscreen 16:9 without black bars**: the 480×320 image is stretched to 960×544; HUD, menus and cutscenes reach the screen edges and touch input follows the same mapping.\n- Fixed black wedges and broken geometry: the game draws from memory it has already freed (harmless on iOS); freed blocks used by a draw are kept alive.\n- ARM switch jump tables in `__TEXT.__text` are relocated, fixing random crashes and wrong code paths.\n\n### 🎮 Controls\n- **On-screen touch controls hidden (0% opacity) by default**; **L + R** toggles them to 100%.\n- Physical buttons press the game's own on-screen buttons (positions editable in `controls.txt`).\n\n### 🎬 Video & Audio\n- `HoS_trailer.m4v` plays with hardware H.264 (`SceVideodec`) and AAC audio (FFmpeg); skippable with Cross, Circle or Start.\n- Music and sound effects through the CoreAudio / OpenAL layer.\n\n### 💾 Saves\n- iOS `Documents/` is redirected to `ux0:data/heroofspartaii/saves/`; Continue resumes from the last checkpoint.\n- Every save file read, write and delete is logged with a `[SAVE]` tag so progress problems can be traced.\n\n---\n\n## 🎮 Complete Controls Reference\n\n| PS Vita Input | Action |\n| :--- | :--- |\n| **Front Touchscreen** | Full touch UI (menus and on-screen buttons) |\n| **Left Stick / D-Pad** | Move (virtual joystick) |\n| **Cross (✖)** | Attack |\n| **Right Stick** | Directional attack (swipe on the attack button) |\n| **Square (◼)** | Jump |\n| **Triangle (▲)** | Defend |\n| **Circle (●)** | Grab enemy / start finisher cutscene |\n| **Start** | Shield button |\n| **Select** | Pause menu |\n| **L + R** | Show / hide on-screen touch controls (0% / 100%) |\n| **Cross / Circle / Start** | Skip the trailer |\n\n---\n\n## 🚀 Player Installation Guide\n\n1. **PS Vita requirements**:\n   - Custom Firmware (**Enso 3.60 / 3.65** recommended).\n   - `kubridge.skprx` under `*KERNEL` in `ur0:tai/config.txt`.\n   - `libshacccg.suprx` in `ur0:data/` (obtainable via **ShaRKBR33D**).\n\n2. **Game assets**:\n   - Extract `Payload/HOS2.app/` from your decrypted iOS 1.0.2 `.ipa` (FairPlay `cryptid 0`).\n   - Copy its contents to `ux0:data/heroofspartaii/game_app/`.\n   - Copy `rebase.bin` to `ux0:data/heroofspartaii/rebase.bin`.\n   - Layout:\n     ```text\n     ux0:data/heroofspartaii/\n     ├── game_app/      (contents of HOS2.app: HOS2, *.pak, gui, models, ...)\n     ├── rebase.bin\n     ├── controls.txt   (created on first launch)\n     ├── saves/         (created on first launch)\n     └── logs/          (created on first launch, one log per run)\n     ```\n\n3. **Install the VPK**: transfer and install `heroofspartaii.vpk` with VitaShell.\n\n---\n\n## ⚠️ Known Issues\n\n- Slow start-up (~400 sound files are opened at boot); the game's launch image is shown meanwhile.\n- Gameplay runs at roughly 20-30 fps (CPU-bound game logic); menus run at 60 fps.\n- Online features (Gameloft Live, ads) are disabled by design.\n\n---\n\n## 📋 Changelog\n\n### v1.0.0 (2026-11-04)\n- Fullscreen 16:9 output (stretched image, touch input remapped to match).\n- On-screen touch controls hidden by default, toggled with L + R.\n- Button mapping: Cross attack, Square jump, L + R reserved for the touch-control toggle, Circle grab / finisher, Triangle defend, Start shield, Select pause.\n- Right stick performs directional attacks.\n- The game's own launch image (Gameloft logo, rotated to landscape) is shown while the game loads instead of a blank screen.\n- Removed the L + R + Triangle trailer debug shortcut.\n- `[SAVE]` logging of every save file operation.\n- Fixed black wedges / broken geometry (freed draw arrays kept alive, with a separate larger quarantine for mesh arrays so they survive new-stage loads) and relocated ARM switch jump tables.\n- Removed graphics and heap diagnostics from the hot path, and enabled triple buffering (gameplay ~19-21 -> ~22-29 fps).\n",
+    "assets": [
+      {
+        "name": "heroofspartaii.vpk",
+        "size": 2762566,
+        "download_url": "https://github.com/MetalSyntax/Hero-of-Sparta-II-vita/releases/download/v1.0.0/heroofspartaii.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "rebase.bin",
+        "size": 157436,
+        "download_url": "https://github.com/MetalSyntax/Hero-of-Sparta-II-vita/releases/download/v1.0.0/rebase.bin",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "Hero of Sparta II",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/hero-of-sparta-ii-vita/d760fb9bf228b37cd7680f5c75f58f63247a313ce627dd7d7fa9804d6353e948.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Android to PS Vita port of Hero of Sparta II for iOS",
+    "homebrew_long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Hero of Sparta II* (originally developed by **Gameloft**).",
+    "homebrew_id": "hero-of-sparta-ii-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "hero-of-sparta-ii-vita",
+        "name": "Hero of Sparta II",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/hero-of-sparta-ii-vita/d760fb9bf228b37cd7680f5c75f58f63247a313ce627dd7d7fa9804d6353e948.png",
+        "category": "ports",
+        "description": "Android to PS Vita port of Hero of Sparta II for iOS",
+        "long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Hero of Sparta II* (originally developed by **Gameloft**).",
+        "version": "1.0.0",
+        "version_date": "2026-11-04",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/Hero-of-Sparta-II-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/Hero-of-Sparta-II-vita/releases/download/v1.0.0/heroofspartaii.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.0",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -19605,6 +20095,78 @@
     "archive_media_item": ""
   },
   {
+    "platform": "github",
+    "repo": "ggdrn/CostumeQuestVita",
+    "release_id": "421422160",
+    "tag": "1.0",
+    "name": "Costume Quest Vita 1.0",
+    "url": "https://github.com/ggdrn/CostumeQuestVita/releases/tag/1.0",
+    "published": "2026-10-23T03:31:30Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "## Costume Quest Vita 1.0\r\n\r\nPS Vita release for the compatible Costume Quest Android/OUYA PowerVR build.\r\n\r\n### Highlights\r\n\r\n- Default settings: **30 FPS, MSAA off and profiling off**.\r\n-  Port menu with FPS, MSAA, profiling and Save and resume. \r\n- Corrected PlayStation prompts and interaction icon sizing.\r\n- Fixed notebook mission scrolling and escape confirmation handling.\r\n- Reduced particle initialization stalls through gradual preparation of ambient leaves.\r\n- Improved file-cache concurrency and asynchronous logging.\r\n\r\n### Installation and updates\r\n\r\n1. Have `kubridge.skprx` and `libshacccg.suprx` available on your Vita.\r\n2. Place your compatible original game APK at `ux0:data/costumequest/game.apk`.\r\n3. Install the attached VPK using VitaShell.\r\n\r\nFor updates, install over the existing application and keep your saves, translations and shader cache. Existing configuration values are preserved. Open the port menu with **L + R + Start** to select 30 FPS, MSAA Off and Profiler Off if upgrading from a diagnostic build. Restart after changing MSAA.\r\n\r\nThe original game data pack, native game libraries and saves are not included.\r\n\r\n### Known limitations\r\n\r\nInitial loading and scene transitions can still pause. Ambient leaves build up gradually during the first few seconds. Hardware testing covers the user's tested routes rather than a complete campaign and every DLC scenario.\r\n\r\n### Downloads\r\n\r\n- **VPK:** installable application.\r\n\r\nPort version: **1.0.0**. Vita application version: **01.00**. Application ID: **CSTMQST01**. Git tag: **1.0**.\r\n",
+    "assets": [
+      {
+        "name": "CostumeQuestVita-v1.0.0.vpk",
+        "size": 1042482,
+        "download_url": "https://github.com/ggdrn/CostumeQuestVita/releases/download/1.0/CostumeQuestVita-v1.0.0.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "costumequest_traducao_pt_br.zip",
+        "size": 119414,
+        "download_url": "https://github.com/ggdrn/CostumeQuestVita/releases/download/1.0/costumequest_traducao_pt_br.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "ggdrn",
+    "homebrew_name": "Costume Quest",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/costumequestvita/6b45a467c85908f961812ffc81841a7455a2eb245456f4433f107984841c252f.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "PS Vita port of Costume Quest, based on the 2015 Android/OUYA PowerVR build.",
+    "homebrew_long_description": "PS Vita port of Costume Quest, based on the 2015 Android/OUYA PowerVR build. It loads the original ARM libraries from the APK using so_util, FalsoJNI and vitaGL, starting from the soloader-boilerplate.",
+    "homebrew_id": "costumequestvita",
+    "homebrew_authors": [
+      "ggdrn"
+    ],
+    "homebrew_version": "1.01",
+    "catalog_apps": [
+      {
+        "id": "costumequestvita",
+        "name": "Costume Quest",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/costumequestvita/6b45a467c85908f961812ffc81841a7455a2eb245456f4433f107984841c252f.png",
+        "category": "ports",
+        "description": "PS Vita port of Costume Quest, based on the 2015 Android/OUYA PowerVR build.",
+        "long_description": "PS Vita port of Costume Quest, based on the 2015 Android/OUYA PowerVR build. It loads the original ARM libraries from the APK using so_util, FalsoJNI and vitaGL, starting from the soloader-boilerplate.",
+        "version": "1.01",
+        "version_date": "2026-10-26",
+        "author_ids": [
+          "ggdrn"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/ggdrn/CostumeQuestVita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/ggdrn/CostumeQuestVita/releases/download/1.01/CostumeQuestVita-1.01.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.01",
+    "catalog_version": "1.01",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
     "platform": "gitlab",
     "repo": "sexcurrybeats/nba2k16-vita",
     "release_id": "v0.2",
@@ -20462,6 +21024,72 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "MetalSyntax/GT-Racing-Motor-Academy-HD-vita",
+    "release_id": "416264905",
+    "tag": "v1.1.0",
+    "name": " GT Racing: Motor Academy HD — PS Vita Port (Beta v1.1) 🏎️🏁",
+    "url": "https://github.com/MetalSyntax/GT-Racing-Motor-Academy-HD-vita/releases/tag/v1.1.0",
+    "published": "2026-10-18T05:58:39Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# GT Racing: Motor Academy HD — PS Vita Port (Beta v1.1) 🏎️🏁\r\n\r\n## 🆕 What's new in Beta v1.1\r\n\r\n* **Much better performance:** Races and menus now run at a stable 25-30 FPS, up from ~16 FPS.\r\n  * The game's soft-float math is now executed on the Vita's VFP unit.\r\n  * The loader is now built with optimizations.\r\n  * Log writes moved off the game thread.\r\n  * The game thread is pinned to its own CPU core.\r\n* **Smooth intro video:** The intro now plays smoothly; before it ran at about 5 FPS.\r\n* **Audio starts immediately:** Race music and engine sounds no longer start ~20 seconds late. OGG files are now decoded progressively.\r\n* **No more red cars in the distance:** Opponents at medium distance no longer appear with the default red texture before switching to their real livery.\r\n* **UI fixes at 960x544:** The track minimap, flags and Garage 3D car are now positioned correctly.\r\n* **Controls:** Accelerator and brake were swapped and are now fixed: R/Cross/Up accelerate, L/Square/Down brake.\r\n* **Menu stutter:** Fixed the stutter when navigating menus.\r\n\r\n**Known issue:** for the first few seconds after entering a menu or starting a race, the framerate can drop to ~20 FPS before settling at 30 FPS.\r\n\r\n---\r\n\r\n### ✨ Key Features in this Beta:\r\n\r\n* **Native ARM Execution:** Runs `libGTRacing.so` directly on the Vita's Cortex-A9 CPU with native performance.\r\n* **Full Physical Controls Integration:** Complete console-style input mapping:\r\n  * **Analog Stick / D-Pad Left & Right:** Smooth steering.\r\n  * **R Trigger / Cross (❌) / D-Pad Up:** Throttle / Accelerate.\r\n  * **L Trigger / Square (🟥) / D-Pad Down:** Brake / Reverse.\r\n  * **Triangle (▲):** Toggle on-screen touch HUD buttons on/off anytime.\r\n  * **Start:** Pause / in-race menu.\r\n  * **Circle (⭕):** Back button in menus with automatic profile save.\r\n* **Widescreen Graphics via vitaGL:** Clean, hardware-accelerated presentation across the entire 960x544 PlayStation Vita OLED/LCD panel.\r\n* **Native Audio Engine:** Multi-channel 48kHz audio mixer (`sceAudioOut`) decoding 164 OGG/WAV engine sounds, ambient effects, and background music tracks.\r\n* **Fullscreen Intro Video Playback:** Multi-threaded software video decoding via FFmpeg / ISO-BMFF, decoded at half resolution and upscaled with synchronized audio, skippable with **Cross**, **Circle**, or **Start**.\r\n\r\n---\r\n\r\n### ⚠️ Important Notes & Known Issues:\r\n\r\n* **Control Scheme Selection:** You **MUST select the second control option: Touch Controls (Controles Táctiles)** in the in-game options menu (**Options → Controls**). Physical buttons map directly to this scheme.\r\n* **Framerate:** Stable 25-30 FPS. The first seconds after entering a menu or starting a race can dip to ~20 FPS.\r\n* **Audio:** Audio is fully working, but minor pitch quirks or looping inconsistencies might occasionally occur on certain engine sounds.\r\n\r\n---\r\n\r\n### 📋 Requirements:\r\n\r\n1. PS Vita / PS TV on CFW (**HENkaku** or **Enso**).\r\n2. [**kubridge**](https://github.com/TheOfficialFloW/kubridge/releases) and [**FdFix**](https://github.com/TheOfficialFloW/FdFix/releases) installed in `ur0:tai/config.txt`.\r\n3. [**libshacccg.suprx**](https://github.com/Rinnegatamante/ShaRKBR33D/releases/latest) in `ur0:data/`.\r\n4. Original **GT Racing: Motor Academy HD v3.2.8** Android APK (`com.gameloft.android.TBFV.GloftGTHP.ML`) and its data cache.\r\n\r\n---\r\n\r\n### 📦 Installation Guide:\r\n\r\n1. Install `gtracingmotoracademyhd.vpk` on your PS Vita using **VitaShell**.\r\n2. Extract `lib/armeabi/libGTRacing.so` from your original `.apk` file.\r\n3. Copy `libGTRacing.so` to `ux0:data/gtracingmotoracademyhd/`.\r\n4. Copy the entire `GTRacing/` data folder (with audio, `.ba4`/`.ba5` archives, `gtracing.mp4`) into `ux0:data/gtracingmotoracademyhd/`.\r\n5. Verify your file structure matches the layout below:\r\n\r\n```text\r\nux0:data/gtracingmotoracademyhd/\r\n├── libGTRacing.so             <- Native library from APK\r\n├── GTRacing/                  <- Game data folder\r\n│   ├── gtracing.mp4           <- Intro video\r\n│   ├── *.ogg / *.wav          <- Audio files\r\n│   ├── *.ba4, *.ba5, etc.     <- Game data archives\r\n│   └── ...\r\n└── logs/                      <- Incremental logs (generated at runtime)\r\n```\r\n\r\n6. Launch the game from LiveArea and enjoy realistic racing on your PS Vita!\r\n\r\n---\r\n\r\n### 👥 Credits & Special Thanks:\r\n* **Gameloft** for creating GT Racing: Motor Academy HD.\r\n* **TheFloW** for `so_util`, `kubridge`, and `FdFix`.\r\n* **Rinnegatamante** for `vitaGL` and ongoing Vita support.\r\n* **v-atamanenko** for `FalsoJNI`.\r\n* The entire **PS Vita homebrew community**!\r\n",
+    "assets": [
+      {
+        "name": "gtracingmotoracademyhd.vpk",
+        "size": 1924475,
+        "download_url": "https://github.com/MetalSyntax/GT-Racing-Motor-Academy-HD-vita/releases/download/v1.1.0/gtracingmotoracademyhd.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "GT Racing Motor Academy HD",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/gt-racing-motor-academy-hd-vita/4c560639264d5c55f285f59ce14d40c141b51fd9c1a00c1cc51cccbcc02d4a9d.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Android to PS Vita port of Gameloft's GT Racing Motor Academy HD",
+    "homebrew_long_description": "GT Racing: Motor Academy HD · PS Vita Port",
+    "homebrew_id": "gt-racing-motor-academy-hd-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "1.1.0",
+    "catalog_apps": [
+      {
+        "id": "gt-racing-motor-academy-hd-vita",
+        "name": "GT Racing Motor Academy HD",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/gt-racing-motor-academy-hd-vita/4c560639264d5c55f285f59ce14d40c141b51fd9c1a00c1cc51cccbcc02d4a9d.png",
+        "category": "ports",
+        "description": "Android to PS Vita port of Gameloft's GT Racing Motor Academy HD",
+        "long_description": "GT Racing: Motor Academy HD · PS Vita Port",
+        "version": "1.1.0",
+        "version_date": "2026-10-18",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/GT-Racing-Motor-Academy-HD-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/GT-Racing-Motor-Academy-HD-vita/releases/download/v1.1.0/gtracingmotoracademyhd.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.1.0",
+    "catalog_version": "1.1.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -23783,6 +24411,72 @@
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)",
     "archive_media_item": ""
+  },
+  {
+    "platform": "github",
+    "repo": "MetalSyntax/GT-Racing-Hyundai-Edition-vita",
+    "release_id": "395814112",
+    "tag": "v1.0.0",
+    "name": "GT Racing: Hyundai Edition (PS Vita) v1.0.0",
+    "url": "https://github.com/MetalSyntax/GT-Racing-Hyundai-Edition-vita/releases/tag/v1.0.0",
+    "published": "2026-09-24T15:16:49Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# GT Racing: Hyundai Edition (PS Vita) v1.0.0\r\n\r\n**Package:** `GTRacingHyundaiEdition-Vita-v0.1.0-beta.zip` → `gtracinghyundaiedition.vpk` (Title ID `PSVGTRHE1`, app version 01.00)\r\n**Game version required:** Android v1.0.0 (`com.gameloft.android.ANMP.GloftGTHY`), `lib/armeabi/libGTRacing.so` + `main.100.*.obb`.\r\nSee [README.md](README.md) for requirements and installation.\r\n\r\n### Highlights\r\n- Boots to the main menu; touch and physical-button navigation work.\r\n- Recommended scheme: the game's **on-screen controls**, driven by the physical buttons. The brake/accelerator pedal buttons are hidden (transparent) but keep working.\r\n- The first license test / tutorial can be started and driven.\r\n- Sound effects and music play through the game's own Vox engine (emulated `AudioTrack` → `sceAudioOut`).\r\n\r\n### Fixes since internal builds\r\n- **Freeze after the first mandatory tutorial choice**: `rewind`/`fseeko`/`ftello` were resolved to newlib while the game's `FILE*` come from SceLibc. The tracking-file copy loop never ended.\r\n- **Crash during the tutorial** (data abort in vitaGL `reload_ffp_shaders`): vitaGL now handles runtime shader-compile failures instead of copying from a NULL program.\r\n- **Texture-combiner state leaking after race post-effects**: implemented `glTexEnviv` and `glGetTexEnvfv`, which were no-ops.\r\n- **Invalid FFP shader with texture unit 0 disabled** (`undeclared identifier 'texenv0'`): vitaGL built with `UNPURE_TEXCOORDS=1`, FFP shader cache version bumped. This did **not** fix the white loading screen.\r\n- **Choppy / missing audio**: `AudioTrack` backend rewritten with a 4×1024-frame queue and its own output thread. `play`/`pause`/`stop` are now wired up.\r\n\r\n### Performance (safe tweaks)\r\n- Pooled read-only file handles for the OBB and `Sounds.pak` (the game reopened them up to ~300 times per second).\r\n- Buffered log file (previously one write + fsync per line) and no debug-level logging in release builds.\r\n- Vox mixer and audio output threads pinned to CPU core 1, watchdog on core 2; core 0 stays free for the game and GL.\r\n- CPU 444 MHz / GPU 222 MHz, vitaGL `DRAW_SPEEDHACK=2`, runtime shader cache in `ux0:data/shader_cache/`.\r\n\r\n### Known issues\r\n- **Only known open issue: white loading screen before a race.** Only the track map and the yellow titles are drawn; the background image, the dark translucent panel and the other texts are missing. The race loads and plays normally afterwards. `UNPURE_TEXCOORDS` did not help, and no `ffp_fail_*.txt` shader dumps are written, so it is not a shader-compile failure.\r\n\r\n### Reporting bugs\r\nPlease attach the latest `ux0:data/gtracinghyundaiedition/logs/NNN.log`, any `ux0:data/*.psp2dmp`, and any `ux0:data/shader_cache/ffp_fail_*.txt`.",
+    "assets": [
+      {
+        "name": "gtracinghyundaiedition.vpk",
+        "size": 957216,
+        "download_url": "https://github.com/MetalSyntax/GT-Racing-Hyundai-Edition-vita/releases/download/v1.0.0/gtracinghyundaiedition.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "GT Racing Hyundai Edition",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/gt-racing-hyundai-edition-vita/4976789b47c42fd69d7a8622c37123e93d3de5b5ea3c0a2fb44adcf49a72f209.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Android to PS Vita port of Gameloft's GT Racing Hyundai Edition",
+    "homebrew_long_description": "This port runs the compiled native ARM library (`libGTRacing.so`) from the Android release directly on the PS Vita's ARM Cortex-A9 processor, using a custom dynamic loader (*soloader*) and an Android environment emulation layer (*FalsoJNI*), with vitaGL providing hardware-accelerated GLES 1.1 rendering.",
+    "homebrew_id": "gt-racing-hyundai-edition-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "gt-racing-hyundai-edition-vita",
+        "name": "GT Racing Hyundai Edition",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/gt-racing-hyundai-edition-vita/4976789b47c42fd69d7a8622c37123e93d3de5b5ea3c0a2fb44adcf49a72f209.png",
+        "category": "ports",
+        "description": "Android to PS Vita port of Gameloft's GT Racing Hyundai Edition",
+        "long_description": "This port runs the compiled native ARM library (`libGTRacing.so`) from the Android release directly on the PS Vita's ARM Cortex-A9 processor, using a custom dynamic loader (*soloader*) and an Android environment emulation layer (*FalsoJNI*), with vitaGL providing hardware-accelerated GLES 1.1 rendering.",
+        "version": "1.0.0",
+        "version_date": "2026-09-24",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/GT-Racing-Hyundai-Edition-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/GT-Racing-Hyundai-Edition-vita/releases/download/v1.0.0/gtracinghyundaiedition.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.0",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -36190,6 +36884,72 @@
   },
   {
     "platform": "github",
+    "repo": "KiddRwxSsj/ruffleloader",
+    "release_id": "339011298",
+    "tag": "1.0",
+    "name": "RuffleLoader",
+    "url": "https://github.com/KiddRwxSsj/ruffleloader/releases/tag/1.0",
+    "published": "2026-06-13T16:56:42Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**Full Changelog**: https://github.com/KiddRwxSsj/RuffleLoader/commits/1.0",
+    "assets": [
+      {
+        "name": "RuffleLoader.vpk",
+        "size": 2600757,
+        "download_url": "https://github.com/KiddRwxSsj/ruffleloader/releases/download/1.0/RuffleLoader.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "KiddRwxSsj",
+    "homebrew_name": "RuffleLoader",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/ruffleloader/f901ad822adcb758b3164a552ca7a36e588976336abd2beba443c57de32eda9e.png",
+    "homebrew_category": "utilities",
+    "homebrew_description": "Flash game launcher and custom input mapper for Ruffle on PS Vita.",
+    "homebrew_long_description": "RuffleLoader is a lightweight terminal-based GUI for the PS Vita. It automates the process of loading `.swf` files into the Ruffle emulator and allows users to create persistent, per-game control mappings using the console's physical buttons.",
+    "homebrew_id": "ruffleloader",
+    "homebrew_authors": [
+      "kiddrwxssj"
+    ],
+    "homebrew_version": "1.0",
+    "catalog_apps": [
+      {
+        "id": "ruffleloader",
+        "name": "RuffleLoader",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/ruffleloader/f901ad822adcb758b3164a552ca7a36e588976336abd2beba443c57de32eda9e.png",
+        "category": "utilities",
+        "description": "Flash game launcher and custom input mapper for Ruffle on PS Vita.",
+        "long_description": "RuffleLoader is a lightweight terminal-based GUI for the PS Vita. It automates the process of loading `.swf` files into the Ruffle emulator and allows users to create persistent, per-game control mappings using the console's physical buttons.",
+        "version": "1.0",
+        "version_date": "2026-06-13",
+        "author_ids": [
+          "kiddrwxssj"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/KiddRwxSsj/ruffleloader"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/KiddRwxSsj/ruffleloader/releases/download/1.0/RuffleLoader.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0",
+    "catalog_version": "1.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "blastrock/pkgj",
     "release_id": "335639112",
     "tag": "v0.61-test0",
@@ -38900,7 +39660,7 @@
     ],
     "author": "Freakler",
     "homebrew_name": "reAct",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vita-react/bea7d15a1c524d480ab51902480bf9c699da67588a2887addad700a60e54cacb.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-vita-react/icon0.png",
     "homebrew_category": "system",
     "homebrew_description": "re-Activate Vita Dev/Testkits by tricking the clock",
     "homebrew_long_description": "Re-Activate Vita Dev/Testkits by tricking the clock",
@@ -38913,7 +39673,7 @@
       {
         "id": "vita-react",
         "name": "reAct",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vita-react/bea7d15a1c524d480ab51902480bf9c699da67588a2887addad700a60e54cacb.png",
+        "icon": "https://archive.org/download/psvitaalive-vita-react/icon0.png",
         "category": "system",
         "description": "re-Activate Vita Dev/Testkits by tricking the clock",
         "long_description": "Re-Activate Vita Dev/Testkits by tricking the clock",
@@ -38931,7 +39691,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/Freakler/vita-reAct/releases/download/v0.80/reAct_v080.vpk",
+            "url": "https://archive.org/download/psvitaalive-vita-react/vita-react%20v0.80.vpk",
             "recommended": true
           }
         ]
@@ -38940,10 +39700,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.80",
     "catalog_version": "0.80",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vita-react/vita-react%20v0.80.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -48140,772 +48900,6 @@
     "archive_current_link": "https://archive.org/download/psvitaalive-sonic-3-a-i-r/sonic-3-a-i-r.vpk",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "SonicMastr/rePatch-reLoaded",
-    "tag": "v2.1",
-    "name": "rePatch reLoaded v2.1",
-    "url": "https://github.com/SonicMastr/rePatch-reLoaded/releases/tag/v2.1",
-    "published": "2024-04-24T21:13:52Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "### Note: This is a full replacement for older rePatch installations and requires no changes to previous rePatch configurations to use\r\n\r\n# Changes in v2.1\r\n- Fixed saves not writing to your specified reData folder\r\n\r\n## How to Use for Homebrew\r\nHomebrew application files can now be moved from `ux0:app/TITLEID` to `YOUR_DESIRED_PARTITION:/rePatch/TITLEID`, just like a normal game (eg. imc0:/rePatch/NXEV00001, uma0:/rePatch/NXEV00001). Just make sure not to delete eboot.bin and sce_sys from the original folder when saving space. \r\n\r\nFor extra homebrew data. Copy the required files from `ux0:/data/` to `YOUR_DESIRED_PARTITION:/reData/` (eg. ux0:/data/nxengine to uma0:/reData/nxengine). If the files aren't found in `ux0:data/`, rePatch will find the data in the folder you copied it to.",
-    "assets": [
-      {
-        "name": "repatch_ex.skprx",
-        "size": 8814,
-        "download_url": "https://github.com/SonicMastr/rePatch-reLoaded/releases/download/v2.1/repatch_ex.skprx",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "SonicMastr",
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "No está registrado en PSVitaAlive",
-    "catalog_version": "",
-    "backup_status": "unknown",
-    "backup_detail": "Sin ficha asociada en PSVitaAlive"
-  },
-  {
-    "platform": "github",
-    "repo": "PatnosDD/Coffee-Talk-PS-VITA",
-    "release_id": "150597035",
-    "tag": "Release",
-    "name": "Coffee Talk 1.35",
-    "url": "https://github.com/PatnosDD/Coffee-Talk-PS-VITA/releases/tag/Release",
-    "published": "2024-04-10T14:48:40Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Initial Release",
-    "assets": [
-      {
-        "name": "coffeetalk.vpk",
-        "size": 15037090,
-        "download_url": "https://github.com/PatnosDD/Coffee-Talk-PS-VITA/releases/download/Release/coffeetalk.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "CoffeeTalkvitaSTEAM.zip",
-        "size": 123273438,
-        "download_url": "https://github.com/PatnosDD/Coffee-Talk-PS-VITA/releases/download/Release/CoffeeTalkvitaSTEAM.zip",
-        "content_type": "application/x-zip-compressed"
-      }
-    ],
-    "author": "PatnosDD",
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive v.1.35 → release Release",
-    "catalog_version": "v.1.35",
-    "homebrew_name": "Coffee Talk Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-coffee-talk-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Coffee Talk for PSVITA.",
-    "homebrew_long_description": "Coffee Talk is a game about listening to peopleÃ¢â‚¬â„¢s problems and helping them by serving up a warm drink out of the ingredients you have in stock. It is a game that depicts lives as humanly as possible, while having a cast that is more than just humans.\n\n- PsVitaAlive -",
-    "homebrew_id": "coffee-talk-vita",
-    "homebrew_authors": [
-      "patnosd"
-    ],
-    "homebrew_version": "v.1.35",
-    "catalog_apps": [
-      {
-        "id": "coffee-talk-vita",
-        "name": "Coffee Talk Vita",
-        "icon": "https://archive.org/download/psvitaalive-coffee-talk-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Coffee Talk for PSVITA.",
-        "long_description": "Coffee Talk is a game about listening to peopleÃ¢â‚¬â„¢s problems and helping them by serving up a warm drink out of the ingredients you have in stock. It is a game that depicts lives as humanly as possible, while having a cast that is more than just humans.\n\n- PsVitaAlive -",
-        "version": "v.1.35",
-        "version_date": "2024-04-01",
-        "author_ids": [
-          "patnosd"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-coffee-talk-vita/coffee-talk-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Repository",
-            "url": "https://github.com/PatnosDD/Coffee-Talk-PS-VITA"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-coffee-talk-vita/coffee-talk-vita.vpk",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "save-cloud/save-cloud-vita",
-    "release_id": "150582286",
-    "tag": "v2024.02.28",
-    "name": "v2026.04.06",
-    "url": "https://github.com/save-cloud/save-cloud-vita/releases/tag/v2024.02.28",
-    "published": "2024-04-10T13:36:26Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "",
-    "assets": [
-      {
-        "name": "save-cloud-2026-04-06.eboot",
-        "size": 5342742,
-        "download_url": "https://github.com/save-cloud/save-cloud-vita/releases/download/v2024.02.28/save-cloud-2026-04-06.eboot",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "save-cloud-2026-04-06.vpk",
-        "size": 6027607,
-        "download_url": "https://github.com/save-cloud/save-cloud-vita/releases/download/v2024.02.28/save-cloud-2026-04-06.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "save-cloud.vpk",
-        "size": 6027607,
-        "download_url": "https://github.com/save-cloud/save-cloud-vita/releases/download/v2024.02.28/save-cloud.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "savecloud-2025-10-21.suprx",
-        "size": 69093,
-        "download_url": "https://github.com/save-cloud/save-cloud-vita/releases/download/v2024.02.28/savecloud-2025-10-21.suprx",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "savecloud-2026-03-20.suprx",
-        "size": 69433,
-        "download_url": "https://github.com/save-cloud/save-cloud-vita/releases/download/v2024.02.28/savecloud-2026-03-20.suprx",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "suprx-update-v1.json",
-        "size": 219,
-        "download_url": "https://github.com/save-cloud/save-cloud-vita/releases/download/v2024.02.28/suprx-update-v1.json",
-        "content_type": "application/json"
-      },
-      {
-        "name": "suprx-update.json",
-        "size": 271,
-        "download_url": "https://github.com/save-cloud/save-cloud-vita/releases/download/v2024.02.28/suprx-update.json",
-        "content_type": "application/json"
-      },
-      {
-        "name": "update.json",
-        "size": 427,
-        "download_url": "https://github.com/save-cloud/save-cloud-vita/releases/download/v2024.02.28/update.json",
-        "content_type": "application/json"
-      }
-    ],
-    "author": "iamcco",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.2026.04.06",
-    "catalog_version": "v.2026.04.06",
-    "homebrew_name": "Save Cloud Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-save-cloud-vita/icon0.png",
-    "homebrew_category": "utilities",
-    "homebrew_description": "App to backup saves on the cloud.",
-    "homebrew_long_description": "An app allowing to backup saves on the cloud for PSVita.",
-    "homebrew_id": "save-cloud-vita",
-    "homebrew_authors": [
-      "iamcco"
-    ],
-    "homebrew_version": "v.2026.04.06",
-    "catalog_apps": [
-      {
-        "id": "save-cloud-vita",
-        "name": "Save Cloud Vita",
-        "icon": "https://archive.org/download/psvitaalive-save-cloud-vita/icon0.png",
-        "category": "utilities",
-        "description": "App to backup saves on the cloud.",
-        "long_description": "An app allowing to backup saves on the cloud for PSVita.",
-        "version": "v.2026.04.06",
-        "version_date": "2024-04-06",
-        "author_ids": [
-          "iamcco"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-save-cloud-vita/save-cloud-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/save-cloud/save-cloud-vita/releases"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/save-cloud/save-cloud-vita/"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-save-cloud-vita/save-cloud-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "PatnosDD/Keep-In-Mind-Remastered-PS-VITA",
-    "release_id": "149053207",
-    "tag": "Release",
-    "name": "Keep in Mind Remastered V1.0",
-    "url": "https://github.com/PatnosDD/Keep-In-Mind-Remastered-PS-VITA/releases/tag/Release",
-    "published": "2024-03-29T19:18:04Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "-First release",
-    "assets": [
-      {
-        "name": "KeepInMindRemastered.vpk",
-        "size": 14671688,
-        "download_url": "https://github.com/PatnosDD/Keep-In-Mind-Remastered-PS-VITA/releases/download/Release/KeepInMindRemastered.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "KeepInMindVITAsteam.zip",
-        "size": 51891088,
-        "download_url": "https://github.com/PatnosDD/Keep-In-Mind-Remastered-PS-VITA/releases/download/Release/KeepInMindVITAsteam.zip",
-        "content_type": "application/x-zip-compressed"
-      }
-    ],
-    "author": "PatnosDD",
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive v.1.0 → release Release",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "Keep In Mind Remastered",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-keep-in-mind-remastered/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Keep in Mind for PSVITA.",
-    "homebrew_long_description": "Keep in Mind is a psychological indie game that follows Jonas, a man struggling with mental illness, on a journey of reflection and emotional healing. This game was created for those who struggle with mental illness or those who find themselves lost in the dark. This game is meant to be a therapeutic experience, but because of its sensitive and controversial content, some audiences may want to be wary.\n\n- PsVitaAlive -",
-    "homebrew_id": "keep-in-mind-remastered",
-    "homebrew_authors": [
-      "patnosd"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "keep-in-mind-remastered",
-        "name": "Keep In Mind Remastered",
-        "icon": "https://archive.org/download/psvitaalive-keep-in-mind-remastered/icon0.png",
-        "category": "ports",
-        "description": "Port of Keep in Mind for PSVITA.",
-        "long_description": "Keep in Mind is a psychological indie game that follows Jonas, a man struggling with mental illness, on a journey of reflection and emotional healing. This game was created for those who struggle with mental illness or those who find themselves lost in the dark. This game is meant to be a therapeutic experience, but because of its sensitive and controversial content, some audiences may want to be wary.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2024-03-29",
-        "author_ids": [
-          "patnosd"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-keep-in-mind-remastered/keep-in-mind-remastered.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Repository",
-            "url": "https://github.com/PatnosDD/Keep-In-Mind-Remastered-PS-VITA"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-keep-in-mind-remastered/keep-in-mind-remastered.vpk",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/ffd-vita",
-    "release_id": "148767978",
-    "tag": "v.1.2",
-    "name": "v.1.2",
-    "url": "https://github.com/Rinnegatamante/ffd-vita/releases/tag/v.1.2",
-    "published": "2024-03-27T21:59:00Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Fixed an issue causing the game to crash during the final ending scene.",
-    "assets": [
-      {
-        "name": "ffd.vpk",
-        "size": 16532520,
-        "download_url": "https://github.com/Rinnegatamante/ffd-vita/releases/download/v.1.2/ffd.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.2",
-    "catalog_version": "v.1.2",
-    "homebrew_name": "FFD-Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-ffd-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Final Fantasy Dimensions for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of Final Fantasy Dimensions for the PS Vita.\nThe port works by loading the official Android ARMv6 executables in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-    "homebrew_id": "ffd-vita",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.2",
-    "catalog_apps": [
-      {
-        "id": "ffd-vita",
-        "name": "FFD-Vita",
-        "icon": "https://archive.org/download/psvitaalive-ffd-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Final Fantasy Dimensions for PSVITA.",
-        "long_description": "This is a wrapper/port of Final Fantasy Dimensions for the PS Vita.\nThe port works by loading the official Android ARMv6 executables in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-        "version": "v.1.2",
-        "version_date": "2024-03-27",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-ffd-vita/ffd-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/psvitaalive-ffd-vita/Game%20Files.zip",
-            "size": 212022067,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "ffd"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Rinnegatamante/ffd-vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-ffd-vita/ffd-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/not_a_hero-vita",
-    "release_id": "148577247",
-    "tag": "v.1.0.1",
-    "name": "v.1.0.1",
-    "url": "https://github.com/Rinnegatamante/not_a_hero-vita/releases/tag/v.1.0.1",
-    "published": "2024-03-26T23:07:17Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Added multilanguage support.\r\n- Made two trophies hidden to mimic PS4 trophy pack.\r\n- Fixed a bug causing some trophies to not properly unlock.",
-    "assets": [
-      {
-        "name": "notahero.vpk",
-        "size": 2558138,
-        "download_url": "https://github.com/Rinnegatamante/not_a_hero-vita/releases/download/v.1.0.1/notahero.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.0.1",
-    "catalog_version": "v.1.0.1",
-    "homebrew_name": "Not A Hero Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-not-a-hero-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Not a Hero for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of Not A Hero for the PS Vita.\nThe port works by loading the official Android ARMv7 executables in memory, resolving their imports with native functions and patching them in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as they are.\n\n- PsVitaAlive -",
-    "homebrew_id": "not-a-hero-vita",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.0.1",
-    "catalog_apps": [
-      {
-        "id": "not-a-hero-vita",
-        "name": "Not A Hero Vita",
-        "icon": "https://archive.org/download/psvitaalive-not-a-hero-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Not a Hero for PSVITA.",
-        "long_description": "This is a wrapper/port of Not A Hero for the PS Vita.\nThe port works by loading the official Android ARMv7 executables in memory, resolving their imports with native functions and patching them in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as they are.\n\n- PsVitaAlive -",
-        "version": "v.1.0.1",
-        "version_date": "2024-03-27",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-not-a-hero-vita/not-a-hero-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/not_a_hero-vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/not_a_hero-vita/releases/tag/v.1.0.1"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Rinnegatamante/not_a_hero-vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-not-a-hero-vita/not-a-hero-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "rsn8887/uae4all2",
-    "tag": "2.12",
-    "name": "Uae4All2 Mod for Vita v2.10 and Switch v2.12",
-    "url": "https://github.com/rsn8887/uae4all2/releases/tag/2.12",
-    "published": "2024-03-23T05:59:02Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Important note to Switch users\r\n======\r\nOn the Switch, since v1.84, please use Application mode, not Applet mode, to start uae4all2, otherwise the `config save as` and `savestate export` options will not work. You can do this by holding down R while launching any game to make hbmenu appear in Application mode. In other words: launch uae4all2 via game, NOT via Album.\r\n\r\nRecent Changes\r\n======\r\n2.12 (Switch only)\r\n\r\n- fix regression causing stuttery audio after suspend by linking with fixed SDL2\r\n\r\n2.11 (Switch only)\r\n\r\n- fix touch input on Switch\r\n\r\n2.10\r\n\r\n- allow autostarting of config file via command line argument. On Switch, the same forwarder that works with RetroArch can be used. On Vita, a custom bubble builder is provided. It uses the same method as DaedalusX.\r\n\r\nDescription\r\n=====\r\nUse4All2 Mod is an Amiga emulator for Vita and Switch. This is my mod of this great Amiga emulator that was originally ported to the Vita by Cpasjuste. Depending on when you read this, this mod might be ahead or behind his version.\r\n\r\n![Screenshot of UAE4All2 running on Switch](https://i.postimg.cc/Tw0MsKkG/1.jpg)\r\n\r\n![Photo of UAE4All2 running on Switch in tabletop mode](https://i.postimg.cc/3RD6Lr7j/Split-Joycon-b.jpg)\r\n\r\nMore Screenshots:\r\n\r\n <a href=\"https://postimg.cc/SJFvR4ZD\" target=\"_blank\"><img src=\"https://i.postimg.cc/SJFvR4ZD/3.jpg\" alt=\"3\"/></a> <a href=\"https://postimg.cc/jLHkJ1mK\" target=\"_blank\"><img src=\"https://i.postimg.cc/jLHkJ1mK/4.jpg\" alt=\"4\"/></a> <a href=\"https://postimg.cc/cvdk7mG3\" target=\"_blank\"><img src=\"https://i.postimg.cc/cvdk7mG3/5.jpg\" alt=\"5\"/></a> <a href=\"https://postimg.cc/9zqkc0BD\" target=\"_blank\"><img src=\"https://i.postimg.cc/9zqkc0BD/6.jpg\" alt=\"6\"/></a> <a href=\"https://postimg.cc/2Lv9G95Q\" target=\"_blank\"><img src=\"https://i.postimg.cc/2Lv9G95Q/7.jpg\" alt=\"7\"/></a> <a href=\"https://postimg.cc/G9YXZNcY\" target=\"_blank\"><img src=\"https://i.postimg.cc/G9YXZNcY/8.jpg\" alt=\"8\"/></a> <a href=\"https://postimg.cc/PPQ2qwv5\" target=\"_blank\"><img src=\"https://i.postimg.cc/PPQ2qwv5/9.png\" alt=\"9\"/></a> <a href=\"https://postimg.cc/w1Ffwm9G\" target=\"_blank\"><img src=\"https://i.postimg.cc/w1Ffwm9G/10.jpg\" alt=\"10\"/></a> <a href=\"https://postimg.cc/1gjWQ1n0\" target=\"_blank\"><img src=\"https://i.postimg.cc/1gjWQ1n0/11.jpg\" alt=\"11\"/></a> <a href=\"https://postimg.cc/MMf9Z3VC\" target=\"_blank\"><img src=\"https://i.postimg.cc/MMf9Z3VC/12.jpg\" alt=\"12\"/></a> <a href=\"https://postimg.cc/qtRmSvRM\" target=\"_blank\"><img src=\"https://i.postimg.cc/qtRmSvRM/13.jpg\" alt=\"13\"/></a> <a href=\"https://postimg.cc/vxR347vc\" target=\"_blank\"><img src=\"https://i.postimg.cc/vxR347vc/14.jpg\" alt=\"14\"/></a> <a href=\"https://postimg.cc/WqMSgD9S\" target=\"_blank\"><img src=\"https://i.postimg.cc/WqMSgD9S/15.jpg\" alt=\"15\"/></a> <a href=\"https://postimg.cc/7fkKDV6R\" target=\"_blank\"><img src=\"https://i.postimg.cc/7fkKDV6R/16.jpg\" alt=\"16\"/></a>\r\n\r\nThanks to Cpasjuste for the original port, for jumping in and adding shader support, for making the assembler optimizations work, and for fixing audio playback on suspend/resume in SDL2 for Switch.\r\n\r\nThanks to ScHlAuChi for extensive testing, ideas, and for contributing the new larger virtual keyboard images.\r\n\r\nThanks to wronghands for the new, better-looking menu font, all the new keyboard styles, and many ideas.\r\n\r\nThanks to CrashMidnick for the French virtual keyboard.\r\n\r\nThanks to the original authors Chui, john4p, TomB, notaz, Bernd Schneider, Toni Wilen, Pickle, smoku, AnotherGuest, Anonymous engineer, finkel, Lubomyr, pelya and many more.\r\n\r\nThanks to my Patreon supporters: Jesse Harlin, Mored4u, RadicalR.\r\n\r\nInstallation\r\n======\r\n* Vita:\r\n  * Install .vpk\r\n  * Obtain and copy BIOS files `kick13.rom` (Amiga 500), and `kick31.rom` (Amiga 1200) to `ux0:/data/uae4all/kickstarts`.\r\n  * Optional: copy over additional BIOS files `kick12.rom`, `kick20.rom`, `kickcustom.rom` (for e.g. version 3.1.4 or any other user-supplied BIOS) to the same folder.\r\n\r\n* Switch:\r\n  * Download and unzip `uae4all2_switch.zip`\r\n  * Copy the resulting folder `uae4all2` to `/switch/` onto your SDCard, ensure none of the \"archive\" flags is set.\r\n  * You should now have the executable `/switch/uae4all2/uae4all2.nro` and a folder `/switch/uae4all2/data/` with the keyboard icons and other data files on your SDCard. \r\n  * Obtain and copy BIOS files `kick13.rom` (Amiga 500), and `kick31.rom` (Amiga 1200) to your SDCard into `/switch/uae4all2/kickstarts/`.\r\n  * Optional: copy over additional BIOS files `kick12.rom`, `kick20.rom`, `kickcustom.rom` (for e.g. version 3.1.4 or any other user-supplied BIOS) to the same folder.\r\n  * Use nsp injection to start uae4all2, otherwise the `config save as` and `savestate export` options will not work. On SX OS, you can do this by holding down R while launching any installed game to make hbmenu appear.\r\n\r\n* MD5 of verified working kickstart rom files, you can test yours at [onlinemd5](http://onlinemd5.com/):   \r\n```\r\nkick12.rom (256 kB): (MD5) 85AD74194E87C08904327DE1A9443B7A\r\nkick13.rom (256 kB): (MD5) 82A21C1890CAE844B3DF741F2762D48D  \r\nkick20.rom (512 kB): (MD5) FA4ACC75B49E880679FE02716AF24D71  \r\nkick31.rom (512 kB): (MD5) 646773759326FBAC3B2311FD8C8793EE  \r\n````\r\nOther files might work, too.\r\n\r\n* You can purchase legal bios roms from [Amiga Forever](https://www.amigaforever.com). They work. But since they are encrypted, you have to copy over your .key file along with the roms.\r\n\r\nVita/Switch-exclusive Features\r\n======\r\n- Full speed emulation of most Amiga games with zero frameskip\r\n- Large, complete virtual keyboard with adjustable position and adjustable transparency\r\n- Six fully mappable custom control sets: map Vita/Switch buttons to any Amiga joystick or key input\r\n- Multiple hard-file support: up to 4 hdf files (size <2GB each on Vita, size <4GB each on Switch) can be mounted simultaneously\r\n- Multiple controller support on Vita TV/Switch: up to four (eight on Switch) paired controllers can be fully mapped\r\n- Analog mouse control: control the mouse using the analog stick with adjustable sensitivity\r\n- Shader support: default \"sharp_bilinear_simple\" uses integer pre-scale for sharp, undistorted pixels with minimum blur, even if game is zoomed to fill the full screen\r\n- Custom autofire: any mapped Vita/Switch button can have autofire with adjustable rate\r\n- Savestate with hard-file support: state can be saved even when hard-files are used\r\n- Additional emulator settings: sprite-sprite collisions can be enabled, blitter settings can be changed\r\n- Adjustable stereo separation\r\n- A button can be mapped to \"slow mouse\" in custom controls. When custom controls are on and that button is held down, the mouse pointer speed is greatly reduced. This is useful for precisely positioning the cursor.\r\n- Sticky virtual keyboard modifiers: allows keyboard combos like CTRL-C to be entered easily\r\n- Touchpad style pointer controls using the touchscreen\r\n- Parallel port joystick adapter support for multiplayer games with up to 4 joysticks.\r\n- Additional savestate slot called auto, for automatic savestate loading\r\n- Physical keyboard and mouse support (Bluetooth on Vita, USB on Switch)\r\n- Supports loading files from ux0: or uma0: partition (Vita only)\r\n- Rear touch panel can be enabled for mouse pointer control (Vita only)\r\n- Split Joy-Con support (Switch only)\r\n- A \"fast mouse\" custom button can be mapped to speed up the mouse\r\n- Automatic full 1080p support in docked mode (Switch only)\r\n- Savestate import/export to backup savestates\r\n- Config file management (load, save as, etc.)\r\n- Thumbnail previews for savestates\r\n- Four different on-screen keyboard styles: original, warm, cool, and dark\r\n- On-screen keyboard keys can be pressed via touch input in addition to dpad navigation\r\n\r\nControls\r\n=====\r\n\r\nGeneral\r\n-----\r\n(For Switch: Cross = B, Square = Y, Triangle = X, Circle = A, Select = Minus, Start = Plus)\r\n\r\nSelect = Toggle menu  \r\nStart = Toggle virtual keyboard  \r\nR+Start+Dpad up/down = Move screen up/down  \r\nR+Start+Dpad left/right = Change screenmode (to zoom in on games with borders)  \r\nRight analog stick = Analog mouse (can switch this to left stick in menu)  \r\n\r\nWhen custom controls are off\r\n-----\r\nUp to four controllers are automatically mapped to players 1-4. Players 3 and 4 are on the emulated parallel port 4 player adapter.\r\n\r\nLeft analog stick = Amiga joystick directions  \r\nDpad = Amiga joystick directions  \r\nL shoulder button = right mouse click (player 1 only)  \r\nR shoulder button = left mouse click (player 1 only)\r\n(Shown below are control presets 1 (default) / 2 / 3 / 4)  \r\nSquare = Autofire (default) / Fire / Autofire / Fire  \r\nCross = Fire (default) / Autofire / Up (Jump) / Up (Jump)  \r\nTriangle = Space (default) / Space / Fire / Autofire  \r\nCircle = Secondary Fire (used only in a few games)  \r\nR+Square = Ctrl  \r\nR+Circle = Left Alt  \r\nR+Cross = Help  \r\nL+Square = Left mouse  \r\nL+Circle = Right mouse  \r\nR+Dpad = Arrow keys  \r\n\r\nWhen custom controls are on\r\n-----\r\nL+Start = Toggle between custom control set number 1, 2, 3, 4 and 5  \r\n\r\nIn this mode, Vita buttons can be mapped to any Amiga side keyboard key or joystick action. There's also a mapping option called \"slow mouse.\" It will slow down the mouse pointer by a factor ten if that mapped button is held down. Up to four controllers can be mapped (for multiplayer on VitaTV and Switch). Four Amiga-side joysticks are supported. Joystick 3 and 4 are on the emulated parallel port joystick adapter.\r\n\r\nVirtual keyboard controls\r\n-----\r\nStart = Toggle virtual keyboard  \r\nRight analog stick up/down = Move virtual keyboard up and down  \r\nRight analog stick left/right = Change virtual keyboard transparency  \r\nCross = Press selected key (on Switch, this can be changed from B to A)\r\nSquare = Backspace  \r\nTriangle = Toggle shift  \r\nCircle = Turn off all sticky keys (ctrl, alt, amiga, and shift) (on Switch, this can be changed from A to B)\r\n\r\nTouch controls\r\n-----\r\nNote: for multi-touch gestures, the fingers have to be far enough apart from each other, so that the Vita will not erroneously recognize them as a single finger. Otherwise the pointer will jump around. \r\n\r\nSingle short tap = left mouse click  \r\nSingle short tap while holding a second finger down = right mouse click  \r\nSingle finger drag = move the mouse pointer, how far the pointer moves in response to finger motion depends on the Mouse Speed setting  \r\nDual finger drag = drag'n'drop (left mouse button is held down)  \r\nThree finger drag = drag'n'drop (right mouse button is held down)  \r\n\r\nSwitch controls\r\n-----\r\nThe default OK button in menu and on-screen keyboard is B. This can be changed to A in \"more options.\"\r\n\r\nZR button = slow-mouse (if custom controls are off)\r\nZL button = fast-mouse (if custom controls are off)\r\n\r\nSplit Joycon Mode: Split Joycon mode can be enabled/disabled in \"more options.\" Upto four single Joycons are supported. Buttons can still be remapped. SL for player 1 is hardcoded to bring up the keyboard.  \r\n\r\nSplit Joycon Controls:  \r\nMinus/Plus = Menu (player 1 only)  \r\nSL = on-screen keyboard (player 1 only)  \r\nPressing stick while moving it = change keyboard transparency/position, control mouse pointer (player 1 only)  \r\nSR + SL + Stick directions = hotkey to quick-zoom image and center image vertically (player 1 only)  \r\n\r\nPhysical Keyboard / Mouse controls\r\n-----\r\nOn Vita (Bluetooth): Mouse + keyboard tested working with the \"Jelly Comb Mini Bluetooth Keyboard With Mouse Touchpad, ASIN:B06Y56BBYP,\" and with the \"Jelly Comb Bluetooth Wireless Mouse ASIN:B075HBDWCF.\" The Amiga keys are mapped to Windows (GUI) keys as well as Page Up/Down. The Vita doesn't pair with all Bluetooth keyboards and mice. As a rule, if the keyboard works to highlight bubbles with cursor keys, it should also work in UAE4All.\r\n\r\nOn Switch (USB): All keyboards seem to work. Not all mice seem to work. [Mouse compatibility sheet](https://docs.google.com/spreadsheets/d/1Drbo5-QuSX901MwtOytSMuqRGxeIkq2HELM806I9dj0/edit#gid=0) \r\n\r\nCustom Bubble / Forwarder\r\n======\r\nTo autostart a game config via a custom bubble (Vita) or forwarder (Switch), I used the following steps with the example game Superfrog:\r\n\r\nSwitch:\r\n- I started the emulator normally\r\n- I inserted Superfrog disk 1\r\n- I saved a config with name \"superfrog\" using the Config - Save As option in UAE4All2\r\n- I checked that the config was saved to my SD card with the full name /switch/uae4all2/conf/superfrog.conf\r\n- I then made myself a forwarder with a Superfrog Icon, using the online forwarder tool that also works for RetroArch, with the following options\r\n- Core: /switch/uae4all2/uae4all2.nro\r\n- Rom: /switch/uae4all2/conf/superfrog.conf\r\n- When I started the forwarder, Superfrog automatically launched.\r\n\r\nVita:\r\n- I started the emulator normally\r\n- I inserted Superfrog disk 1\r\n- I saved a config with name \"superfrog\" using the Config - Save As option in UAE4All2\r\n- I checked that the config was saved to my SD card with the full name ux0:/data/uae4all/conf/superfrog.conf\r\n- I then used the provided build.bat file on Windows (unzip the provided file builder.zip) with the following options\r\n- Bubble Name: Superfrog\r\n- Conf Name: ux0:/data/uae4all/conf/superfrog.conf\r\n- TitleID: SUPERFROG\r\n- When I started the custom bubble, Superfrog automatically launched  \r\n\r\nNotes\r\n======\r\n- *Bios:* Please put kickstart files in `ux0:/data/uae4all/kickstarts` on Vita and in `/switch/uae4all2/kickstarts` directory on Switch. Files must be named as `kick13.rom` (for Amiga 500), and `kick31.rom` (for Amiga 1200). Optionally, `kick12.rom`, `kick20.rom`, and `kickcustom.rom` (any user supplied file, e.g. version 3.1.4 or anything else), can also be supplied.\r\n- *Speed:* Most games run full speed. Some slow Amiga 1200 and WHDLoad games actually run faster if the CPU speed is reduced from 14 MHz to 7 MHz, because they rely more on custom chips than CPU. Some graphics glitches in Lionheart WHDLoad inside the caves are fixed by this.\r\n- *Config File:* If you have problems with settings not saving etc, please delete or rename your config file in the folder `ux0:/data/uae4all` (Vita) or `/switch/uae4all2/conf/` and restart the emu. I heard this can fix many problems when you are replacing an older version of this emulator with a newer version. Lots of things are changing in the config file between releases.\r\n- *Display:* The sharp_bilinear_simple shader, on by default, creates a sharp pixel image with minimal blurring. It applies a maximum integer pre-scale first. Then it scales only the small remainder using the builtin bilinear filter, keeping the aspect ratio intact.\r\n  Many Amiga games fit the Vita and Switch screens very nicely. For example, take Chaos Engine with a screen setting of 320*200 and sharp_bilinear_simple shader enabled. The picture can be zoomed using R+Start+Dpad left/right (R+Plus+Dpad left/right on Switch), and moved vertically using R+Start+Dpad up/down (R+Plus+Dpad up/down on Switch) to center it on the screen. Once this is done, the picture fills almost the whole screen and looks amazing with no artifacts or blurriness. The game runs smooth with zero frameskip.\r\n  Selecting a 'Preset Width' of 320, 352 or 384 (max overscan) results in lo-res screen emulation, good for most games, while 640, 704, or 768 results in hi-res screen emulation, good for use with Workbench or some text-based games.\r\n- *Blitter:* The blitter settings can help with graphics glitches in some games. Since it seems to work best, \"immediate\" is the default. But some games require setting blitter to \"normal\" and re-booting to remove graphics glitches, for example PP Hammer, Spindizzy Worlds, and Shufflepuck Cafe.\r\n- *WHDLoad:* If you have problems with a WHDLoad .hdf game, maybe try an .adf version of the same game. Rock'n Roll is one of a few games that work on UAE4All2 only using .adf files. It has graphics glitches and runs too fast in WHDLoad with .hdf. To make it work correctly, I loaded the \"Rock'n Roll.adf\" from Gamebase Amiga, chose the preset A500 config, and changed the Blitter setting to Normal.\r\n- *Sprite Collisions:* Some games require sprite-to-sprite collisions. Sprite collisions can be turned on in the \"more options\" menu. The only game I know of that requires this is SpaceTaxi 3.\r\n- *Savestates:* Four regular savestates can be saved per game. There's also a slot for an automatic savestate, labeled \"auto\". If it exists, this will be loaded immediately when the .adf is inserted. To prevent this, delete the auto savestate by selecting it and choosing \"delete savestate\".\r\n- *Multiplayer:* Up to four controllers on Vita TV and Switch are supported and can be fully mapped. The mouse can be switched off because it interferes with the other joystick that controls player 2 in most games. If you pair new controllers on Vita TV and they do not seem to work, scan for them in the \"custom controls\" menu by pressing L. At the bottom it will say how many controllers have been found. This scanning is not neccessary on Switch. By default, parallel port Amiga joysticks 3 and 4 are controlled by VitaTV/Switch gamepads 3 and 4. They can also be mapped to other inputs using the custom controls screen.\r\n- *Sound:* For use with headphones, a stereo separation setting of 50 sounds better than the default setting of 100. The original Amiga had completely disjoint left/right channels. This can sound quite jarring on headphones. Concerning sound frequency, I think 48 kHz gives the best results. On the Switch, 48 kHz is the only supported frequency.\r\n\r\nFAQ\r\n=====\r\n* Kickstart rom files not found on startup? \r\n\r\n  First, please ensure you are using the correct files. They should be `kick13.rom` (size: 262,144 bytes), and `kick31.rom` (size: 524,288). They should be placed in `ux0:/data/uae4all/kickstarts` on Vita and `/switch/uae4all2/kickstarts` on Switch. Second, on Vita, please make sure your ux0:/data folder does NOT have the FAT attributes \"hidden\" or \"system\" set. Additional supported files are `kick12.rom`, `kick20.rom`, and `kickcustom.rom` (for any user-supplied file, e.g. version 3.1.4).\r\n\r\n* Black screen on Switch, or crash on startup?\r\n\r\n  In my testing (only with exFAT), I found that exFAT corruption can cause all files in the uae4all2 folder to become corrupted (among others). This includes kick13.rom and other kickstart files, which causes a black screen when leaving the menu. Game .adf files can become corrupted, causing the game to stop booting. Even the executable uae4all2.nro and/or config files in the conf folder can become corrupted quite easily, causing black screen crash on startup. Either don't use exFAT, or make a good backup of the folder and restore it via FTP if there are problems. Once I switched to FAT32, all these problems with file corruption went away.\r\n\r\n* HDF not working?\r\n\r\n  The maximum hdf file size on Switch is 4 Gb, on Vita it is only 2 Gb. When creating a .hdf file in WinUAE for use with UAE4All2, set surfaces to 1 (size < 1 Gb), 2 (size > 1Gb), or 4 (size > 2 Gb) depending on the size of the file. Set blocksize to 512, sectors to 32 and reserved to 2. Don't use RDB mode. After creating the .hdf it has to be formatted using Workbench. A quick format to FFS filesystem is fine.\r\n\r\nGames with known fixes\r\n======\r\n\r\n- Blastar  \r\n  Issue: flickering scrolling  \r\n  Fix: set “Blitter: Normal” and reboot  \r\n\r\n- Golden Axe  \r\n  Issue: runs too fast  \r\n  Fix: set “Blitter: Normal” and reboot  \r\n\r\n- Lionheart with A1200 config  \r\n  Issue: some flickering graphics glitches in water and in cave, runs slow on Vita  \r\n  Fix: run the floppy version using A500 config  \r\n \r\n- Lure of the Temptress (adf only)  \r\n  Issue: hangs at title  \r\n  Fix: use hdf version  \r\n\r\n- Mister and Misses (Amiga Power Coverdisk 14b)  \r\n  Issue: flickering and missing floors  \r\n  Fix: set “Blitter: Normal” and reboot  \r\n\r\n- PP Hammer  \r\n  Issue: flickering  \r\n  Fix: set “Blitter: Normal” and reboot  \r\n\r\n- Rainbow Islands (adf only)  \r\n  Issue: hangs after title  \r\n  Fix: use hdf version  \r\n\r\n- Rock’n’Roll  \r\n  Issue: gfx glitches / flickering  \r\n  Fix: set “Blitter: Normal,” use .adf and A500 config, and reboot  \r\n\r\n- Shufflepuck Cafe  \r\n  Issue: flickering  \r\n  Fix: set “Blitter: Normal” and reboot.  \r\n\r\n- Spacetaxi 3  \r\n  Issue: taxis move through each other  \r\n  Fix: set “Sprite Collisions: On” then it works perfectly.  \r\n\r\n- Spindizzy Worlds  \r\n  Issue: flickering/screen tearing  \r\n  Fix: set “Blitter: Normal” and reboot.  \r\n\r\n- Xenon 2  \r\n  Issue: hangs after title  \r\n  Fix: use hdf version “Xenon21 disk” which works perfectly.  \r\n\r\n\r\nGames with no fixes (or unknown fixes)\r\n======\r\n\r\n- Banshee AGA  \r\n  Issue: score display on left is missing.  \r\n  Fix: unknown  \r\n\r\n- IK+  \r\n  Issue: no sound fx  \r\n  Fix: unknown, but can play PlayStation 1 version in Retroarch instead. The Retroarch PUAE core can play this game correctly on Vita.  \r\n\r\n- Nebulus 2  \r\n  Issue: doors are not showing  \r\n  Fix: unknown. This requires cycle exact, which is not supported.  \r\n\r\n- Prince of Persia  \r\n  Issue: runs slow  \r\n  Fix: unknown, but can play Usineur’s native Switch/Vita port [SDLPop](https://github.com/usineur/SDLPoP/releases)  \r\n\r\n- Reshoot R  \r\n  Issue: some of the blue background graphics are missing  \r\n  Fix: unknown, but the game is still playable.  \r\n\r\n\r\nCompiling\r\n======\r\n* Dependencies: SDL2, SDL2_image, libpng, libjpeg, zlib\r\n* Clone repo into a folder somewhere\r\n* Vita:\r\n  * Install VitaSDK toolchain and all vdpm packages: http://vitasdk.org\r\n  * Compile and package:\r\n  ```\r\n  mkdir build\r\n  cd build\r\n  cmake \"your uae4all2 repo folder\" -DBUILD_PSP2=ON -DCMAKE_BUILD_TYPE=Release\r\n  make uae4all2.vpk\r\n  ```\r\n  * Note: The Vita source depends on FrangarCJ's Vita2d fbo branch with shader support here: https://github.com/Cpasjuste/vita2dlib/tree/fbo\r\n  and FrangarCJ's vita-shader-collection gtu branch: https://github.com/frangarcj/vita-shader-collection/tree/gtu\r\n  Those are both included as binaries and linked automatically.\r\n\r\n* Switch:\r\n  * Install DevkitPro: https://devkitpro.org/wiki/devkitPro_pacman#Using_Pacman\r\n  * Install required libs (libnx >1.6.0 and recent sdl2 are required):\r\n  ```\r\n  sudo -E dkp-pacman -S switch-dev\r\n  sudo -E dkp-pacman -S switch-sdl2\r\n  sudo -E dkp-pacman -S switch-sdl2_image\r\n  sudo -E dkp-pacman -S switch-glm\r\n  sudo -E dkp-pacman -S switch-glad\r\n  sudo -E dkp-pacman -S switch-mesa\r\n  sudo -E dkp-pacman -S switch-libpng\r\n  sudo -E dkp-pacman -S switch-zlib\r\n  sudo -E dkp-pacman -S switch-libjpeg-turbo\r\n  sudo -E dkp-pacman -S switch-libdrm-nouveau\r\n  ```\r\n  * Compile and package:\r\n  ```\r\n  mkdir build\r\n  cd build\r\n  cmake \"your uae4all2 repo folder\" -DBUILD_NX=ON -DCMAKE_BUILD_TYPE=Release\r\n  make uae4all2_switch.zip\r\n  ```\r\n  * Unzip and copy all all files to Switch so you have `/switch/uae4all2/uae4all2.nro` and `/switch/uae4all2/data/` etc. on your SD card\r\n  * Launch using your favorite homebrew launcher\r\n\r\nCHANGELOG\r\n=====\r\n2.12 (Switch only)\r\n\r\n- fix regression causing stuttery audio after suspend by linking with fixed SDL2\r\n\r\n2.11 (Switch only)\r\n\r\n- fix touch input on Switch\r\n\r\n2.10\r\n\r\n- allow autostarting of config file via command line argument. On Switch, the same forwarder that works with RetroArch can be used. On Vita, a custom bubble builder is provided. It uses the same method as DaedalusX.\r\n\r\n2.00\r\n\r\n- allow suspend/resume again. On Switch, it was fixed in SDK. On Vita, please install fdfix plugin to prevent corruption on resume.\r\n\r\n1.99\r\n\r\n- allow touch input to control on-screen keyboard, in addition to dpad\r\n\r\n1.98 (Switch only)\r\n\r\n- recompile to add support for 9.0.0 firmware\r\n\r\n1.97 (Switch only)\r\n\r\n- add option to main menu that displays online instruction manual (opens web browser) \r\n\r\n1.96\r\n\r\n- increase maximum displayed lines from 270 to 286, useful for overscan games like Babeanoid\r\n- fix cia overlay in AGA mode, fixes Reshoot-R hang at title screen\r\n- add instruction manual to Vita livearea screen\r\n\r\n1.95\r\n\r\n- add support for .zip floppy files (read-only)\r\n- on Switch, also compile with optimization level 3\r\n\r\n1.94\r\n\r\n- fix hdf settings with non-zero hd dir causing wrong mounted drives\r\n- implement .adz floppy disk format support (read only)\r\n- widescreen file dialog to show longer filenames\r\n\r\n1.93 (Switch only)\r\n\r\n- fix mouse pointer getting stuck sometimes when using USB mouse (fixed in SDL)\r\n\r\n1.92\r\n\r\n- add frameskip option back in\r\n- on Vita, also use 48 kHz as default sound frequency (seems to work a bit better)\r\n\r\n1.91\r\n\r\n- widescreen menu\r\n- physical keyboard and mouse support also on Switch. All keyboards I tried seem to work. Not many mice work. The Logitech M187 mouse seems to work fine.\r\n- on Switch, no more slow-down when returning from sleep (thanks @Cpasjuste)\r\n\r\n1.90\r\n\r\n- Add keyboard style option with many choices: original, warm, cool, dark (thanks @wronghands)\r\n- On Switch, quit gracefully when using home button to exit\r\n- Speed up rendering of savestate menu when thumbnails are displayed\r\n\r\n1.89 (Switch only)\r\n\r\n- On Switch, fix scaling artifacts when sharp_bilinear_simple was selected. Pixels are even sharper now! \r\n\r\n1.88\r\n\r\n- add French on-screen keyboard (thanks @CrashMidnick)\r\n\r\n1.87\r\n\r\n- improve savestate thumbnail quality\r\n- rename joystick port option to clarify what it means\r\n\r\n1.86\r\n\r\n- implement thumbnail previews for savestates\r\n- savestates are now always stored in the saves folder, never in the rom folder\r\n\r\n1.85\r\n\r\n- make some notifications in menu more readable\r\n- fix some visual inconsistencies in the menu\r\n\r\n1.84\r\n\r\n- implement config load with dialog, config save as, and config delete\r\n- increase number of savestates per game to 12\r\n- increase number of custom control sets to 6\r\n- on Switch, fix some issues with vsync\r\n- implement importing and exporting of savestates\r\n- better menu font (thanks @wronghands)\r\n- option to select menu font\r\n- on Switch, automatically use 1080p resolution in docked mode\r\n\r\n1.83\r\n\r\n- stop hotkeys from affecting game controls in some cases\r\n- always allow left stick to control on screen keyboard\r\n- allow mapping of stick and dpad independently\r\n\r\n1.82\r\n\r\n- support up to eight controllers on Switch\r\n- allow faster menu navigation by holding down directions\r\n\r\n1.81\r\n\r\n- allow higher CPU speed hack (for Alien Breed 3D)\r\n- allow optional custom kickstart named kickcustom.rom (for 3.1.4 etc.)\r\n- buttons can now be mapped to quickload/quicksave for fast savestates \r\n- a button can be mapped to \"fast mouse\", hold it down to speed up mouse\r\n- \"slow mouse\" or \"fast mouse\" buttons now also affect touch and real mice\r\n- populate custom controls with sensible defaults instead of all blank\r\n\r\n1.80\r\n\r\n- improve keyboard input (fixes Celtic Legends)\r\n- on Switch, improve single/dual joycon mode switching\r\n\r\n1.79\r\n\r\n- fix interrupt 6 bitmask (fixes Marvin's Marv. Adv. AGA)\r\n\r\n1.78\r\n\r\n- fix 68020+ bitfield instructions (fixes crash in Virocop AGA)\r\n\r\n1.77\r\n\r\n- increase max files per dir from 3072 to 10240\r\n- on Switch, in split JoyCon mode, make SL/SR act as L/R also in menu\r\n- on Switch, in split JoyCon mode, disable L/R/ZL/ZR in menu\r\n\r\n1.76\r\n\r\n- fixed lag when navigating the savestate menu\r\n- on Switch, added split Joycon option for tabletop multiplayer with up to four single Joycons\r\n- on Switch, allow menu navigation with analog stick\r\n\r\n1.75\r\n\r\n- fixed crash when booting a floppy with floppy speed >1x \r\n- fixed inconsistencies in menu navigation\r\n- enabled long filename display in file browser (hold Triangle or X to show it)\r\n- fixed an issue where HD Dir could not be selected unless Boot HD was set to OFF\r\n- removed legacy code and data files that were not needed\r\n\r\n1.74 (Switch only)\r\n\r\n- Allow remapping of ZR/ZL on Switch\r\n- Map ZR/ZL to \"slow-down mouse\" on Switch if custom controls are off\r\n- Add option to misc menu to choose either A or B as OK button on Switch\r\n- Add sharp-bilinear-simple scaling routine, and make it the new default\r\n- Add point filtering scaling routine\r\n\r\n1.73 (Switch only)\r\n\r\n- Fix savestates on Switch\r\n\r\n1.72switch\r\n\r\n- Added Switch release\r\n\r\n1.72\r\n\r\n- Savestate location can now be changed in the menu\r\n\r\n- Savestates can now be deleted from the menu\r\n\r\n- Implemented an automatic savestate. There's a new savestate slot called auto. If it exists, this savestate will be loaded immediately when inserting a floppy.\r\n\r\n1.71\r\n\r\n- Fix hd settings not saving, and displayline settings not loading in certain situations\r\n\r\n1.70\r\n\r\n- Improve pointer response to diagonal stick directions\r\n\r\n1.69\r\n\r\n- Improve pointer response to slow finger motion\r\n\r\n1.68\r\n\r\n- Parallel port joystick adapter support. By default, Amiga joysticks 3 and 4 are controlled by VitaTV gamepads 3 and 4. They can also be mapped to other inputs using the custom controls screen.\r\n\r\n1.67\r\n\r\n- Improve pointer controls with bluetooth mouse by re-compiling with latest SDL-Vita\r\n\r\n1.66\r\n\r\n- Prevent accidental clicks when moving pointer using touch\r\n\r\n1.65\r\n\r\n- eliminate transparent keyboard slowdown\r\n- fix joystick port setting affecting custom controls unless set to 'port1'\r\n\r\n1.64\r\n\r\n- improved 'normal' blitter mode (fixes flicker in PP Hammer and Spindizzy Worlds)\r\n\r\n1.63\r\n- implemented three-finger drag as right-button drag (useful to hold-down the right mouse button). Fingers have to be somewhat apart from each other, otherwise they are recognized as single or dual touch by the Vita.\r\n\r\n1.62\r\n- re-compiled in safe-mode\r\n- fix empty directory listing of uma0:\r\n\r\n1.61\r\n- re-compiled in unsafe-mode\r\n\r\n1.60\r\n- support for uma0: added\r\n- prevent suspend mode because it can corrupt hdf files\r\n\r\n1.59\r\n- implemented touchpad-style pointer controls. Touch controls are configured under 'More Options/Touch.' Choices are 'Touch Off', 'Front only', or 'Front and Back.' The default is to use only the front panel. Both panels work the same, using relative touch mode. How far a certain finger motion moves the pointer depends on the Mouse Speed setting, which also affects how fast the analog stick moves the mouse.\r\n\r\n1.58\r\n- fix 'movec pcr,d0' not throwing exception on 68020 (fixes WHDload 18.3)\r\n- recompiled with latest SDL library supporting full analog joystick range\r\n\r\n1.57\r\n- sticky virtual keyboard keys implemented. The alt, ctrl, amiga, and shift virtual keyboard keys are now sticky. Press them once to enable and another time to let go of the key. Key combos like \"Amiga-Q\" can now be entered using the virtual keyboard. The circle button quickly un-sticks all keys.\r\n\r\n1.56\r\n- fix keys being pressed when pressing Vita buttons (introduced in 1.55)\r\n\r\n1.55\r\n- support for Bluetooth keyboard and mouse added. The Vita doesn't pair with all Bluetooth keyboard/mouse combos. As a rule, if the keyboard works to highlight bubbles with cursor keys, it should also work in UAE4All. Mouse + keyboard tested working with the \"Jelly Comb Mini Bluetooth Keyboard With Mouse Touchpad, ASIN:B06Y56BBYP.\" The Amiga keys are mapped to Windows (GUI) keys as well as Page Up/Down.\r\n\r\n1.54\r\n- more choices for setting mouse speeds in steps of 0.25 now\r\n- a button can be mapped to \"slow mouse\" in custom controls. When custom controls are on and that button is held down, the mouse pointer speed is greatly reduced. This is useful for precisely positioning the cursor.\r\n\r\n1.53\r\n- fix analog stick angular zone sizes (22.5 degrees per half zone now e.g. eight 45 degree zones)\r\n\r\n1.52\r\n- improved joystick diagonals and deadzone when controlling the Amiga joystick with Vita analog stick. The joystick analog-to-digital conversion is now done using a proper radial deadzone with eight symmetric angular zones for the possible directions.\r\n\r\n1.51\r\n- fix autofire for ply 2 w/o custom controls\r\n\r\n1.50\r\n- fix improved analog deadzone (broken in last release)\r\n\r\n1.49\r\n- improved analog mouse deadzone (radial and scaled)\r\n\r\n1.48\r\n- cleaned up display menu\r\n- added option to choose menu background\r\n\r\n1.47\r\n- new menu background\r\n- fix swapped \"Quote\"<->\"Backquote\" overlay keyboard keys\r\n\r\n1.46\r\n- never save autofire button to reduce confusion \r\n- fixed menu navigation bug in HDF file selection\r\n\r\n1.45\r\n- added option to use autofire with custom configs, can choose one Vita button that will have autofire, or set it to 'none' (default) to turn it off\r\n\r\n1.44\r\n- improved contrast of virtual keyboard overlays (thanks to ScHlAuChi for new images)\r\n- added option to choose between US, UK and German virtual keyboard overlay (thanks to ScHlAuChi for new images)\r\n\r\n1.43\r\n- full support for up to 4 controllers on Vita TV that can be fully mapped individually\r\n- filelists (adf, hdf, etc) are now sorted alphabetically with directories at the top\r\n- added option to turn off mouse emulation because it often interferes with second player (port 0 joystick) when playing multiplayer on the Vita TV\r\n- added option to turn on sprite-sprite collisions, useful for Spacetaxi 3\r\n- changed blitter default to \"immediate\" it seems to be more compatible\r\n\r\n1.42\r\n- added two player support on Vita TV, second paired Dualshock controller controls the 'other' joystick, only works if port is not set to 'both' \r\n- fixed a crash bug when changing audio parameters while sound was playing\r\n\r\n1.41\r\n- assembler optimizations enabled by Cpasjuste, emulator is faster now!\r\n\r\n1.40\r\n- disabled the menu entries 'screenwidth' and 'stylus offset' that did nothing on the Vita. To show the borders in overscan games like Settlers, simply use the menu option 'Preset Width' and set it to >320 for lores, (or >640 for hires). There are choices 352, 384, 704 and 768 that cover the full overscan range.\r\n\r\n1.39\r\n- fix sound setting changes not being applied until restart\r\n- fix sound distortion for stereo separation settings 0 (mono) and 25%\r\n\r\n1.38\r\n- added stereo separation setting to select between 0 (mono) 25%, 50%, 75% and 100% (stereo, default, original Amiga sound)\r\n- added the blitter options 'normal, immediate, and improved' default is 'normal.' Might help with some games\r\n\r\n1.37\r\n- some fixes to savestates. Now savestates work even with no disk inserted in df0. Savestate file name is now the first available name among df0, boot-hd, hdf2, hdf3, hdf4, df1, df2, df3.\r\n\r\n1.36\r\n- added measures to prevent file corruption: Disabled PS button because it caused corruption of hdf files; display a warning about file corruption if the Amiga is writing to hdf while the user tries to exit the program\r\n- fix hdf size checking\r\n- fixed up some menu text \r\n- adjusted quickswitch screenmodes by two pixels\r\n\r\n1.35\r\n- now upto four hdf files can be mounted. From my own testing, it looks like 2 Gb is the hdf size limit. Geometry for each file can be changed by manually editing the config file, default is sectors:surfaces:reserved:blocksize=32:1:2:512 for files <1 GB, 32:2:2:512 for files >1Gb and 32:4:2:512 for files >2Gb. Only files <=2 Gb seem to work.\r\n\r\n1.34\r\n- hires support (e.g. 640*256), switchable in display menu. (Select a screen mode with \"640\" as width in the first option of the display menu, and the Workbench will be rendered with every pixel. A width of \"320\" reverts back to old behavior.)\r\n\r\n1.33\r\n- implemented three fully mappable custom configs, configurable in controls menu. Quick switch between them using \"L+Start\"\r\n- allow the \"other joystick\" to be mapped in custom controls to the Dpad or any buttons. This only works if ports is not set to \"both\". Works great for Llamatron in dual joystick mode!\r\n\r\n1.32\r\n- virtual keyboard transparency adjust now toggles between four values, two of which cause zero slow-down when keyboard is displayed. \r\n- resolution/zoom quick switch with R+Start+Dpad left/right is now more responsive\r\n\r\n1.31\r\n- Allow menu quit from within sub-menus using 'select'\r\n\r\n1.30\r\n- updated autocentering of analog sticks so that both sticks are always auto-centered, not just the one that controls the mouse\r\n\r\n1.29\r\n- Changed controls. The virtual keyboard is too useful to put it on an obscure combo. Start Button now toggles the virtual keyboard. When keyboard is active, right analog stick then controls the keyboard's vertical position and transparency. When keyboard is off, use R+Start+Dpad to move screen up and down and to quick switch between common resolutions. This used to be just Start+Dpad. Now it is R+Start+Dpad.\r\n\r\n1.28\r\n- bugfix: the virtual keyboard sometimes sent joystick button presses to the emulator when selecting keys. This has been fixed.\r\n\r\n1.27\r\n- virtual keyboard hotkeys added, square = backspace, triangle = toggle shift\r\n- virtual keyboard controls are now more responsive\r\n\r\n1.26\r\n- virtual keyboard transparency is now adjustable (START+dpad left/right)\r\n- fixed bug in virtual keyboard initialization where the keyboard send an endless string of ' symbols on boot up before it was first opened\r\n\r\n1.25\r\n- vastly improved virtual keyboard: The image is now bigger, supports more keys including the shift modifier, and is transparent (thanks to ScHlAuChi for the new keyboard image and many ideas)\r\n- Fixed virtual keyboard not reacting when custom dpad mode was active\r\n- The virtual keyboard can now be moved up and down using start+dpad up and start + dpad down.\r\n\r\n1.24\r\n- virtual keyboard (mapped to \"hold start then press select\") \r\n- labels in custom control menu now reflect Vita controller\r\n- default analog mouse control deadzone increased from 100 to 1000 to fix mouse pointer drift (can be changed in menu)\r\n- default joystick port set to 1, since the mouse is always on (can be changed in menu)\r\n\r\n1.23\r\n- added analog joystick deadzone setting\r\n- implemented autocentering to fix mouse pointer drift on some Vitas. Centering happens on program start and whenever the menu is opened\r\n- START+DPAD left/right for quick switching between different zoomed screenmodes, useful for games like Chaos Engine. Use START+DPAD up/down to center screen after quick switching.\r\n\r\n1.22\r\n- fixed broken analog mouse control dead zone and improved mouse analog sensitivity\r\n\r\n1.21\r\n- moved shader config to display menu\r\n\r\n1.20:\r\n- added analog mouse support with menu option to choose left or right stick for mouse control\r\n- new menu items in misc menu:\r\n  shader choice (default: sharp_bilinear_simple)\r\n  choice which analog stick to use for mouse\r\n- disabled broken gp2x stylus mode and mouse emu mode\r\n- L/R are mouse buttons now\r\n- screen movement switched from L+R+DPAD to START+DPAD\r\n- START does not switch input modes anymore (mouse is always enabled)\r\n- updated Readme.txt with new Vita control scheme\r\n- fixed misc menu entries for shader and analog mouse\r\n- custom controls menu is now more snappy\r\n\r\n<1.20: \r\n- perfect 2x scaling support to reduce pixel wobble\r\n- HD Dir fix (supports one HD Dir & one HDF simultaneously, but max hdf size is still 1 Gb)\r\n- Shader support implemented by Cpasjuste\r\n",
-    "assets": [
-      {
-        "name": "builder.zip",
-        "size": 258482,
-        "download_url": "https://github.com/rsn8887/uae4all2/releases/download/2.12/builder.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "uae4all2_2.12_switch.zip",
-        "size": 4203780,
-        "download_url": "https://github.com/rsn8887/uae4all2/releases/download/2.12/uae4all2_2.12_switch.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "uae4all_2.10.vpk",
-        "size": 4264123,
-        "download_url": "https://github.com/rsn8887/uae4all2/releases/download/2.12/uae4all_2.10.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "rsn8887",
-    "release_id": "148030505",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 2.12",
-    "catalog_version": "2.12",
-    "homebrew_name": "UAE4ALL",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-uae4all/icon0.png",
-    "homebrew_category": "emulators",
-    "homebrew_description": "Amiga 500/1200 emulator.",
-    "homebrew_long_description": "UAE4ALL is an Amiga 500/1200 emulator for the PSVita. To play, you have to supply your own kickstart bios files, and put them in the \"ux0:/data/uae4all/kickstarts\" directory. Files must be named kick13.rom, kick20.rom, and kick31.rom.",
-    "homebrew_id": "uae4all",
-    "homebrew_authors": [
-      "meetpatty",
-      "rsn8887",
-      "cpasjuste"
-    ],
-    "homebrew_version": "2.12",
-    "catalog_apps": [
-      {
-        "id": "uae4all",
-        "name": "UAE4ALL",
-        "icon": "https://archive.org/download/psvitaalive-uae4all/icon0.png",
-        "category": "emulators",
-        "description": "Amiga 500/1200 emulator.",
-        "long_description": "UAE4ALL is an Amiga 500/1200 emulator for the PSVita. To play, you have to supply your own kickstart bios files, and put them in the \"ux0:/data/uae4all/kickstarts\" directory. Files must be named kick13.rom, kick20.rom, and kick31.rom.",
-        "version": "2.12",
-        "version_date": "2024-03-23",
-        "author_ids": [
-          "meetpatty",
-          "rsn8887",
-          "cpasjuste"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-uae4all/uae4all_2.10.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/rsn8887/uae4all2/releases/tag/2.12"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/rsn8887/uae4all2"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/rsn8887/uae4all2/releases/latest"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-uae4all/uae4all_2.10.vpk",
-    "backup_status": "review",
-    "backup_detail": "El nombre del VPK en Archive.org no coincide con la versión del catálogo",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "jakubito/DoomRPG-RE-vita",
-    "release_id": "145427715",
-    "tag": "v1.1.0",
-    "name": "v1.1.0",
-    "url": "https://github.com/jakubito/DoomRPG-RE-vita/releases/tag/v1.1.0",
-    "published": "2024-03-08T08:26:25Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Cheat codes can now be activated using a controller\r\n- Added support for touch events\r\n- Re-added keyboard and mouse support",
-    "assets": [
-      {
-        "name": "DoomRPG_vita_v1.1.0.vpk",
-        "size": 3954027,
-        "download_url": "https://github.com/jakubito/DoomRPG-RE-vita/releases/download/v1.1.0/DoomRPG_vita_v1.1.0.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "jakubito",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.1.0",
-    "catalog_version": "v.1.1.0",
-    "homebrew_name": "Doom RPG Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-doom-rpg-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Doom RPG for PSVITA.",
-    "homebrew_long_description": "This is a PS Vita port of the reverse engineered Doom RPG by [GEC]. All credits go to the GEC team, this project would not exist without their hard work.\n\n- PsVitaAlive -",
-    "homebrew_id": "doom-rpg-vita",
-    "homebrew_authors": [
-      "jakubito"
-    ],
-    "homebrew_version": "v.1.1.0",
-    "catalog_apps": [
-      {
-        "id": "doom-rpg-vita",
-        "name": "Doom RPG Vita",
-        "icon": "https://archive.org/download/psvitaalive-doom-rpg-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Doom RPG for PSVITA.",
-        "long_description": "This is a PS Vita port of the reverse engineered Doom RPG by [GEC]. All credits go to the GEC team, this project would not exist without their hard work.\n\n- PsVitaAlive -",
-        "version": "v.1.1.0",
-        "version_date": "2024-03-08",
-        "author_ids": [
-          "jakubito"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-doom-rpg-vita/doom-rpg-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/jakubito/DoomRPG-RE-vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/jakubito/DoomRPG-RE-vita/releases/tag/v1.1.0"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/jakubito/DoomRPG-RE-vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-doom-rpg-vita/doom-rpg-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Bunkai9448/StackerVitaGodot",
-    "release_id": "143826387",
-    "tag": "StackerVita-v.01.00",
-    "name": "Stacker for Vita",
-    "url": "https://github.com/Bunkai9448/StackerVitaGodot/releases/tag/StackerVita-v.01.00",
-    "published": "2024-02-27T15:13:16Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Game's release",
-    "assets": [
-      {
-        "name": "Stacker.for.Vita.vpk",
-        "size": 19596302,
-        "download_url": "https://github.com/Bunkai9448/StackerVitaGodot/releases/download/StackerVita-v.01.00/Stacker.for.Vita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "Stacker.for.Vita_win32.exe",
-        "size": 43270978,
-        "download_url": "https://github.com/Bunkai9448/StackerVitaGodot/releases/download/StackerVita-v.01.00/Stacker.for.Vita_win32.exe",
-        "content_type": "application/x-msdownload"
-      },
-      {
-        "name": "Stacker.for.Vita_win64.exe",
-        "size": 41464096,
-        "download_url": "https://github.com/Bunkai9448/StackerVitaGodot/releases/download/StackerVita-v.01.00/Stacker.for.Vita_win64.exe",
-        "content_type": "application/x-msdownload"
-      }
-    ],
-    "author": "Bunkai9448",
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive v.1.00 → release StackerVita-v.01.00",
-    "catalog_version": "v.1.00",
-    "homebrew_name": "Stacker for Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-stacker-for-vita/icon0.png",
-    "homebrew_category": "games",
-    "homebrew_description": "Stacker arcade game for PSVITA.",
-    "homebrew_long_description": "A stacker arcade game made with Godot 3.5.",
-    "homebrew_id": "stacker-for-vita",
-    "homebrew_authors": [
-      "bunkai"
-    ],
-    "homebrew_version": "v.1.00",
-    "catalog_apps": [
-      {
-        "id": "stacker-for-vita",
-        "name": "Stacker for Vita",
-        "icon": "https://archive.org/download/psvitaalive-stacker-for-vita/icon0.png",
-        "category": "games",
-        "description": "Stacker arcade game for PSVITA.",
-        "long_description": "A stacker arcade game made with Godot 3.5.",
-        "version": "v.1.00",
-        "version_date": "2024-02-27",
-        "author_ids": [
-          "bunkai"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-stacker-for-vita/stacker-for-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Bunkai9448/StackerVitaGodot/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Bunkai9448/StackerVitaGodot/releases/tag/StackerVita-v.01.00"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Bunkai9448/StackerVitaGodot"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-stacker-for-vita/stacker-for-vita.vpk",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Northfear/homm3hd-vita",
-    "release_id": "143410578",
-    "tag": "v1.2.3",
-    "name": "v1.2.3",
-    "url": "https://github.com/Northfear/homm3hd-vita/releases/tag/v1.2.3",
-    "published": "2024-02-23T20:05:18Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Added libshacccg check\r\n- Improved startup time (updated to the latest vitaGL version with file caching support)",
-    "assets": [
-      {
-        "name": "HOMM3.vpk",
-        "size": 4270900,
-        "download_url": "https://github.com/Northfear/homm3hd-vita/releases/download/v1.2.3/HOMM3.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Northfear",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.2.3",
-    "catalog_version": "v.1.2.3",
-    "homebrew_name": "homm3hd-vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-homm3hd-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of HoMM III: HD for PSVITA/PSTV.",
-    "homebrew_long_description": "This is a wrapper/port of HoMM III: HD Android for the PS Vita.\nThe port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run.\nBy doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-    "homebrew_id": "homm3hd-vita",
-    "homebrew_authors": [
-      "northfear"
-    ],
-    "homebrew_version": "v.1.2.3",
-    "catalog_apps": [
-      {
-        "id": "homm3hd-vita",
-        "name": "homm3hd-vita",
-        "icon": "https://archive.org/download/psvitaalive-homm3hd-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of HoMM III: HD for PSVITA/PSTV.",
-        "long_description": "This is a wrapper/port of HoMM III: HD Android for the PS Vita.\nThe port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run.\nBy doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-        "version": "v.1.2.3",
-        "version_date": "2024-02-23",
-        "author_ids": [
-          "northfear"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-homm3hd-vita/homm3hd-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Northfear/homm3hd-vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Northfear/homm3hd-vita/releases/tag/v1.2.3"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Northfear/homm3hd-vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-homm3hd-vita/homm3hd-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
     "archive_media_item": ""
   }
 ]
