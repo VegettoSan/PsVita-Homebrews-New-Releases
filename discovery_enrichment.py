@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 import struct
 
-from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port, reviewed_subject_port
+from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port, reviewed_subject_port, reviewed_v71_purpose
 from pathlib import PurePosixPath
 
 TITLE = r"[A-Z0-9]{9}"
@@ -156,7 +156,7 @@ PURPOSE_RULES = {
 }
 
 SUB_RULES = {
-    "ports": {"fps": r"\b(?:fps|first.person shooter)\b", "racing": r"\b(?:racing|kart racing)\b", "platformer": r"\bplatformer\b", "puzzle": r"\bpuzzle\b", "rpg": r"\b(?:jrpg|arpg|rpg|role.playing)\b", "strategy": r"\bstrategy\b", "source-port": r"\bsource port\b", "engine-port": r"\bengine port\b", "shooter": r"\bshooter\b", "action": r"\b(?:action game|hack and slash|action adventure)\b", "adventure": r"\b(?:adventure game|action adventure)\b", "arcade": r"\barcade\b"},
+    "ports": {"fps": r"\b(?:first.person shooter|fps (?:game|genre|shooter|port)|(?:game|genre)\s*:\s*fps)\b", "racing": r"\b(?:racing|kart racing)\b", "platformer": r"\bplatformer\b", "puzzle": r"\bpuzzle\b", "rpg": r"\b(?:jrpg|arpg|rpg|role.playing)\b", "strategy": r"\bstrategy\b", "source-port": r"\bsource port\b", "engine-port": r"\bengine port\b", "shooter": r"\bshooter\b", "action": r"\b(?:action game|hack and slash|action adventure)\b", "adventure": r"\b(?:adventure game|action adventure)\b", "arcade": r"\barcade\b"},
     "games": {"platformer": r"\bplatformer\b", "puzzle": r"\bpuzzle\b", "rpg": r"\b(?:rpg|role.playing)\b", "racing": r"\bracing\b", "shooter": r"\bshooter\b", "fighting": r"\bfighting game\b", "horror": r"\bhorror\b", "visual-novel": r"\bvisual novel\b", "strategy": r"\bstrategy\b", "arcade": r"\barcade\b", "rhythm": r"\brhythm game\b", "action": r"\baction game\b"},
     "emulators": {"commodore": r"\b(?:amiga|commodore(?: 64| 128)?|c64)\b", "game-boy-advance": r"\b(?:gba|game boy advance)\b", "game-boy-color": r"\b(?:gbc|game boy color)\b", "snes": r"\b(?:snes|super nintendo)\b", "nes": r"\b(?:nes|famicom)\b", "nintendo-64": r"\b(?:n64|nintendo 64)\b", "multi-system": r"\b(?:multi.system|multiple systems)\b", "playstation": r"\b(?:ps1|psx)\b", "genesis": r"\b(?:genesis|mega drive)\b"},
     "plugins": {"overclock": r"\boverclock\w*\b", "performance": r"\b(?:performance|overclock\w*)\b", "audio": r"\baudio\b", "graphics": r"\bgraphics\b", "storage": r"\bstorage\b", "input": r"\b(?:input|controller|button combo|combo de bot[oõ]es|anal[oó]gico)\b", "display": r"\bdisplay\b"},
@@ -495,6 +495,9 @@ def classify_category(name, description, readme, project_type, categories):
     if foreign_target(description, opening):
         return {"state": "target_review", "category_id": "", "subcategory_ids": [],
                 "scores": {}, "evidence": {"target": [{"match": "Vita-to-desktop direction", "source": "localized_purpose"}]}}
+    precise = reviewed_v71_purpose(description, opening, project_type, categories)
+    if precise:
+        return precise
     strong_port = (strong_game_port(description, opening, project_type, categories)
                    or reviewed_subject_port(description, opening, project_type, categories))
     if (strong_port and baseline.get("category_id") in {"", "games", "ports", "emulators"}

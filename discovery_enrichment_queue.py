@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 8
+CATEGORY_REVISION = 9
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -287,6 +287,27 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
         category = result.get("category") or {}
         vpk = result.get("vpk") or {}
         title = result.get("title") or {}
+        stored = result.get("category_source") or {}
+        if (entry and record.get("fingerprint") == fingerprint(entry)
+                and index.get(key, {}).get("state") in {"PROMISING", "READY_TO_PUBLISH"}
+                and category.get("state") in {"missing", "suggested", "ambiguous"}
+                and category.get("classifier_revision", 1) < CATEGORY_REVISION
+                and result.get("state") == "inspected"
+                and stored.get("ref") and stored.get("ref") == result.get("ref")
+                and not category.get("distribution_note")
+                and not record.get("budget_deferred")):
+            proposed = classify_source_purpose("", stored.get("description", ""),
+                stored.get("opening", ""), stored.get("release_intro", ""),
+                stored.get("topics", []), entry.get("project_type"), taxonomy)
+            # Only reviewed purpose corrections may replace a prior suggestion.
+            # Missing categories follow the ordinary guarded recovery below.
+            if (proposed.get("classification_source", "").startswith("v71_")
+                    and proposed.get("state") == "suggested"
+                    and not proposed.get("distribution_note")):
+                proposed["classifier_revision"] = CATEGORY_REVISION
+                result["category"] = proposed
+                recovered.append(key)
+                continue
         # Migrate only the old special category state. Preserve the source
         # note and review hold, but recover the technical category separately.
         if (entry and record.get("fingerprint") == fingerprint(entry)

@@ -51,6 +51,11 @@ def select_vpk(entry, releases):
     return matches[0] if len(matches) == 1 else {"state": "review", "reason": "No unique matching published VPK asset"}
 
 
+def release_version_label(tag):
+    """Strip v/V only before a digit; retain an author's nonnumeric label."""
+    return re.sub(r"^[vV](?=\d)", "", tag)
+
+
 def latest_publication_asset(entry, repo, latest, now=None):
     """Check the same stable release and attribution policy as PSVitaAlive.
 
@@ -85,7 +90,7 @@ def latest_publication_asset(entry, repo, latest, now=None):
     links = [l for l in old.get("links", []) if isinstance(l, dict) and l.get("type") != "Download"]
     links.append({"type": "Download", "name": "VPK (revisión pendiente)", "url": url})
     # Preserve all other discovery metadata and verify URL provenance before proposing any change.
-    refreshed = {**old, "links": links, "version": tag.lstrip("vV"),
+    refreshed = {**old, "links": links, "version": release_version_label(tag),
                  "version_date": published.isoformat(), "size": a["size"]}
     asset = select_vpk({**entry, "app_draft": refreshed}, [latest])
     if asset.get("state") != "selected":

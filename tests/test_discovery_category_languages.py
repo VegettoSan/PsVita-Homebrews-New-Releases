@@ -24,6 +24,36 @@ class MultilingualClassifierTest(unittest.TestCase):
     def classify(self, description, readme="", kind="homebrew", taxonomy=TAXONOMY):
         return classify_category("", description, readme, kind, taxonomy)
 
+    def test_v71_source_purpose_real_cases(self):
+        taxonomy = [{"id": "ports", "subcategories": [{"id": x} for x in ("fps", "racing", "other")]},
+                    {"id": "plugins", "subcategories": [{"id": x} for x in ("system", "networking", "other")]},
+                    {"id": "utilities", "subcategories": [{"id": "installer"}]},
+                    {"id": "networking", "subcategories": [{"id": "ftp"}]}]
+        cases = [
+            ("A port for PSVita of the Android Version of the Asphalt7",
+             "A port of the Android version of **Asphalt 7: Heat** (Gameloft, v1.1.2h) to the PlayStation Vita.",
+             "ports", "racing"),
+            ("A port for PSVita of the Android Version of the Game Reckless Racing 3",
+             "A port of the Android version of Reckless Racing 3 to the PlayStation Vita.\n60 fps; kubridge.skprx required.",
+             "ports", "racing"),
+            ("Sleep-prevention toggle for the PS Vita Quick Menu",
+             "Caffeine for Vita adds a sleep-prevention toggle. The VPK installer includes QuickMenuReborn 2.5. The Quick Menu plugin remains installed.",
+             "plugins", "system"),
+            ("VitaShell-compatible FTP server toggle for the PS Vita Quick Menu",
+             "FTP for Vita adds a VitaShell-compatible FTP server to the PS Vita Quick Menu. The installer includes QuickMenuReborn 2.5. The plugin remains installed.",
+             "plugins", "networking"),
+        ]
+        for desc, body, cid, sid in cases:
+            with self.subTest(desc=desc):
+                result = self.classify(desc, body, taxonomy=taxonomy)
+                self.assertEqual(result["state"], "suggested")
+                self.assertEqual(result["category_id"], cid)
+                self.assertEqual(result["subcategory_ids"], [sid])
+        self.assertNotEqual(self.classify("Save editor for Asphalt 7", "Asphalt 7", taxonomy=taxonomy)["category_id"], "ports")
+        self.assertNotEqual(self.classify("Quick Menu installer", "Includes QuickMenuReborn 2.5", taxonomy=taxonomy)["category_id"], "plugins")
+        real_fps = self.classify("Game port of a first-person shooter", taxonomy=taxonomy)
+        self.assertIn("fps", real_fps["subcategory_ids"])
+
     def test_all_categories_and_languages(self):
         cases = [
             ("Juego de plataformas para PS Vita", "games", "platformer"),

@@ -13,3 +13,10 @@
 ### Preservation scope clarification
 
 Classification and historical registration are independent of redistribution. An explicit developer statement is now a separate source note, never a category or a reason to skip technical VPK inspection. Existing records with the old distribution_review category are migrated without losing their review evidence. Public binary mirroring remains a separate review decision for explicit restrictions; unknown licenses do not create a new classification gate. No new status, no change to canonical schema, no automatic authorization from attribution alone. No global classifier revision bump; existing eligible candidates keep their current progress.
+
+## V7.1: product purpose and release labels
+
+- Frame-rate references (e.g. 60 fps) are not first-person-shooter genre evidence. Explicit genre claims remain valid.
+- Source-confirmed Android game port declarations for Asphalt 7 and Reckless Racing 3 identify racing, independently of loader/plugin dependencies. Quick Menu sleep and FTP toggles with persistent plugin evidence are plugins/system and plugins/networking, not their installer packaging.
+- Revision 9 repairs matching, inspected cached source proposals before the next publication snapshot, including previous suggested categories. No new authorization, no identity, CRC, source proof or author gate removed. Already registered canonical apps are not rewritten by Orbit.
+- Strip v/V only before a digit; preserve release labels such as VPK and Final verbatim. A nonnumeric tag is not a fabricated numeric version. The canonical importer uses the same policy.
