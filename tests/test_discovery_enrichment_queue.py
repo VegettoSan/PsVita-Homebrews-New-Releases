@@ -162,6 +162,51 @@ class QueueTests(unittest.TestCase):
         q.reconcile(state, candidates)
         self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, feedback, self.now)["counts"], {"PROMISING": 1})
 
+    def test_cached_category_recovery_preserves_all_publication_gates(self):
+        key = "gh:123"
+        entry = {"key": key, "platform": "github", "project_type": "homebrew",
+            "project": "dev/demo", "app_draft": {"id": "demo", "description": "Native IPTV player for PS Vita",
+            "version_date": self.now.date().isoformat(), "size": 100,
+            "links": [{"type": "Download", "url": "https://github.com/dev/demo/releases/download/v1/demo.vpk"}]}}
+        candidates = {key: entry}
+        taxonomy = [{"id": "media", "subcategories": [{"id": "other"}, {"id": "video-player"}]}]
+        url = entry["app_draft"]["links"][0]["url"]
+        def fixture():
+            state = q.reconcile(q.empty_state(), candidates)
+            result = {"state": "inspected", "title": {"state": "high", "suggestion": "DEMO00001"},
+                "vpk": {"state": "verified", "title_id": "DEMO00001", "crc_checked": True,
+                        "bytes_read": 100, "sha256": "a"*64, "artwork": {"icon": True},
+                        "url": url, "tag": "v1", "asset_id": 123},
+                "category": {"state": "missing", "scores": {}}, "author": {"state": "draft"},
+                "requirements": {"state": "no_data"}, "publication_allowed": False,
+                "publication_preflight": {"state": "verified", "checked_at": self.now.isoformat(),
+                    "asset": {"state": "selected", "size": 100, "url": url, "tag": "v1", "asset_id": 123}}}
+            q.checkpoint(state, key, result, self.now)
+            return state, result
+        state, result = fixture()
+        q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [key])
+        self.assertEqual(result["category"]["category_id"], "media")
+        self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)["counts"], {"READY_TO_PUBLISH": 1})
+        self.assertFalse(result["publication_allowed"])
+        self.assertEqual(state["records"][key]["attempts"], 1)
+        self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [])
+        for change in ("expired", "ambiguous", "duplicate", "conflicting", "invalid_crc", "review"):
+            with self.subTest(change=change):
+                state, result = fixture()
+                now = self.now + timedelta(hours=25) if change == "expired" else self.now
+                if change == "ambiguous":
+                    result["category"]["state"] = "ambiguous"
+                if change == "conflicting":
+                    result["category"]["scores"] = {"networking": 5}
+                if change == "invalid_crc":
+                    result["vpk"]["crc_checked"] = False
+                if change == "review":
+                    result["requirements"]["state"] = "review"
+                apps = [{"id": "demo"}] if change == "duplicate" else []
+                q.publication_snapshot(state, candidates, apps, {}, taxonomy, now=now)
+                self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, now), [])
+
     def test_retry_backoff_and_fairness(self):
         q.checkpoint(self.state, "a", {"state": "candidate_error"}, self.now)
         self.assertEqual(self.state["records"]["a"]["state"], "retry")

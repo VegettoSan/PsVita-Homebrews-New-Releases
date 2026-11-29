@@ -290,6 +290,25 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
             # The hint is optional. Missing feedback must not prevent discovery.
             pass
         queue.publication_snapshot(state, candidates, apps, registry, taxonomy, feedback)
+        recovered = queue.recover_cached_categories(state, candidates, taxonomy)
+        if recovered:
+            for key in recovered:
+                result = state["records"][key]["result"]
+                draft = dict(candidates[key].get("app_draft") or {})
+                if result.get("name_proposal"):
+                    draft["name"] = result["name_proposal"]["name"]
+                if result["author"]["state"] == "existing":
+                    draft["author_ids"] = result["author"]["author_ids"]
+                try:
+                    current = readiness({**candidates[key], "app_draft": draft},
+                                        result, taxonomy, authors, apps, registry)
+                    result["readiness"] = {**result.get("readiness", {}), **current,
+                                           "publication_allowed": False}
+                except (ValueError, TypeError, KeyError, AttributeError):
+                    # Preserve the previous evidence; the importer is independent.
+                    pass
+            queue.publication_snapshot(state, candidates, apps, registry, taxonomy, feedback)
+        print("Recovered cached categories:", len(recovered), recovered)
         queue.save_state(state_path, state)
         rows = queue.choose(state, candidates, limit, prioritize_publication=True)
     else:

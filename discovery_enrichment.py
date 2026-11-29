@@ -142,14 +142,15 @@ RULES = {
 # Explicit functional descriptions, not repository names or incidental features.
 # These use only the existing official taxonomy.
 PURPOSE_RULES = {
-    "games": [(8, r"\b(?:solitaire game|card game|flight simulator|homebrew (?:[\w]+\s+){0,4}game(?=\s*(?:[.,;!]|$)|\s+for\b)|(?:osu[!. ]*)?mania[ -]style rhythm game)\b")],
-    "networking": [(8, r"\b(?:telegram client|speed[ -]?test (?:app|tool)|network (?:speed|throughput) test|iperf3 client)\b")],
-    "media": [(8, r"\b(?:youtube client|audiobook(?:shelf| shelf)? client|audiobook player)\b")],
-    "utilities": [(8, r"\b(?:activity log (?:for|app)|(?:ebook|e book|epub|novel) reader|(?:app|application) for reading (?:unicode text|(?:e[ -]?books)|epubs|novels))\b")],
-    "development": [(8, r"\b(?:editor for prototyping livearea|livearea (?:layout|card) (?:editor|designer|prototyping tool))\b")],
-    "system": [(8, r"\b(?:live system dashboard|taihen config(?:\.txt)? manager)\b")],
-    "demos": [(8, r"\b(?:real[ -]time path tracer|path[ -]traced cornell box|path tracing demo)\b")],
-    "ports": [(9, r"\b(?:runs? the original (?:windows|android|pc|ios) version of the game|reimplementation of [^.\n]{0,100}\bengine\b[^.\n]{0,100}\b(?:own copy of the game|game data)|native (?:ps vita|playstation vita) loader for [^.\n]{1,100}\b(?:runs?|run) the game['’]s own)\b")],
+    "games": [(8, r"\b(?:solitaire game|card game|flight simulator|homebrew (?:[\w]+\s+){0,4}game(?=\s*(?:[.,;!]|$)|\s+for\b)|(?:osu[!. ]*)?mania[ -]style rhythm game|(?:block[ -]placement|tile[ -]matching) puzzle|chess (?:app|game)|(?:multiplayer|fan|original|space trading|open[ -]world) game|fangame|(?:kart|racing) style game)\b")],
+    "networking": [(8, r"\b(?:(?:telegram|whatsapp|bluesky|email|localsend)(?:\s+(?:compatible|homebrew)){0,2}\s+client|client\s+(?:whatsapp|telegram)|speed[ -]?test (?:app|tool)|network (?:speed|throughput) test|iperf3 client|remote browser|cloud gaming client|client for (?:playstation plus cloud gaming|web sdr receivers)|wireless webcam|voice panel for [\w ]{1,40}agent)\b")],
+    "media": [(8, r"\b(?:(?:youtube(?: music)?|twitch|kick|jellyfin|plex)(?:\s+homebrew)?\s+client|cliente(?:\s+(?:nativo|no oficial|homebrew)){0,4}\s+de\s+(?:youtube|twitch|kick)|iptv player|(?:anime|tv|movie) player|audiobook(?:shelf| shelf)? client|audiobook player|gif player|(?:make|plays?) gif play)\b")],
+    "utilities": [(8, r"\b(?:activity log (?:for|app)|(?:ebook|e book|epub|novel|manga)(?:\s*(?:/|and)\s*(?:novel|manga|pdf|epub))?\s+reader|(?:app|application) for reading (?:unicode text|(?:e[ -]?books)|epubs|novels)|leitor [^.\n]{0,50}de livros e mang[aá]s|battery health homebrew|save editor|app launcher|game hub|launch (?:self|installed) files|flash game launcher)\b")],
+    "development": [(8, r"\b(?:editor for prototyping livearea|livearea (?:layout|card) (?:editor|designer|prototyping tool)|(?:c\+\+|programming) framework(?:/boilerplate)?|(?:javascript|python) interpreter|game engine for (?:the )?(?:ps vita|psvita|playstation vita)|game engine (?:4|3)\b)\b")],
+    "system": [(8, r"\b(?:live system dashboard|taihen config(?:\.txt)? manager|boot rescue(?:\s*&\s*|\s+and\s+)diagnostics|(?:memory card|storage) (?:health|inspection)|free up space safely|wireless hardware monitor|reorder the livearea)\b")],
+    "demos": [(8, r"\b(?:real[ -]time path tracer|path[ -]traced cornell box|path tracing demo|raymarching demo|graphics benchmark)\b")],
+    "emulators": [(9, r"\b(?:play your old java me|java me \(j2me\) phone games|emulador de nintendo 3ds|multi[ -]system (?:ios )?emulator)\b")],
+    "ports": [(9, r"\b(?:runs? the original (?:windows|android|pc|ios) version of the game|reimplementation of [^.\n]{0,100}\bengine\b[^.\n]{0,100}\b(?:own copy of the game|game data)|native (?:ps vita|playstation vita) loader for [^.\n]{1,100}\b(?:runs?|run) the game['’]s own|(?:port of|port del?)\s+(?:the\s+)?(?:rhythm|puzzle|arcade|racing|original pc|android version of the)\s+game|(?:native )?port of [^.\n]{1,120}\b(?:game['’]s own|original game data)|(?:so[ -]loader|wrapper) port of [^.\n]{1,100}\b(?:android build|android game|ios game))\b")],
 }
 
 SUB_RULES = {
@@ -281,7 +282,7 @@ def classify_category(name, description, readme, project_type, categories):
             evidence.setdefault(cid, []).append({"match": kind, "source": "existing target classifier"})
     # A generic port claim is insufficient without evidence of a game/engine.
     if scores.get("ports", 0) and not (scores.get("games", 0) or any(
-            re.search(r"\b(?:game port|game ported|ported game|engine port|source port of|original (?:windows|android|pc|ios) version of the game|own copy of the game|game data|game['’]s own)\b", e["match"], re.I)
+            re.search(r"\b(?:game port|game ported|ported game|engine port|source port of|original (?:windows|android|pc|ios) version of the game|own copy of the game|game data|game['’]s own|rhythm game|puzzle game|arcade game|racing game|original pc game|android build|android game|ios game)\b", e["match"], re.I)
             for e in evidence.get("ports", []))):
         scores.pop("ports", None)
     # A game port may contain genre terms used by the original-games rules.
@@ -307,7 +308,7 @@ def classify_category(name, description, readme, project_type, categories):
         r"\b(?:native\s+)?(?:ps vita|playstation vita)\s+port\s+of\b", opening, re.I)
     game_context = re.search(
         r"\b(?:game (?:files|data|assets|engine)|(?:original|android|pc|commercial|xbox|windows|console) game|"
-        r"gameplay|video game|game port|jrpg|arpg|rpg|first person shooter|role playing game|the game calls)\b",
+        r"gameplay|video game|game port|jrpg|arpg|rpg|first person shooter|role playing game|the game calls|game['’]s own|original game|own copy of the game|android build of)\b",
         primary + "\n" + opening, re.I)
     non_game_subject = re.search(
         r"\b(?:port of (?:an? )?(?:[^.\n]{0,50} )?(?:emulator|file manager|music player|web browser)|"
@@ -355,11 +356,12 @@ def classify_category(name, description, readme, project_type, categories):
         sub_text = subject
     # Extra subcategories are still checked against the live official IDs.
     extra_subs = {
-        "games": {"card": r"\b(?:solitaire|card game)\b", "simulation": r"\bflight simulator\b", "rhythm": r"\brhythm game\b"},
-        "networking": {"network-tools": r"\b(?:speed[ -]?test|iperf3|network (?:speed|throughput) test)\b", "messaging": r"\btelegram client\b"},
-        "media": {"video-player": r"\byoutube client\b", "audio": r"\baudiobook(?:shelf| shelf)?\b"},
+        "games": {"card": r"\b(?:solitaire|card game)\b", "simulation": r"\bflight simulator\b", "rhythm": r"\brhythm game\b", "board": r"\bchess (?:app|game)\b", "puzzle": r"\b(?:block[ -]placement|tile[ -]matching) puzzle\b"},
+        "networking": {"network-tools": r"\b(?:speed[ -]?test|iperf3|network (?:speed|throughput) test)\b", "messaging": r"\b(?:telegram|whatsapp) client\b", "file-sharing": r"\blocalsend(?: compatible)? client\b"},
+        "media": {"video-player": r"\b(?:youtube(?: homebrew)? client|(?:twitch|kick|jellyfin|plex) client|iptv player|cliente[^.\n]{0,40}de (?:youtube|twitch|kick))\b", "audio": r"\baudiobook(?:shelf| shelf)?\b", "music-player": r"\byoutube music client\b"},
         "development": {"development-tools": r"\b(?:editor for prototyping livearea|livearea (?:layout|card) (?:editor|designer|prototyping tool))\b"},
-        "system": {"system-manager": r"\b(?:system dashboard|taihen config(?:\.txt)? manager)\b"},
+        "system": {"system-manager": r"\b(?:system dashboard|taihen config(?:\.txt)? manager)\b", "diagnostics": r"\bboot rescue\b", "storage": r"\b(?:memory card|free up space safely)\b"},
+        "utilities": {"battery": r"\bbattery health\b", "save-manager": r"\bsave editor\b", "launcher": r"\b(?:game hub|app launcher|flash game launcher)\b"},
         "demos": {"graphics-demo": r"\b(?:path tracer|path[ -]traced cornell box|path tracing demo)\b"},
     }
     patterns = dict(SUB_RULES.get(cid, {}))
