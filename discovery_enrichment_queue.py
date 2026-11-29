@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 6
+CATEGORY_REVISION = 7
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -138,6 +138,48 @@ def source_proof_matches(result, now):
             and (not asset.get("digest") or asset["digest"] == "sha256:" + str(vpk.get("sha256", ""))))
 
 
+def publication_blockers(entry, result, allowed, now):
+    """Diagnostic mirror of READY gates, never publication authorization."""
+    draft = entry.get("app_draft") or {}
+    vpk, title, cat = (result.get(k) or {} for k in ("vpk", "title", "category"))
+    author, req = (result.get(k) or {} for k in ("author", "requirements"))
+    tid, app_id = vpk.get("title_id"), draft.get("id")
+    blockers = []
+    if not source_proof_matches(result, now):
+        blockers.append("SOURCE_PROOF_PENDING_OR_EXPIRED")
+    if result.get("state") != "inspected":
+        blockers.append("INSPECTION_PENDING")
+    if (title.get("state") != "high" or not isinstance(tid, str)
+            or not re.fullmatch(r"[A-Z0-9]{9}", tid) or title.get("suggestion") != tid):
+        blockers.append("TITLE_ID_PENDING")
+    if (vpk.get("state") != "verified" or vpk.get("crc_checked") is not True
+            or not re.fullmatch(r"[a-f0-9]{64}", str(vpk.get("sha256", "")))
+            or type(vpk.get("bytes_read")) is not int or not 0 < vpk["bytes_read"] <= 64*1024*1024):
+        blockers.append("VPK_PENDING")
+    if not (vpk.get("artwork") or {}).get("icon"):
+        blockers.append("ICON_PENDING")
+    if cat.get("state") != "suggested":
+        blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW"}
+                        .get(cat.get("state"), "CATEGORY_MISSING"))
+    elif cat.get("category_id") not in allowed:
+        blockers.append("CATEGORY_INVALID")
+    elif (not (cat.get("subcategory_ids") or "other" in allowed.get(cat.get("category_id"), set()))
+          or not set(cat.get("subcategory_ids") or []) <= allowed.get(cat.get("category_id"), set())):
+        blockers.append("SUBCATEGORY_INVALID_OR_MISSING")
+    if author.get("state") not in ("existing", "draft"):
+        blockers.append("AUTHOR_PENDING")
+    if req.get("state") == "review":
+        blockers.append("REQUIREMENTS_REVIEW")
+    if not publication_priority(entry, now):
+        blockers.append("PRIORITY_OR_RELEASE_AGE")
+    if not isinstance(app_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,70}", app_id):
+        blockers.append("APP_ID_INVALID")
+    if not any(l.get("type") == "Download" and l.get("url") == vpk.get("url")
+               for l in draft.get("links", []) if isinstance(l, dict)):
+        blockers.append("DOWNLOAD_LINK_PENDING")
+    return blockers
+
+
 def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=None, now=None):
     """Materialize readiness for every discovery without additional upstream calls.
 
@@ -206,6 +248,8 @@ def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=N
                     item.update(state="RETRY_LATER", reason=prior.get("reason", "retry"), retry_at=prior["retry_at"])
             except (ValueError, TypeError, KeyError):
                 pass
+        if item["state"] == "PROMISING":
+            item["blockers"] = publication_blockers(entry, result, allowed, now)
         records[key] = item
     from collections import Counter
     ready = [item for item in records.values() if item["state"] == "READY_TO_PUBLISH"]
@@ -215,7 +259,10 @@ def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=N
         if counts_id[item["app_id"]] > 1 or counts_tid[item["title_id"]] > 1:
             item["state"] = "NEEDS_REVIEW"
     counts = Counter(item["state"] for item in records.values())
-    state["publication_queue"] = {"schema_version": 2, "records": records, "counts": dict(counts)}
+    blocker_counts = Counter(b for item in records.values() for b in item.get("blockers", []))
+    category_only = sum(bool(item.get("blockers")) and all(b.startswith(("CATEGORY_", "SUBCATEGORY_")) for b in item["blockers"]) for item in records.values())
+    state["publication_queue"] = {"schema_version": 2, "records": records, "counts": dict(counts),
+                                  "blocker_counts": dict(blocker_counts), "category_only": category_only}
     return state["publication_queue"]
 
 

@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 import struct
 
-from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target
+from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port
 from pathlib import PurePosixPath
 
 TITLE = r"[A-Z0-9]{9}"
@@ -480,7 +480,7 @@ def classify_category(name, description, readme, project_type, categories):
         return {"state": "target_review", "category_id": "", "subcategory_ids": [],
                 "scores": {}, "evidence": {"target": [{"match": "Vita-to-desktop direction", "source": "localized_purpose"}]}}
     baseline = _classify_category_v5(name, description, readme, project_type, categories)
-    if baseline["state"] not in {"missing", "suggested"}:
+    if baseline["state"] == "target_review":
         return baseline
     # Explicit description headings in other languages can follow banners.
     lines = str(readme)[:12000].splitlines()
@@ -495,6 +495,16 @@ def classify_category(name, description, readme, project_type, categories):
             section.append(row)
         opening += "\n" + readme_purpose("\n".join(section))
         break
+    strong_port = strong_game_port(description, opening, project_type, categories)
+    if strong_port and baseline.get("category_id") in {"", "games", "ports", "emulators"}:
+        # The affirmative product claim outweighs a referenced original game
+        # or an explicitly negated emulator in the implementation description.
+        if baseline.get("category_id") == "ports":
+            strong_port["subcategory_ids"] = list(dict.fromkeys(
+                baseline["subcategory_ids"] + strong_port["subcategory_ids"]))[:5]
+        return strong_port
+    if baseline["state"] not in {"missing", "suggested"}:
+        return baseline
     proposals = propose(description, opening, project_type, categories)
     if not proposals:
         return baseline

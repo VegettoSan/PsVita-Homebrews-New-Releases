@@ -154,6 +154,13 @@ class QueueTests(unittest.TestCase):
         q.checkpoint(state, "gh:123", result, self.now)
         snap = q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
         self.assertEqual(snap["counts"], {"READY_TO_PUBLISH": 1})
+        self.assertEqual(snap["category_only"], 0)
+        result["category"] = {"state": "missing"}
+        snap = q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(snap["category_only"], 1)
+        self.assertEqual(snap["blocker_counts"], {"CATEGORY_MISSING": 1})
+        self.assertEqual(snap["records"]["gh:123"]["blockers"], ["CATEGORY_MISSING"])
+        result["category"] = {"state": "suggested", "category_id": "demos", "subcategory_ids": ["other"]}
         feedback = {"gh:123": {"evidence": q.evidence_key(entry, result), "reason": "upstream_missing",
                               "retry_at": (self.now + timedelta(days=7)).isoformat()}}
         self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, feedback, self.now)["counts"], {"RETRY_LATER": 1})

@@ -80,6 +80,28 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertEqual(self.classify("Port de un emulador de PS Vita para Windows")["state"], "target_review")
         self.assertEqual(self.classify("PS Vita 不是文件管理器")["state"], "missing")
 
+    def test_real_port_purpose_regressions(self):
+        desc = "Port Nativo de Dungeon DeathBall, un RogueLike de DodgeBall"
+        readme = "Port nativo de **Dungeon Deathball** para PlayStation Vita, escrito en C++17 desde cero (no es un emulador ni un wrapper de Unity). Todas las pantallas se reconstruyen a partir de los datos de interfaz del juego original, que se extraen de tu propia copia de Steam directamente en la consola."
+        for text in (readme, "Port nativo de Dungeon Deathball para PS Vita. Datos del juego original."):
+            result = self.classify(desc, text)
+            self.assertEqual(result["category_id"], "ports")
+        readme = "Might and Magic VI, VII and VIII on PlayStation Vita, through OpenYAMM.\nMMMerge Vita is an unofficial Vita port of OpenYAMM, bringing together the worlds of Might and Magic VI, VII and VIII. Vita controls and an in-game guide are included."
+        result = self.classify("Might and Magic VI, VII and VIII on PlayStation Vita", readme)
+        self.assertEqual(result["category_id"], "ports")
+        self.assertIn("rpg", result["subcategory_ids"])
+        for desc in (
+            "Port nativo de un editor de partidas para PS Vita. Usa datos del juego original.",
+            "Gestor de archivos para PS Vita. Copia los datos de interfaz del juego original.",
+            "Port nativo de un proyecto desconocido para PS Vita",
+            "Editor de partidas: Port nativo de Example para PS Vita. Datos del juego original.",
+            "Port de un emulador de PS Vita para Windows",
+        ):
+            with self.subTest(desc=desc):
+                self.assertNotEqual(self.classify(desc)["category_id"], "ports")
+        self.assertEqual(self.classify("Proyecto PS Vita", "Datos de interfaz del juego original")["state"], "missing")
+        self.assertEqual(self.classify("Juego original para PS Vita")["category_id"], "games")
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")
