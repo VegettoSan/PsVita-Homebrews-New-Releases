@@ -68,6 +68,12 @@ class VpkTests(unittest.TestCase):
         self.assertEqual(select_vpk({**self.entry, "project": "other/demo"},
                          [{"tag_name": "v1", "assets": [self.asset]}])["state"], "review")
 
+    def test_nonnumeric_release_labels_are_not_corrupted(self):
+        from discovery_vpk import release_version_label
+        for tag, expected in (("VPK", "VPK"), ("v1.0", "1.0"), ("V2", "2"),
+                              ("Vita", "Vita"), ("Final", "Final")):
+            self.assertEqual(release_version_label(tag), expected)
+
     def test_latest_stable_release_refresh_and_attribution(self):
         from datetime import datetime, timezone
         now = datetime(2026, 11, 27, tzinfo=timezone.utc)

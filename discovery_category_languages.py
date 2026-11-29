@@ -405,3 +405,56 @@ def reviewed_subject_port(description, opening, kind, taxonomy):
                             "evidence": {"ports": [{"match": prefix.group()+hit.group(), "source": source},
                                                    {"match": hit.group(), "source": "reviewed_game_subject"}]}}
     return None
+
+
+def reviewed_v71_purpose(description, opening, kind, taxonomy):
+    """Identify corroborated main product, not dependencies or installer UI.
+
+    Source declarations only; names/topics alone are not evidence.
+    A known game subject must appear inside an explicit Vita port claim.
+    Quick Menu toggles require persistent plugin evidence, not merely an
+    installer mentioning QuickMenuReborn. No automatic classification on
+    vague standalone titles.
+    """
+    allowed = {row["id"]: {s["id"] for s in row.get("subcategories", [])}
+               for row in taxonomy if isinstance(row, dict) and "id" in row}
+    desc, body = _clean_prose(description), _clean_prose(opening)
+    if NEGATIVE.search(desc) or DEPENDENCY.search(desc):
+        return None
+    # Affirmative directional declarations, both common English word orders.
+    subject = r"(?P<game>asphalt\s*7(?:\s*:\s*heat)?|reckless racing 3)\b"
+    port = (r"^" + _PREFIX + r"(?:"
+            r"port\s+for\s+(?:the\s+)?" + _VITA + r"\s+of\s+(?:the\s+)?android\s+version\s+of\s+(?:the\s+)?(?:game\s+)?"
+            + subject + r"|"
+            r"(?:port\s+of\s+(?:the\s+)?android\s+version\s+of\s+(?:the\s+)?(?:game\s+)?"
+            + subject.replace("(?P<game>", "(?P<game2>") + r")\s+(?:to|for)\s+(?:the\s+)?" + _VITA + r")")
+    matches = []
+    for raw in (desc, body):
+        for clause in re.split(r"[\n.!?;]+", raw):
+            hit = re.search(port, clause.strip())
+            if hit and not _AUXILIARY.search(clause):
+                matches.append(hit.group())
+    if kind == "homebrew" and matches and "ports" in allowed and not _AUXILIARY.search(desc):
+        return {"state": "suggested", "category_id": "ports",
+                "subcategory_ids": ["racing"] if "racing" in allowed["ports"] else [],
+                "scores": {"ports": 16},
+                "evidence": {"ports": [{"match": matches[0], "source": "v71_reviewed_port_purpose"}]},
+                "classification_source": "v71_reviewed_port_purpose"}
+    # A persistent Quick Menu plugin may be shipped inside a VPK installer.
+    # Classify by the function remaining after deletion of the installer.
+    if kind in {"homebrew", "plugin"} and "plugins" in allowed and "quick menu" in desc and (
+            "quickmenureborn" in body and re.search(r"\b(?:remain(?:s| installed)?|stay installed|plugin)\b", body)):
+        sub = None
+        if re.search(r"\b(?:sleep prevention|prevent(?:s|ion)? automatic suspend|keeps? the display awake)\b", desc + "\n" + body):
+            sub = "system"
+        if re.search(r"\bftp server\b", desc) and re.search(r"\bftp server\b", body):
+            if sub:
+                return None
+            sub = "networking"
+        if sub:
+            return {"state": "suggested", "category_id": "plugins",
+                    "subcategory_ids": [sub] if sub in allowed["plugins"] else [],
+                    "scores": {"plugins": 16},
+                    "evidence": {"plugins": [{"match": desc[:180], "source": "v71_persistent_plugin_purpose"}]},
+                    "classification_source": "v71_persistent_plugin_purpose"}
+    return None
