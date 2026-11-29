@@ -15,9 +15,10 @@ import requests
 import discover_homebrew as discovery
 from catalog_schema_v2_compat import to_v1
 from discovery_enrichment import (
-    classify_category, prioritized_paths, resolve_title, sfo_title_id, text_evidence,
+    classify_category, classify_source_purpose, prioritized_paths, resolve_title, sfo_title_id, text_evidence,
 )
 
+from discovery_purpose import root_purpose, purpose_text, similarity_advice
 from discovery_readiness import readiness
 from discovery_author_profiles import author_proposal
 from discovery_vpk import select_vpk, verify_download, latest_publication_asset
@@ -118,6 +119,7 @@ def inspect(entry, taxonomy, official, retired, max_files):
     requirements = []
     app = entry.get("app_draft") or {}
     readmes = []
+    matched_release_intro = ""
     skipped = []
     errors = []
     read_count = 0
@@ -146,6 +148,8 @@ def inspect(entry, taxonomy, official, retired, max_files):
                for k in ("browser_download_url", "direct_asset_url", "url") if asset.get(k))
                for asset in assets if isinstance(assets, list)):
             requirements.extend(extract_requirements(body, "release:" + tag, tag))
+            if not matched_release_intro:
+                matched_release_intro = purpose_text(body)[:1200]
     for path in paths[:max_files]:
         try:
             raw = read_file(endpoint, platform, path, ref)
@@ -192,14 +196,18 @@ def inspect(entry, taxonomy, official, retired, max_files):
         namespace = repo.get("namespace") or {}
         owner_info = {"url": namespace.get("web_url"), "id": owner.get("id"),
                       "fork": bool(repo.get("forked_from_project")), "group": namespace.get("kind") != "user"}
-    # Root README describes the project; nested READMEs often describe dependencies.
-    purpose_readme = min(readmes, key=lambda pair: (pair[0].count("/"), pair[0].casefold()))[1] if readmes else ""
-    category = classify_category(repo.get("name") or app.get("name", ""),
-                                 repo.get("description") or app.get("description", ""),
-                                 purpose_readme, entry.get("project_type"), taxonomy)
+    # Read only root README translations; persist bounded source prose with ref.
+    opening, source_paths = root_purpose(readmes)
+    description = str(repo.get("description") or app.get("description") or "")[:1800]
+    topics = repo.get("topics") or repo.get("tag_list") or []
+    topics = [str(x)[:80] for x in topics[:20] if isinstance(x, str)] if isinstance(topics, list) else []
+    category = classify_source_purpose(repo.get("name") or app.get("name", ""),
+                description, opening, matched_release_intro, topics, entry.get("project_type"), taxonomy)
+    category_source = {"ref": ref, "description": description, "opening": opening,
+                       "readme_paths": source_paths, "release_intro": matched_release_intro, "topics": topics}
     category["classifier_revision"] = queue.CATEGORY_REVISION
     return {"key": entry["key"], "project": entry["project"], "ref": ref,
-            "title": identity, "category": category,
+            "title": identity, "category": category, "category_source": category_source,
             "requirements": resolve_requirements(requirements),
             "owner_profile": owner_info, "vpk_asset": preflight["asset"] if preflight else select_vpk(entry, releases),
             "publication_preflight": preflight,
@@ -290,7 +298,7 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
             # The hint is optional. Missing feedback must not prevent discovery.
             pass
         queue.publication_snapshot(state, candidates, apps, registry, taxonomy, feedback)
-        recovered = queue.recover_cached_categories(state, candidates, taxonomy)
+        recovered = queue.recover_cached_categories(state, candidates, taxonomy, apps=apps)
         if recovered:
             for key in recovered:
                 result = state["records"][key]["result"]
@@ -339,6 +347,9 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
                 queue.save_state(state_path, state)
             continue
         entry = candidates[result["key"]]
+        if result.get("category", {}).get("state") in ("missing", "ambiguous"):
+            source = result.get("category_source") or {}
+            result["category_similarity_advice"] = similarity_advice(source.get("description", ""), source.get("opening", ""), apps, taxonomy)
         if state is None and (result.get("publication_preflight") or {}).get("draft_update"):
             entry = {**entry, "app_draft": result["publication_preflight"]["draft_update"]}
         owner = result.get("owner_profile", {})
@@ -353,8 +364,8 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
         except (requests.RequestException, ValueError, TypeError, KeyError, RuntimeError, AttributeError) as exc:
             result["author"] = {"state": "retry", "error_type": type(exc).__name__}
         title = result["title"]
-        if title["state"] in {"collision", "retired", "ambiguous"} or result["category"]["state"] == "target_review":
-            result["vpk"] = {"state": "review", "reason": "Resolve identity or platform conflict first"}
+        if title["state"] in {"collision", "retired", "ambiguous"} or result["category"]["state"] in {"target_review", "distribution_review"}:
+            result["vpk"] = {"state": "review", "reason": "Resolve identity, platform or distribution restriction first"}
         else:
             try:
                 cached = queue.cached_vpk(state["records"][result["key"]], result["vpk_asset"], title.get("suggestion", "")) if state is not None else None

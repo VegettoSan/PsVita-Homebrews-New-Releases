@@ -55,6 +55,11 @@ RULES = (
     ("games", "card", r"juego de cartas|jogo de cartas|jeu de cartes|gioco di carte|kartenspiel"),
     ("games", "rhythm", r"juego de ritmo|jogo de ritmo|jeu de rythme|gioco ritmico|rhythmusspiel"),
     ("games", "visual-novel", r"novela visual|romance visual|roman visuel|visual novel"),
+    ("games", "racing", r"formula (?:1|one) inspired racer|original racing game"),
+    ("development", "development-tools", r"tool to test various things so you can debug|debugging tool for developers|programming test harness"),
+    ("utilities", "launcher", r"flash game launcher|lanzador de juegos flash"),
+    ("networking", "messaging", r"bluesky(?: \(at protocol\))? (?:homebrew )?client|(?:homebrew )?client for bluesky"),
+    ("system", "account", r"re activate vita dev/testkits|reactivate vita dev/testkits"),
     ("emulators", None, r"emulador (?:de|para)|emulateur (?:de|pour)|emulatore (?:di|per)|emulator fur|эмулятор (?:для|консоли)"),
     ("utilities", "file-manager", r"gestor de archivos|administrador de archivos|gerenciador de arquivos|gestor de ficheiros|gestionnaire de fichiers|gestore di file|dateimanager|файловый менеджер"),
     ("utilities", "save-manager", r"gestor de partidas guardadas|editor de partidas guardadas|gerenciador de saves|gestionnaire de sauvegardes de jeu|gestore dei salvataggi|spielstand(?:manager|editor)|save editor"),
@@ -126,7 +131,7 @@ CJK = (
     ("emulators", None, r"エミュレータ|游戏模拟器|游戏机模拟器"),
     ("utilities", "file-manager", r"ファイルマネージャー|文件管理器"),
     ("utilities", "calculator", r"電卓アプリ|计算器应用"),
-    ("media", "music-player", r"音楽プレーヤー|音乐播放器"),
+    ("media", "music-player", r"音楽プレーヤー|音乐播放器|网易云播放器|网易云音乐播放器"),
     ("media", "video-player", r"動画プレーヤー|视频播放器"),
     ("networking", "web-browser", r"ウェブブラウザ|网页浏览器"),
     ("system", "diagnostics", r"システム診断ツール|系统诊断工具"),
@@ -339,3 +344,64 @@ def strong_game_port(description, opening, project_type, taxonomy):
     return {"state": "suggested", "category_id": "ports",
             "subcategory_ids": sorted(genres & allowed)[:5],
             "scores": {"ports": 15}, "evidence": {"ports": evidence}}
+
+
+# Reviewed subjects from developer introductions, not repository names.
+# Sports has no dedicated canonical ports subcategory, so leave it unset.
+_REVIEWED_SUBJECTS = (
+    (r"temple run", "platformer"),
+    (r"the sims 3", "simulation"),
+    (r"the sims medieval", "simulation"),
+    (r"rayman fiesta run", "platformer"),
+    (r"real racing hd", "racing"),
+    (r"(?:pro evolution soccer 2011|pes 2011)", None),
+    (r"costume quest", "rpg"),
+    (r"(?:openrct2|rollercoaster tycoon 2)", "simulation"),
+    (r"gt racing\s*:?\s*(?:motor academy hd|hyundai edition)", "racing"),
+    (r"real soccer (?:2009|2010)", None),
+    (r"shrek kart", "racing"),
+    (r"hero of sparta ii", "action"),
+    (r"(?:tom clancy[\x27s ]+)?hawx", "simulation"),
+    (r"(?:the )?chronicles of inotia\s*:?\s*legend of feanor", "rpg"),
+    (r"(?:mushihimesama|bug princess)", "shooter"),
+    (r"raptor\s*:?\s*call of the shadows", "shooter"),
+)
+_REVIEWED_PREFIX = re.compile(
+    r"^" + _PREFIX + r"(?:(?:android|ios|windows|pc|linux|psp)\s+to\s+"
+    + _VITA + r"\s+(?:wrapper\s+)?port\s+of\s+|"
+    + r"(?:unofficial\s+)?(?:vita|ps\s*vita|playstation vita)\s+(?:wrapper\s+)?port\s+of\s+|"
+    + r"(?:native\s+)?port\s+of\s+)"
+    + r"(?:(?:the\s+)?(?:android|ios)\s+version\s+of\s+|(?:android|ios)\s+)?(?:ubisoft\s+|gameloft(?:\x27s)?\s+)?"
+)
+
+def reviewed_subject_port(description, opening, kind, taxonomy):
+    if kind != "homebrew":
+        return None
+    allowed = next(({s["id"] for s in row.get("subcategories", [])}
+                    for row in taxonomy if row.get("id") == "ports"), None)
+    if allowed is None:
+        return None
+    for source, raw in (("primary_metadata", description), ("primary_readme", opening)):
+        clean = _clean_prose(raw)
+        clean = re.sub(r"\bh\s*\.\s*a\s*\.\s*w\s*\.\s*x\b", "hawx", clean)
+        clean = re.sub(r"\b(unofficial|native)\s*,\s*(?=native|unofficial)", r"\1 ", clean)
+        for part in re.split(r"[\n.!?;]+", clean):
+            part = part.strip()
+            if NEGATIVE.search(part) or DEPENDENCY.search(part) or _AUXILIARY.search(part):
+                continue
+            named = re.match(r"^([^:,.!?]{1,70}?)\s+(?:is|es|e|est)\s+(.+)$", part)
+            if named and not _AUXILIARY.search(named.group(1)):
+                part = named.group(2)
+            prefix = _REVIEWED_PREFIX.match(part)
+            if not prefix or not re.search(r"\b(?:vita|ps\s*vita|playstation vita)\b", part):
+                continue
+            subject = part[prefix.end():]
+            for pattern, genre in _REVIEWED_SUBJECTS:
+                hit = re.match(pattern + r"\b", subject)
+                if hit:
+                    return {"state": "suggested", "category_id": "ports",
+                            "subcategory_ids": [genre] if genre in allowed else [],
+                            "scores": {"ports": 15},
+                            "evidence": {"ports": [{"match": prefix.group()+hit.group(), "source": source},
+                                                   {"match": hit.group(), "source": "reviewed_game_subject"}]}}
+    return None

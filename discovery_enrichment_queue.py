@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 7
+CATEGORY_REVISION = 8
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -159,7 +159,7 @@ def publication_blockers(entry, result, allowed, now):
     if not (vpk.get("artwork") or {}).get("icon"):
         blockers.append("ICON_PENDING")
     if cat.get("state") != "suggested":
-        blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW"}
+        blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW", "distribution_review": "DISTRIBUTION_REVIEW"}
                         .get(cat.get("state"), "CATEGORY_MISSING"))
     elif cat.get("category_id") not in allowed:
         blockers.append("CATEGORY_INVALID")
@@ -266,14 +266,15 @@ def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=N
     return state["publication_queue"]
 
 
-def recover_cached_categories(state, candidates, taxonomy, now=None):
+def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
     """Resolve missing categories from already collected source prose, without I/O.
 
     Never promote stale/ambiguous evidence or change a package, author, identity
     or source proof. The normal publication snapshot and canonical importer
     still enforce every gate. One pass per classifier revision and fingerprint.
     """
-    from discovery_enrichment import classify_category
+    from discovery_enrichment import classify_source_purpose
+    from discovery_purpose import purpose_text, similarity_advice
     now = now or now_utc()
     index = (state.get("publication_queue") or {}).get("records", {})
     recovered = []
@@ -306,14 +307,30 @@ def recover_cached_categories(state, candidates, taxonomy, now=None):
         if not isinstance(description, str) or not isinstance(long_description, str):
             continue
         record["category_recovery_revision"] = CATEGORY_REVISION
-        proposed = classify_category("", description[:1800], long_description[:1800],
-                                     entry.get("project_type"), taxonomy)
+        stored = result.get("category_source") or {}
+        use_stored = bool(stored.get("ref") and stored.get("ref") == result.get("ref"))
+        if use_stored:
+            description = stored.get("description") or description
+            long_description = stored.get("opening") or purpose_text(long_description)
+        else:
+            long_description = purpose_text(long_description)
+        proposed = classify_source_purpose("", description[:1800], long_description[:3600],
+            stored.get("release_intro", "") if use_stored else "",
+            stored.get("topics", []) if use_stored else [], entry.get("project_type"), taxonomy)
+        if proposed.get("state") != "suggested" and apps and index.get(key, {}).get("blockers") == ["CATEGORY_MISSING"]:
+            result["category_similarity_advice"] = similarity_advice(description, long_description, apps, taxonomy)
+        if proposed.get("state") == "distribution_review":
+            proposed["classifier_revision"] = CATEGORY_REVISION
+            result["category"] = proposed
+            record["state"] = "review"
+            record["next_at"] = (now + timedelta(days=7)).isoformat()
+            continue
         cid = proposed.get("category_id")
         if proposed.get("state") != "suggested" or any(
                 k != cid and score >= 5 for k, score in (category.get("scores") or {}).items()):
             continue
         proposed["classifier_revision"] = CATEGORY_REVISION
-        proposed["classification_source"] = "cached_source_prose"
+        proposed["classification_source"] = "cached_inspected_source" if use_stored else "cached_source_prose"
         result["category"] = proposed
         recovered.append(key)
     return recovered
@@ -404,7 +421,12 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
         # Reserve at most 40% for revision recovery and 20% for new discoveries,
         # then fill the original publication lane by age. Keep the exploration lane.
         recent = [row for row in eligible if row[2] in fresh][:max(1, limit//5)]
-        revision = [row for row in eligible if row[2] in automatic_rechecks][:min(max(1, limit*2//5), max(0, capacity-len(recent)))]
+        def category_only(row):
+            blockers = index.get(row[2], {}).get("blockers") or []
+            return bool(blockers) and all(b.startswith(("CATEGORY_", "SUBCATEGORY_")) for b in blockers)
+        revision_candidates = [row for row in eligible if row[2] in automatic_rechecks]
+        revision_candidates.sort(key=lambda row: (not category_only(row), row))
+        revision = revision_candidates[:min(max(1, limit*2//5), max(0, capacity-len(recent)))]
         early = {row[2] for row in revision}
         # Do not let early retries spill over their reserved capacity.
         rows = [row for row in rows if row[2] not in automatic_rechecks
@@ -450,7 +472,7 @@ def checkpoint(state, key, result, now=None, quota=None):
     elif status in {"candidate_error", "internal_error", "partial"} or vpk.get("state") in {"retry", "deferred", "internal_error"}:
         stage = "retry"
         delay = timedelta(hours=min(72, 2 ** min(attempts, 6)))
-    elif title.get("state") in {"collision", "retired", "ambiguous"} or category.get("state") == "target_review":
+    elif title.get("state") in {"collision", "retired", "ambiguous"} or category.get("state") in {"target_review", "distribution_review"}:
         stage = "review"
         delay = timedelta(days=7)
     elif readiness.get("metadata_complete") and vpk.get("state") == "verified":

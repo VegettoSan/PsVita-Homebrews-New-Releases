@@ -8,6 +8,8 @@ on:
       - tests/test_discovery_enrichment_queue.py
       - discovery_enrichment.py
       - discovery_category_languages.py
+      - discovery_purpose.py
+      - audit_discovery_categories.py
       - tests/test_discovery_category_languages.py
       - discovery_requirements.py
       - discovery_readiness.py
@@ -57,6 +59,17 @@ jobs:
         run: python -m unittest discover -s tests -p test_discovery_enrichment_queue.py -v
       - name: Native artwork regression tests
         run: python -m unittest discover -s tests -p test_discovery_vpk_artwork.py -v
+      - name: Audit category-only candidates (read only)
+        if: matrix.offset == 0
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories.json -o audit-taxonomy.json
+          python audit_discovery_categories.py --taxonomy audit-taxonomy.json
+      - name: Upload category-only audit
+        if: matrix.offset == 0
+        uses: actions/upload-artifact@v4
+        with:
+          name: category-only-audit
+          path: category-audit.json
       - name: Read-only sample of existing discoveries (manual only)
         if: github.event_name == 'workflow_dispatch'
         env:
