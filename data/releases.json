@@ -2554,6 +2554,72 @@
   },
   {
     "platform": "github",
+    "repo": "MetalSyntax/Prince-of-Persia-Warrior-Within-vita",
+    "release_id": "458868507",
+    "tag": "v1.1.1",
+    "name": "Prince of Persia: Warrior Within (PS Vita) — Beta Release v1.1.1",
+    "url": "https://github.com/MetalSyntax/Prince-of-Persia-Warrior-Within-vita/releases/tag/v1.1.1",
+    "published": "2026-11-26T02:20:23Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Prince of Persia: Warrior Within (PS Vita) — Beta Release v1.1.1\n\nSecond public beta of the native iOS-to-PS Vita wrapper port of *Prince of Persia: Warrior Within* (iOS v1.0.7). It adds an in-game options menu, on-screen control toggling, native PS Vita trophies and a fixed intro video. The game is controllable with touch and physical buttons.\n\n## 📦 Release Package Contents\n\n- `princeofpersiawarriorwithin.vpk`: the loader (Title ID `PSVPOPWW1`, version `01.11`). Install the full VPK: the trophy set is inside it.\n- No game files are included. `rebase.bin` is still derived from your own copy of the game executable (see v1.0 notes below).\n\n## 🚀 Player Installation Guide\n\n1. **Requirements**: Enso 3.60/3.65, `ur0:tai/kubridge.skprx` under `*KERNEL`, and `libshacccg.suprx` in `ur0:data/`.\n2. **Trophies (optional)**: `ur0:tai/NoTrpDrm.suprx` under `*main` in `ur0:tai/config.txt`. Reboot the Vita after installing it.\n3. **Assets**: from your FairPlay-decrypted v1.0.7 `.ipa`, copy the contents of `Payload/<App>.app/` to `ux0:data/princeofpersiawarriorwithin/game_app/`. Put `rebase.bin` in `ux0:data/princeofpersiawarriorwithin/`.\n4. **Install** the full `princeofpersiawarriorwithin.vpk` with VitaShell.\n\n## 🎮 Controls\n\n| Input | Action | Status |\n| :---: | :--- | :---: |\n| **Touchscreen** | Original on-screen virtual pad and buttons | ✅ Working |\n| **Left stick / D-Pad** | Move | ✅ Working |\n| **Right stick** | Camera | ✅ Working |\n| **Cross** | Jump | ✅ Working |\n| **Triangle** | Attack | ✅ Working |\n| **Circle** | Grab | ✅ Working |\n| **Square** | Drop weapon | ✅ Working |\n| **Start** | Pause / menu; in the pause menu, taps **CONTINUAR** to resume | ✅ Working |\n| **Cross** or **Start** | Continue past the \"TOUCH THE SCREEN TO CONTINUE\" screens | ✅ Working |\n| **R** | Block | ✅ Working |\n| **L** | Time rewind | ⚠️ Unverified |\n| **L + R** | Show / hide the on-screen touch controls | ✅ Working |\n| **Select** | Slow motion | ⚠️ Unverified |\n| **Select + Start** | Options menu (see below) | ✅ Working |\n\nOptions menu (Select + Start, game paused behind a translucent panel): button remap editor (saved to `controls.txt`), on-screen controls, screen size, screen filter, FPS counter, FPS limit, iPhone profile.\n\n## 📋 What's New in v1.1.1\n\n- Intro logo screens are now drawn: after the Gameloft video, the \"Prince of Persia: The Forgotten Sands\" ad image appears, then the Ubisoft legal screen, then the title. Before, these showed a black screen.\n- Logo screens last their original iOS time (~7 s and ~4 s), now timed in real time. Frame counting had stretched them to ~35 s total because the loop drops to ~17 fps while loading.\n- Removed the old workaround that cut the logo waits to 2 frames.\n- Verified on PS Vita console. VPK version 01.11; install over v1.1.0, game data unchanged.\n\n## 📋 What's New in v1.1.0\n\n- **Options menu**: Select + Start opens the port options.\n  - **Button remap**: Jump, Drop weapon, Attack, Grab weapon, Rewind time, Block, Slow motion and Pause can be remapped; saved to `controls.txt`.\n  - **Screen size**: full screen (default) or original aspect (816x544).\n  - **Screen filter**: Bilinear or Sharp bilinear (sharp is a fragment shader on the final blit).\n  - **FPS counter** and **FPS limit** (off / 30).\n  - **iPhone profile**: hw.machine values iPhone 2G/3G/3GS (default) and iPod touch 2G/3G; applies after a restart. It only affects a menu flag in this game, not graphics. *Not verified on console.*\n  - Settings are saved to `ux0:data/princeofpersiawarriorwithin/options.txt`.\n- **On-screen controls**: L + R hides or shows the touch controls. They are hidden at 0% opacity; the health/sands dial, held weapon and pause button stay visible, and hidden controls still respond to touch.\n- **Pause and continue**: START pauses the game (taps the on-screen pause button) and resumes via CONTINUAR. CROSS or START also continue the \"TOUCH THE SCREEN TO CONTINUE\" screens on the title and level-loading screens.\n- **Trophies**: 13 trophies + platinum (Time Twister, Time Blocker, Warrior's Revenge, Warrior's Wrath, Triumph of Time, The Master of Technique, Falcon, Watery Embrace, God of Sand, Blessings of Sand, Ravaging Tempest, Lightspeed Runner, Don't Look Back), mapped from the game's own achievements, including ones already earned in an existing save.\n\n## 🐛 Fixes in v1.1.0\n\n- **Intro video**: the Gameloft intro video (black screen before the title) plays again.\n\n## ⚠️ Known Issues\n\n- **Trophies**: the trophy set installs on first launch, but individual unlocks are not verified on console yet.\n- **iPhone profile**: not verified on console; no graphics effect in this game.\n- **L / Select** mappings have not been confirmed in game.\n- **Cutscenes** play at ~14 FPS (software decoding; the hardware decoder fails to initialize).\n- **Online (GLLive)** features are not supported.\n- **UBISOFT / UBIMTL / LOGORP videos** do not exist in the iOS IPA either, so their absence is expected.\n\nInstallation and build instructions: see [README.md](README.md).\n\n---\n\n# Prince of Persia: Warrior Within (PS Vita) — Beta Release v1.0\n\nFirst public beta of the native iOS-to-PS Vita wrapper port of *Prince of Persia: Warrior Within* (iOS v1.0.7). A custom Mach-O loader runs the original ARMv6 executable on the Vita. The game boots through intro videos and menus into gameplay at ~60 FPS, and is controllable with touch and physical buttons.\n\n## 📦 Release Package Contents\n\n- `princeofpersiawarriorwithin.vpk`: the loader (Title ID `PSVPOPWW1`, version `01.00`).\n- No game files are included. `rebase.bin` is derived from the game executable, so you generate it yourself from your own copy (see below).\n\n## 🛠️ What is rebase.bin?\n\nThe iOS executable is linked to run at its original addresses. On the Vita it is mapped at `0x98000000`, so every absolute pointer stored in `__DATA` must be relocated. `rebase.bin` lists those pointer locations: 12475 candidate words, 10204 of which get relocated at load. It is generated from your decrypted executable:\n\n```bash\npython3 -I tools/macho_prep.py Payload/<App>.app/POP rebase.bin\n```\n\nThe tool also checks that the binary is decrypted (`cryptid 0`).\n\n## 🚀 Player Installation Guide\n\n1. **Requirements**: Enso 3.60/3.65, `ur0:tai/kubridge.skprx` under `*KERNEL`, and `libshacccg.suprx` in `ur0:data/`.\n2. **Assets**: from your FairPlay-decrypted v1.0.7 `.ipa`, copy the contents of `Payload/<App>.app/` to `ux0:data/princeofpersiawarriorwithin/game_app/`. Put `rebase.bin` in `ux0:data/princeofpersiawarriorwithin/`.\n3. **Install** `princeofpersiawarriorwithin.vpk` with VitaShell.\n\n## 🎮 Controls\n\n| Input | Action | Status |\n| :---: | :--- | :---: |\n| **Touchscreen** | Original on-screen virtual pad and buttons | ✅ Working |\n| **Left stick / D-Pad** | Move | ✅ Working |\n| **Right stick** | Camera | ✅ Working |\n| **Cross** | Jump | ✅ Working |\n| **Triangle** | Attack | ✅ Working |\n| **Circle** | Grab | ✅ Working |\n| **Square** | Drop weapon | ✅ Working |\n| **Start** | Pause / menu | ✅ Working |\n| **R** | Block | ✅ Working |\n| **L** | Time rewind | ⚠️ Unverified |\n| **L + R** | Show / hide the on-screen touch controls | ⚠️ Unverified |\n| **Select** | Slow motion | ⚠️ Unverified |\n\nButtons can be remapped in `ux0:data/princeofpersiawarriorwithin/controls.txt` (`R1 = BLOCK`, `L1 = REWIND`, `CROSS = BIT0`...).\n\n## 📋 Changelog (v1.0)\n\n- **Loader**: Mach-O mapping, 2112 external relocations, rebase table, 53 global constructors, and a minimal ObjC/UIKit runtime (EAGLView, AppController, NSTimer-driven draw loop).\n- **Graphics**: GLES 1.1 → vitaGL with an off-screen 320x480 framebuffer, rotated and stretched fullscreen to 960x544 (no black bars). A depth + stencil buffer makes the stencil-masked gameswf menus render. `GL_FIXED` vertex arrays are passed natively in `glDrawElements` (menu buttons were invisible before).\n- **Framebuffer alpha**: iOS renders into an RGB565 renderbuffer (no alpha), so the alpha channel is now never written and is always cleared to 1. This matches iOS `GL_DST_ALPHA` blending.\n- **Menus**: the 420/250-frame logo waits are skipped, since the fake UIImageViews draw nothing.\n- **Input**: `_INO_Joystick_Update` is reimplemented 1:1, so the touch event queue is drained again. Touches are dispatched on the game thread. Physical buttons are ORed into the pad bits, and Block is on R (bit 5, the shield button: `VirtualButton` 11).\n- **Cutscenes**: FFmpeg software decoding of the `.m4v` movies, AAC audio thread (with stack-size retry), skip with Cross/Circle/Start.\n- **Character rendering**: vitaGL is built without `DRAW_SPEEDHACK`, which let the GPU read large client vertex arrays at scene end. The CPU-skinned Prince (one reused buffer) drew every body part with the last part's vertices: missing triangles and a moving \"ghost\".\n- **Pause menu**: opening it no longer freezes the game for seconds (a debug dump of the Flash UI tree was written to the log on every menu change).\n- **L / R**: the Vita shoulder buttons are `SCE_CTRL_LTRIGGER`/`RTRIGGER`; only the DS3/DS4 `L1`/`R1` codes were checked, so L and R did nothing.\n- **Hooks / stack alignment**: every game-function hook now enters through `ml_align_call`. Picking up the first sword plays `UP_POWC.m4v` from a game event with a 4-byte aligned stack, which crashed in vitaGL (`vld1.64 [sp :64]`).\n- **Block**: on R, using input bit 5 (the shield button, confirmed by touching it on console). The old bit 6 blocked nothing.\n- **Toolchain**: built with the VitaSDK softfp toolchain so libm/libmathneon use the iOS float calling convention.\n\n## ⚠️ Known Issues\n\n- **Cutscenes** play at ~14 FPS (software decoding; the hardware decoder fails to initialize).\n- **L / Select** mappings have not been confirmed in game.\n- **Hiding the touch controls** (L + R) does not work yet: the controls stay visible. Physical buttons work regardless.\n- **Online (GLLive)** features are not supported.\n\nInstallation and build instructions: see [README.md](README.md).\n",
+    "assets": [
+      {
+        "name": "princeofpersiawarriorwithin.vpk",
+        "size": 3515735,
+        "download_url": "https://github.com/MetalSyntax/Prince-of-Persia-Warrior-Within-vita/releases/download/v1.1.1/princeofpersiawarriorwithin.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "Prince of Persia Warrior Within",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/prince-of-persia-warrior-within-vita/93c0df7ba002db6b564e9bf5448d9f83cac6312ce7981665caf49d9c91cc0178.png",
+    "homebrew_category": "media",
+    "homebrew_description": "Android to PS Vita port of Prince fo Persia Warrior Within for iOS",
+    "homebrew_long_description": "Prince of Persia: Warrior Within · PS Vita Port",
+    "homebrew_id": "prince-of-persia-warrior-within-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "1.1.1",
+    "catalog_apps": [
+      {
+        "id": "prince-of-persia-warrior-within-vita",
+        "name": "Prince of Persia Warrior Within",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/prince-of-persia-warrior-within-vita/93c0df7ba002db6b564e9bf5448d9f83cac6312ce7981665caf49d9c91cc0178.png",
+        "category": "media",
+        "description": "Android to PS Vita port of Prince fo Persia Warrior Within for iOS",
+        "long_description": "Prince of Persia: Warrior Within · PS Vita Port",
+        "version": "1.1.1",
+        "version_date": "2026-11-26",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/Prince-of-Persia-Warrior-Within-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/Prince-of-Persia-Warrior-Within-vita/releases/download/v1.1.1/princeofpersiawarriorwithin.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.1.1",
+    "catalog_version": "1.1.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "Voyd282/bo1-zombies-vita",
     "release_id": "458657409",
     "tag": "Release",
@@ -9434,7 +9500,7 @@
     ],
     "author": "MetalSyntax",
     "homebrew_name": "Inotia 4",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/inotia4-ios-vita/83148bb30905f8b299dba14557238ab56d247dc9d6c1f5c05c334fbb171b0980.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-inotia4-ios-vita/icon0.png",
     "homebrew_category": "ports",
     "homebrew_description": "iOS to PS Vita port of Inoita 4",
     "homebrew_long_description": "Inotia 4: Assassin of Berkel · PS Vita Port",
@@ -9447,7 +9513,7 @@
       {
         "id": "inotia4-ios-vita",
         "name": "Inotia 4",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/inotia4-ios-vita/83148bb30905f8b299dba14557238ab56d247dc9d6c1f5c05c334fbb171b0980.png",
+        "icon": "https://archive.org/download/psvitaalive-inotia4-ios-vita/icon0.png",
         "category": "ports",
         "description": "iOS to PS Vita port of Inoita 4",
         "long_description": "Inotia 4: Assassin of Berkel · PS Vita Port",
@@ -9465,7 +9531,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/MetalSyntax/Inotia4-iOS-vita/releases/download/v0.2/inotia4ios.vpk",
+            "url": "https://archive.org/download/psvitaalive-inotia4-ios-vita/inotia4-ios-vita%20v0.2.vpk",
             "recommended": true
           }
         ]
@@ -9474,10 +9540,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.2",
     "catalog_version": "0.2",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-inotia4-ios-vita/inotia4-ios-vita%20v0.2.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -12561,6 +12627,72 @@
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)",
     "archive_media_item": ""
+  },
+  {
+    "platform": "github",
+    "repo": "stevenjc2009-byte/vitaray",
+    "release_id": "442205852",
+    "tag": "v1.0.0",
+    "name": "VitaRay 1.0.0",
+    "url": "https://github.com/stevenjc2009-byte/vitaray/releases/tag/v1.0.0",
+    "published": "2026-11-11T21:25:56Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Path-traced Cornell box for the PS Vita. Scan the QR code in the README to install.",
+    "assets": [
+      {
+        "name": "VitaRay.vpk",
+        "size": 250692,
+        "download_url": "https://github.com/stevenjc2009-byte/vitaray/releases/download/v1.0.0/VitaRay.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "stevenjc2009-byte",
+    "homebrew_name": "VitaRay",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitaray/983e0c5df03c2e94a4716110cdcee41df63f6d8a2312ee042fef5bd7294f38e0.png",
+    "homebrew_category": "demos",
+    "homebrew_description": "Path-traced Cornell box for the PS Vita",
+    "homebrew_long_description": "A simple real-time path tracer for the PS Vita.",
+    "homebrew_id": "vitaray",
+    "homebrew_authors": [
+      "stevenjc2009-byte"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "vitaray",
+        "name": "VitaRay",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitaray/983e0c5df03c2e94a4716110cdcee41df63f6d8a2312ee042fef5bd7294f38e0.png",
+        "category": "demos",
+        "description": "Path-traced Cornell box for the PS Vita",
+        "long_description": "A simple real-time path tracer for the PS Vita.",
+        "version": "1.0.0",
+        "version_date": "2026-11-11",
+        "author_ids": [
+          "stevenjc2009-byte"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/stevenjc2009-byte/vitaray"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/stevenjc2009-byte/vitaray/releases/download/v1.0.0/VitaRay.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.0",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -48832,173 +48964,6 @@
     "archive_current_link": "https://archive.org/download/psvitaalive-golfing-over-it-with-alva-majo/golfing-over-it-with-alva-majo.vpk",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "hatoving/gdash-vita",
-    "release_id": "138587580",
-    "tag": "v1.02",
-    "name": "v1.02",
-    "url": "https://github.com/hatoving/gdash-vita/releases/tag/v1.02",
-    "published": "2024-01-25T21:54:58Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Changelog:\r\n- Updated LiveArea assets.\r\n\r\nKnown issues:\r\n- Stutters apparent when the game is loading in shaders.\r\n- Huge performance drop in \"Dash\"; still pretty playable though if you have the patience,\r\n- No online functionality.",
-    "assets": [
-      {
-        "name": "gdash.vpk",
-        "size": 1125000,
-        "download_url": "https://github.com/hatoving/gdash-vita/releases/download/v1.02/gdash.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "hatoving",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.02",
-    "catalog_version": "v.1.02",
-    "homebrew_name": "Geometry Dash Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-geometry-dash-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Geometry Dash for PSVITA.",
-    "homebrew_long_description": "Port of the Android release of Geometry Dash for the PS Vita. Jump and fly your way through danger in this rhythm-based action platformer!\nPrepare for a near impossible challenge in the world of Geometry Dash. Push your skills to the limit as you jump, fly and flip your way through dangerous passages and spiky obstacles.\n\n- PsVitaAlive -",
-    "homebrew_id": "geometry-dash-vita",
-    "homebrew_authors": [
-      "hatoving"
-    ],
-    "homebrew_version": "v.1.02",
-    "catalog_apps": [
-      {
-        "id": "geometry-dash-vita",
-        "name": "Geometry Dash Vita",
-        "icon": "https://archive.org/download/psvitaalive-geometry-dash-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Geometry Dash for PSVITA.",
-        "long_description": "Port of the Android release of Geometry Dash for the PS Vita. Jump and fly your way through danger in this rhythm-based action platformer!\nPrepare for a near impossible challenge in the world of Geometry Dash. Push your skills to the limit as you jump, fly and flip your way through dangerous passages and spiky obstacles.\n\n- PsVitaAlive -",
-        "version": "v.1.02",
-        "version_date": "2024-01-25",
-        "author_ids": [
-          "hatoving"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-geometry-dash-vita/geometry-dash-vita.vpk",
-            "size": 1153434,
-            "recommended": true
-          },
-          {
-            "type": "Download",
-            "name": "VPK Online Edition",
-            "url": "https://archive.org/download/psvitaalive-geometry-dash-vita/gdash%20online%20v1.1.vpk",
-            "size": 797594,
-            "recommended": false
-          },
-          {
-            "type": "Data Files",
-            "name": "FMOD Libs",
-            "url": "https://archive.org/download/psvitaalive-geometry-dash-vita/Data%20Files.zip",
-            "size": 1468006,
-            "extract_path": "ur0:data/"
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/psvitaalive-geometry-dash-vita/Game%20Files.zip",
-            "size": 246729933,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "gdash"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/hatoving/gdash-vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-geometry-dash-vita/geometry-dash-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/jetcarstunts_vita",
-    "release_id": "136905853",
-    "tag": "v.1.0",
-    "name": "v.1.0",
-    "url": "https://github.com/Rinnegatamante/jetcarstunts_vita/releases/tag/v.1.0",
-    "published": "2024-01-12T22:43:55Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "",
-    "assets": [
-      {
-        "name": "jetcarstunts.vpk",
-        "size": 1281852,
-        "download_url": "https://github.com/Rinnegatamante/jetcarstunts_vita/releases/download/v.1.0/jetcarstunts.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.0",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "Jet Car Stunts 2 Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-jet-car-stunts-2-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Jet Car Stunts 2 for PSVITA.",
-    "homebrew_long_description": "This is a wrapper/port of Jet Car Stunts 2 for the PS Vita. The port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-    "homebrew_id": "jet-car-stunts-2-vita",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "jet-car-stunts-2-vita",
-        "name": "Jet Car Stunts 2 Vita",
-        "icon": "https://archive.org/download/psvitaalive-jet-car-stunts-2-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Jet Car Stunts 2 for PSVITA.",
-        "long_description": "This is a wrapper/port of Jet Car Stunts 2 for the PS Vita. The port works by loading the official Android ARMv7 executable in memory, resolving its imports with native functions and patching it in order to properly run. By doing so, it's basically as if we emulate a minimalist Android environment in which we run natively the executable as is.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2024-01-12",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-jet-car-stunts-2-vita/jet-car-stunts-2-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/jetcarstunts_vita/releases"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rinnegatamante/jetcarstunts_vita/releases/tag/v.1.0"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/Rinnegatamante/jetcarstunts_vita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-jet-car-stunts-2-vita/jet-car-stunts-2-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
     "archive_media_item": ""
   }
 ]
