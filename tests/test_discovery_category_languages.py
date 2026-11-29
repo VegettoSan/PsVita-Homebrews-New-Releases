@@ -83,7 +83,8 @@ class MultilingualClassifierTest(unittest.TestCase):
     def test_real_port_purpose_regressions(self):
         desc = "Port Nativo de Dungeon DeathBall, un RogueLike de DodgeBall"
         readme = "Port nativo de **Dungeon Deathball** para PlayStation Vita, escrito en C++17 desde cero (no es un emulador ni un wrapper de Unity). Todas las pantallas se reconstruyen a partir de los datos de interfaz del juego original, que se extraen de tu propia copia de Steam directamente en la consola."
-        for text in (readme, "Port nativo de Dungeon Deathball para PS Vita. Datos del juego original."):
+        for text in (readme, "Port nativo de Dungeon Deathball para PS Vita. Datos del juego original.",
+                     "# Dungeon Deathball PSVITA\n---\n## Español\n" + readme + "\n### Requisitos\nGestor de archivos"):
             result = self.classify(desc, text)
             self.assertEqual(result["category_id"], "ports")
         readme = "Might and Magic VI, VII and VIII on PlayStation Vita, through OpenYAMM.\nMMMerge Vita is an unofficial Vita port of OpenYAMM, bringing together the worlds of Might and Magic VI, VII and VIII. Vita controls and an in-game guide are included."

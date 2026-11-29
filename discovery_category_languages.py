@@ -318,7 +318,9 @@ def strong_game_port(description, opening, project_type, taxonomy):
                     claims.append((source, hit.group(), hit.group("subject")))
     if not claims:
         return None
-    context = _GAME_CONTEXT.search(combined)
+    affirmative = "\n".join(part for part in re.split(r"[\n.!?;]+", combined)
+                            if not NEGATIVE.search(part))
+    context = _GAME_CONTEXT.search(affirmative)
     reviewed = _REVIEWED_ENGINE.search(combined) and _REVIEWED_GAME.search(combined)
     if not context and not reviewed:
         return None
