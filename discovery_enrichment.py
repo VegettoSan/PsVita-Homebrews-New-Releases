@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 import struct
 
-from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose
+from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target
 from pathlib import PurePosixPath
 
 TITLE = r"[A-Z0-9]{9}"
@@ -475,10 +475,26 @@ def classify_category(name, description, readme, project_type, categories):
     result may be resolved only by a unique, explicit purpose. Conflicting
     new purposes are review-only, not an excuse to pick a category.
     """
+    opening = readme_purpose(readme)
+    if foreign_target(description, opening):
+        return {"state": "target_review", "category_id": "", "subcategory_ids": [],
+                "scores": {}, "evidence": {"target": [{"match": "Vita-to-desktop direction", "source": "localized_purpose"}]}}
     baseline = _classify_category_v5(name, description, readme, project_type, categories)
     if baseline["state"] not in {"missing", "suggested"}:
         return baseline
-    opening = readme_purpose(readme)
+    # Explicit description headings in other languages can follow banners.
+    lines = str(readme)[:12000].splitlines()
+    for i, line in enumerate(lines):
+        header = re.match(r"^#{1,6}\s*(.+?)\s*#*$", line.strip())
+        if not header or not re.fullmatch(DESCRIPTION_HEADING, normalize(header.group(1))):
+            continue
+        section = []
+        for row in lines[i + 1:]:
+            if re.match(r"^\s*#{1,6}\s", row):
+                break
+            section.append(row)
+        opening += "\n" + readme_purpose("\n".join(section))
+        break
     proposals = propose(description, opening, project_type, categories)
     if not proposals:
         return baseline

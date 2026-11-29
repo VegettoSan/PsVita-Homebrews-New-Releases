@@ -74,6 +74,12 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertEqual(self.classify("Emulador de terminal para PS Vita")["category_id"], "utilities")
         self.assertEqual(self.classify("Port de un juego de rol para PS Vita")["category_id"], "ports")
 
+    def test_localized_description_and_target_direction(self):
+        result = self.classify("Proyecto PS Vita", "# Nombre\n---\n## Descripción\nGestor de archivos\n## Requisitos\nReproductor de música")
+        self.assertEqual(result["category_id"], "utilities")
+        self.assertEqual(self.classify("Port de un emulador de PS Vita para Windows")["state"], "target_review")
+        self.assertEqual(self.classify("PS Vita 不是文件管理器")["state"], "missing")
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")

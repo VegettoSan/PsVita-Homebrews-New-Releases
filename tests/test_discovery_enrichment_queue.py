@@ -202,6 +202,13 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(result["category"]["classifier_revision"], q.CATEGORY_REVISION)
         self.assertEqual(q.publication_snapshot(state, candidates, [], {}, port_taxonomy, now=self.now)["counts"], {"READY_TO_PUBLISH": 1})
         self.assertEqual(state["records"][key]["attempts"], 1)
+        entry["app_draft"]["description"] = "Reproductor de vídeo para PS Vita"
+        state, result = fixture()
+        q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [key])
+        self.assertEqual(result["category"]["category_id"], "media")
+        self.assertEqual(result["category"]["subcategory_ids"], ["video-player"])
+        self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)["counts"], {"READY_TO_PUBLISH": 1})
         entry["app_draft"]["description"] = "Native IPTV player for PS Vita"
         for change in ("expired", "ambiguous", "duplicate", "conflicting", "invalid_crc", "review"):
             with self.subTest(change=change):

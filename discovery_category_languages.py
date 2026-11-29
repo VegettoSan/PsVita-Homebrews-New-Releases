@@ -15,7 +15,7 @@ def normalize(value):
                 if not unicodedata.combining(c))
         if "LATIN" in unicodedata.name(ch, "") else ch
         for ch in value
-    ).replace("_", " ").replace("-", " ")
+    ).replace("_", " ").replace("-", " ").replace("’", "'")
 
 
 # Only heading labels. A dependency/installation/features section is not purpose.
@@ -140,7 +140,7 @@ COMPILED = tuple((cid, sid, re.compile(r"\b(?:" + pattern + r")\b"))
 
 # A port direction AND explicit game subject are needed. No name-based approval.
 PORT_CLAIM = re.compile(
-    r"\b(?:port|portage|porting|adaptacion|adaptacao|conversion|portierung)\s+"
+    r"\b(?:port|portage|porting|adaptacion|adaptacao|adaptation|conversion|portierung)\s+"
     r"(?:nativ[oa]?\s+)?(?:de|del|do|du|di|des|von|of)\s+"
     r"(?:un |una |um |une |einem |the |el |o |le |il )?"
     r"(?:juego|videojuego|jogo|jeu|gioco|spiel|game)\b"
@@ -171,7 +171,8 @@ def purpose_segments(description, opening):
     for source, raw in (("localized_metadata", description), ("localized_readme", opening)):
         for part in re.split(r"[\n.!?。！？;]+", normalize(raw)[:1800]):
             part = SECONDARY.split(part, maxsplit=1)[0].strip()
-            if not part or NEGATIVE.search(part) or DEPENDENCY.search(part):
+            if (not part or NEGATIVE.search(part) or DEPENDENCY.search(part)
+                    or re.search(r"不是|不包含|需要安装|依赖于|ではない|ではありません|必要です|が必要", part)):
                 continue
             yield source, part
 
@@ -205,3 +206,15 @@ def propose(description, opening, project_type, taxonomy):
                     subs.setdefault(cid, set()).add(sid)
     return {cid: {"evidence": evidence, "subcategory_ids": sorted(subs.get(cid, set()) & allowed[cid])[:5]}
             for cid, evidence in matches.items()}
+
+
+def foreign_target(description, opening):
+    """Explicit Vita-to-desktop direction in localized prose, not platform lists."""
+    pattern = (
+        r"\b(?:port|portage|adaptacion|adaptacao|adaptation|portierung|conversion)\s+"
+        r"(?:de|del|do|du|di|von)\s+(?:un |um |une |el |le |la |il )?"
+        r"(?:[^.\n]{0,60}\s+)?(?:ps\s*vita|playstation vita)\s+"
+        r"(?:a|para|vers|pour|per|nach|fur)\s+"
+        r"(?:el |o |le |il )?(?:pc|windows|linux|macos|desktop|ordenador|computador)\b"
+    )
+    return any(re.search(pattern, part) for _, part in purpose_segments(description, opening))
