@@ -1,9 +1,46 @@
 """Offline regression tests for the independent Homebrew discovery scanner."""
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 import discover_homebrew as dh
 import homebrew_discovery_dashboard as dash
+
+
+class ProfileCadenceTests(unittest.TestCase):
+    def test_profile_cooldown_only(self):
+        now = datetime.now(timezone.utc)
+        recent = (now - timedelta(hours=47)).isoformat()
+        older = (now - timedelta(hours=49)).isoformat()
+        profiles = ["github:recent", "github:older", "github:new"]
+        state = {"profiles": {profiles[0]: recent, profiles[1]: older},
+                 "profile_cursor": 0, "seen": {}, "queue": []}
+        with patch.object(dh, "PROFILE_LIMIT", 8), patch.object(dh, "request", return_value=[]) as req:
+            self.assertEqual(dh.scan_profiles(state, profiles), 2)
+            self.assertEqual([c.args[0].split("/")[-2] for c in req.call_args_list],
+                             ["older", "new"])
+        self.assertEqual(state["profiles"][profiles[0]], recent)
+        self.assertNotEqual(state["profiles"][profiles[1]], older)
+        self.assertFalse(dh.due(older))
+        self.assertFalse(dh.due(older, days=30))
+
+    def test_bounded_batch(self):
+        profiles = [f"github:author{i}" for i in range(12)]
+        state = {"profiles": {}, "profile_cursor": 0, "seen": {}, "queue": []}
+        with patch.object(dh, "PROFILE_LIMIT", 8), patch.object(dh, "request", return_value=[]) as req:
+            self.assertEqual(dh.scan_profiles(state, profiles), 8)
+            self.assertEqual(req.call_count, 8)
+            self.assertEqual(dh.scan_profiles(state, profiles), 4)
+            self.assertEqual(req.call_count, 12)
+            self.assertEqual(dh.scan_profiles(state, profiles), 0)
+        self.assertEqual(len(state["profiles"]), 12)
+
+    def test_failed_profile_not_marked(self):
+        state = {"profiles": {}, "profile_cursor": 0, "seen": {}, "queue": []}
+        with patch.object(dh, "request", side_effect=RuntimeError("temporary")):
+            with self.assertRaises(RuntimeError):
+                dh.scan_profiles(state, ["github:author"])
+        self.assertEqual(state["profiles"], {})
 
 
 class TextLimitsTests(unittest.TestCase):

@@ -20,6 +20,8 @@ DRAFTS = Path("docs/discovery-drafts")
 CATALOG_URL = os.getenv("PSVITAALIVE_CATALOG_URL", "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/catalog.json")
 AUTHORS_URL = os.getenv("PSVITAALIVE_AUTHORS_URL", "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/authors.json")
 PROFILE_LIMIT = max(1, min(8, int(os.getenv("DISCOVERY_PROFILE_LIMIT", "3"))))
+# Author profiles have their own cadence; leave other retry policies intact.
+PROFILE_RESCAN_DAYS = 2
 MEDIA_SCAN_VERSION = 2
 LINEAGE_SCAN_VERSION = 1
 LINEAGE_REFRESH_LIMIT = max(0, min(150, int(os.getenv("DISCOVERY_LINEAGE_REFRESH_LIMIT", "90"))))
@@ -552,7 +554,7 @@ def scan_profiles(state, profiles):
             break
         idx = (state["profile_cursor"] + offset) % len(profiles)
         key = profiles[idx]
-        if not due(state["profiles"].get(key)):
+        if not due(state["profiles"].get(key), days=PROFILE_RESCAN_DAYS):
             continue
         platform, handle = key.split(":", 1)
         if platform == "github":
