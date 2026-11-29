@@ -231,6 +231,48 @@ class TaxonomyTests(unittest.TestCase):
         self.assertEqual(classify_category("Unknown", "PS Vita project", "## Features\n- Twitch client",
                                           "homebrew", taxonomy)["state"], "missing")
 
+    def test_mobile_game_ports_from_latest_discovery(self):
+        taxonomy = self.taxonomy + [
+            {"id": "ports", "subcategories": [{"id": "other"}, {"id": "racing"}, {"id": "rpg"}]},
+            {"id": "networking", "subcategories": [{"id": "client"}, {"id": "messaging"}]}]
+        cases = [
+            ("Dragon Quest IV (Android) native Unity-free port for PS Vita",
+             "A port of Dragon Quest IV: Chapters of the Chosen (Android) for the PlayStation Vita."),
+            ("Android to PS Vita port of Badland 2", ""),
+            ("iOS to PS Vita port of Blades of Fury of Gameloft", ""),
+            ("iOS to PS Vita port of Block Breaker 3 Unlimited", ""),
+            ("Asphalt 4: Elite Racing · PS Vita Port", ""),
+            ("Brothers In Arms: Hour of Heroes (iOS) port for PS Vita — native Mach-O loader", ""),
+            ("Native PS Vita wrapper/port of Illusia, originally published by Gamevil for Android", ""),
+            ("Native PS Vita port of ILLUSIA 2, originally published by Gamevil for Android", ""),
+            ("Heavily AI-assisted PS Vita port of Regular Show: Best Park in the Universe (Android 1.2.1).", ""),
+            ("A port for PSVita of the Android Version of the Game Reckless Racing 2", ""),
+            ("A port for PSVita of the Android version of the game Example", ""),
+            ("Native PS Vita port of Unknown Title", "This port uses the game's original files."),
+        ]
+        for desc, readme in cases:
+            with self.subTest(desc=desc):
+                result = classify_category("", desc, readme, "homebrew", taxonomy)
+                self.assertEqual(result["category_id"], "ports")
+        result = classify_category("", "Custom Fluxer client for the PlayStation Vita", "", "homebrew", taxonomy)
+        self.assertEqual(result["category_id"], "networking")
+        self.assertIn("messaging", result["subcategory_ids"])
+
+    def test_mobile_port_requires_game_subject_not_platform_or_name(self):
+        cases = [
+            ("Android to PS Vita port of an unknown project", "", "homebrew"),
+            ("Android to PS Vita port of Badland 2 save editor", "", "homebrew"),
+            ("Android to PS Vita port of a file manager", "It can manage game files.", "homebrew"),
+            ("Native PS Vita port of a Game Boy Advance emulator", "The original game files are required.", "homebrew"),
+            ("Texture pack for the PS Vita port of Badland 2", "", "patch"),
+            ("Unknown project", "## Features\n- Android to PS Vita port of Badland 2", "homebrew"),
+            ("Unknown project", "", "homebrew"),
+        ]
+        for desc, readme, kind in cases:
+            with self.subTest(desc=desc):
+                result = classify_category("Badland 2", desc, readme, kind, self.taxonomy)
+                self.assertNotEqual(result["category_id"], "ports")
+
     def test_taxonomy_only(self):
         result = classify_category("", "Game port of a first-person shooter", "", "homebrew",
                                    [{"id": "ports", "subcategories": []}])

@@ -191,6 +191,18 @@ class QueueTests(unittest.TestCase):
         self.assertFalse(result["publication_allowed"])
         self.assertEqual(state["records"][key]["attempts"], 1)
         self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [])
+        # Previously attempted under revision 4; a newly recognized port
+        # can use its still-current package evidence without another download.
+        entry["app_draft"]["description"] = "Android to PS Vita port of Badland 2"
+        port_taxonomy = [{"id": "ports", "subcategories": [{"id": "other"}]}]
+        state, result = fixture()
+        state["records"][key]["category_recovery_revision"] = 4
+        q.publication_snapshot(state, candidates, [], {}, port_taxonomy, now=self.now)
+        self.assertEqual(q.recover_cached_categories(state, candidates, port_taxonomy, self.now), [key])
+        self.assertEqual(result["category"]["classifier_revision"], 5)
+        self.assertEqual(q.publication_snapshot(state, candidates, [], {}, port_taxonomy, now=self.now)["counts"], {"READY_TO_PUBLISH": 1})
+        self.assertEqual(state["records"][key]["attempts"], 1)
+        entry["app_draft"]["description"] = "Native IPTV player for PS Vita"
         for change in ("expired", "ambiguous", "duplicate", "conflicting", "invalid_crc", "review"):
             with self.subTest(change=change):
                 state, result = fixture()
