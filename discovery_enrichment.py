@@ -400,6 +400,16 @@ def classify_category(name, description, readme, project_type, categories):
             {"match": directional_port.group(0), "source": "primary_purpose"},
             {"match": game_context.group(0), "source": "game_context"}])
         purpose_matches["ports"] = directional_port
+    # An explicitly described emulator/utility port is not a game port.
+    # "Original game files" in its README describes the inputs, not its
+    # purpose; it must not inflate the original-game/port scores.
+    explicit_tool_port = re.search(
+        r"\bport of an?\s+(?:[^.\n]{0,55}\s+)?(?:emulator|file manager|music player|web browser)\b",
+        full_description, re.I)
+    if explicit_tool_port and not remake_port and not reviewed:
+        scores.pop("ports", None)
+        scores.pop("games", None)
+        purpose_matches.pop("ports", None)
     # Match what the product *is*, not what it configures or depends on.
     # README purpose can disambiguate terse repository metadata.
     subject = purpose + "\n" + opening
