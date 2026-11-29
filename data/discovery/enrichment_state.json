@@ -482,7 +482,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1463022818": {
       "fingerprint": "45b2861cff5938ff1ec8c592e9cf6307dbecd425b33bef04b1a6afbe0c78626b",
@@ -783,9 +783,10 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 1
-        }
+        },
+        "category_similarity_advice": []
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1451382610": {
       "fingerprint": "fedcdb4e5c917c0d4f593fb98583693d8a7338829cae77c31c627f8a4820c391",
@@ -1774,10 +1775,10 @@
     },
     "gh:1430483889": {
       "fingerprint": "6962003bc893bf7b52a0c5295140545fbe84a73d2828413f9f967f008addf1bc",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-30T19:08:53.395252+00:00",
-      "last_at": "2026-11-29T19:08:53.395252+00:00",
+      "next_at": "2026-11-30T22:00:37.086665+00:00",
+      "last_at": "2026-11-29T22:00:37.086665+00:00",
       "result": {
         "key": "gh:1430483889",
         "project": "NathanKneT/DuskOnVita",
@@ -1799,19 +1800,61 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "fps"
+          ],
+          "scores": {
+            "development": 8,
+            "ports": 12
+          },
           "evidence": {
             "ports": [
               {
                 "match": "port of",
                 "source": "readme_purpose"
+              },
+              {
+                "match": "PS Vita port",
+                "source": "primary_purpose"
+              },
+              {
+                "match": "game's own",
+                "source": "game_context"
+              }
+            ],
+            "development": [
+              {
+                "match": "compiler",
+                "source": "readme_purpose"
               }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [
+            "dusklight",
+            "gxm",
+            "ps-vita",
+            "vita-homebrew",
+            "vitasdk"
+          ],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "b2ed4be586cf07f13e9c7c509fe8bd31cf1a69b2",
+          "description": "Independent, unofficial PS Vita port built on Dusklight.",
+          "opening": "A fan port of **The Legend of Zelda: Twilight Princess** to the PlayStation Vita. Unofficial, and very much a work in progress.\n\nTwilight Princess decompilation. The name is a nod to Dusklight.\n\nThe game's own code runs natively on the Vita's ARM CPU, no emulation involved. This repo is the Vita side of things: a renderer that turns Aurora's GX commands into GXM (or vitaGL), audio, input, memory, a lot of logging, and a small stack of patches on top of the pinned upstreams.\n\ndisc image to the title screen, a new game starts, the opening in Ordon plays, and saving works.\n\nthe original runs at 30. The villages are the slowest: Ordon 14 to 16 FPS and about 10 when you stand in the middle and look across the whole village, Kakariko 18 to 19. The game keeps its normal speed down to 15 FPS; below that, everything slows down with it.\n\nleaked a few hundred of the console's kernel objects at every area change; around the 24th change there were none left, the shader compiler the game loads from the Vita failed, and every area entered after that lost what needed a new shader. The leak is closed, and the GPU texture memory no longer fills up over area changes either.\n\nfield map with its terrain and zoom; the minimap in play is still off), and a crash at area changes is fixed (the game could stop when entering an area or restarting after a fall).\n\nof identical squares go out as one draw (the Palace of Twilight went from 7 to 13 FPS, Snowpeak Ruins room 9 from 9 to 19), a simple shadow is one draw, the sound is rendered in small steps (late sound buffers fell from 29 % to 0.2 % in the Palace of Twilight), and four smaller ones: repeated register writes are skipped, child particles go out ten per draw, the room background isn't drawn twice, and the pad values come from SDL's events.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "A fix update to 0.9.0: the grey areas some players got after playing for a while are fixed. DuskOnVita is an unofficial, open-source port of The Legend of Zelda: Twilight Princess (GameCube) to the PS Vita, built on Dusklight. **No game data is included: you need your own dump of the GameCube disc.** Not affiliated with or endorsed by Nintendo, Sony, the Dusklight team or the zeldaret project.\n\nentered next could lose their walls and floors and show plain grey, with Link and the HUD still drawn, until the game was restarted (a player's report on 0.9.0: past Faron Woods, then the twilight castle's sewers and tower). The cause, found on a PS Vita 1000: the port leaked kernel semaphores, hundreds at every area change, through the tables behind the game's mutexes, conditions and message queues, which kept an entry for every heap and file that ever existed. Around the 24th area change the process could make no more kernel objects, the shader compiler (`libshacccg.suprx`) failed with an internal error, and every new shader failed after it. Now an entry is released when the heap or file that held it goes, and the log writes the tables' size at every area change. On the console the tables ",
+          "topics": [
+            "dusklight",
+            "gxm",
+            "ps-vita",
+            "vita-homebrew",
+            "vitasdk"
+          ]
         },
         "requirements": {
           "state": "detected",
@@ -1856,7 +1899,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:08:32.120320+00:00",
+          "checked_at": "2026-11-29T22:00:18.009391+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/NathanKneT/DuskOnVita/releases/download/v0.9.1/DuskOnVita.vpk",
@@ -1970,11 +2013,9 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 11,
+          "required_present": 13,
           "missing_required": [
             "author_ids",
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -2003,12 +2044,12 @@
               "reason": "Need verified existing author profiles or approved new author draft"
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -2051,7 +2092,7 @@
           "fallback_images_available": 1
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1424321443": {
       "fingerprint": "fc589b9493de73e46f62554d2e612473e86a59ff3d3cf7d8a006053d1d50e542",
@@ -2772,10 +2813,10 @@
     },
     "gh:1451040662": {
       "fingerprint": "fd5391498a2f38a5e1fcf49df1dcc0a1bb5e47f89b29a0a7c8c791dddc1fb69a",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-30T19:08:53.752442+00:00",
-      "last_at": "2026-11-29T19:08:53.752442+00:00",
+      "next_at": "2026-11-30T22:00:37.464726+00:00",
+      "last_at": "2026-11-29T22:00:37.464726+00:00",
       "result": {
         "key": "gh:1451040662",
         "project": "ghostmeson/vitacockpit",
@@ -2806,11 +2847,14 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
+          "state": "suggested",
+          "category_id": "system",
+          "subcategory_ids": [
+            "system-manager"
+          ],
           "scores": {
-            "plugins": 5
+            "plugins": 5,
+            "system": 10
           },
           "evidence": {
             "plugins": [
@@ -2818,9 +2862,42 @@
                 "match": "plugin",
                 "source": "readme_purpose"
               }
+            ],
+            "system": [
+              {
+                "match": "live system dashboard",
+                "source": "primary_purpose"
+              }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [
+            "config-editor",
+            "dashboard",
+            "homebrew",
+            "ps-vita",
+            "psvita",
+            "taihen",
+            "vita"
+          ],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "c4070e70026a62289ed84e2e4748f7cde8f81fbd",
+          "description": "A live system dashboard and taiHEN config.txt manager for the PS Vita — every number is real.",
+          "opening": "A taiHEN `config.txt` plugin manager for the PS Vita, built to show only numbers that are real.** COCKPIT opens on the ledger: it lists every plugin in the active config, shows what is running now and what will run after the next boot, and stages enables and disables as one reviewed batch. VITALS is the second tab, ABOUT is the third. Cyberpunk 2077's in-game HUD is the visual reference: thin rules, one chamfered corner, small tracked labels over large values. One userland app, no plugins of its own.\n\nIt installs nothing outside its own VPK and never adds a COCKPIT line to config.txt`. The manager only edits lines that are already there.\n\nPLUGINS** — the landing screen. Every path in the active config, grouped KERNEL / SYSTEM / SYSTEM APPS / ALL TITLES, with the current load state and the next-boot state on every row.\n\nVITALS** — the machine readout: CORE, POWER, STORAGE, SYSTEM, the plugin summary, and the pinned FRAME strip.\n\nABOUT** — the app title, a short description, the version and build, the guarded REBOOT, and the console's real power-off path.\n\nIt resolves the active config the way taiHEN does — `ux0:` first, `ur0: fallback — and names the file it used. Every path is listed, active or commented, grouped KERNEL / SYSTEM / SYSTEM APPS / ALL TITLES, one row per unique path.\n\nEach row carries two separate facts: what is running now (`LOADED`, NOT LOADED`, `MIXED`, `MISSING`, `NOT REACHED`, `BOOT`, `LOCKED`) and what will run after the next boot (`NEXT ON` / `NEXT OFF`).\n\nCross stages a row. Nothing is written and no dialog opens. The dock lists the pending enables and disables and offers `DISCARD`, `SAVE, REBOOT LATER`, and CONFIRM & REBOOT`. Confirm writes the batch once and requests a cold reset.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "COCKPIT v1.04 removes the frame from the launcher bubble icon.\n\nThe yellow chamfered frame read as a second square inside the Vita's rounded home-screen bubble. `sce_sys/icon0.png` now keeps only the yellow `C` and the cyan scanline on black. The LiveArea background and startup art keep their frame because they are page and splash art, not the bubble.\n\nThe app code is the **b166** build the user reports running on a **PS Vita 1000 with 3.65 Enso**.\n\nand remain 8-bit colormap.\n\nthem with `0x8010113D`.\n\n2026-11-10). That is the app code inside this VPK.\n\nthe app code is the tested b166.\n\nbecause `uma0:` capacity uses `sceIoDevctl`.",
+          "topics": [
+            "config-editor",
+            "dashboard",
+            "homebrew",
+            "ps-vita",
+            "psvita",
+            "taihen",
+            "vita"
+          ]
         },
         "requirements": {
           "state": "detected",
@@ -2872,7 +2949,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:08:51.395362+00:00",
+          "checked_at": "2026-11-29T22:00:23.036511+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/ghostmeson/vitacockpit/releases/download/v1.04/cockpit-v01.04-b172.vpk",
@@ -2979,11 +3056,9 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 11,
+          "required_present": 13,
           "missing_required": [
             "author_ids",
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -3012,12 +3087,12 @@
               "reason": "Need verified existing author profiles or approved new author draft"
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -3060,7 +3135,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1465966361": {
       "fingerprint": "09e6e0e7b366ee2a1722d3b34ff13448ded8bde4a1218c058b079f69964694d9",
@@ -3300,10 +3375,10 @@
     },
     "gh:1446192143": {
       "fingerprint": "08c6af71bd3280cd6249cbd3244047d366155c3e2e5338da5717ade6950fbecc",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-30T19:08:53.485098+00:00",
-      "last_at": "2026-11-29T19:08:53.485098+00:00",
+      "next_at": "2026-11-30T22:00:37.407057+00:00",
+      "last_at": "2026-11-29T22:00:37.407057+00:00",
       "result": {
         "key": "gh:1446192143",
         "project": "PKpro4/VectorVita",
@@ -3339,7 +3414,34 @@
           "subcategory_ids": [],
           "scores": {},
           "evidence": {},
-          "classifier_revision": 2
+          "source_topics": [
+            "homebrew",
+            "marmalade",
+            "port",
+            "ps-vita",
+            "psvita",
+            "vita-homebrew",
+            "vitagl"
+          ],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "1dae909981e56839afe3a56f16271f4f58771b47",
+          "description": "Native PS Vita loader for Vector (Nekki): runs the game's own Marmalade binary from your APK. Unofficial; no game files included.",
+          "opening": "A native PlayStation Vita loader for Vector by Nekki. It runs the game's own Marmalade binary from your APK on top of a reimplementation of the s3e API.\n\nVectorVita checks for these on startup and tells you which one is missing.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "The first public release of **VectorVita**, a native PS Vita loader for Vector by Nekki.",
+          "topics": [
+            "homebrew",
+            "marmalade",
+            "port",
+            "ps-vita",
+            "psvita",
+            "vita-homebrew",
+            "vitagl"
+          ]
         },
         "requirements": {
           "state": "detected",
@@ -3412,7 +3514,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:08:36.385556+00:00",
+          "checked_at": "2026-11-29T22:00:20.552594+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/PKpro4/VectorVita/releases/download/v1.0.0/VectorVita.vpk",
@@ -3437,6 +3539,52 @@
         "errors": [],
         "state": "inspected",
         "retry": false,
+        "category_similarity_advice": [
+          {
+            "app_id": "shadow-fight-2",
+            "category_id": "ports",
+            "similarity": 0.2565,
+            "shared_terms": [
+              "apk",
+              "game",
+              "loader",
+              "nekki",
+              "own",
+              "runs",
+              "you"
+            ]
+          },
+          {
+            "app_id": "resident-evil-degeneration",
+            "category_id": "ports",
+            "similarity": 0.2362,
+            "shared_terms": [
+              "apk",
+              "files",
+              "game",
+              "included",
+              "loader",
+              "own",
+              "runs",
+              "you"
+            ]
+          },
+          {
+            "app_id": "tap-sonic",
+            "category_id": "ports",
+            "similarity": 0.2359,
+            "shared_terms": [
+              "apk",
+              "files",
+              "game",
+              "included",
+              "loader",
+              "own",
+              "runs",
+              "you"
+            ]
+          }
+        ],
         "author": {
           "state": "draft",
           "author_ids": [
@@ -3607,7 +3755,7 @@
           "fallback_images_available": 1
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1439620855": {
       "fingerprint": "cad6c8cd7cb76738d387d5ae12e91e02fd45006f4de17c3034cc87db2ee9db1a",
@@ -4076,9 +4224,10 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 0
-        }
+        },
+        "category_similarity_advice": []
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1335962126": {
       "fingerprint": "c8a45e9e8cb37a9af0084d953a3d0aa689fb527864d927b781a6928c9f2de878",
@@ -4424,9 +4573,10 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 1
-        }
+        },
+        "category_similarity_advice": []
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1421284415": {
       "fingerprint": "45627c8bb9d2771180a9bef888693da70fc7c52f7f8cd6f8f9fca957cc70a8f1",
@@ -5660,19 +5810,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "shooter"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "a native ps vita port of raptor: call of the shadows",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "raptor: call of the shadows",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 3
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -5886,11 +6046,9 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 11,
+          "required_present": 13,
           "missing_required": [
             "author_ids",
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -5919,12 +6077,12 @@
               "reason": "Need verified existing author profiles or approved new author draft"
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -5967,7 +6125,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1466758929": {
       "fingerprint": "af732209f1a2e2fd00cf4640b58a62f6db01500d88df170ba437eefb400551a2",
@@ -7065,9 +7223,26 @@
           "vpk_verified": true,
           "icon_recoverable": true,
           "fallback_images_available": 2
-        }
+        },
+        "category_similarity_advice": [
+          {
+            "app_id": "the-sims",
+            "category_id": "ports",
+            "similarity": 0.6538,
+            "shared_terms": [
+              "collection",
+              "copy",
+              "engine",
+              "files",
+              "game",
+              "legacy",
+              "new",
+              "original"
+            ]
+          }
+        ]
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gl:7044138": {
       "fingerprint": "d975955585bad8f36907409fcf6250c4265de977722b269f08b651f546176ccd",
@@ -9506,10 +9681,10 @@
     },
     "gh:1454288161": {
       "fingerprint": "5dffbc533717105e1c200ad6b9d8aa11365737a05359b037aa2d3b9591d073a9",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-30T19:16:51.348278+00:00",
-      "last_at": "2026-11-29T19:16:51.348278+00:00",
+      "next_at": "2026-11-30T22:00:56.366166+00:00",
+      "last_at": "2026-11-29T22:00:56.366166+00:00",
       "result": {
         "key": "gh:1454288161",
         "project": "orenatobr/hometidy-vita",
@@ -9540,12 +9715,34 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
-          "evidence": {},
-          "classifier_revision": 3
+          "state": "suggested",
+          "category_id": "system",
+          "subcategory_ids": [
+            "firmware"
+          ],
+          "scores": {
+            "system": 8
+          },
+          "evidence": {
+            "system": [
+              {
+                "match": "custom firmware",
+                "source": "readme_purpose"
+              }
+            ]
+          },
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "ae426cad986db8bf0e4f4337615a8008e581cd79",
+          "description": "PS Vita homebrew: reorder the LiveArea and the Adrenaline list, and mark finished games with a green check.",
+          "opening": "A PS Vita homebrew app that does two chores on the console itself, with no FTP and no computer:\n\nIt also reorders the Adrenaline game list, which sorts by file date.\n\nYou need a Vita with custom firmware that allows unsafe homebrew.\n\nControls: D-pad or left stick to move, L and R to jump a page, X to act, O to go back, Start to exit. Touch works too: tap a row, tap it again to toggle.\n\nThe Vita LiveArea reads its database at boot, so restart after reordering. For a Vita check mark, restart or refresh the LiveArea.\n\nThe reorder leaves no holes between icons: system pages keep their icons and order but lose any holes between them. CFW apps get their own page and games start on the next one, ten per page, so the only empty slots are at the end of the last CFW page and the last game page. Titles with line breaks in the database are shown on one line.\n\nApps listed in an order file keep that order. Anything else is placed alphabetically among them, ignoring a leading \"The\", \"A\" or \"An\". Unlisted apps whose id does not look like a game (`PCSE00120`, `NPNA00012`) go to the CFW page.\n\nThe release ships the author's lists as defaults (`data/order.txt`, `data/psp-order.txt`). To use your own, copy them to `ux0:data/HomeTidy/` and edit:",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -9597,7 +9794,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:16:33.882019+00:00",
+          "checked_at": "2026-11-29T22:00:42.458721+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/orenatobr/hometidy-vita/releases/download/v1.0.4/HomeTidy.vpk",
@@ -9711,11 +9908,9 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 11,
+          "required_present": 13,
           "missing_required": [
             "author_ids",
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -9744,12 +9939,12 @@
               "reason": "Need verified existing author profiles or approved new author draft"
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -9792,7 +9987,7 @@
           "fallback_images_available": 1
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:474831974": {
       "fingerprint": "62ffe0968a9e29927efaf8bb34ae83be096e52bcc75d640bd6b041e787c42b64",
@@ -10085,9 +10280,21 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 1
-        }
+        },
+        "category_similarity_advice": [
+          {
+            "app_id": "quakespasm-spiked",
+            "category_id": "ports",
+            "similarity": 0.3889,
+            "shared_terms": [
+              "quake",
+              "quakespasm",
+              "spiked"
+            ]
+          }
+        ]
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1423265824": {
       "fingerprint": "57681b4b9ea7d80c7aaa0427cd4c43301dd9339346b43d69e5fd3c3931b5638e",
@@ -10332,10 +10539,10 @@
     },
     "gh:1319556507": {
       "fingerprint": "5cc97e2fbe585e564e2c42b0e93e637da9a31eebd52c0e44a7a267523a32248d",
-      "attempts": 2,
+      "attempts": 3,
       "state": "retry",
-      "next_at": "2026-11-29T09:53:17.592665+00:00",
-      "last_at": "2026-11-28T21:53:17.592665+00:00",
+      "next_at": "2026-11-30T10:00:57.061729+00:00",
+      "last_at": "2026-11-29T22:00:57.061729+00:00",
       "result": {
         "key": "gh:1319556507",
         "project": "DrDecki/VitaHomebrewDB",
@@ -10985,19 +11192,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "simulation"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "Port of",
-                "source": "metadata"
+                "match": "ios to psvita port of the sims 3",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "the sims 3",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 6
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -11158,10 +11375,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -11190,12 +11405,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -11238,7 +11453,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1456088080": {
       "fingerprint": "6d36e2fa17e6d38b5a9e1e07c2a71349050bf57aa0039208c35baeaf91f1f39e",
@@ -11567,19 +11782,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "platformer"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "readme_purpose"
+                "match": "an unofficial native ios to ps vita wrapper port of temple run",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "temple run",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 7
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -11749,10 +11974,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -11781,12 +12004,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -11830,7 +12053,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1463113851": {
       "fingerprint": "e237c1c610777427079953b4fcd2e4861b06a22ff748693a51b14681f7da4bf7",
@@ -11886,19 +12109,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "simulation"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "Port of",
-                "source": "metadata"
+                "match": "ios to psvita port of the sims medieval",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "the sims medieval",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 7
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -12096,10 +12329,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -12128,12 +12359,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -12176,7 +12407,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1441058068": {
       "fingerprint": "e8d2b32fac0bdf2dd41ad01ffa9dafe7142a6e3e3bbd81f16e4dd72a7a873ddd",
@@ -13205,9 +13436,10 @@
           "vpk_verified": true,
           "icon_recoverable": true,
           "fallback_images_available": 2
-        }
+        },
+        "category_similarity_advice": []
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1454680952": {
       "fingerprint": "197b8054de3782fa7ecd7bd3216bfe678a5256195e690a6aff33c8a7d6b9c18e",
@@ -14035,12 +14267,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
-          "evidence": {},
-          "classifier_revision": 7
+          "state": "suggested",
+          "category_id": "networking",
+          "subcategory_ids": [
+            "messaging"
+          ],
+          "scores": {
+            "networking": 10
+          },
+          "evidence": {
+            "networking": [
+              {
+                "match": "bluesky (at protocol) homebrew client",
+                "source": "localized_metadata"
+              },
+              {
+                "match": "bluesky (at protocol) client",
+                "source": "localized_readme"
+              }
+            ]
+          },
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -14161,11 +14410,9 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 11,
+          "required_present": 13,
           "missing_required": [
             "author_ids",
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -14194,12 +14441,12 @@
               "reason": "Need verified existing author profiles or approved new author draft"
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -14242,7 +14489,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1446369479": {
       "fingerprint": "fa981de2df9cae6809de6f119d994554d38becbb1ad6ee89a94cab7c48668bad",
@@ -14504,10 +14751,10 @@
     },
     "gh:1273791966": {
       "fingerprint": "e7aa3ff1b3305a2451b5250bfd7b78ed2a64f630785e546c8402948ea6d76478",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-29T21:53:03.001846+00:00",
-      "last_at": "2026-11-28T21:53:03.001846+00:00",
+      "next_at": "2026-11-30T22:00:37.680456+00:00",
+      "last_at": "2026-11-29T22:00:37.680456+00:00",
       "result": {
         "key": "gh:1273791966",
         "project": "rnikoopour/vita-auto-launcher",
@@ -14547,7 +14794,18 @@
               }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "70ea6a8505732fac7ce3280afd602b75b0e787a5",
+          "description": "PS Vita taiHEN plugin that automatically launches your app of choice on boot and game exit",
+          "opening": "A taiHEN plugin for PS Vita (firmware 3.60, HENkaku/Ensō) that replaces the default LiveArea launcher with a custom launcher on boot and whenever you return from a game or homebrew.\n\nComes with a companion configurator app (VPK) for selecting the launcher from within the Vita.\n\nRuns inside SceShell and redirects to a configured app on boot and whenever you return to LiveArea.\n\nScenario A — Boot into a launcher (e.g. RetroFlow)\n\nSet the configured app to a game launcher like RetroFlow. On boot the plugin opens RetroFlow instead of LiveArea. When you launch a game from RetroFlow and later exit it, the plugin redirects you back to RetroFlow. Pressing Home from within RetroFlow itself returns you to LiveArea normally — the redirect only fires when something launched *from* RetroFlow exits.\n\nScenario B — Boot directly into a game\n\nSet the configured app to a specific game. The Vita boots straight into it. Exiting the game returns you to LiveArea (no redirect back in — pressing Home or quitting the configured app is treated as intentional).\n\nThe redirect fires as soon as the plugin confirms no other app is launching — typically instant when a launcher is involved, or within about a second otherwise.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -15127,10 +15385,10 @@
     },
     "gh:1407973577": {
       "fingerprint": "4c0e1adfb927132aee5ffa9f15f85d7bb022a723a231be4f6cce689371a13ded",
-      "attempts": 2,
+      "attempts": 3,
       "state": "retry",
-      "next_at": "2026-11-29T09:53:17.970497+00:00",
-      "last_at": "2026-11-28T21:53:17.970497+00:00",
+      "next_at": "2026-11-30T10:00:57.280796+00:00",
+      "last_at": "2026-11-29T22:00:57.280796+00:00",
       "result": {
         "key": "gh:1407973577",
         "project": "jlafitte/vita-luna",
@@ -16161,12 +16419,25 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
-          "evidence": {},
-          "classifier_revision": 5
+          "state": "suggested",
+          "category_id": "media",
+          "subcategory_ids": [
+            "music-player"
+          ],
+          "scores": {
+            "media": 10
+          },
+          "evidence": {
+            "media": [
+              {
+                "match": "网易云播放器",
+                "source": "localized_metadata"
+              }
+            ]
+          },
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "no_data",
@@ -16288,10 +16559,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -16320,12 +16589,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -16368,7 +16637,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1376612065": {
       "fingerprint": "6a6fc9b10387e536bf2a99a9a28b9ae94e246d755611985d94f4fccd20e46109",
@@ -16568,10 +16837,10 @@
     },
     "gh:1366329220": {
       "fingerprint": "421576927c1184f127c73a6304f359a12a913612300db9672e15c3a85e6fc9d5",
-      "attempts": 2,
+      "attempts": 3,
       "state": "retry",
-      "next_at": "2026-11-29T09:53:17.826645+00:00",
-      "last_at": "2026-11-28T21:53:17.826645+00:00",
+      "next_at": "2026-11-30T10:00:57.171972+00:00",
+      "last_at": "2026-11-29T22:00:57.171972+00:00",
       "result": {
         "key": "gh:1366329220",
         "project": "MrWrack/PS-Vita-VPK",
@@ -17837,10 +18106,10 @@
     },
     "gh:1180073406": {
       "fingerprint": "f2a55744b06b48ba51f7bfd6e64beed4a7aadce24ade951c98e579e5d42b0d3e",
-      "attempts": 2,
+      "attempts": 3,
       "state": "retry",
-      "next_at": "2026-11-29T09:53:02.695705+00:00",
-      "last_at": "2026-11-28T21:53:02.695705+00:00",
+      "next_at": "2026-11-30T10:00:37.570791+00:00",
+      "last_at": "2026-11-29T22:00:37.570791+00:00",
       "result": {
         "key": "gh:1180073406",
         "project": "ImNotStealth/Paradox",
@@ -19228,19 +19497,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "platformer"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "ios to ps vita port of ubisoft rayman fiesta run",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "rayman fiesta run",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 6
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -19438,10 +19717,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -19470,12 +19747,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -19518,7 +19795,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1453487380": {
       "fingerprint": "48962b7f00f8c384052953f5759c8c4c51ceb5d60512c79a3ded31fdfc7a1d11",
@@ -19565,19 +19842,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "rpg"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "ios to psvita port of the chronicles of inotia: legend of feanor",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "the chronicles of inotia: legend of feanor",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 6
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -19754,10 +20041,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -19786,12 +20071,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -19834,7 +20119,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1385757170": {
       "fingerprint": "4cb768949966758dddba9f899d1cf35b10ba7e2dd467e15ce8762e132fe11d6e",
@@ -19872,19 +20157,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "racing"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "android to ps vita port of gameloft's gt racing hyundai edition",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "gt racing hyundai edition",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 5
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -20075,10 +20370,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -20107,12 +20400,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -20155,7 +20448,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1452879487": {
       "fingerprint": "acec835371bbb0815b94c85a0cf44af541896d1adfa78928d6cd9a08ebe35a6b",
@@ -20202,19 +20495,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "racing"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "ios to ps vita port of real racing hd",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "real racing hd",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 6
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -20398,10 +20701,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -20430,12 +20731,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -20478,7 +20779,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1449073300": {
       "fingerprint": "9d68e7b8c1dc1a1d9007703ec73a60c95fe3e6cbf6354423bd58b45f38cec6a9",
@@ -20516,19 +20817,27 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
+          "state": "suggested",
+          "category_id": "ports",
           "subcategory_ids": [],
-          "scores": {},
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "ios to ps vita port of real soccer 2010",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "real soccer 2010",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 6
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -20698,10 +21007,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -20730,12 +21037,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -20767,6 +21074,9 @@
             }
           },
           "proposed_defaults": {
+            "subcategory_ids": [
+              "other"
+            ],
             "requirements": "- libshacccg.suprx in ur0:data/ (extract it with ShaRKBR33D).\n- Extract the game files: open the .ipa as a ZIP and extract Payload/RSoccer10.app/.\n- Copy to the Vita (ux0:data/realsoccer10/):\n- Game files are never distributed. You always need your own legally obtained copy of the game."
           },
           "metadata_complete": false,
@@ -20778,7 +21088,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1452884264": {
       "fingerprint": "cff4962b06964ec6453a0d5cfe7c5a6add78bd5278da6a76b8ae999abc54352f",
@@ -20816,19 +21126,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "simulation"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "ios to ps vita port of hawx",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "hawx",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 6
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -21012,10 +21332,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -21044,12 +21362,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -21092,7 +21410,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1451966777": {
       "fingerprint": "9fffcbe21f7365a9f157f942a0bb7cb145a3f2f908a286e313b29136bb300622",
@@ -21130,19 +21448,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "racing"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "ios to ps vita port of shrek kart",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "shrek kart",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 6
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -21319,10 +21647,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -21351,12 +21677,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -21399,7 +21725,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1418317870": {
       "fingerprint": "ce0b23366eaeafd990901397eead7453d1c75b17bb09c84707462d2d1e86be36",
@@ -21945,10 +22271,10 @@
     },
     "gh:1451759736": {
       "fingerprint": "ca385396c37a12c2f58378f34e19dc6172fb9fa4a9f1d5dcef5149e0ca643784",
-      "attempts": 1,
+      "attempts": 2,
       "state": "pending",
-      "next_at": "2026-11-30T19:16:51.302847+00:00",
-      "last_at": "2026-11-29T19:16:51.302847+00:00",
+      "next_at": "2026-11-30T22:00:56.305216+00:00",
+      "last_at": "2026-11-29T22:00:56.305216+00:00",
       "result": {
         "key": "gh:1451759736",
         "project": "JJXB/Jill-EX",
@@ -21984,7 +22310,18 @@
           "subcategory_ids": [],
           "scores": {},
           "evidence": {},
-          "classifier_revision": 3
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "a8368666f149c054031fd822c7def4d60957dcc1",
+          "description": "Jill of the Jungle \"Jill-EX\" Engine.",
+          "opening": "A standalone attempt at reverse engineering and recreating the Jill of the Jungle engine.\n\nThis did use Deepseek 4.1 Flash to construct and make. Disclaimer over.\n\nNo game data or artwork is shipped on PC (PS4 Icon uses Jill portrait, see DISCLAIMER.txt) - supply your own legally obtained copy of the games (see Legal / trademarks).\n\nA boatload of stuff has changed since last README update so that's coming soon.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -22029,7 +22366,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:16:30.411083+00:00",
+          "checked_at": "2026-11-29T22:00:39.785855+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/JJXB/Jill-EX/releases/download/1.0/jill.vpk",
@@ -22056,6 +22393,7 @@
         "errors": [],
         "state": "inspected",
         "retry": false,
+        "category_similarity_advice": [],
         "author": {
           "state": "draft",
           "author_ids": [
@@ -22114,7 +22452,8 @@
           "sha256": "79e55cc348d7f3dd8edca25f1d96e1e654a1ed5270b29fdb1097cb353add0927",
           "asset_id": 805472565,
           "tag": "1.0",
-          "url": "https://github.com/JJXB/Jill-EX/releases/download/1.0/jill.vpk"
+          "url": "https://github.com/JJXB/Jill-EX/releases/download/1.0/jill.vpk",
+          "cache_hit": true
         },
         "media_proposal": {
           "icon": null,
@@ -22135,7 +22474,7 @@
           ],
           "requires_public_url": true,
           "note": "VPK artwork is a fallback, not a gameplay screenshot; staged files are not public URLs",
-          "artifact_scope": "current run artifact"
+          "artifact_scope": "previous verification; re-extract before publication"
         },
         "name_proposal": {
           "name": "Jill-EX",
@@ -22225,7 +22564,7 @@
           "fallback_images_available": 1
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1063344247": {
       "fingerprint": "9c7e6086c59a749256c7a83e12981d03846edcceae11efd88fbc4242374ef405",
@@ -22246,10 +22585,10 @@
     },
     "gh:1261844426": {
       "fingerprint": "bd0cc173925ed83b3474632ae5f27c261ddc15087db7324c760002925507b505",
-      "attempts": 2,
+      "attempts": 3,
       "state": "retry",
-      "next_at": "2026-11-29T09:53:02.803265+00:00",
-      "last_at": "2026-11-28T21:53:02.803265+00:00",
+      "next_at": "2026-11-30T10:00:37.619203+00:00",
+      "last_at": "2026-11-29T22:00:37.619203+00:00",
       "result": {
         "key": "gh:1261844426",
         "project": "NoLimits97/Retro_Space",
@@ -23090,10 +23429,10 @@
     },
     "gh:1459140302": {
       "fingerprint": "05e556e35003b7870115ee6c3ae1a0aed8a7ec7b97f5e3d2a8c7360edeb49267",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-30T19:17:22.015255+00:00",
-      "last_at": "2026-11-29T19:17:22.015255+00:00",
+      "next_at": "2026-11-30T22:00:56.966379+00:00",
+      "last_at": "2026-11-29T22:00:56.966379+00:00",
       "result": {
         "key": "gh:1459140302",
         "project": "Paxrisen/OpenRCT2Vita",
@@ -23122,19 +23461,38 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "simulation"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "readme_purpose"
+                "match": "a native ps vita port of openrct2",
+                "source": "primary_readme"
+              },
+              {
+                "match": "openrct2",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 3
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "1bea03486c84bc894a8e6e44e00be821dbea10da",
+          "description": "OpenRCT2Vita is a new port built on a modern OpenRCT2 version instead of the old OpenRCT2-CE code base.",
+          "opening": "A native PS Vita port of OpenRCT2 v0.5.7 – RollerCoaster Tycoon 2 on your Vita.\n\nOpenRCT2Vita is a new port built on a modern OpenRCT2 version instead of the old OpenRCT2-CE code base. The focus is on performance, Vita-friendly controls and a few Vita-exclusive extras.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "Previously: The lock was tied to the scenario's name. If you used a cheat once in Forest Frontiers, Forest Frontiers stayed locked forever—even on a fresh restart.\n\nNow: The flag is stored inside the save game itself using a harmless OpenRCT2 setting that gets saved along with it. Only that specific playthrough and its save files remain locked. Restarting the scenario gives you a clean park where you can earn awards/medals again.\n\nExisting locks: Your old locks are cleared, except in save files where a cheat is still active.\n\nMain core handles small redraws alone: Small dirty/redraw areas—such as a walking guest or a window button—are no longer split across all four cores. Waking up extra cores took more time than it saved, especially with the smaller tiles introduced in 1.0.2 creating many more small regions.\n\nWake only the cores needed: Under light load, only as many worker cores are woken as there are tasks, instead of always waking all three helper cores.",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -23179,7 +23537,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:16:58.923288+00:00",
+          "checked_at": "2026-11-29T22:00:47.223581+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/Paxrisen/OpenRCT2Vita/releases/download/OpenRCT2Vitav.1.0.3/OpenRCT2Vita_v1.0.3.vpk",
@@ -23205,26 +23563,10 @@
         "state": "inspected",
         "retry": false,
         "author": {
-          "state": "draft",
+          "state": "existing",
           "author_ids": [
             "paxrisen"
-          ],
-          "draft": {
-            "id": "paxrisen",
-            "name": "Paxrisen",
-            "bio": "💻 Creating apps & ports with the help of AI.\r\n⚡️ Turning ideas into code using Gemini & Claude.",
-            "avatar": "https://avatars.githubusercontent.com/u/164684173?v=4",
-            "links": [
-              {
-                "type": "Repository",
-                "name": "GitHub",
-                "url": "https://github.com/paxrisen",
-                "recommended": true
-              }
-            ]
-          },
-          "profile": "https://github.com/paxrisen",
-          "note": "Public profile verified; original authorship and publication approval still pending"
+          ]
         },
         "vpk": {
           "state": "verified",
@@ -23313,11 +23655,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 11,
+          "required_present": 14,
           "missing_required": [
-            "author_ids",
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -23342,16 +23681,16 @@
               "reason": ""
             },
             "author_ids": {
-              "state": "pending",
-              "reason": "Need verified existing author profiles or approved new author draft"
+              "state": "present",
+              "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -23394,7 +23733,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:966415701": {
       "fingerprint": "8a175c4f9a3f692451f4393261fca4aff4649ded1d3c919d33ad068a18c4e883",
@@ -23634,9 +23973,24 @@
           "vpk_verified": true,
           "icon_recoverable": true,
           "fallback_images_available": 1
-        }
+        },
+        "category_similarity_advice": [
+          {
+            "app_id": "better-browser-downloader",
+            "category_id": "utilities",
+            "similarity": 0.2025,
+            "shared_terms": [
+              "any",
+              "directly",
+              "download",
+              "not",
+              "website",
+              "you"
+            ]
+          }
+        ]
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1037786940": {
       "fingerprint": "29426b19476c77399b3221c5ead99beb45a7c7a97f910cd29afa696e29aac04c",
@@ -24799,9 +25153,10 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 2
-        }
+        },
+        "category_similarity_advice": []
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:744140745": {
       "fingerprint": "e686e07ecd034c848098f6b6e008769af34b7e1684a6fc107ec71480e9ca98d0",
@@ -24830,12 +25185,25 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
-          "evidence": {},
-          "classifier_revision": 7
+          "state": "suggested",
+          "category_id": "development",
+          "subcategory_ids": [
+            "development-tools"
+          ],
+          "scores": {
+            "development": 10
+          },
+          "evidence": {
+            "development": [
+              {
+                "match": "tool to test various things so you can debug",
+                "source": "localized_metadata"
+              }
+            ]
+          },
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "no_data",
@@ -24973,10 +25341,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -25005,12 +25371,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -25053,14 +25419,14 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1372157659": {
       "fingerprint": "a559caf060a85c42a028b741ce7aa32bd946ddb4be0915a4de99ef678391c71f",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-29T21:53:17.924492+00:00",
-      "last_at": "2026-11-28T21:53:17.924492+00:00",
+      "next_at": "2026-11-30T22:00:57.229105+00:00",
+      "last_at": "2026-11-29T22:00:57.229105+00:00",
       "result": {
         "key": "gh:1372157659",
         "project": "devnoname120/vitastream",
@@ -25074,7 +25440,8 @@
           "state": "suggested",
           "category_id": "plugins",
           "subcategory_ids": [
-            "audio"
+            "audio",
+            "input"
           ],
           "scores": {
             "plugins": 27
@@ -25095,7 +25462,18 @@
               }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "51d66bf7f2ea82e4f39805913ed1994c53d6f4f1",
+          "description": "PS Vita USB video and audio streaming, based on Xerpi's vita-udcd-uvc.",
+          "opening": "USB video and audio streaming for PS Vita, based on vita-udcd-uvc by Xerpi (Sergi Granell), who created the original USB video streaming plugin.\n\nThis is a kernel plugin that lets you stream your PSVita screen and its final software audio mix to your computer via USB.\n\nThe plugin uses the SceUdcd module of the PSVita OS to setup the necessary USB descriptors to simulate and behave as an USB Video Class device (like a webcam or an USB video capture card).\n\nThe hardware color space converter of the PSVita's SoC is used to perform the conversion to the destination pixel format; then the USB controller directly performs a DMA transfer from the physical address of the resulting converted framebuffer, and therefore, saving CPU usage and power consumption.\n\nAudio is exposed to the computer as a USB Audio Class 1.0 capture/input device using 48 kHz, stereo, signed 16-bit PCM. Version 2.3 uses SceAudio's firmware-owned monitor on SourceMixer1 MAIN, restoring the capture path used in 1.9 for system, PSP and application audio. The firmware manages capture DMA and its completion fence. The tap precedes the codec's analog volume and mute settings. It does not capture the microphone.\n\nEverybody's Golf. It keeps Sony's upstream mixer forwarding active and holds ordinary routing resets while capture owns the audio paths. When capture stops, each path uses its latest accepted restoration request, with the pre-capture mode as a fallback; newer owners keep their configuration. See the PS1 audio investigation and Everybody's Golf investigation.\n\nBy default, local speaker/headphone playback remains enabled during USB audio capture. The `speakers=on` option enables experimental DMA forwarding of the same captured PCM to the native local I2S sink, without changing the USB mix or reintroducing 2.0's incomplete secondary-output tap. Stopping capture fences the forwarding DMA before restoring Sony's normal output route. Simultaneous USB recording and local speaker playback have been confirmed on a retail 3.60 Vita; other models, firmware and headphone routing still need device testing. See the earlier issue investigation for the source-specific audio reports and remaining application checks. The retail verification report records the confirmed 3.60 video/audio result and its testing limits.\n\nDuring USB audio capture with `speakers=on`, the data flow is:",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -25435,10 +25813,10 @@
     },
     "gh:1350617342": {
       "fingerprint": "b3a333f4f739555e13a38b4c07922c85810416990d3a95285c97dc1ae944972b",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-29T21:53:17.710705+00:00",
-      "last_at": "2026-11-28T21:53:17.710705+00:00",
+      "next_at": "2026-11-30T22:00:57.119816+00:00",
+      "last_at": "2026-11-29T22:00:57.119816+00:00",
       "result": {
         "key": "gh:1350617342",
         "project": "devnoname120/livearea_nolimits",
@@ -25471,7 +25849,18 @@
               }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "23318b4d83e975c7eba447ba1cb019490fe5f993",
+          "description": "taiHEN plugin that raises PS Vita LiveArea page and icon limits",
+          "opening": "livearea_nolimits is a taiHEN user plugin that expands the PlayStation Vita and PSTV home-screen capacity. It supports large application libraries and manages icon artwork caching as you scroll through LiveArea.\n\nEach folder occupies one top-level slot. Applications inside folders count toward the 4,000 application/content limit without taking additional top-level slots.\n\nA system with taiHEN plugin support is required. Supported firmware:\n\nSee the firmware matrix for exact builds, validation coverage and unverified combinations.\n\nCompatibility depends on the actual firmware, not the spoofed version shown by HENkaku. The plugin validates the loaded modules and expected instructions before applying patches.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -25877,10 +26266,10 @@
     },
     "gh:1316095608": {
       "fingerprint": "074cafc0734ce9d1a4e9bbf8b1717c5313f01b2da3db7fd5ec9045dc4a513aac",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-29T21:53:03.699481+00:00",
-      "last_at": "2026-11-28T21:53:03.699481+00:00",
+      "next_at": "2026-11-30T22:00:37.855700+00:00",
+      "last_at": "2026-11-29T22:00:37.855700+00:00",
       "result": {
         "key": "gh:1316095608",
         "project": "DrDecki/mgs3-crouch-walk-mod-vita",
@@ -25919,7 +26308,18 @@
               }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "e76f04e201d1b33e28f47457fdc5fd1fc992d0a1",
+          "description": "Porting the MGS3 Crouch Walk mod to the PSVita HD Collection. taiHEN plugin, PSARC/Mtar/HPK tooling and reverse engineering notes.",
+          "opening": "A port of the MGS3 Crouch Walk mod to the PSVita HD Collection (PCSB00118).\n\nCopy `mgs3cw.suprx` to `ur0:tai/` and add it under `*PCSB00118` in `ur0:tai/config.txt`.\n\nMIT. The original Vita port attempt by dall4zzz is also MIT licensed; the copyright notice is retained.\n\nThe PC reference code by cipherxof is deliberately not included because that repository does not state a license:",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -26550,9 +26950,10 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 1
-        }
+        },
+        "category_similarity_advice": []
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:361545073": {
       "fingerprint": "e6b9825e0655300d3ac8bcf3a0fd79f8d81b4f5e32c27afc20454fc2fdbe0e96",
@@ -27287,10 +27688,10 @@
     },
     "gh:1316590603": {
       "fingerprint": "fa4f7cc3ee36923b9c6a92f47bbcc8d526388c00891bdb4291b57e6c77aff2f3",
-      "attempts": 2,
+      "attempts": 3,
       "state": "retry",
-      "next_at": "2026-11-29T09:53:03.756617+00:00",
-      "last_at": "2026-11-28T21:53:03.756617+00:00",
+      "next_at": "2026-11-30T10:00:57.013437+00:00",
+      "last_at": "2026-11-29T22:00:57.013437+00:00",
       "result": {
         "key": "gh:1316590603",
         "project": "Esodland/GPS_Explore_Vita",
@@ -27488,10 +27889,10 @@
     },
     "gh:1289564099": {
       "fingerprint": "b36c0fb46054587608d3004d72e568cbaf47e0a559bcb3e53553dd6f301c4a57",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-29T21:53:03.121096+00:00",
-      "last_at": "2026-11-28T21:53:03.121096+00:00",
+      "next_at": "2026-11-30T22:00:37.796798+00:00",
+      "last_at": "2026-11-29T22:00:37.796798+00:00",
       "result": {
         "key": "gh:1289564099",
         "project": "falkenhawk/noled",
@@ -27519,10 +27920,14 @@
           "category_id": "plugins",
           "subcategory_ids": [],
           "scores": {
-            "plugins": 19
+            "plugins": 29
           },
           "evidence": {
             "plugins": [
+              {
+                "match": "skprx",
+                "source": "readme_purpose"
+              },
               {
                 "match": "plugin",
                 "source": "metadata"
@@ -27533,7 +27938,18 @@
               }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "9ba9f947d3c09a5941fb4b88b6f2047b4d7a3e56",
+          "description": "noled is a simple plugin to turn off the home/power button led of PS Vita. (Now compatible with Vita 2000 Slim!)",
+          "opening": "noled is a simple plugin to turn off PS Vita status LEDs. Especially useful at night.\n\nThe LED is not a SoC GPIO - it hangs off the syscon MCU (\"Ernie\") and is driven by its autonomous power/charge policy, which is why every GPIO-based approach failed for years. The off switch is `ksceSysconCtrlLedBlinkType2` (syscon command `0x89F`): an off-pattern for device 1 parks the indicator dark, and claiming the engine's single pattern slot for device 0 releases it back to syscon policy. The full story - syscon LED command reference, the power LED state model, hardware-verified results and the dead ends - is in docs/pch2000-power-led-research.md`; the other files in docs/` are the raw session-by-session research trail.\n\nCopy `noled.skprx` to your tai folder (`ur0:tai/` recommended - internal memory, works without a memory card; `ux0:tai/` works too) and add it to the `*KERNEL` section of your taiHEN `config.txt`:\n\nNote: taiHEN reads `ur0:tai/config.txt` only when `ux0:tai/config.txt` does not exist - add the line to whichever config is active on your system. Reboot afterwards.\n\nNo configuration file is needed - the plugin reads no config and writes no files at all. Removing it from the taiHEN config (plus a reboot) restores everything stock.\n\nInstall VitaSDK, then run:\n\nThe build produces a single output: `build/noled.skprx` - the kernel plugin, and the only file releases ship.\n\nThe development/diagnostic harness (used for the power LED research) lives under dev/` with its own build instructions in `dev/README.md`.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -27904,9 +28320,10 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 0
-        }
+        },
+        "category_similarity_advice": []
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:600865393": {
       "fingerprint": "45e5e71307c0b18187517a98c01aeba8ddba56e8d2582a99d707d6b1d88783d9",
@@ -27986,12 +28403,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
-          "evidence": {},
-          "classifier_revision": 7
+          "state": "suggested",
+          "category_id": "system",
+          "subcategory_ids": [
+            "account"
+          ],
+          "scores": {
+            "system": 10
+          },
+          "evidence": {
+            "system": [
+              {
+                "match": "re activate vita dev/testkits",
+                "source": "localized_metadata"
+              },
+              {
+                "match": "re activate vita dev/testkits",
+                "source": "localized_readme"
+              }
+            ]
+          },
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "no_data",
@@ -28110,10 +28544,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 11,
+          "required_present": 13,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status",
             "icon"
           ],
@@ -28143,12 +28575,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -28191,7 +28623,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:67497492": {
       "fingerprint": "96a72b1582c34b377496706cbcb0a117bd624b244164dfdeab9a5003aaacb25c",
@@ -28879,19 +29311,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "rpg"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "ps vita port of costume quest",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "costume quest",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 5
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -29073,10 +29515,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -29105,12 +29545,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -29153,7 +29593,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1469981000": {
       "fingerprint": "c56f90c0dfbff25083e614ecfca02dd27a91471401201db800148e00955b2b69",
@@ -29656,9 +30096,31 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 0
-        }
+        },
+        "category_similarity_advice": [
+          {
+            "app_id": "manhunt",
+            "category_id": "ports",
+            "similarity": 0.2521,
+            "shared_terms": [
+              "engine",
+              "reimplementation",
+              "scratch"
+            ]
+          },
+          {
+            "app_id": "wargus",
+            "category_id": "ports",
+            "similarity": 0.2132,
+            "shared_terms": [
+              "engine",
+              "game",
+              "warcraft"
+            ]
+          }
+        ]
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1470738478": {
       "fingerprint": "decac217f0ca085c570186af43c2466e5dd15cdb23706f6bdbae8ee8f8b15776",
@@ -29679,10 +30141,10 @@
     },
     "gh:1282387836": {
       "fingerprint": "8562c682c4546d2ab419c5617bbb61aae66da567fee094e45ac9b90368d15a59",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-29T21:53:03.061618+00:00",
-      "last_at": "2026-11-28T21:53:03.061618+00:00",
+      "next_at": "2026-11-30T22:00:37.738724+00:00",
+      "last_at": "2026-11-29T22:00:37.738724+00:00",
       "result": {
         "key": "gh:1282387836",
         "project": "Grarak/vita-udcd-uvc",
@@ -29717,7 +30179,18 @@
               }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "c58b03fc50eed0aa2458ca8325c64a221d1158ea",
+          "description": "PSVita UDCD USB Video Class plugin",
+          "opening": "This is a kernel plugin that lets you stream your PSVita screen to your computer via USB.\n\nThe plugin uses the SceUdcd module of the PSVita OS to setup the necessary USB descriptors to simulate and behave as an USB Video Class device (like a webcam or an USB video capture card).\n\nThe hardware color space converter of the PSVita's SoC is used to perform the conversion to the destination pixel format; then the USB controller directly performs a DMA transfer from the physical address of the resulting converted framebuffer, and therefore, saving CPU usage and power consumption.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "no_data",
@@ -30113,8 +30586,8 @@
     "gh:1470206030": {
       "fingerprint": "ef5c615a87ca9b5cad79f5b9a405a427998d4e0265b086c6a7ca3b24e9941248",
       "attempts": 2,
-      "state": "pending",
-      "next_at": "2026-11-30T19:26:07.435514+00:00",
+      "state": "review",
+      "next_at": "2026-12-06T22:00:12.421429+00:00",
       "last_at": "2026-11-29T19:26:07.435514+00:00",
       "result": {
         "key": "gh:1470206030",
@@ -30146,12 +30619,20 @@
           ]
         },
         "category": {
-          "state": "missing",
+          "state": "distribution_review",
           "category_id": "",
           "subcategory_ids": [],
           "scores": {},
-          "evidence": {},
-          "classifier_revision": 4
+          "evidence": {
+            "distribution": [
+              {
+                "match": "not for distribution",
+                "source": "developer_source"
+              }
+            ]
+          },
+          "source_topics": [],
+          "classifier_revision": 8
         },
         "requirements": {
           "state": "detected",
@@ -30382,9 +30863,21 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 1
-        }
+        },
+        "category_similarity_advice": [
+          {
+            "app_id": "x-racer-vita",
+            "category_id": "ports",
+            "similarity": 0.2375,
+            "shared_terms": [
+              "not",
+              "racer",
+              "racing"
+            ]
+          }
+        ]
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1450168771": {
       "fingerprint": "013d0bdac738678ac10bc58b0d733dc758b8f745d612a8811f74a77cc3fab971",
@@ -30690,19 +31183,27 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
+          "state": "suggested",
+          "category_id": "ports",
           "subcategory_ids": [],
-          "scores": {},
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "ios to ps vita port of real soccer 2009",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "real soccer 2009",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 6
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -30865,10 +31366,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -30897,12 +31396,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -30934,6 +31433,9 @@
             }
           },
           "proposed_defaults": {
+            "subcategory_ids": [
+              "other"
+            ],
             "requirements": "- libshacccg.suprx in ur0:data/ (extract it with ShaRKBR33D).\n- Copy the result to the Vita (ux0:data/realsoccer09/):\n- Game files are never distributed. You always need your own legally obtained copy of the game."
           },
           "metadata_complete": false,
@@ -30945,7 +31447,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1463672537": {
       "fingerprint": "16fb50b202d3accdb4be474b14d16d4df6be42c319ed35223716155bcbf5ab02",
@@ -30992,19 +31494,27 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
+          "state": "suggested",
+          "category_id": "ports",
           "subcategory_ids": [],
-          "scores": {},
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "Port of",
-                "source": "metadata"
+                "match": "ios to psvita port of pes 2011",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "pes 2011",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 7
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -31188,10 +31698,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -31220,12 +31728,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -31257,6 +31765,9 @@
             }
           },
           "proposed_defaults": {
+            "subcategory_ids": [
+              "other"
+            ],
             "requirements": "- Enso 3.60/3.65, kubridge in ur0:tai/config.txt (KERNEL section), and libshacccg.suprx in ur0:data/.\n- Game files: a decrypted PES 2011 1.3.0 IPA (cryptid 0). With Python 3 and ffmpeg (music), clone the repo, extract Payload/PES2011.app/, link it as game_app and run:\n- Copy ux0_data/pes2011ios/ to ux0:data/pes2011ios/ on the Vita (game_app/, rebase.bin, binds.bin, nib.txt, nibs/, controls.txt).\n- Copy to the Vita (ux0:data/pes2011ios/):\n- This software does NOT contain original game code, binaries, copyrighted graphics, or game assets. The authors do not promote or condone piracy in any way. To play, you must provide your own legally obtained, decrypted copy of the iOS .ipa.\n- Game files are never distributed. You always need your own legally obtained copy of the game."
           },
           "metadata_complete": false,
@@ -31268,7 +31779,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:998434280": {
       "fingerprint": "102333a2d06cf1a8e4d76ade886a664ea20f4f8593ca64d2ac5f9a6daac827d6",
@@ -31960,19 +32471,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "action"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "android to ps vita port of hero of sparta ii",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "hero of sparta ii",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 5
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -32156,10 +32677,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -32188,12 +32707,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -32236,7 +32755,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1384534027": {
       "fingerprint": "382875d10639f654285d14170782ddf44d1e288fdf32472c5c7d7026bb29760f",
@@ -32274,19 +32793,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "racing"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "android to ps vita port of gameloft's gt racing motor academy hd",
+                "source": "primary_metadata"
+              },
+              {
+                "match": "gt racing motor academy hd",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 5
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -32443,10 +32972,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -32475,12 +33002,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -32523,7 +33050,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1235750730": {
       "fingerprint": "222d9ed187faf550c8b21e53433b7758589c3d9cb3fbe4d78b2e7b160717ddcd",
@@ -34662,19 +35189,29 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
+          "state": "suggested",
+          "category_id": "ports",
+          "subcategory_ids": [
+            "shooter"
+          ],
+          "scores": {
+            "ports": 15
+          },
           "evidence": {
             "ports": [
               {
-                "match": "port of",
-                "source": "metadata"
+                "match": "an unofficial playstation vita port of ios mushihimesama",
+                "source": "primary_readme"
+              },
+              {
+                "match": "mushihimesama",
+                "source": "reviewed_game_subject"
               }
             ]
           },
-          "classifier_revision": 4
+          "source_topics": [],
+          "classifier_revision": 8,
+          "classification_source": "cached_source_prose"
         },
         "requirements": {
           "state": "detected",
@@ -34916,11 +35453,9 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 10,
+          "required_present": 12,
           "missing_required": [
             "author_ids",
-            "category_id",
-            "subcategory_ids",
             "status",
             "icon"
           ],
@@ -34950,12 +35485,12 @@
               "reason": "Need verified existing author profiles or approved new author draft"
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -34998,7 +35533,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1382411724": {
       "fingerprint": "e0c29fbd622401e5722f19887498011b55f264302fe00c7231c7dfe42cb0224f",
@@ -35299,9 +35834,10 @@
           "vpk_verified": true,
           "icon_recoverable": false,
           "fallback_images_available": 0
-        }
+        },
+        "category_similarity_advice": []
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1472480160": {
       "fingerprint": "405163c4ea7f31cd4935d3b3c6dc8e5aa9629fa4ef1ed7819561a6eea843635a",
@@ -38468,10 +39004,10 @@
     },
     "gh:1268542358": {
       "fingerprint": "11a7422b08494329791e56cebe467a06d32932d9976eeeba79b1154a4b729ae9",
-      "attempts": 1,
+      "attempts": 2,
       "state": "pending",
-      "next_at": "2026-11-30T19:16:50.824024+00:00",
-      "last_at": "2026-11-29T19:16:50.824024+00:00",
+      "next_at": "2026-11-30T22:00:37.524039+00:00",
+      "last_at": "2026-11-29T22:00:37.524039+00:00",
       "result": {
         "key": "gh:1268542358",
         "project": "KiddRwxSsj/ruffleloader",
@@ -38500,12 +39036,15 @@
           ]
         },
         "category": {
-          "state": "ambiguous",
-          "category_id": "",
-          "subcategory_ids": [],
+          "state": "suggested",
+          "category_id": "utilities",
+          "subcategory_ids": [
+            "launcher",
+            "terminal"
+          ],
           "scores": {
             "emulators": 10,
-            "utilities": 10
+            "utilities": 20
           },
           "evidence": {
             "emulators": [
@@ -38518,10 +39057,25 @@
               {
                 "match": "launcher",
                 "source": "metadata"
+              },
+              {
+                "match": "Flash game launcher",
+                "source": "primary_purpose"
               }
             ]
           },
-          "classifier_revision": 3
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "c88610fb8f6e1eecb19ece3a0b4f668ebbc894b6",
+          "description": "Flash game launcher and custom input mapper for Ruffle on PS Vita.",
+          "opening": "RuffleLoader is a lightweight terminal-based GUI for the PS Vita. It automates the process of loading `.swf` files into the Ruffle emulator and allows users to create persistent, per-game control mappings using the console's physical buttons.\n\nBefore using RuffleLoader, you must have the following installed on your PS Vita:",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -38559,7 +39113,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:16:24.210390+00:00",
+          "checked_at": "2026-11-29T22:00:25.937468+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/KiddRwxSsj/ruffleloader/releases/download/1.0/RuffleLoader.vpk",
@@ -38626,7 +39180,8 @@
           "sha256": "649a5f93245fec527ed4b9d49b765ddd25cf46b82efb7014da1f2ff947c33eb5",
           "asset_id": 446682874,
           "tag": "1.0",
-          "url": "https://github.com/KiddRwxSsj/ruffleloader/releases/download/1.0/RuffleLoader.vpk"
+          "url": "https://github.com/KiddRwxSsj/ruffleloader/releases/download/1.0/RuffleLoader.vpk",
+          "cache_hit": true
         },
         "media_proposal": {
           "icon": null,
@@ -38637,7 +39192,7 @@
           "fallback_screenshots": [],
           "requires_public_url": false,
           "note": "VPK artwork is a fallback, not a gameplay screenshot; staged files are not public URLs",
-          "artifact_scope": "current run artifact"
+          "artifact_scope": "previous verification; re-extract before publication"
         },
         "name_proposal": {
           "name": "RuffleLoader",
@@ -38646,10 +39201,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 12,
+          "required_present": 14,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status"
           ],
           "fields": {
@@ -38678,12 +39231,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -38763,10 +39316,10 @@
     },
     "gh:492996799": {
       "fingerprint": "6a0e66463f38f72967383a0cafe49a4bfb90c0c841d21259455e27cf8525fcad",
-      "attempts": 1,
+      "attempts": 2,
       "state": "pending",
-      "next_at": "2026-11-30T19:16:53.545040+00:00",
-      "last_at": "2026-11-29T19:16:53.545040+00:00",
+      "next_at": "2026-11-30T22:00:56.911613+00:00",
+      "last_at": "2026-11-29T22:00:56.911613+00:00",
       "result": {
         "key": "gh:492996799",
         "project": "l0wigh/push_swap_tester_vita",
@@ -38802,7 +39355,18 @@
           "subcategory_ids": [],
           "scores": {},
           "evidence": {},
-          "classifier_revision": 3
+          "source_topics": [],
+          "classifier_revision": 8
+        },
+        "category_source": {
+          "ref": "9c07b183b226cc5774bcfccb4b9a57fb91a130ab",
+          "description": "Push Swap Tester for 42 made for the PSVita",
+          "opening": "Useless project made to train myself with Vita Dev Suite and push_swap project for 42 school\n\nThe name \"tester\" is kinda wrong, but I don't care.\n\nThis is not a tester, it's more like a trainer or a visualizer\n\nEvery push_swap actions are implemented and can be used with front touchpad.\n\nYou can also use X to reset stack, O to use bubble sort, [] to use a sort made by another 42 school student (Le GOAT), and SELECT to leave the app\n\nIf you have VDS installed, you can change the code and recompile it.\n\nThe printf functions are based on a custom \"framework\" (header...) that I made to ease my dev process with VDS.\n\nIt can be found inside the folder \"framework\" of this repo. Just put it inside the \"includes\" folder of your VDS installation",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "no_data",
@@ -38825,7 +39389,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:16:48.820366+00:00",
+          "checked_at": "2026-11-29T22:00:45.284179+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/l0wigh/push_swap_tester_vita/releases/download/3.0/push_swap_tester.vpk",
@@ -38850,6 +39414,7 @@
         "errors": [],
         "state": "inspected",
         "retry": false,
+        "category_similarity_advice": [],
         "author": {
           "state": "existing",
           "author_ids": [
@@ -39011,7 +39576,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 7
+      "category_recovery_revision": 8
     },
     "gh:1406368112": {
       "fingerprint": "4160d2fc072d46d0cc990156f339e0bff9f102e1d0f3b910f8568a57d5ff8228",
@@ -42040,10 +42605,9 @@
       "gh:1430483889": {
         "fingerprint": "6962003bc893bf7b52a0c5295140545fbe84a73d2828413f9f967f008addf1bc",
         "sha256": "dadc0a8cf7e4227ff850a217501568cdf889f6a73ba232a2c61f1cca26cad96b",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "TWVT00001",
+        "app_id": "duskonvita"
       },
       "gh:1424321443": {
         "fingerprint": "fc589b9493de73e46f62554d2e612473e86a59ff3d3cf7d8a006053d1d50e542",
@@ -42081,10 +42645,9 @@
       "gh:1451040662": {
         "fingerprint": "fd5391498a2f38a5e1fcf49df1dcc0a1bb5e47f89b29a0a7c8c791dddc1fb69a",
         "sha256": "6f4937e3f7881c308c297949f68aca52c7cd8a0fa85614cd8f9417fdd4721fec",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "COCKPIT01",
+        "app_id": "vitacockpit"
       },
       "gh:1465966361": {
         "fingerprint": "09e6e0e7b366ee2a1722d3b34ff13448ded8bde4a1218c058b079f69964694d9",
@@ -42174,10 +42737,9 @@
       "gh:1455772587": {
         "fingerprint": "7bb3486172749e3fa72e5e1c194e78c1c14107de97c47b899dadbb46d03c8090",
         "sha256": "175d7db626f9c9d48aef246a722951fe56e9a8297bf10a0a83125d1d65695389",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "RAPT00001",
+        "app_id": "raptor-vita-port"
       },
       "gh:1466758929": {
         "fingerprint": "af732209f1a2e2fd00cf4640b58a62f6db01500d88df170ba437eefb400551a2",
@@ -42346,10 +42908,9 @@
       "gh:1454288161": {
         "fingerprint": "5dffbc533717105e1c200ad6b9d8aa11365737a05359b037aa2d3b9591d073a9",
         "sha256": "77c3836468ba5eba9d47883b4bc2d3cd486bdaa6736282342476bbea448d4c07",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "VTDY00001",
+        "app_id": "hometidy-vita"
       },
       "gh:474831974": {
         "fingerprint": "62ffe0968a9e29927efaf8bb34ae83be096e52bcc75d640bd6b041e787c42b64",
@@ -42419,10 +42980,9 @@
       "gh:1456178119": {
         "fingerprint": "e18cc1e88a9637001772dc59010752ca4b0f033237e21f14b065a0bca1e06576",
         "sha256": "c0d7f7067dd25dc4bb81f3898543eeb217ed5832a661d015176e4ceaad6d1f86",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVSIMS3I",
+        "app_id": "the-sims-3-ios-vita"
       },
       "gh:1456088080": {
         "fingerprint": "6d36e2fa17e6d38b5a9e1e07c2a71349050bf57aa0039208c35baeaf91f1f39e",
@@ -42438,18 +42998,16 @@
       "gh:1463671389": {
         "fingerprint": "4bef214730ead4730c2621cf590d6e7a3fb510f8d7dec0a5714b436544fc88db",
         "sha256": "4da921d9565f99d12ae6d4e1876ccc72754d7a43d4f4ff8a0fbed8d5fea40392",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVTEMRUN",
+        "app_id": "temple-run-ios-vita"
       },
       "gh:1463113851": {
         "fingerprint": "e237c1c610777427079953b4fcd2e4861b06a22ff748693a51b14681f7da4bf7",
         "sha256": "ff7dcfdea31b9cb1aa755a30528ff9cdd37aed2c7171b4bf37abfe4bd78055ce",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVSIMSMD",
+        "app_id": "the-sims-medieval-ios-vita"
       },
       "gh:1441058068": {
         "fingerprint": "e8d2b32fac0bdf2dd41ad01ffa9dafe7142a6e3e3bbd81f16e4dd72a7a873ddd",
@@ -42518,9 +43076,7 @@
       "gh:1454515233": {
         "fingerprint": "2b8e8f59e14ab938a58d2a220c7f3593a2d1b2d8ce6c76f25a4543625ed3647a",
         "sha256": "065bbaf346281b6c3a0b1f9f800a84960a01ca45399cd2b405709ba787141e5a",
-        "state": "READY_TO_PUBLISH",
-        "title_id": "RAYV00001",
-        "app_id": "vitaray"
+        "state": "DUPLICATE"
       },
       "gh:1452598193": {
         "fingerprint": "93ccc8426d7fcaba6c7e0fd674ee1886664f2e0d16442a5ced3e14660236c710",
@@ -42542,10 +43098,9 @@
       "gh:1253023716": {
         "fingerprint": "e643528be094750a7248dc3ddc937fb6635cb6fdcd5d97566df8cf3b10255bcf",
         "sha256": "41913a12f2f5413a7bf1fd3f34be9442df18c0df526efa56dc6a0fd554c66836",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "BSKY00001",
+        "app_id": "bsky-vita"
       },
       "gh:1446369479": {
         "fingerprint": "fa981de2df9cae6809de6f119d994554d38becbb1ad6ee89a94cab7c48668bad",
@@ -42621,10 +43176,9 @@
       "gh:1357444063": {
         "fingerprint": "11982f96f870f1d00bb84001339a97d2b084f74bf1d6e38b8ff291180f2eaca7",
         "sha256": "dc4c659d5f7a069a53f7dca778db168280063abe451b0cab5849f387e1c97b56",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PF2A47F97",
+        "app_id": "yunyin"
       },
       "gh:1376612065": {
         "fingerprint": "6a6fc9b10387e536bf2a99a9a28b9ae94e246d755611985d94f4fccd20e46109",
@@ -42729,58 +43283,51 @@
       "gh:1454637046": {
         "fingerprint": "248a2003777c7e184529c49ebe685cc2c306063171a19de60ddc0b2b59fbe415",
         "sha256": "901cc44d0223f8bb67dd0c301db11c0ffb4de17aab7e0edf7fc50e8f412f54ce",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVRFR001",
+        "app_id": "rayman-fiesta-run-vita"
       },
       "gh:1453487380": {
         "fingerprint": "48962b7f00f8c384052953f5759c8c4c51ceb5d60512c79a3ded31fdfc7a1d11",
         "sha256": "58c5c1b9e1be1beb762c22b661a5789dd7974057c27e89dff9121569e97fdfc2",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVFEANOR",
+        "app_id": "feanor-ios-vita"
       },
       "gh:1385757170": {
         "fingerprint": "4cb768949966758dddba9f899d1cf35b10ba7e2dd467e15ce8762e132fe11d6e",
         "sha256": "4080440460a5e44e456b8b6d96808b13e240d2c56653aec224eb774ac3d660bc",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVGTRHE1",
+        "app_id": "gt-racing-hyundai-edition-vita"
       },
       "gh:1452879487": {
         "fingerprint": "acec835371bbb0815b94c85a0cf44af541896d1adfa78928d6cd9a08ebe35a6b",
         "sha256": "00f99ea04c717305afb1af77d7b5dc7e883e8ff4ca12e900f5381f7467ff22ef",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVRRHD01",
+        "app_id": "real-racing-hd-vita"
       },
       "gh:1449073300": {
         "fingerprint": "9d68e7b8c1dc1a1d9007703ec73a60c95fe3e6cbf6354423bd58b45f38cec6a9",
         "sha256": "1ad9dbed702abc8bea1d9d6923e262e5166a5a30221edda737e747ab0fe2cbbf",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVRS0010",
+        "app_id": "real-soccer-2010-vita"
       },
       "gh:1452884264": {
         "fingerprint": "cff4962b06964ec6453a0d5cfe7c5a6add78bd5278da6a76b8ae999abc54352f",
         "sha256": "1e09722422ae6ca921924436a6b13f57fd3bf3c77f3ed7ff5bc8e54b8c9825ce",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVHAWX01",
+        "app_id": "hawx-vita"
       },
       "gh:1451966777": {
         "fingerprint": "9fffcbe21f7365a9f157f942a0bb7cb145a3f2f908a286e313b29136bb300622",
         "sha256": "de733216a5b0719e41d8394bc5a2be46ede2e7db03b4c07d64f21ffea530fa33",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVSK0001",
+        "app_id": "shrek-kart-vita"
       },
       "gh:1418317870": {
         "fingerprint": "ce0b23366eaeafd990901397eead7453d1c75b17bb09c84707462d2d1e86be36",
@@ -42881,10 +43428,9 @@
       "gh:1459140302": {
         "fingerprint": "05e556e35003b7870115ee6c3ae1a0aed8a7ec7b97f5e3d2a8c7360edeb49267",
         "sha256": "0dfdf583230c89e36f685284afb4db5923465137b8609b37517d404f56e17e3f",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "ORCV00001",
+        "app_id": "openrct2vita"
       },
       "gh:966415701": {
         "fingerprint": "8a175c4f9a3f692451f4393261fca4aff4649ded1d3c919d33ad068a18c4e883",
@@ -42951,10 +43497,9 @@
       "gh:744140745": {
         "fingerprint": "e686e07ecd034c848098f6b6e008769af34b7e1684a6fc107ec71480e9ca98d0",
         "sha256": "de1e7a7e44669f1c871fdbd38b87fb5d8963d5275f896b47c833298e49d65db4",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "BUNKAI010",
+        "app_id": "godotvitasystemtest"
       },
       "gh:1372157659": {
         "fingerprint": "a559caf060a85c42a028b741ce7aa32bd946ddb4be0915a4de99ef678391c71f",
@@ -43129,10 +43674,9 @@
       "gh:1188282298": {
         "fingerprint": "496c978ab5b2a0049592f12bbea28fa5b1990674bc39f848e50eb05286308f18",
         "sha256": "530ea9c315e51a950a20edf537560adc6f454ffd872a017049b9c625e4ea0d3f",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "REACT0000",
+        "app_id": "vita-react"
       },
       "gh:67497492": {
         "fingerprint": "96a72b1582c34b377496706cbcb0a117bd624b244164dfdeab9a5003aaacb25c",
@@ -43167,10 +43711,9 @@
       "gh:1424854171": {
         "fingerprint": "c5340f20518318b9c1410546c53137de08b732bc9961d0e5b3ef357e9e8bf7b2",
         "sha256": "c4a2b84fb7f3c2c0d2d022bf93d13c7b50ca22b8d222408ab4a00a166903c19a",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "CSTMQST01",
+        "app_id": "costumequestvita"
       },
       "gh:1469981000": {
         "fingerprint": "c56f90c0dfbff25083e614ecfca02dd27a91471401201db800148e00955b2b69",
@@ -43234,10 +43777,7 @@
       "gh:1470206030": {
         "fingerprint": "ef5c615a87ca9b5cad79f5b9a405a427998d4e0265b086c6a7ca3b24e9941248",
         "sha256": "03e47a6c291ce34bab4ff9a6741fad1418f351f5dcba2494709b06f7ff1d5007",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "NEEDS_REVIEW"
       },
       "gh:1450168771": {
         "fingerprint": "013d0bdac738678ac10bc58b0d733dc758b8f745d612a8811f74a77cc3fab971",
@@ -43271,18 +43811,16 @@
       "gh:1449050855": {
         "fingerprint": "f607b7fd01c62047308f8984cddfc3e98dabfc0428c50ddcc075190769ac7308",
         "sha256": "b3006793e27674c212dfa7533f8334729eef637abb41e922024a3b20f6003389",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVRS0009",
+        "app_id": "real-soccer-2009-vita"
       },
       "gh:1463672537": {
         "fingerprint": "16fb50b202d3accdb4be474b14d16d4df6be42c319ed35223716155bcbf5ab02",
         "sha256": "58c333a161668873120d466ea63e4498c905c2688c9a7c83cf588c8ef4fc3df8",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVPES11I",
+        "app_id": "pes-2011-ios-vita"
       },
       "gh:998434280": {
         "fingerprint": "102333a2d06cf1a8e4d76ade886a664ea20f4f8593ca64d2ac5f9a6daac827d6",
@@ -43303,18 +43841,16 @@
       "gh:1445858854": {
         "fingerprint": "afed6c5f006c9d178fb79e7ca608181e7823d6298777f9310ca949122900039f",
         "sha256": "9438e97059b2f2e23389113adfd0af73fa6d9bbff1add962e3065e8caf88bf44",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVHOSII2",
+        "app_id": "hero-of-sparta-ii-vita"
       },
       "gh:1384534027": {
         "fingerprint": "382875d10639f654285d14170782ddf44d1e288fdf32472c5c7d7026bb29760f",
         "sha256": "eec065f622a010c8e43bf7d8c63296c2169b24afc7a4ca576d46ffe8be7daa0b",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "PSVGTRMA1",
+        "app_id": "gt-racing-motor-academy-hd-vita"
       },
       "gh:1235750730": {
         "fingerprint": "222d9ed187faf550c8b21e53433b7758589c3d9cb3fbe4d78b2e7b160717ddcd",
@@ -43414,10 +43950,9 @@
       "gh:1475118279": {
         "fingerprint": "7d0762162525e7a3beb58ecad3a756d84e49bec9adf56e8e8c53fb7c872575b4",
         "sha256": "2239e1136515ebfcfb42fe0b2a296a0c61825d3ff56d970fb604c3ba560dae06",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_MISSING"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "BUGP00001",
+        "app_id": "mushihimesama-vita"
       },
       "gh:1382411724": {
         "fingerprint": "e0c29fbd622401e5722f19887498011b55f264302fe00c7231c7dfe42cb0224f",
@@ -43436,9 +43971,7 @@
       "gh:1446460555": {
         "fingerprint": "eaf0ac03e824249add8d8efd3a2de8ba2d86b6b3cbbb1664c02b16e2c67274ad",
         "sha256": "8968c9a578752e7fb97faf53600167c8b9fe3110bc29c4186c1396f5aee973a2",
-        "state": "READY_TO_PUBLISH",
-        "title_id": "PSVPOPWW1",
-        "app_id": "prince-of-persia-warrior-within-vita"
+        "state": "DUPLICATE"
       },
       "gh:1438977590": {
         "fingerprint": "e1fecb7ca393e5c9eb7e45618240b62c741780a84592d28d262513b3442136c1",
@@ -43536,10 +44069,9 @@
       "gh:1268542358": {
         "fingerprint": "11a7422b08494329791e56cebe467a06d32932d9976eeeba79b1154a4b729ae9",
         "sha256": "649a5f93245fec527ed4b9d49b765ddd25cf46b82efb7014da1f2ff947c33eb5",
-        "state": "PROMISING",
-        "blockers": [
-          "CATEGORY_AMBIGUOUS"
-        ]
+        "state": "READY_TO_PUBLISH",
+        "title_id": "RUFFLELDR",
+        "app_id": "ruffleloader"
       },
       "gh:1456173268": {
         "fingerprint": "798092d8aaf26e5c2cab6822fec42ca23334184590db4d535203018ce206c77f",
@@ -43616,25 +44148,24 @@
       }
     },
     "counts": {
-      "NEEDS_REVIEW": 60,
-      "PROMISING": 72,
+      "NEEDS_REVIEW": 61,
+      "PROMISING": 45,
       "WAITING_RELEASE": 67,
+      "READY_TO_PUBLISH": 26,
       "RETRY_LATER": 7,
       "PREPARING": 25,
-      "DUPLICATE": 22,
-      "READY_TO_PUBLISH": 2
+      "DUPLICATE": 24
     },
     "blocker_counts": {
-      "CATEGORY_MISSING": 60,
+      "CATEGORY_MISSING": 34,
       "SOURCE_PROOF_PENDING_OR_EXPIRED": 2,
       "INSPECTION_PENDING": 2,
       "TITLE_ID_PENDING": 8,
       "VPK_PENDING": 8,
       "ICON_PENDING": 19,
       "AUTHOR_PENDING": 16,
-      "DOWNLOAD_LINK_PENDING": 2,
-      "CATEGORY_AMBIGUOUS": 1
+      "DOWNLOAD_LINK_PENDING": 2
     },
-    "category_only": 43
+    "category_only": 16
   }
 }
