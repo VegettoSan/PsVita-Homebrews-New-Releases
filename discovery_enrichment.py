@@ -143,7 +143,7 @@ RULES = {
 # These use only the existing official taxonomy.
 PURPOSE_RULES = {
     "games": [(8, r"\b(?:solitaire game|card game|flight simulator|homebrew (?:[\w]+\s+){0,4}game(?=\s*(?:[.,;!]|$)|\s+for\b)|(?:osu[!. ]*)?mania[ -]style rhythm game|(?:block[ -]placement|tile[ -]matching) puzzle|chess (?:app|game)|(?:multiplayer|fan|original|space trading|open[ -]world) game|fangame|(?:kart|racing) style game)\b")],
-    "networking": [(8, r"\b(?:(?:telegram|whatsapp|bluesky|email|localsend)(?:\s+(?:compatible|homebrew)){0,2}\s+client|client\s+(?:whatsapp|telegram)|speed[ -]?test (?:app|tool)|network (?:speed|throughput) test|iperf3 client|remote browser|cloud gaming client|client for (?:playstation plus cloud gaming|web sdr receivers)|wireless webcam|voice panel for [\w ]{1,40}agent)\b")],
+    "networking": [(8, r"\b(?:(?:telegram|whatsapp|bluesky|fluxer|email|localsend)(?:\s+(?:compatible|homebrew)){0,2}\s+client|client\s+(?:whatsapp|telegram)|speed[ -]?test (?:app|tool)|network (?:speed|throughput) test|iperf3 client|remote browser|cloud gaming client|client for (?:playstation plus cloud gaming|web sdr receivers)|wireless webcam|voice panel for [\w ]{1,40}agent)\b")],
     "media": [(8, r"\b(?:(?:youtube(?: music)?|twitch|kick|jellyfin|plex)(?:\s+homebrew)?\s+client|cliente(?:\s+(?:nativo|no oficial|homebrew)){0,4}\s+de\s+(?:youtube|twitch|kick)|iptv player|(?:anime|tv|movie) player|audiobook(?:shelf| shelf)? client|audiobook player|gif player|(?:make|plays?) gif play)\b")],
     "utilities": [(8, r"\b(?:activity log (?:for|app)|(?:ebook|e book|epub|novel|manga)(?:\s*(?:/|and)\s*(?:novel|manga|pdf|epub))?\s+reader|(?:app|application) for reading (?:unicode text|(?:e[ -]?books)|epubs|novels)|leitor [^.\n]{0,50}de livros e mang[aá]s|battery health homebrew|save editor|app launcher|game hub|launch (?:self|installed) files|flash game launcher)\b")],
     "development": [(8, r"\b(?:editor for prototyping livearea|livearea (?:layout|card) (?:editor|designer|prototyping tool)|(?:c\+\+|programming) framework(?:/boilerplate)?|(?:javascript|python) interpreter|game engine for (?:the )?(?:ps vita|psvita|playstation vita)|game engine (?:4|3)\b)\b")],
@@ -206,6 +206,66 @@ def target_review(name, description, readme):
     if re.search(r"\b(?:port (?:of|from)\b[^.\n]{0,200}\bto desktop platforms|(?:lua player plus|ps vita homebrew|vita interpreter) for desktop)\b", text, re.I):
         return {"state": "review", "reason": "Explicit desktop target; Vita is the source, not necessarily the destination"}
     return {"state": "not_excluded", "reason": ""}
+
+
+# Reviewed game titles are corroborating subject evidence, never a repository
+# allowlist or a publication authorization. A directional port claim in source
+# prose is required even for these titles. Unknown subjects still need game
+# context; a mobile utility or emulator must not become a game port.
+REVIEWED_GAME_SUBJECT = (
+    r"(?:dragon quest iv(?:\s*:\s*chapters of the chosen)?|badland 2|"
+    r"blades of fury|block breaker 3 unlimited|asphalt 4(?:\s*:\s*elite racing)?|"
+    r"brothers in arms\s*:?\s*hour of heroes|illusia(?: 2)?|"
+    r"regular show\s*:\s*best park in the universe|reckless racing 2)"
+)
+VITA_TARGET = r"(?:ps\s*vita|playstation vita)"
+PORT_WORD = r"(?:port|wrapper\s*/\s*port)"
+OTHER_PRODUCT = (
+    r"\b(?:emulator|file manager|music player|video player|web browser|"
+    r"save editor|level editor|texture pack|translation patch|game patch|"
+    r"launcher|mod manager|development library|software development kit|"
+    r"debugger|compiler|utility|calculator|messaging client|plugin)\b"
+)
+
+
+def reviewed_game_port(description, opening):
+    """Recognize an explicit upstream port claim about a reviewed game title.
+
+    Work on the description/opening prose, not the repository name. Keep
+    colons in game titles; do not confuse a port's companion tool with the game.
+    """
+    claim = (
+        rf"\b{VITA_TARGET}\s+{PORT_WORD}\s+of\s+(?:(?:the\s+)?(?:android|ios)\s+version\s+of\s+)?"
+        rf"(?:the\s+game\s+)?{REVIEWED_GAME_SUBJECT}\b|"
+        rf"\b{REVIEWED_GAME_SUBJECT}\b(?:\s*\((?:android|ios|pc|windows)\))?"
+        rf"\s*(?:[·:—–-]\s*)?(?:native\s+)?{VITA_TARGET}\s+{PORT_WORD}\b|"
+        rf"\b{REVIEWED_GAME_SUBJECT}\b\s*\((?:android|ios|pc|windows)\)\s+"
+        rf"(?:native\s+)?(?:unity\s+free\s+)?{PORT_WORD}\s+for\s+{VITA_TARGET}\b|"
+        rf"\b(?:android|ios|pc|windows|linux)\s+to\s+(?:the\s+)?{VITA_TARGET}\s+"
+        rf"{PORT_WORD}\s+of\s+{REVIEWED_GAME_SUBJECT}\b|"
+        rf"\b{PORT_WORD}\s+for\s+{VITA_TARGET}\s+of\s+(?:the\s+)?(?:android|ios)\s+"
+        rf"version\s+of\s+(?:the\s+game\s+)?{REVIEWED_GAME_SUBJECT}\b|"
+        rf"\b{REVIEWED_GAME_SUBJECT}\b\s*\((?:android|ios|pc|windows)\)\s+"
+        rf"{PORT_WORD}\s+for\s+{VITA_TARGET}\b"
+    )
+    # Primary prose describing a different product takes precedence. Only
+    # check the lead clause, not incidental runtime/plugin dependencies.
+    lead = re.split(r"\bwith\b|\busing\b|\b(?:requires|built on)\b|[.;—]", description,
+                    maxsplit=1, flags=re.I)[0]
+    if re.search(OTHER_PRODUCT, lead, re.I):
+        return None
+    for source in (description, opening):
+        clean = re.sub(r"[\x60*#]", "", source)
+        clean = re.sub(r"\s+", " ", clean).strip()
+        hit = re.search(claim, clean, re.I)
+        if hit:
+            # Reject e.g. "port of Badland 2 save editor".
+            tail = clean[hit.end():hit.end()+90]
+            if re.match(r"\s+(?:[a-z]+\s+){0,2}(?:save editor|level editor|launcher|"
+                        r"emulator|utility|plugin|texture pack|translation patch|game patch)\b", tail, re.I):
+                continue
+            return hit
+    return None
 
 
 def classify_category(name, description, readme, project_type, categories):
@@ -313,6 +373,26 @@ def classify_category(name, description, readme, project_type, categories):
     non_game_subject = re.search(
         r"\b(?:port of (?:an? )?(?:[^.\n]{0,50} )?(?:emulator|file manager|music player|web browser)|"
         r"(?:emulator|file manager|music player|web browser)\s+port)\b", purpose + "\n" + opening, re.I)
+    # Explicit mobile-to-Vita direction, including "PSVita" and port claims
+    # after a title containing a colon. Require independent game context.
+    full_description = re.sub(r"[\x60*#]", "", str(description)).replace("_", " ").replace("-", " ")
+    expanded_direction = re.search(
+        rf"\b(?:android|ios|windows|pc|linux|psp)\s+to\s+(?:the\s+)?{VITA_TARGET}\s+{PORT_WORD}\b|"
+        rf"\b{VITA_TARGET}\s+{PORT_WORD}\b|"
+        rf"\b{PORT_WORD}\s+for\s+(?:the\s+)?{VITA_TARGET}\b|"
+        rf"\b{PORT_WORD}\s+of\b[^.\n]{{0,160}}\b(?:to|for)\s+(?:the\s+)?{VITA_TARGET}\b",
+        full_description + "\n" + opening, re.I)
+    expanded_context = re.search(
+        r"\b(?:android|ios|pc|windows)\s+version\s+of\s+(?:the\s+)?game\b|"
+        r"\b(?:game logic|gameplay|game files|game data|game assets|game['’]s|"
+        r"original game|video game|racing game|fighting game|role playing game)\b",
+        full_description + "\n" + opening, re.I)
+    reviewed = reviewed_game_port(full_description, opening)
+    if not directional_port or not game_context:
+        if expanded_direction and expanded_context and not re.search(OTHER_PRODUCT, purpose, re.I):
+            directional_port, game_context = expanded_direction, expanded_context
+    if reviewed and not non_game_subject:
+        directional_port = game_context = reviewed
     if (directional_port and game_context and not non_game_subject
             and "ports" in taxonomy and project_type == "homebrew"):
         scores["ports"] = max(12, max(scores.values(), default=0) + 3)
@@ -357,7 +437,7 @@ def classify_category(name, description, readme, project_type, categories):
     # Extra subcategories are still checked against the live official IDs.
     extra_subs = {
         "games": {"card": r"\b(?:solitaire|card game)\b", "simulation": r"\bflight simulator\b", "rhythm": r"\brhythm game\b", "board": r"\bchess (?:app|game)\b", "puzzle": r"\b(?:block[ -]placement|tile[ -]matching) puzzle\b"},
-        "networking": {"network-tools": r"\b(?:speed[ -]?test|iperf3|network (?:speed|throughput) test)\b", "messaging": r"\b(?:telegram|whatsapp) client\b", "file-sharing": r"\blocalsend(?: compatible)? client\b"},
+        "networking": {"network-tools": r"\b(?:speed[ -]?test|iperf3|network (?:speed|throughput) test)\b", "messaging": r"\b(?:telegram|whatsapp|fluxer) client\b", "file-sharing": r"\blocalsend(?: compatible)? client\b"},
         "media": {"video-player": r"\b(?:youtube(?: homebrew)? client|(?:twitch|kick|jellyfin|plex) client|iptv player|cliente[^.\n]{0,40}de (?:youtube|twitch|kick))\b", "audio": r"\baudiobook(?:shelf| shelf)?\b", "music-player": r"\byoutube music client\b"},
         "development": {"development-tools": r"\b(?:editor for prototyping livearea|livearea (?:layout|card) (?:editor|designer|prototyping tool))\b"},
         "system": {"system-manager": r"\b(?:system dashboard|taihen config(?:\.txt)? manager)\b", "diagnostics": r"\bboot rescue\b", "storage": r"\b(?:memory card|free up space safely)\b"},
