@@ -89,6 +89,40 @@ class QueueTests(unittest.TestCase):
             state["publication_queue"]["records"][key]["state"] = "DUPLICATE"
             self.assertEqual(chosen(), [])
 
+    def test_automatic_revision_lane_is_bounded_and_preserves_fresh_candidates(self):
+        candidates = {}
+        for i in range(8):
+            key = f"gh:{i}"
+            project = f"dev/demo{i}"
+            candidates[key] = {"key": key, "platform": "github", "project_type": "homebrew",
+                "project": project, "discovered_at": self.now.isoformat(),
+                "app_draft": {"version_date": "2026-11-26", "size": 100, "description": "Demo",
+                "links": [{"type": "Download", "url": f"https://github.com/{project}/releases/download/v1/demo.vpk"}]}}
+        state = q.reconcile(q.empty_state(), candidates)
+        for key in list(candidates)[:6]:
+            url = candidates[key]["app_draft"]["links"][0]["url"]
+            result = {"state": "inspected", "title": {"state": "high"},
+                "vpk": {"state": "verified", "tag": "v1", "url": url, "asset_id": 123,
+                        "bytes_read": 100, "sha256": "a"*64, "artwork": {"icon": True}},
+                "publication_preflight": {"state": "verified", "checked_at": self.now.isoformat(),
+                    "asset": {"state": "selected", "tag": "v1", "url": url, "asset_id": 123, "size": 100}},
+                "category": {"state": "missing", "classifier_revision": q.CATEGORY_REVISION-1},
+                "author": {"state": "draft"}}
+            q.checkpoint(state, key, result, self.now)
+        state["publication_queue"] = {"records": {k: {"state": "PROMISING"} for k in candidates}}
+        with patch.object(q, "operator_priority", return_value=set()):
+            chosen = [k for k, _ in q.choose(state, candidates, 5, self.now, prioritize_publication=True)]
+            self.assertEqual(len(set(chosen) & {"gh:6", "gh:7"}), 2)
+            self.assertEqual(len(set(chosen) & set(list(candidates)[:6])), 2)
+            revised = next(k for k in chosen if k not in {"gh:6", "gh:7"})
+            q.checkpoint(state, revised, {"state": "deferred"}, self.now)
+            self.assertNotIn(revised, [k for k, _ in q.choose(state, candidates, 5, self.now, prioritize_publication=True)])
+            state["records"][revised]["budget_deferred"] = False
+            state["records"][revised]["result"]["category"]["classifier_revision"] = q.CATEGORY_REVISION
+            self.assertNotIn(revised, [k for k, _ in q.choose(state, candidates, 5, self.now, prioritize_publication=True)])
+            state["publication_queue"]["records"]["gh:0"]["state"] = "DUPLICATE"
+            self.assertNotIn("gh:0", [k for k, _ in q.choose(state, candidates, 5, self.now, prioritize_publication=True)])
+
     def test_operator_priority_expires(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "priority.json"
