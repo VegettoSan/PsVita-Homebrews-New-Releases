@@ -155,6 +155,72 @@
   },
   {
     "platform": "github",
+    "repo": "LokiDSx/Ratchet-ClankCloneVITA",
+    "release_id": "461869929",
+    "tag": "vita-v1.0.0",
+    "name": "Ratchet & Clank: Clone Home — PS Vita port v1.0.0",
+    "url": "https://github.com/LokiDSx/Ratchet-ClankCloneVITA/releases/tag/vita-v1.0.0",
+    "published": "2026-11-28T21:23:43Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Native PS Vita port of *Ratchet & Clank: Clone Home*, the unreleased \"Ratchet and Clank 2\" J2ME prototype (240x320) — built from the game's decompiled code, running on vita2d/GXM and SDL2. Not an emulator: no JVM, no J2ME loader.\n\n## What's in this release\n\n- `ratchet-clone-vita-v1.0.0.vpk` — installable bubble (`RACH00001`), 2.6 MB.\n  **No game data inside**, so the VPK can be redistributed freely.\n\n## Install\n\n1. Copy the VPK to the memory card and install it with VitaShell (X).\n2. Add your own game data: unpack the Clone Home jar and copy **`RP1`, `RP2` and `RP3`** into `ux0:data/CloneHome/data/`. A `.jar` is a zip, so any unarchiver can read it.\n3. Launch **Ratchet and Clank - Clone Home** from the LiveArea.\n\nRequired layout:\n\n```\nux0:data/CloneHome/\n├── data/        RP1, RP2, RP3 from the jar\n├── saves/       created on first run, holds the save slots\n├── display.cfg  created on first run\n└── port.log, audio.log\n```\n\n## Controls\n\n| Button | In game | In menus |\n|---|---|---|\n| Stick / D-pad | Move, aim | Navigate |\n| Cross | Jump | Confirm |\n| Circle | Fire | — |\n| Square or L | Wrench | — |\n| Triangle | Weapon wheel | Back |\n| Start | Pause | Pause |\n| SELECT | — | Back |\n| SELECT + L + R | Quit | Quit |\n\nAn open dialogue box counts as a menu: Cross advances it, Up goes back one line.\n\n## Features\n\n- Native vita2d/GXM presentation at 960x544 from the game's 240x320 framebuffer.\n- Widescreen **16:9 by default**; Original, Auto, 4:3, 16:10, 16:9 and 21:9 in Settings — more of the level, no stretched sprites or HUD.\n- Logic speed 15–120 Hz (default 25, the game's own) with an optional display rate of 60–240 or Unlimited and interpolated frames between ticks.\n- Analog stick with hysteresis, PlayStation button layout, timed menu repeat while a direction is held.\n- Saves and settings on the memory card in `ux0:data/CloneHome/`, kept across VPK reinstalls.\n- Sound effects work (SDL2_mixer).\n\n## Fixed while testing on hardware\n\n- **Level hints no longer repeat forever.** `clearHintFlag`/`hasHintFlag` shifted by a negative count for hints 20–31; Java masks a shift count to 5 bits, ARM's `lsl` returns 0, so the \"already shown\" bit was never cleared and the hint re-fired on the next frame after its dialogue closed — the same three replies, endlessly. The count is masked like Java now.\n- **Cross advances dialogues.** An open message box counts as a menu, so Cross advances the text instead of jumping or stepping back a line.\n- **Boot and presentation:** 8-bit indexed LiveArea art (the Vita rejects any other format at install with `0x8010113D`), and the screen texture is mapped for the GPU with `sceGxmMapMemory`, which fixed the first-frame crash.\n\n## Known limitations\n\n- **No music.** The Vita build of SDL2_mixer has no MIDI decoder and Clone Home's music is MIDI, so the tracks are skipped. Sound effects are WAV and play normally.\n- **No on-screen keyboard.** Screens that expect phone digits for names or codes cannot be typed.\n- **Point-filter scaling.** The 240x320 canvas is scaled to 960x544 with a point filter, so full-screen pixels are not exactly uniform.\n\n## Credits and legal\n\nThe prototype: unreleased *Ratchet and Clank 2* J2ME build, Sony Pictures Mobile / Insomniac Games. *Ratchet & Clank* is a trademark of Sony Interactive Entertainment LLC. Decompilation, C++ translation and the desktop port: [samioan/rac-j2me-remastered](https://github.com/samioan/rac-j2me-remastered). PS Vita platform layer, VitaSDK build and packaging: this repository. Not affiliated with, endorsed by, or supported by Sony or Insomniac. **No game data is distributed here.**\n",
+    "assets": [
+      {
+        "name": "ratchet-clone-vita-v1.0.0.vpk",
+        "size": 2686211,
+        "download_url": "https://github.com/LokiDSx/Ratchet-ClankCloneVITA/releases/download/vita-v1.0.0/ratchet-clone-vita-v1.0.0.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "LokiDSx",
+    "homebrew_name": "Ratchet and Clank - Clone Home",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/ratchet-clankclonevita/35f007d7277f5fbc3b71f17f270422eb4b8a5ae9eb83195e5cff1503eb3631b2.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Native PS Vita port of Ratchet & Clank: Clone Home (unreleased J2ME prototype): vita2d, SceCtrl, SDL2_mixer. Not an emulator; bring your own RP1-RP3 game data.",
+    "homebrew_long_description": "A **native PS Vita port** of *Ratchet & Clank: Clone Home*, the unreleased \"Ratchet and Clank 2\" J2ME prototype (240x320).",
+    "homebrew_id": "ratchet-clankclonevita",
+    "homebrew_authors": [
+      "lokidsx"
+    ],
+    "homebrew_version": "ita-v1.0.0",
+    "catalog_apps": [
+      {
+        "id": "ratchet-clankclonevita",
+        "name": "Ratchet and Clank - Clone Home",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/ratchet-clankclonevita/35f007d7277f5fbc3b71f17f270422eb4b8a5ae9eb83195e5cff1503eb3631b2.png",
+        "category": "ports",
+        "description": "Native PS Vita port of Ratchet & Clank: Clone Home (unreleased J2ME prototype): vita2d, SceCtrl, SDL2_mixer. Not an emulator; bring your own RP1-RP3 game data.",
+        "long_description": "A **native PS Vita port** of *Ratchet & Clank: Clone Home*, the unreleased \"Ratchet and Clank 2\" J2ME prototype (240x320).",
+        "version": "ita-v1.0.0",
+        "version_date": "2026-11-28",
+        "author_ids": [
+          "lokidsx"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/LokiDSx/Ratchet-ClankCloneVITA"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/LokiDSx/Ratchet-ClankCloneVITA/releases/download/vita-v1.0.0/ratchet-clone-vita-v1.0.0.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive ita-v1.0.0 → release vita-v1.0.0",
+    "catalog_version": "ita-v1.0.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "xesf/manhunt-releases",
     "release_id": "461800469",
     "tag": "v0.10.7",
