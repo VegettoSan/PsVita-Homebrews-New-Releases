@@ -136,13 +136,15 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertEqual(advice[0]["app_id"], "sample")
         self.assertEqual(result["state"], "missing")
 
-    def test_explicit_distribution_restrictions_require_review(self):
+    def test_preservation_note_does_not_replace_technical_category(self):
         from discovery_enrichment import classify_source_purpose
         for phrase in ("Not for distribution.", "No redistribuir.", "Do not redistribute."):
             result = classify_source_purpose("", "Formula 1 inspired racer for PS Vita",
                 phrase, "", [], "homebrew", TAXONOMY)
-            self.assertEqual(result["state"], "distribution_review")
-            self.assertEqual(result["category_id"], "")
+            self.assertEqual(result["state"], "suggested")
+            self.assertEqual(result["category_id"], "games")
+            self.assertIn("racing", result["subcategory_ids"])
+            self.assertEqual(result["distribution_note"]["source"], "developer_source")
 
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")

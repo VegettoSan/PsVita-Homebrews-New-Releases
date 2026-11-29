@@ -544,11 +544,6 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
         r"no (?:redistribuir|distribuir)|prohibida (?:su |la )?(?:re)?distribucion|"
         r"nao (?:redistribuir|distribuir)|ne pas (?:redistribuer|distribuer))\b",
         normalize(description + "\n" + opening + "\n" + release_intro))
-    if restriction:
-        return {"state": "distribution_review", "category_id": "", "subcategory_ids": [],
-                "scores": {}, "evidence": {"distribution": [
-                    {"match": restriction.group(), "source": "developer_source"}]},
-                "source_topics": []}
     primary = classify_category(name, description, opening, project_type, categories)
     # A matched release can provide a missing product introduction, not an
     # override of conflicting or established project identity.
@@ -560,4 +555,8 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
             primary = additional
             primary["classification_source"] = "project_and_matched_release"
     primary["source_topics"] = [str(topic)[:80] for topic in topics[:20] if isinstance(topic, str)]
+    # Preservation metadata is not a category. Keep the technical suggestion
+    # even when the source explicitly requests review before public mirroring.
+    if restriction:
+        primary["distribution_note"] = {"match": restriction.group(), "source": "developer_source"}
     return primary

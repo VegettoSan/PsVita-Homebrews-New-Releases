@@ -227,8 +227,23 @@ class QueueTests(unittest.TestCase):
         entry["app_draft"]["long_description"] = "An IPTV player for PS Vita. Not for distribution."
         state, result = fixture()
         q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [key])
+        self.assertEqual(result["category"]["state"], "suggested")
+        self.assertEqual(result["category"]["category_id"], "media")
+        self.assertIn("distribution_note", result["category"])
+        snap = q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(snap["counts"], {"NEEDS_REVIEW": 1})
+        self.assertEqual(snap["records"][key]["reason"], "explicit_distribution_note")
+        # Historical review records gain a category, not publication approval.
+        state, result = fixture()
+        result["category"] = {"state": "distribution_review", "evidence": {
+            "distribution": [{"match": "not for distribution", "source": "developer_source"}]}}
+        state["records"][key]["state"] = "review"
+        q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
         self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [])
-        self.assertEqual(result["category"]["state"], "distribution_review")
+        self.assertEqual(result["category"]["category_id"], "media")
+        self.assertEqual(result["category"]["state"], "suggested")
+        self.assertIn("distribution_note", result["category"])
         self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)["counts"], {"NEEDS_REVIEW": 1})
         entry["app_draft"].pop("long_description")
         for change in ("expired", "ambiguous", "duplicate", "conflicting", "invalid_crc", "review"):
