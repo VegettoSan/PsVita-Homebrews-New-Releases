@@ -159,7 +159,7 @@ def publication_blockers(entry, result, allowed, now):
     if not (vpk.get("artwork") or {}).get("icon"):
         blockers.append("ICON_PENDING")
     if cat.get("state") != "suggested":
-        blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW", "distribution_review": "DISTRIBUTION_REVIEW"}
+        blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW"}
                         .get(cat.get("state"), "CATEGORY_MISSING"))
     elif cat.get("category_id") not in allowed:
         blockers.append("CATEGORY_INVALID")
@@ -215,6 +215,9 @@ def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=N
         elif (result.get("publication_preflight") or {}).get("state") in ("WAITING_RELEASE", "NEEDS_REVIEW", "RETRY_LATER"):
             proof = result["publication_preflight"]
             item.update(state=proof["state"], reason=proof.get("reason", "source_review"))
+        elif cat.get("distribution_note") or cat.get("state") == "distribution_review":
+            # Separate explicit public redistribution review from classification.
+            item.update(state="NEEDS_REVIEW", reason="explicit_distribution_note")
         elif record.get("state") == "review":
             item["state"] = "NEEDS_REVIEW"
         elif (source_proof_matches(result, now) and result.get("state") == "inspected" and title.get("state") == "high"
@@ -284,6 +287,26 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
         category = result.get("category") or {}
         vpk = result.get("vpk") or {}
         title = result.get("title") or {}
+        # Migrate only the old special category state. Preserve the source
+        # note and review hold, but recover the technical category separately.
+        if (entry and record.get("fingerprint") == fingerprint(entry)
+                and category.get("state") == "distribution_review"):
+            draft = entry.get("app_draft") or {}
+            stored = result.get("category_source") or {}
+            same_ref = bool(stored.get("ref") and stored.get("ref") == result.get("ref"))
+            description = (stored.get("description") if same_ref else None) or draft.get("description") or ""
+            opening = (stored.get("opening") if same_ref else None) or purpose_text(draft.get("long_description") or "")
+            migrated = classify_source_purpose("", description[:1800], opening[:3600],
+                stored.get("release_intro", "") if same_ref else "",
+                stored.get("topics", []) if same_ref else [], entry.get("project_type"), taxonomy)
+            notes = (category.get("evidence") or {}).get("distribution") or []
+            migrated["distribution_note"] = (migrated.get("distribution_note")
+                or (notes[0] if notes else {"source": "previous_explicit_distribution_review"}))
+            migrated["classifier_revision"] = CATEGORY_REVISION
+            migrated["classification_source"] = "migrated_preservation_note"
+            result["category"] = migrated
+            # Never remove an existing review or grant a publication state.
+            continue
         if (not entry or record.get("fingerprint") != fingerprint(entry)
                 or index.get(key, {}).get("state") != "PROMISING"
                 or record.get("state") != "pending" or record.get("budget_deferred")
@@ -319,12 +342,8 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
             stored.get("topics", []) if use_stored else [], entry.get("project_type"), taxonomy)
         if proposed.get("state") != "suggested" and apps and index.get(key, {}).get("blockers") == ["CATEGORY_MISSING"]:
             result["category_similarity_advice"] = similarity_advice(description, long_description, apps, taxonomy)
-        if proposed.get("state") == "distribution_review":
-            proposed["classifier_revision"] = CATEGORY_REVISION
-            result["category"] = proposed
-            record["state"] = "review"
-            record["next_at"] = (now + timedelta(days=7)).isoformat()
-            continue
+        if proposed.get("distribution_note"):
+            category["distribution_note"] = proposed["distribution_note"]
         cid = proposed.get("category_id")
         if proposed.get("state") != "suggested" or any(
                 k != cid and score >= 5 for k, score in (category.get("scores") or {}).items()):
@@ -472,7 +491,7 @@ def checkpoint(state, key, result, now=None, quota=None):
     elif status in {"candidate_error", "internal_error", "partial"} or vpk.get("state") in {"retry", "deferred", "internal_error"}:
         stage = "retry"
         delay = timedelta(hours=min(72, 2 ** min(attempts, 6)))
-    elif title.get("state") in {"collision", "retired", "ambiguous"} or category.get("state") in {"target_review", "distribution_review"}:
+    elif title.get("state") in {"collision", "retired", "ambiguous"} or category.get("state") in {"target_review", "distribution_review"} or category.get("distribution_note"):
         stage = "review"
         delay = timedelta(days=7)
     elif readiness.get("metadata_complete") and vpk.get("state") == "verified":

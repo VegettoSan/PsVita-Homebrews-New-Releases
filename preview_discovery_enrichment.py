@@ -364,8 +364,8 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
         except (requests.RequestException, ValueError, TypeError, KeyError, RuntimeError, AttributeError) as exc:
             result["author"] = {"state": "retry", "error_type": type(exc).__name__}
         title = result["title"]
-        if title["state"] in {"collision", "retired", "ambiguous"} or result["category"]["state"] in {"target_review", "distribution_review"}:
-            result["vpk"] = {"state": "review", "reason": "Resolve identity, platform or distribution restriction first"}
+        if title["state"] in {"collision", "retired", "ambiguous"} or result["category"]["state"] == "target_review":
+            result["vpk"] = {"state": "review", "reason": "Resolve identity or platform conflict first"}
         else:
             try:
                 cached = queue.cached_vpk(state["records"][result["key"]], result["vpk_asset"], title.get("suggestion", "")) if state is not None else None

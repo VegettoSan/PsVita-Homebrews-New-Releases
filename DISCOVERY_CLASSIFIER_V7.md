@@ -9,3 +9,7 @@
 - The PR pilot now produces a read-only category audit artifact from the committed candidate/checkpoint files. It reports suggestions separately from candidates that actually pass the cached recovery gates, including source freshness. No candidate state or catalog is changed by this audit.
 
 - The live audit exposed Formula Legends' explicit non-distribution statement. Such explicit source restrictions now route to human review, never automatic publication. This is a conservative safety hold, not a general license or rights verifier. Additional reviewed port subjects are backed by their original README introductions (GT Racing editions, Real Soccer editions, Shrek Kart, Hero of Sparta II, H.A.W.X, Feanor, Mushihimesama, Raptor). No repository-name approvals.
+
+### Preservation scope clarification
+
+Classification and historical registration are independent of redistribution. An explicit developer statement is now a separate source note, never a category or a reason to skip technical VPK inspection. Existing records with the old distribution_review category are migrated without losing their review evidence. Public binary mirroring remains a separate review decision for explicit restrictions; unknown licenses do not create a new classification gate. No new status, no change to canonical schema, no automatic authorization from attribution alone. No global classifier revision bump; existing eligible candidates keep their current progress.
