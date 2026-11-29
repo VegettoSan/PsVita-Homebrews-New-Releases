@@ -260,10 +260,10 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><strong>499</strong><span>apps con release</span></div>
-        <div class="stat"><strong class="green">410</strong><span>al día en PSVitaAlive</span></div>
+        <div class="stat"><strong>500</strong><span>apps con release</span></div>
+        <div class="stat"><strong class="green">411</strong><span>al día en PSVitaAlive</span></div>
         <div class="stat"><strong>89</strong><span>pendientes</span></div>
-        <div class="stat"><strong>494</strong><span>GitHub</span></div>
+        <div class="stat"><strong>495</strong><span>GitHub</span></div>
         <div class="stat"><strong>5</strong><span>GitLab</span></div>
       </div>
     </section>
@@ -287,15 +287,15 @@
     </select>
     <select id="catalog-status" aria-label="Filtrar por actualización del catálogo">
       <option value="all">Todas las actualizaciones</option>
-      <option value="uptodate">✓ Al día en PSVitaAlive (410)</option>
+      <option value="uptodate">✓ Al día en PSVitaAlive (411)</option>
       <option value="pending">↻ Pendientes por actualizar (89)</option>
     </select>
     <select id="backup-status" aria-label="Filtrar por respaldo en Archive.org">
       <option value="all">Todos los respaldos</option>
-      <option value="needs-backup">Pendientes de respaldar (15)</option>
+      <option value="needs-backup">Pendientes de respaldar (16)</option>
       <option value="matched">✓ VPK en Archive.org (360)</option>
       <option value="vpk_pending">Multimedia lista, VPK pendiente (0)</option>
-      <option value="missing">VPK sin respaldo detectado (4)</option>
+      <option value="missing">VPK sin respaldo detectado (5)</option>
       <option value="outdated">Nueva versión sin respaldo (11)</option>
       <option value="review">Revisar respaldo (121)</option>
       <option value="unknown">Sin ficha asociada (3)</option>
@@ -7979,6 +7979,223 @@ installation and build instructions: see [readme.md](readme.md).">
 <p>Installation and build instructions: see <a target="_blank" rel="noopener noreferrer" href="README.md">README.md</a>.</p>
 </div>
                   <div class="assets"><a class="btn primary" href="https://github.com/MetalSyntax/Zenonia5-psvita-port/releases/download/v0.2/zenonia5ios.vpk" target="_blank" rel="noopener">⬇ zenonia5ios.vpk · 2.8 MB</a><a class="btn" href="https://github.com/MetalSyntax/Zenonia5-psvita-port/releases/download/v0.2/binds.bin" target="_blank" rel="noopener">binds.bin · 108.1 KB</a><a class="btn" href="https://github.com/MetalSyntax/Zenonia5-psvita-port/releases/download/v0.2/controls.txt" target="_blank" rel="noopener">controls.txt · 639.0 B</a><a class="btn" href="https://github.com/MetalSyntax/Zenonia5-psvita-port/releases/download/v0.2/rebase.bin" target="_blank" rel="noopener">rebase.bin · 132.0 KB</a></div>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="missing" data-search="inotia 4 inotia 4 metalsyntax/inotia4-ios-vita inotia 4: assassin of berkel (ps vita) — beta release v0.2 v0.2 ports # inotia 4: assassin of berkel (ps vita) — beta release v0.2
+
+second public build of the native ios-to-ps vita wrapper port of *inotia 4: assassin of berkel* (com2us). on real hardware the game boots, reaches the title screen, creates a character, plays in-game, and saves and loads. it adds an options menu with button remapping, game speed and a spanish / portuguese translation.
+
+## 📦 release package contents
+
+- **`inotia4ios.vpk`** — the loader (titleid `psvi4i001`, version `01.00`), with the livearea and `font.ttf`. no game code or assets.
+- **`rebase.bin`** — relocation table for the 1.0.3 `inotia4_global` executable (49,882 words).
+- **`binds.bin`** — import slots resolved by the loader (6,201 slots).
+- **`controls.txt`** — default button → touch mapping for the inotia 4 hud.
+- **`inotia4-translation-es-pt.zip`** — spanish and portuguese translation pack (only the translated texts plus their string indices; no original game text). it is turned into `memorytext_es.dat` / `memorytext_pt.dat` from your own copy of the game.
+
+## 🛠️ what are rebase.bin and binds.bin?
+
+the loader maps the armv7 slice of the ios executable at a fixed slide (`0x98000000`). `rebase.bin` lists every word holding an absolute address that must be moved, and `binds.bin` lists the slots the executable imports from apple frameworks. both are generated from your own executable by `tools/ios_prep.py` (run by `tools/stage_data.sh`); the attached copies match the 1.0.3 ipa.
+
+## 🚀 player installation guide
+
+1. **requirements**: enso 3.60/3.65, **kubridge** in `ur0:tai/config.txt` (`*kernel` section), and `libshacccg.suprx` in `ur0:data/`.
+2. **game files**: a decrypted *inotia 4* **1.0.3** ipa. with python 3 (`lzma`, `capstone`), clone the repo, extract `payload/inotia4_global.app/` and run:
+   ```bash
+   translation=path/to/inotia4-translation tools/stage_data.sh path/to/inotia4_global.app
+   ```
+   (leave out `translation=...` for english only.)
+3. **copy** `ux0_data/inotia4ios/` to `ux0:data/inotia4ios/` on the vita (app bundle, `rebase.bin`, `binds.bin`, `controls.txt`).
+4. **install** `inotia4ios.vpk` with vitashell.
+5. **language**: open the options menu (**start + select**) and choose *text language*. the game&#x27;s own language must stay on english.
+
+## 🎮 controls
+
+| input | action | status |
+| :---: | :--- | :---: |
+| **touch screen** | game touch controls | ✅ working |
+| **left stick / d-pad** | move (drags the on-screen d-pad) | ✅ working |
+| **cross (✕)** | attack | ✅ working |
+| **square / triangle / circle / l / r** | skill and item slots around the attack button | ✅ working |
+| **select** | potion | ✅ working |
+| **start** | game options (gear icon) | ✅ working |
+| **start + select** | port options menu (remap, on-screen controls, speed, language) | ✅ working |
+| **l + r** | show / hide the on-screen d-pad, attack and skill buttons | ✅ working |
+
+## 📋 changelog (v0.2)
+
+- **options menu**: start + select opens an options menu with features from the zenonia 2 and destinia ports.
+- **multiple buttons per action**: cross replaces the binding, square adds one, triangle unbinds. a button taken from another action is removed from it; if that would leave the other action with none, the two swap.
+- **rear touch buttons**: the rear touch quadrants (top-left, top-right, bottom-left, bottom-right) can be used as buttons.
+- **restore default buttons**: new row that restores the default buttons, saved from controls.txt on first run.
+- **aspect ratio**: original 3:2 with side borders, or full screen.
+- **scaling filter**: smooth or sharp.
+- **saved settings**: aspect ratio and scaling filter are saved in controls.txt.
+- **controls.txt syntax**: new format allows several buttons per action. old controls.txt files still load.
+- **languages**: menu text in english, spanish and portuguese.
+
+## ⚠️ known issues (v0.2)
+
+- the v0.2 menu changes have not been tested on console yet.
+- **&quot;more games&quot; on the main menu crashes the game** (online com2us catalog). do not press it.
+- frame drops at 25–30 fps. 16 and 23 fps are steady.
+- translation: replaces the english text (the game language must be english); not proofread yet; some long names may not fit their boxes.
+- online features (com2us hub, news, in-app purchases) are disabled.
+
+## 📋 changelog (v0.1)
+
+- **loading**: vita heap pointers (≥ `0x80000000`) failed the game&#x27;s signed `&lt; 0` checks after file and resource loads → 24 checks rewritten to test only real error codes (fonts, events, data files).
+- **touch**: touches were scaled twice (ios `scalefactor` plus the game&#x27;s own screen scaling) → the extra multiplication is removed.
+- **text**: system-font text was drawn upside down and invisible in gray contexts → glyphs follow the context transform; gray fill colors implemented.
+- **translucent panels**: popup and stats backgrounds were missing (a white texture on texture unit 1 broke untextured fills on vitagl) → unit 1 is turned off while the game draws untextured fills.
+- **saves**: the game saves into a per-account subfolder that only the online hub login created → the folder is created when the save file is.
+- **game speed**: 16 / 23 / 25 / 30 fps selector (as in the inotia 3 port), with the frame&#x27;s minimum wait lowered from 10 to 2 ms.
+- **options menu**: start + select opens a paused menu (as in the zenonia 2 port) to remap buttons, toggle the on-screen controls, set the speed and the text language.
+- **on-screen controls**: hidden with l + r (d-pad, attack, skill slots and potion only; portraits, hp and minimap stay).
+- **translation**: spanish and brazilian portuguese for the whole game text (8,390 unique strings), switchable live.
+- **performance**: glyph cache for system-font text; the game thread runs alone on cpu core 0, audio (fmod mixing) and the game&#x27;s other threads on cores 1–2.
+- **terms screen**: skipped (it had no text and its ok button did not respond).
+
+installation and build instructions: see [readme.md](readme.md).">
+              <div class="card-layout">
+                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/inotia4-ios-vita/83148bb30905f8b299dba14557238ab56d247dc9d6c1f5c05c334fbb171b0980.png" alt="Icono de Inotia 4" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="card-content">
+                  <div class="card-top">
+                    <div class="title-block">
+                      <div class="eyebrow">PORTS · GITHUB · MetalSyntax/Inotia4-iOS-vita</div>
+                      <h2><a href="https://github.com/MetalSyntax/Inotia4-iOS-vita/releases/tag/v0.2" target="_blank" rel="noopener">Inotia 4</a></h2>
+                      <div class="release-name">Inotia 4: Assassin of Berkel (PS Vita) — Beta Release v0.2</div>
+                    </div>
+                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><span class="badge backup-missing" title="El VPK actual todavía no está enlazado desde Archive.org">VPK pendiente de respaldo</span></div>
+                  </div>
+                  <div class="meta">
+                    <span class="tag">v0.2</span>
+                    <span>2026-11-18 05:21 UTC</span>
+                    <span class="catalog-version">PSVitaAlive: 0.2</span>
+                  </div>
+                  <div class="catalog-detail">PSVitaAlive 0.2</div>
+                  <div class="catalog-detail">El VPK actual todavía no está enlazado desde Archive.org</div>
+                  
+                  <div class="body markdown-body"><h1>Inotia 4: Assassin of Berkel (PS Vita) — Beta Release v0.2</h1>
+<p>Second public build of the native iOS-to-PS Vita wrapper port of <em>Inotia 4: Assassin of Berkel</em> (Com2uS). On real hardware the game boots, reaches the title screen, creates a character, plays in-game, and saves and loads. It adds an options menu with button remapping, game speed and a Spanish / Portuguese translation.</p>
+<h2>📦 Release Package Contents</h2>
+<ul>
+<li><strong><code>inotia4ios.vpk</code></strong> — the loader (TITLEID <code>PSVI4I001</code>, version <code>01.00</code>), with the LiveArea and <code>font.ttf</code>. No game code or assets.</li>
+<li><strong><code>rebase.bin</code></strong> — relocation table for the 1.0.3 <code>Inotia4_global</code> executable (49,882 words).</li>
+<li><strong><code>binds.bin</code></strong> — import slots resolved by the loader (6,201 slots).</li>
+<li><strong><code>controls.txt</code></strong> — default button → touch mapping for the Inotia 4 HUD.</li>
+<li><strong><code>inotia4-translation-es-pt.zip</code></strong> — Spanish and Portuguese translation pack (only the translated texts plus their string indices; no original game text). It is turned into <code>memorytext_es.dat</code> / <code>memorytext_pt.dat</code> from your own copy of the game.</li>
+</ul>
+<h2>🛠️ What are rebase.bin and binds.bin?</h2>
+<p>The loader maps the armv7 slice of the iOS executable at a fixed slide (<code>0x98000000</code>). <code>rebase.bin</code> lists every word holding an absolute address that must be moved, and <code>binds.bin</code> lists the slots the executable imports from Apple frameworks. Both are generated from your own executable by <code>tools/ios_prep.py</code> (run by <code>tools/stage_data.sh</code>); the attached copies match the 1.0.3 IPA.</p>
+<h2>🚀 Player Installation Guide</h2>
+<ol>
+<li><p><strong>Requirements</strong>: Enso 3.60/3.65, <strong>kubridge</strong> in <code>ur0:tai/config.txt</code> (<code>*KERNEL</code> section), and <code>libshacccg.suprx</code> in <code>ur0:data/</code>.</p>
+</li>
+<li><p><strong>Game files</strong>: a decrypted <em>Inotia 4</em> <strong>1.0.3</strong> IPA. With Python 3 (<code>lzma</code>, <code>capstone</code>), clone the repo, extract <code>Payload/Inotia4_global.app/</code> and run:</p>
+<pre><code class="language-bash">TRANSLATION=path/to/inotia4-translation tools/stage_data.sh path/to/Inotia4_global.app
+</code></pre>
+<p>(Leave out <code>TRANSLATION=...</code> for English only.)</p>
+</li>
+<li><p><strong>Copy</strong> <code>ux0_data/inotia4ios/</code> to <code>ux0:data/inotia4ios/</code> on the Vita (app bundle, <code>rebase.bin</code>, <code>binds.bin</code>, <code>controls.txt</code>).</p>
+</li>
+<li><p><strong>Install</strong> <code>inotia4ios.vpk</code> with VitaShell.</p>
+</li>
+<li><p><strong>Language</strong>: open the options menu (<strong>Start + Select</strong>) and choose <em>Text language</em>. The game's own language must stay on English.</p>
+</li>
+</ol>
+<h2>🎮 Controls</h2>
+<table>
+<thead>
+<tr>
+  <th>Input</th>
+  <th>Action</th>
+  <th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Touch screen</strong></td>
+  <td>Game touch controls</td>
+  <td>✅ Working</td>
+</tr>
+<tr>
+  <td><strong>Left stick / D-Pad</strong></td>
+  <td>Move (drags the on-screen D-pad)</td>
+  <td>✅ Working</td>
+</tr>
+<tr>
+  <td><strong>Cross (✕)</strong></td>
+  <td>Attack</td>
+  <td>✅ Working</td>
+</tr>
+<tr>
+  <td><strong>Square / Triangle / Circle / L / R</strong></td>
+  <td>Skill and item slots around the attack button</td>
+  <td>✅ Working</td>
+</tr>
+<tr>
+  <td><strong>Select</strong></td>
+  <td>Potion</td>
+  <td>✅ Working</td>
+</tr>
+<tr>
+  <td><strong>Start</strong></td>
+  <td>Game options (gear icon)</td>
+  <td>✅ Working</td>
+</tr>
+<tr>
+  <td><strong>Start + Select</strong></td>
+  <td>Port options menu (remap, on-screen controls, speed, language)</td>
+  <td>✅ Working</td>
+</tr>
+<tr>
+  <td><strong>L + R</strong></td>
+  <td>Show / hide the on-screen D-pad, attack and skill buttons</td>
+  <td>✅ Working</td>
+</tr>
+</tbody>
+</table>
+<h2>📋 Changelog (v0.2)</h2>
+<ul>
+<li><strong>Options menu</strong>: Start + Select opens an options menu with features from the Zenonia 2 and Destinia ports.</li>
+<li><strong>Multiple buttons per action</strong>: Cross replaces the binding, Square adds one, Triangle unbinds. A button taken from another action is removed from it; if that would leave the other action with none, the two swap.</li>
+<li><strong>Rear touch buttons</strong>: the rear touch quadrants (top-left, top-right, bottom-left, bottom-right) can be used as buttons.</li>
+<li><strong>Restore default buttons</strong>: new row that restores the default buttons, saved from controls.txt on first run.</li>
+<li><strong>Aspect ratio</strong>: original 3:2 with side borders, or full screen.</li>
+<li><strong>Scaling filter</strong>: smooth or sharp.</li>
+<li><strong>Saved settings</strong>: aspect ratio and scaling filter are saved in controls.txt.</li>
+<li><strong>controls.txt syntax</strong>: new format allows several buttons per action. Old controls.txt files still load.</li>
+<li><strong>Languages</strong>: menu text in English, Spanish and Portuguese.</li>
+</ul>
+<h2>⚠️ Known Issues (v0.2)</h2>
+<ul>
+<li>The v0.2 menu changes have not been tested on console yet.</li>
+<li><strong>&quot;MORE GAMES&quot; on the main menu crashes the game</strong> (online Com2uS catalog). Do not press it.</li>
+<li>Frame drops at 25–30 FPS. 16 and 23 FPS are steady.</li>
+<li>Translation: replaces the English text (the game language must be English); not proofread yet; some long names may not fit their boxes.</li>
+<li>Online features (Com2uS Hub, news, in-app purchases) are disabled.</li>
+</ul>
+<h2>📋 Changelog (v0.1)</h2>
+<ul>
+<li><strong>Loading</strong>: Vita heap pointers (≥ <code>0x80000000</code>) failed the game's signed <code>&lt; 0</code> checks after file and resource loads → 24 checks rewritten to test only real error codes (fonts, events, data files).</li>
+<li><strong>Touch</strong>: touches were scaled twice (iOS <code>scaleFactor</code> plus the game's own screen scaling) → the extra multiplication is removed.</li>
+<li><strong>Text</strong>: system-font text was drawn upside down and invisible in gray contexts → glyphs follow the context transform; gray fill colors implemented.</li>
+<li><strong>Translucent panels</strong>: popup and stats backgrounds were missing (a white texture on texture unit 1 broke untextured fills on vitaGL) → unit 1 is turned off while the game draws untextured fills.</li>
+<li><strong>Saves</strong>: the game saves into a per-account subfolder that only the online Hub login created → the folder is created when the save file is.</li>
+<li><strong>Game speed</strong>: 16 / 23 / 25 / 30 FPS selector (as in the Inotia 3 port), with the frame's minimum wait lowered from 10 to 2 ms.</li>
+<li><strong>Options menu</strong>: Start + Select opens a paused menu (as in the Zenonia 2 port) to remap buttons, toggle the on-screen controls, set the speed and the text language.</li>
+<li><strong>On-screen controls</strong>: hidden with L + R (D-pad, attack, skill slots and potion only; portraits, HP and minimap stay).</li>
+<li><strong>Translation</strong>: Spanish and Brazilian Portuguese for the whole game text (8,390 unique strings), switchable live.</li>
+<li><strong>Performance</strong>: glyph cache for system-font text; the game thread runs alone on CPU core 0, audio (FMOD mixing) and the game's other threads on cores 1–2.</li>
+<li><strong>Terms screen</strong>: skipped (it had no text and its OK button did not respond).</li>
+</ul>
+<p>Installation and build instructions: see <a target="_blank" rel="noopener noreferrer" href="README.md">README.md</a>.</p>
+</div>
+                  <div class="assets"><a class="btn primary" href="https://github.com/MetalSyntax/Inotia4-iOS-vita/releases/download/v0.2/inotia4ios.vpk" target="_blank" rel="noopener">⬇ inotia4ios.vpk · 2.7 MB</a><a class="btn" href="https://github.com/MetalSyntax/Inotia4-iOS-vita/releases/download/v0.2/binds.bin" target="_blank" rel="noopener">binds.bin · 216.5 KB</a><a class="btn" href="https://github.com/MetalSyntax/Inotia4-iOS-vita/releases/download/v0.2/controls.txt" target="_blank" rel="noopener">controls.txt · 716.0 B</a><a class="btn" href="https://github.com/MetalSyntax/Inotia4-iOS-vita/releases/download/v0.2/inotia4-translation-es-pt.zip" target="_blank" rel="noopener">inotia4-translation-es-pt.zip · 437.6 KB</a><a class="btn" href="https://github.com/MetalSyntax/Inotia4-iOS-vita/releases/download/v0.2/rebase.bin" target="_blank" rel="noopener">rebase.bin · 194.9 KB</a></div>
                 </div>
               </div>
             </article>
