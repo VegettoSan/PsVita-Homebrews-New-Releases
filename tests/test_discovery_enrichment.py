@@ -205,6 +205,32 @@ class TaxonomyTests(unittest.TestCase):
             "## Features\n- YouTube client\n- speedtest app", "homebrew", taxonomy)["state"], "missing")
         self.assertEqual(classify_category("Unknown", "PS Vita project", "", "homebrew", taxonomy)["state"], "missing")
 
+    def test_additional_purpose_patterns(self):
+        taxonomy = [{"id": cid, "subcategories": [{"id": "other"}]} for cid in
+                    ("games", "networking", "media", "utilities", "system", "development", "demos", "emulators", "ports")]
+        cases = [
+            ("Battery health homebrew for the PS Vita", "", "utilities"),
+            ("Manga reader for the PS Vita", "", "utilities"),
+            ("A native IPTV player for PS Vita", "", "media"),
+            ("Unofficial YouTube homebrew client for PS Vita", "", "media"),
+            ("Cliente nativo no oficial de Twitch para PS Vita", "", "media"),
+            ("Sigue estos pasos para instalar el cliente de Kick en tu PS Vita", "", "media"),
+            ("A native Plex client for PlayStation Vita", "", "media"),
+            ("LocalSend client for retro handhelds", "", "networking"),
+            ("Vibe-coded modern email client for PS Vita", "", "networking"),
+            ("Boot rescue & diagnostics for hacked PS Vita", "", "system"),
+            ("8x8 block-placement puzzle for PS Vita", "", "games"),
+            ("Play your old Java ME (J2ME) phone games on PS Vita", "", "emulators"),
+            ("Cross-platform raymarching demo for PS Vita", "", "demos"),
+            ("A native JavaScript interpreter for PS Vita", "", "development"),
+            ("Native PS Vita port of an Android game", "", "ports"),
+        ]
+        for desc, readme, expected in cases:
+            with self.subTest(desc=desc):
+                self.assertEqual(classify_category("", desc, readme, "homebrew", taxonomy)["category_id"], expected)
+        self.assertEqual(classify_category("Unknown", "PS Vita project", "## Features\n- Twitch client",
+                                          "homebrew", taxonomy)["state"], "missing")
+
     def test_taxonomy_only(self):
         result = classify_category("", "Game port of a first-person shooter", "", "homebrew",
                                    [{"id": "ports", "subcategories": []}])

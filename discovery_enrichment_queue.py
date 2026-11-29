@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 3
+CATEGORY_REVISION = 4
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -217,6 +217,59 @@ def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=N
     counts = Counter(item["state"] for item in records.values())
     state["publication_queue"] = {"schema_version": 2, "records": records, "counts": dict(counts)}
     return state["publication_queue"]
+
+
+def recover_cached_categories(state, candidates, taxonomy, now=None):
+    """Resolve missing categories from already collected source prose, without I/O.
+
+    Never promote stale/ambiguous evidence or change a package, author, identity
+    or source proof. The normal publication snapshot and canonical importer
+    still enforce every gate. One pass per classifier revision and fingerprint.
+    """
+    from discovery_enrichment import classify_category
+    now = now or now_utc()
+    index = (state.get("publication_queue") or {}).get("records", {})
+    recovered = []
+    for key, record in state["records"].items():
+        entry = candidates.get(key)
+        result = record.get("result") or {}
+        category = result.get("category") or {}
+        vpk = result.get("vpk") or {}
+        title = result.get("title") or {}
+        if (not entry or record.get("fingerprint") != fingerprint(entry)
+                or index.get(key, {}).get("state") != "PROMISING"
+                or record.get("state") != "pending" or record.get("budget_deferred")
+                or result.get("state") != "inspected" or category.get("state") != "missing"
+                or record.get("category_recovery_revision") == CATEGORY_REVISION
+                or not publication_priority(entry, now) or not source_proof_matches(result, now)
+                or vpk.get("state") != "verified" or vpk.get("crc_checked") is not True
+                or not re.fullmatch(r"[a-f0-9]{64}", str(vpk.get("sha256", "")))
+                or not re.fullmatch(r"[A-Z0-9]{9}", str(vpk.get("title_id", "")))
+                or title.get("state") != "high" or title.get("suggestion") != vpk.get("title_id")
+                or not (vpk.get("artwork") or {}).get("icon")
+                or (result.get("author") or {}).get("state") not in ("existing", "draft")
+                or (result.get("requirements") or {}).get("state") == "review"):
+            continue
+        # Only use recorded source prose, not the project name, which may
+        # contain misleading keywords. Keep the previous live classifier's
+        # evidence if it indicates another substantive purpose.
+        draft = entry.get("app_draft") or {}
+        description = draft.get("description") or ""
+        long_description = draft.get("long_description") or ""
+        if not isinstance(description, str) or not isinstance(long_description, str):
+            continue
+        record["category_recovery_revision"] = CATEGORY_REVISION
+        proposed = classify_category("", description[:1800], long_description[:1800],
+                                     entry.get("project_type"), taxonomy)
+        cid = proposed.get("category_id")
+        if proposed.get("state") != "suggested" or any(
+                k != cid and score >= 5 for k, score in (category.get("scores") or {}).items()):
+            continue
+        proposed["classifier_revision"] = CATEGORY_REVISION
+        proposed["classification_source"] = "cached_source_prose"
+        result["category"] = proposed
+        recovered.append(key)
+    return recovered
 
 
 def operator_priority(now, path=None):
