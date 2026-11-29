@@ -103,6 +103,34 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertEqual(self.classify("Proyecto PS Vita", "Datos de interfaz del juego original")["state"], "missing")
         self.assertEqual(self.classify("Juego original para PS Vita")["category_id"], "games")
 
+    def test_v7_reviewed_subjects_and_advisory_similarity(self):
+        from discovery_enrichment import classify_source_purpose
+        from discovery_purpose import root_purpose, similarity_advice
+        for desc in ("iOS to PSVita port of The Sims 3", "iOS to PS Vita port of Real Racing HD",
+                     "iOS to PS Vita port of Ubisoft Rayman Fiesta Run",
+                     "Native port of Temple Run for PlayStation Vita"):
+            with self.subTest(desc=desc):
+                # Publisher prefix is optional; only explicit port claims count.
+                result = self.classify(desc)
+                self.assertEqual(result["category_id"], "ports")
+        for desc in ("The Sims 3", "iOS to PS Vita port of The Sims 3 save editor",
+                     "Temple Run asset builder for PS Vita"):
+            self.assertNotEqual(self.classify(desc)["category_id"], "ports")
+        opening, paths = root_purpose([("README.md", "# Project\n\n[Downloads](#d) · [Install](#i)\n\nNative port of Temple Run for PlayStation Vita.\n\n## Requirements\nFile manager"),
+                                       ("README.es.md", "# Proyecto\n\nPort de un juego para PS Vita."),
+                                       ("vendor/README.md", "Web browser for PS Vita.")])
+        self.assertNotIn("Downloads", opening)
+        self.assertNotIn("File manager", opening)
+        self.assertNotIn("Web browser", opening)
+        self.assertEqual(len(paths), 2)
+        self.assertEqual(self.classify("一款在psvita上运行的现代风格的网易云播放器")["category_id"], "media")
+        result = classify_source_purpose("", "Unknown project", "", "", ["emulator", "game"], "homebrew", TAXONOMY)
+        self.assertEqual(result["state"], "missing")
+        apps = [{"id": "sample", "category_id": "utilities", "description": "Manage encrypted files folders directories locally"}]
+        advice = similarity_advice("Manage encrypted files folders directories", "", apps, TAXONOMY)
+        self.assertEqual(advice[0]["app_id"], "sample")
+        self.assertEqual(result["state"], "missing")
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")

@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 import struct
 
-from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port
+from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port, reviewed_subject_port
 from pathlib import PurePosixPath
 
 TITLE = r"[A-Z0-9]{9}"
@@ -495,7 +495,8 @@ def classify_category(name, description, readme, project_type, categories):
     if foreign_target(description, opening):
         return {"state": "target_review", "category_id": "", "subcategory_ids": [],
                 "scores": {}, "evidence": {"target": [{"match": "Vita-to-desktop direction", "source": "localized_purpose"}]}}
-    strong_port = strong_game_port(description, opening, project_type, categories)
+    strong_port = (strong_game_port(description, opening, project_type, categories)
+                   or reviewed_subject_port(description, opening, project_type, categories))
     if (strong_port and baseline.get("category_id") in {"", "games", "ports", "emulators"}
             and not any(cid not in {"games", "ports", "emulators"} and score >= 6
                         for cid, score in baseline["scores"].items())):
@@ -532,3 +533,20 @@ def classify_category(name, description, readme, project_type, categories):
     return {"state": "suggested", "category_id": cid,
             "subcategory_ids": data["subcategory_ids"], "scores": scores,
             "evidence": evidence}
+
+
+def classify_source_purpose(name, description, opening, release_intro, topics, project_type, categories):
+    """Separate primary source prose from supplemental release/topic evidence."""
+    from discovery_purpose import purpose_text
+    primary = classify_category(name, description, opening, project_type, categories)
+    # A matched release can provide a missing product introduction, not an
+    # override of conflicting or established project identity.
+    if primary["state"] == "missing" and release_intro:
+        additional = classify_category("", description, opening + "\n\n" + purpose_text(release_intro),
+                                       project_type, categories)
+        if additional["state"] == "suggested" and not any(
+                cid != additional["category_id"] and score >= 5 for cid, score in primary["scores"].items()):
+            primary = additional
+            primary["classification_source"] = "project_and_matched_release"
+    primary["source_topics"] = [str(topic)[:80] for topic in topics[:20] if isinstance(topic, str)]
+    return primary

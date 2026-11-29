@@ -12,6 +12,7 @@ from urllib.parse import quote, unquote, urlparse
 
 import requests
 from catalog_schema_v2_compat import to_v1
+from discovery_purpose import paragraphs
 
 BASE = Path("data/discovery")
 STATE = BASE / "state.json"
@@ -453,27 +454,10 @@ def short_text(value, maximum):
 
 
 def readme_paragraph(text):
-    """Only a short prose paragraph, never the entire README."""
-    paragraphs, lines, fenced = [], [], False
-    for raw in text.splitlines()[:220]:
-        line = raw.strip()
-        if line.startswith("~~~") or line.startswith(chr(96) * 3):
-            fenced = not fenced
-            if lines:
-                paragraphs.append(" ".join(lines))
-                lines = []
-            continue
-        if fenced or not line or line.startswith(("#", ">", "|", "-", "*", "!", "[!", "<")):
-            if lines:
-                paragraphs.append(" ".join(lines))
-                lines = []
-            continue
-        lines.append(line)
-    if lines:
-        paragraphs.append(" ".join(lines))
-    for para in paragraphs:
+    """Use real introduction prose, never navigation, requirements or code."""
+    for para in paragraphs(text):
         value = short_text(para, 420)
-        if len(value) >= 35 and re.search(r"\b(vita|vitasdk|homebrew|game|port|plugin|app)\b", value, re.I):
+        if len(value) >= 25 or (len(value) >= 10 and re.search(r'[\u3400-\u9fff\u3040-\u30ff]', value)):
             return value
     return ""
 

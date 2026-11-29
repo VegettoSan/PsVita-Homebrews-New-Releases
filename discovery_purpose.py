@@ -1,0 +1,171 @@
+"""Bounded, deterministic source-purpose extraction and advisory similarity."""
+import html
+import math
+import re
+from collections import Counter
+from discovery_category_languages import normalize, STOP_HEADING
+
+_NAV_WORDS = re.compile(r"^(?:downloads?|install(?:ation)?|build(?: game data|ing)?|controls?|credits?|"
+                        r"features?|readme|english|espanol|portugues|francais|italiano|"
+                        r"descargas?|instalacion|requisitos|uso|changelog|documentation|"
+                        r"screenshots?|license|issues|github|discord|status|description)$")
+_EXTRA_STOP = re.compile(r"^(?:known issues|disclaimer|legal|status|what.s new|release notes|"
+                         r"troubleshooting|getting started|aviso legal|estado|capturas|"
+                         r"项目截图|截图|更新日志|下载|操作说明|使用说明|已知问题)\b|^(?:项目截图|截图|更新日志|下载|操作说明|使用说明|已知问题)")
+_PURPOSE_HEADING = re.compile(r"^(?:description|descripcion|descricao|descrizione|beschreibung|"
+                              r"about|overview|acerca de|sobre|presentation|описание|概要|説明|简介|介绍|"
+                              r"espanol|english|portugues|francais|italiano|deutsch|русский|日本語|中文)$")
+_LINK = re.compile(r"\[([^\]]+)\]\([^)\n]+\)")
+
+
+def clean_line(line):
+    line = html.unescape(line)
+    line = re.sub(r"!\[[^\]]*\]\([^)\n]+\)", "", line)
+    line = _LINK.sub(r"\1", line)
+    line = re.sub(r"<[^>]+>", " ", line)
+    line = re.sub(r"https?://\S+", "", line)
+    return re.sub(r"\s+", " ", line).strip(" \x60*#_·•|")
+
+
+def navigation(line):
+    if not line.strip():
+        return True
+    # Markdown/HTML link-only menus, including bilingual anchors.
+    raw = re.sub(r"<a\b[^>]*>.*?</a>", "", line, flags=re.I)
+    raw = re.sub(r"!\[[^\]]*\]\([^)\n]+\)", "", raw)
+    raw = _LINK.sub("", raw)
+    raw = re.sub(r"<[^>]+>", "", raw)
+    if not raw.strip(" \t·•|,;–—-[]()*"):
+        return True
+    pieces = [normalize(x).strip() for x in re.split(r"[·•|]", clean_line(line))]
+    return bool(pieces) and all(_NAV_WORDS.fullmatch(x) for x in pieces if x) and any(pieces)
+
+
+def paragraphs(raw, max_chars=3200):
+    """Read introduction and explicit description/language sections only."""
+    text = re.sub(r"<!--.*?-->", "", str(raw)[:24000], flags=re.S)
+    out, current = [], []
+    fenced = False
+    enabled = True
+    fence_token = ""
+    def flush():
+        if current:
+            value = " ".join(current).strip()
+            current.clear()
+            if (20 <= len(value) <= 1800 or (10 <= len(value) < 20 and re.search(r'[\u3400-\u9fff\u3040-\u30ff]', value))) and not navigation(value):
+                out.append(value)
+    for line in text.splitlines()[:260]:
+        line = line.strip()
+        if line.startswith(("\x60\x60\x60", "~~~")):
+            token = line[:3]
+            if not fenced or token == fence_token:
+                flush()
+                fenced = not fenced
+                fence_token = token
+            continue
+        if fenced:
+            continue
+        heading = re.match(r"^#{1,6}\s+(.+)$", line)
+        if heading:
+            flush()
+            label = normalize(clean_line(heading.group(1))).strip(" :—–-")
+            label = re.sub(r"^[^\w]+", "", label)
+            if _PURPOSE_HEADING.fullmatch(label):
+                enabled = True
+            elif STOP_HEADING.match(label) or _EXTRA_STOP.match(label):
+                enabled = False
+            continue
+        if not enabled:
+            continue
+        if not line or re.fullmatch(r"[-=_*]{3,}", line) or navigation(line):
+            flush()
+            continue
+        if re.match(r"^(?:[-+*]\s+|\d+[.)]\s+|>|[|]|!\[|<img\b|<h[1-6]\b|</h[1-6]>)", line, re.I):
+            flush()
+            continue
+        value = clean_line(line)
+        if not value:
+            flush()
+            continue
+        # Navigation/status labels and install directions are not introductions.
+        if re.match(r"^(?:see (?:the )?(?:installation|changelog)|current (?:playtest )?build|"
+                    r"status:|version:|download (?:the file|and install)|install (?:the|this)|"
+                    r"copy (?:the|this)|run the following|descarga |instala |copia |"
+                    r"version |versao |read the (?:guide|instructions))", normalize(value)):
+            flush()
+            continue
+        current.append(value)
+    flush()
+    selected, used = [], 0
+    for value in out:
+        if value in selected or used + len(value) > max_chars:
+            continue
+        selected.append(value)
+        used += len(value)
+    return selected[:8]
+
+
+def purpose_text(raw):
+    return "\n\n".join(paragraphs(raw))
+
+
+def root_purpose(readmes):
+    """Combine only root READMEs (including translated variants)."""
+    root = [(path, text) for path, text in readmes if "/" not in path.strip("/")]
+    if not root:
+        return "", []
+    ordered = sorted(root, key=lambda pair: (pair[0].casefold() not in ("readme.md", "readme"),
+                                            pair[0].casefold()))[:4]
+    parts, sources = [], []
+    for path, raw in ordered:
+        value = purpose_text(raw)
+        if value:
+            parts.append(value)
+            sources.append(path)
+    return "\n\n".join(parts)[:3600], sources
+
+
+_STOP = set("the and for with from this that your into on vita psvita playstation homebrew app application project port native unofficial version de del la el los las para por con una un en que y do da um uma com pour avec sur les des une et".split())
+def tokens(text):
+    return [w for w in re.findall(r"[^\W\d_]{3,}", normalize(str(text)[:3000]))
+            if w not in _STOP]
+
+
+def similarity_advice(description, opening, apps, taxonomy):
+    """TF-IDF cosine over canonical descriptions; diagnostic only, never a vote."""
+    valid = {c["id"] for c in taxonomy}
+    query = Counter(tokens(description + "\n" + opening))
+    if len(query) < 4:
+        return []
+    documents = []
+    df = Counter()
+    for app in apps:
+        if app.get("category_id") not in valid:
+            continue
+        words = Counter(tokens(str(app.get("description") or "") + " " + str(app.get("long_description") or "")))
+        if not words:
+            continue
+        documents.append((app, words))
+        df.update(words.keys())
+    total = len(documents)
+    if not total:
+        return []
+    def weight(counter):
+        return {w: (1 + math.log(n)) * (1 + math.log((total+1)/(df[w]+1)))
+                for w, n in counter.items() if df[w]}
+    qw = weight(query)
+    norm = math.sqrt(sum(v*v for v in qw.values()))
+    if not norm:
+        return []
+    hits = []
+    for app, words in documents:
+        overlap = qw.keys() & words.keys()
+        if len(overlap) < 3:
+            continue
+        dw = weight(words)
+        denominator = norm * math.sqrt(sum(v*v for v in dw.values()))
+        score = sum(qw[w]*dw[w] for w in overlap)/denominator
+        if score >= .20:
+            hits.append({"app_id": app.get("id"), "category_id": app["category_id"],
+                         "similarity": round(score, 4), "shared_terms": sorted(overlap)[:8]})
+    return sorted(hits, key=lambda hit: (-hit["similarity"], str(hit["app_id"])))[:3]

@@ -54,6 +54,12 @@ class TextLimitsTests(unittest.TestCase):
         self.assertEqual(dh.readme_paragraph(readme), "A PS Vita port of a small puzzle game.")
         self.assertLessEqual(len(dh.readme_paragraph(readme)), 420)
 
+    def test_readme_navigation_and_html_prose(self):
+        raw = "# MMMerge Vita\n\n[Downloads](#downloads) · [Install](#installation) · [Build game data](#data) · [Controls](#controls) · [Credits](#credits)\n\n<p align='center'>\n<b>MMMerge Vita is an unofficial Vita port of OpenYAMM.</b>\n</p>\n\n## Requirements\nA PS Vita file manager must be installed."
+        self.assertEqual(dh.readme_paragraph(raw), "MMMerge Vita is an unofficial Vita port of OpenYAMM.")
+        self.assertEqual(dh.readme_paragraph("# Project\n## Requisitos\nGestor de archivos para PS Vita"), "")
+        self.assertEqual(dh.readme_paragraph("# 项目\n\n一款支持本地曲库/网易云在线播放的音乐播放器"), "一款支持本地曲库/网易云在线播放的音乐播放器")
+
     def test_empty_long_description_allowed(self):
         repo = {"id": 15, "name": "vita-test", "full_name": "creator/vita-test",
                 "description": "A small PS Vita port.", "default_branch": "main",
