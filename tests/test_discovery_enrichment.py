@@ -172,6 +172,39 @@ class TaxonomyTests(unittest.TestCase):
                 self.assertEqual((result["category_id"], result["subcategory_ids"]), ("utilities", ["other"]))
         self.assertEqual(classify_category("Demo", "PS Vita project", "## Features\n- homebrew store", "homebrew", taxonomy)["state"], "missing")
 
+    def test_explicit_product_purposes_from_discovery(self):
+        taxonomy = [
+            {"id": cid, "subcategories": [{"id": sid} for sid in subs]}
+            for cid, subs in {"games": ["card", "simulation", "rhythm", "other"],
+                "networking": ["messaging", "network-tools", "client"],
+                "media": ["video-player", "audio"], "utilities": ["other"],
+                "development": ["development-tools"], "system": ["system-manager"],
+                "demos": ["graphics-demo"], "ports": ["other"], "plugins": ["other"]}.items()]
+        cases = [
+            ("Telegram Client for PS Vita", "", "networking", "messaging"),
+            ("PS Vita speedtest app: HTTP download test", "", "networking", "network-tools"),
+            ("PS Vita Solitaire Game based on Balatro", "", "games", "card"),
+            ("A flat-shaded flight simulator for the PS Vita", "", "games", "simulation"),
+            ("Unofficial YouTube client for the PlayStation Vita", "", "media", "video-player"),
+            ("Audiobook Shelf Client for Vita", "", "media", "audio"),
+            ("Activity Log for the psvita", "", "utilities", None),
+            ("A native PS Vita homebrew app for reading", "A native PS Vita app for reading Unicode text and EPUBs.", "utilities", None),
+            ("A PS Vita homebrew editor for prototyping LiveArea cards", "", "development", "development-tools"),
+            ("A live system dashboard and taiHEN config.txt manager for PS Vita", "", "system", "system-manager"),
+            ("Path-traced Cornell box for the PS Vita", "", "demos", "graphics-demo"),
+            ("C2-Vita runs the original Windows version of the game on a PS Vita", "", "ports", None),
+            ("A PS Vita homebrew open-world superhero game", "", "games", None),
+        ]
+        for desc, readme, cid, sid in cases:
+            with self.subTest(desc=desc):
+                result = classify_category("", desc, readme, "homebrew", taxonomy)
+                self.assertEqual(result["category_id"], cid)
+                if sid:
+                    self.assertIn(sid, result["subcategory_ids"])
+        self.assertEqual(classify_category("Unknown", "PS Vita project",
+            "## Features\n- YouTube client\n- speedtest app", "homebrew", taxonomy)["state"], "missing")
+        self.assertEqual(classify_category("Unknown", "PS Vita project", "", "homebrew", taxonomy)["state"], "missing")
+
     def test_taxonomy_only(self):
         result = classify_category("", "Game port of a first-person shooter", "", "homebrew",
                                    [{"id": "ports", "subcategories": []}])

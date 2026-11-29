@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 2
+CATEGORY_REVISION = 3
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -240,27 +240,51 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
     rows = []
     requested = operator_priority(now) if prioritize_publication else set()
     category_rechecks = set()
+    automatic_rechecks = set()
+    fresh = set()
     index = (state.get("publication_queue") or {}).get("records", {})
     for key, record in state["records"].items():
         hint = index.get(key, {})
         result = record.get("result") or {}
-        # Revalidate old cached packages once rather than waiting for their old checkpoint TTL.
+        if record.get("budget_deferred") and not due(record, now):
+            continue
+        category = result.get("category") or {}
+        proof = result.get("publication_preflight") or {}
+        # Refresh expired evidence early only when it can help publish, or when
+        # migrating records with no previous source proof. Missing categories
+        # use the revision lane or their ordinary retry schedule.
         migration = (prioritize_publication and hint.get("state") in ("PROMISING", "RETRY_LATER")
                      and (hint.get("state") != "RETRY_LATER" or hint.get("reason") == "release_changed")
                      and (result.get("vpk") or {}).get("state") == "verified"
-                     and not source_proof_matches(result, now))
+                     and not source_proof_matches(result, now)
+                     and (not proof.get("checked_at") or category.get("state") == "suggested"
+                          or hint.get("reason") == "release_changed"))
         if prioritize_publication and (hint.get("state") == "DUPLICATE" or
                 (hint.get("state") == "RETRY_LATER" and hint.get("retry_at") and not migration)):
             continue
-        # One bounded maintainer recheck after a taxonomy rule change, only for
-        # a previously inspected, verified package with missing category.
-        category = result.get("category") or {}
-        category_recheck = (prioritize_publication and key in requested
-            and record.get("state") == "pending" and hint.get("state") == "PROMISING"
+        # One revision-aware retry, not a reset of the queue. Automatic retries
+        # require a verified package, high-confidence identity, author and icon.
+        revision_due = (prioritize_publication and record.get("state") == "pending"
+            and hint.get("state") == "PROMISING"
             and result.get("state") == "inspected" and (result.get("vpk") or {}).get("state") == "verified"
-            and category.get("state") == "missing"
+            and category.get("state") in ("missing", "ambiguous")
             and category.get("classifier_revision", 1) < CATEGORY_REVISION
             and publication_priority(candidates[key], now))
+        automatic = (revision_due
+            and (result.get("title") or {}).get("state") == "high"
+            and (result.get("author") or {}).get("state") in ("existing", "draft")
+            and bool(((result.get("vpk") or {}).get("artwork") or {}).get("icon"))
+            and (result.get("requirements") or {}).get("state") != "review")
+        category_recheck = revision_due and (key in requested or automatic)
+        if automatic:
+            automatic_rechecks.add(key)
+        if prioritize_publication and not record.get("attempts") and publication_priority(candidates[key], now):
+            try:
+                age = now - datetime.fromisoformat(candidates[key]["discovered_at"])
+                if timedelta(0) <= age <= timedelta(days=7):
+                    fresh.add(key)
+            except (ValueError, TypeError, KeyError):
+                pass
         if not due(record, now) and not migration and not category_recheck:
             continue
         if category_recheck:
@@ -274,8 +298,21 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
         # Reserve 80% for promising candidates; keep a fair exploration lane.
         # Ready candidates already have evidence and need not monopolize it.
         index = (state.get("publication_queue") or {}).get("records", {})
-        priority = [row for row in rows if publication_priority(candidates[row[2]], now)
-                    and (index.get(row[2], {}).get("state", "PROMISING") == "PROMISING" or row[1] < -100)][:max(1, limit*4//5)]
+        capacity = max(1, limit*4//5)
+        eligible = [row for row in rows if publication_priority(candidates[row[2]], now)
+                    and (index.get(row[2], {}).get("state", "PROMISING") == "PROMISING" or row[1] < -100)]
+        # Reserve at most 40% for revision recovery and 20% for new discoveries,
+        # then fill the original publication lane by age. Keep the exploration lane.
+        recent = [row for row in eligible if row[2] in fresh][:max(1, limit//5)]
+        revision = [row for row in eligible if row[2] in automatic_rechecks][:min(max(1, limit*2//5), max(0, capacity-len(recent)))]
+        early = {row[2] for row in revision}
+        # Do not let early retries spill over their reserved capacity.
+        rows = [row for row in rows if row[2] not in automatic_rechecks
+                or row[2] in early or row[2] in requested or due(state["records"][row[2]], now)]
+        eligible = [row for row in eligible if row in rows]
+        priority = recent + revision
+        used = {row[2] for row in priority}
+        priority += [row for row in eligible if row[2] not in used][:max(0, capacity-len(priority))]
         keys = {row[2] for row in priority}
         rows = priority + [row for row in rows if row[2] not in keys]
         # Reserve at most one slot for a requested, unattempted promising candidate.
@@ -298,7 +335,9 @@ def checkpoint(state, key, result, now=None, quota=None):
         # Global budget is not a failed candidate attempt; rotate this round.
         record["last_at"] = now.isoformat()
         record["next_at"] = (quota_resume(quota, now) or now + timedelta(minutes=30)).isoformat()
+        record["budget_deferred"] = True
         return
+    record.pop("budget_deferred", None)
     attempts += 1
     title = result.get("title", {})
     vpk = result.get("vpk", {})

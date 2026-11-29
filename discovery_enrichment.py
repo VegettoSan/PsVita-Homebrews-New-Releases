@@ -139,6 +139,19 @@ RULES = {
     "accessibility": [(8, r"\b(?:accessibility tool|assistive tool|screen reader|assistive technology)\b")],
     "preservation": [(8, r"\b(?:preservation tool|software preservation|archival tool|historical archive)\b")],
 }
+# Explicit functional descriptions, not repository names or incidental features.
+# These use only the existing official taxonomy.
+PURPOSE_RULES = {
+    "games": [(8, r"\b(?:solitaire game|card game|flight simulator|homebrew (?:[\w]+\s+){0,4}game(?=\s*(?:[.,;!]|$)|\s+for\b)|(?:osu[!. ]*)?mania[ -]style rhythm game)\b")],
+    "networking": [(8, r"\b(?:telegram client|speed[ -]?test (?:app|tool)|network (?:speed|throughput) test|iperf3 client)\b")],
+    "media": [(8, r"\b(?:youtube client|audiobook(?:shelf| shelf)? client|audiobook player)\b")],
+    "utilities": [(8, r"\b(?:activity log (?:for|app)|(?:ebook|e book|epub|novel) reader|(?:app|application) for reading (?:unicode text|(?:e[ -]?books)|epubs|novels))\b")],
+    "development": [(8, r"\b(?:editor for prototyping livearea|livearea (?:layout|card) (?:editor|designer|prototyping tool))\b")],
+    "system": [(8, r"\b(?:live system dashboard|taihen config(?:\.txt)? manager)\b")],
+    "demos": [(8, r"\b(?:real[ -]time path tracer|path[ -]traced cornell box|path tracing demo)\b")],
+    "ports": [(9, r"\b(?:runs? the original (?:windows|android|pc|ios) version of the game|reimplementation of [^.\n]{0,100}\bengine\b[^.\n]{0,100}\b(?:own copy of the game|game data)|native (?:ps vita|playstation vita) loader for [^.\n]{1,100}\b(?:runs?|run) the game['’]s own)\b")],
+}
+
 SUB_RULES = {
     "ports": {"fps": r"\b(?:fps|first.person shooter)\b", "racing": r"\b(?:racing|kart racing)\b", "platformer": r"\bplatformer\b", "puzzle": r"\bpuzzle\b", "rpg": r"\b(?:jrpg|arpg|rpg|role.playing)\b", "strategy": r"\bstrategy\b", "source-port": r"\bsource port\b", "engine-port": r"\bengine port\b", "shooter": r"\bshooter\b", "action": r"\b(?:action game|hack and slash|action adventure)\b", "adventure": r"\b(?:adventure game|action adventure)\b", "arcade": r"\barcade\b"},
     "games": {"platformer": r"\bplatformer\b", "puzzle": r"\bpuzzle\b", "rpg": r"\b(?:rpg|role.playing)\b", "racing": r"\bracing\b", "shooter": r"\bshooter\b", "fighting": r"\bfighting game\b", "horror": r"\bhorror\b", "visual-novel": r"\bvisual novel\b", "strategy": r"\bstrategy\b", "arcade": r"\barcade\b", "rhythm": r"\brhythm game\b", "action": r"\baction game\b"},
@@ -247,13 +260,28 @@ def classify_category(name, description, readme, project_type, categories):
             if m:
                 scores[cid] = scores.get(cid, 0) + weight + (2 if origin == "metadata" else 0)
                 evidence.setdefault(cid, []).append({"match": m.group(0), "source": origin})
+    # Only leading metadata and opening README prose count as purpose evidence.
+    # Do not treat a feature list or a required plugin as the application itself.
+    if project_type == "homebrew":
+        for cid, rules in PURPOSE_RULES.items():
+            if cid not in taxonomy:
+                continue
+            for weight, pattern in rules:
+                match = re.search(pattern, purpose, re.I)
+                origin = "primary_purpose"
+                if not match:
+                    match = re.search(pattern, opening, re.I)
+                    origin = "readme_purpose"
+                if match:
+                    scores[cid] = scores.get(cid, 0) + weight + (2 if origin == "primary_purpose" else 0)
+                    evidence.setdefault(cid, []).append({"match": match.group(0), "source": origin})
     for kind, cid in (("plugin", "plugins"), ("patch", "modding")):
         if project_type == kind and cid in taxonomy:
             scores[cid] = scores.get(cid, 0) + 12
             evidence.setdefault(cid, []).append({"match": kind, "source": "existing target classifier"})
     # A generic port claim is insufficient without evidence of a game/engine.
     if scores.get("ports", 0) and not (scores.get("games", 0) or any(
-            re.search(r"\b(?:game port|game ported|ported game|engine port|source port of)\b", e["match"], re.I)
+            re.search(r"\b(?:game port|game ported|ported game|engine port|source port of|original (?:windows|android|pc|ios) version of the game|own copy of the game|game data|game['’]s own)\b", e["match"], re.I)
             for e in evidence.get("ports", []))):
         scores.pop("ports", None)
     # A game port may contain genre terms used by the original-games rules.
@@ -325,7 +353,19 @@ def classify_category(name, description, readme, project_type, categories):
     sub_text = primary + "\n" + body if cid == "ports" else (purpose if cid in purpose_matches else primary + "\n" + body)
     if cid in strong:
         sub_text = subject
-    subs = [sid for sid, pattern in SUB_RULES.get(cid, {}).items()
+    # Extra subcategories are still checked against the live official IDs.
+    extra_subs = {
+        "games": {"card": r"\b(?:solitaire|card game)\b", "simulation": r"\bflight simulator\b", "rhythm": r"\brhythm game\b"},
+        "networking": {"network-tools": r"\b(?:speed[ -]?test|iperf3|network (?:speed|throughput) test)\b", "messaging": r"\btelegram client\b"},
+        "media": {"video-player": r"\byoutube client\b", "audio": r"\baudiobook(?:shelf| shelf)?\b"},
+        "development": {"development-tools": r"\b(?:editor for prototyping livearea|livearea (?:layout|card) (?:editor|designer|prototyping tool))\b"},
+        "system": {"system-manager": r"\b(?:system dashboard|taihen config(?:\.txt)? manager)\b"},
+        "demos": {"graphics-demo": r"\b(?:path tracer|path[ -]traced cornell box|path tracing demo)\b"},
+    }
+    patterns = dict(SUB_RULES.get(cid, {}))
+    for sid, pattern in extra_subs.get(cid, {}).items():
+        patterns[sid] = (patterns[sid] + "|" + pattern) if sid in patterns else pattern
+    subs = [sid for sid, pattern in patterns.items()
             if sid in taxonomy[cid] and re.search(pattern, sub_text, re.I)]
     return {"state": "suggested", "category_id": cid, "subcategory_ids": subs[:5],
             "scores": scores, "evidence": evidence}
