@@ -712,7 +712,10 @@ def corroborated_sparse_product(description, opening, release_intro, kind, taxon
     if kind != "homebrew":
         return None
     allowed = {c["id"]: {s["id"] for s in c.get("subcategories", [])} for c in taxonomy}
-    desc, body, release = map(_clean_prose, (description, opening, release_intro))
+    desc, body = map(_clean_prose, (description, opening))
+    # Release headings often qualify identity in parentheses, e.g. "(first
+    # game)". Keep those words, while removing links and Markdown decoration.
+    release = normalize(re.sub(r"[\x60*#]", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(release_intro)[:1500])))
     vita = r"(?:ps\s*vita|playstation vita|vita)"
     if not re.search(r"\b" + vita + r"\b", desc + "\n" + body):
         return None
