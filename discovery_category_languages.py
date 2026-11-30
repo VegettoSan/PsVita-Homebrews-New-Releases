@@ -335,7 +335,8 @@ def strong_game_port(description, opening, project_type, taxonomy):
         for clause in re.split(r"[\n.!?;]+", raw):
             if re.match(r"^" + _PREFIX + _AUXILIARY.pattern, clause.strip()):
                 return None
-    genres = {sid for sid, pattern in PORT_GENRES.items() if re.search(pattern, combined)}
+    genres = {sid for sid, pattern in PORT_GENRES.items()
+              if any(re.search(pattern, part) for _, part in purpose_segments(description, opening))}
     if reviewed:
         genres.add("rpg")
     evidence = [{"match": match, "source": source} for source, match, _ in claims[:4]]
@@ -458,3 +459,58 @@ def reviewed_v71_purpose(description, opening, kind, taxonomy):
                     "evidence": {"plugins": [{"match": desc[:180], "source": "v71_persistent_plugin_purpose"}]},
                     "classification_source": "v71_persistent_plugin_purpose"}
     return None
+
+
+def general_game_product(description, opening, kind, taxonomy):
+    """Explicit executable game/engine identity, independent of the game name.
+
+    Match a product declaration and corroborating game context, not a bare
+    platform, a tool mentioning game data, or a dependency.
+    """
+    if kind != "homebrew":
+        return None
+    allowed = next(({s["id"] for s in row.get("subcategories", [])}
+                    for row in taxonomy if row.get("id") == "ports"), None)
+    if allowed is None:
+        return None
+    desc, body = _clean_prose(description), _clean_prose(opening)
+    vita = r"\b(?:ps\s*vita|playstation vita|vita)\b"
+    lead = re.split(r"[\n.!?;]|(?:\s+with\s+)|(?:\s+using\s+)", desc, maxsplit=1)[0]
+    if _AUXILIARY.search(lead) or NEGATIVE.search(lead):
+        return None
+    segments = list(purpose_segments(description, opening))
+    # A separate, explicit auxiliary product must never be promoted.
+    for _, part in segments:
+        if re.match(r"^" + _PREFIX + _AUXILIARY.pattern, part):
+            return None
+    joined = "\n".join(part for _, part in segments)
+    target = re.search(vita, desc + "\n" + body)
+    if not target:
+        return None
+    loader = re.search(r"\b(?:native\s+)?(?:ps\s*vita|playstation vita|vita)\s+loader\s+for\b", joined)
+    executes = re.search(r"\b(?:runs?|executes?|plays?)\s+(?:the\s+)?game(?:'s| s)\s+(?:own|original)\b", joined)
+    recreate = re.search(r"\b(?:reimplement(?:ation|ed|ing)?|reimplementacion|recreat(?:ion|ing|ed)|recreacion|reverse engineering)\b", joined)
+    engine = re.search(r"\b(?:game engine|engine|motor del juego|motor de juego)\b", joined)
+    original = re.search(r"\b(?:own (?:legally obtained )?copy of the games?|original game (?:data|files|assets)|game data|juego original|el juego esta completo|originalmente|originally)\b", joined)
+    # Accept explicit ports of existing games, including the reversed
+    # "port for Vita of the Android version of the game" construction.
+    explicit = re.search(r"\bport\s+for\s+(?:the\s+)?(?:ps\s*vita|playstation vita|vita)\s+of\s+(?:the\s+)?(?:android|ios|pc|windows)\s+version\s+of\s+(?:the\s+)?game\b", joined)
+    directional = re.search(r"\b(?:port|portage|adaptacion)\s+(?:of|de|del)\s+[^.\n]{1,140}\s+(?:to|for|para)\s+(?:the\s+|la\s+)?(?:ps\s*vita|playstation vita|vita)\b", joined)
+    game_context = re.search(r"\b(?:gameplay|game assets|game data|game engine|quake engine|campaign|campana|video game|videojuego|originally made for the psp)\b", joined)
+    if loader and executes:
+        match, sub = loader, None
+    elif recreate and original and (engine or re.search(r"\b(?:port|juego|game)\b", desc + "\n" + body)):
+        match, sub = recreate, "engine-port" if engine else None
+    elif explicit or (directional and game_context):
+        match, sub = explicit or directional, None
+    else:
+        return None
+    genres = {sid for sid, pattern in PORT_GENRES.items()
+              if any(re.search(pattern, part) for _, part in segments)}
+    if sub:
+        genres.add(sub)
+    return {"state": "suggested", "category_id": "ports",
+            "subcategory_ids": sorted(genres & allowed)[:5],
+            "scores": {"ports": 16},
+            "evidence": {"ports": [{"match": match.group(), "source": "explicit_game_product"}]},
+            "classification_source": "v8_explicit_game_product"}

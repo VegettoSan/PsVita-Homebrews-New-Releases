@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 import struct
 
-from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port, reviewed_subject_port, reviewed_v71_purpose
+from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port, reviewed_subject_port, reviewed_v71_purpose, general_game_product, purpose_segments, PORT_GENRES
 from pathlib import PurePosixPath
 
 TITLE = r"[A-Z0-9]{9}"
@@ -446,7 +446,8 @@ def _classify_category_v5(name, description, readme, project_type, categories):
         return {"state": "ambiguous", "category_id": "", "subcategory_ids": [], "scores": scores, "evidence": evidence}
     # For a clear purpose, use that evidence first; secondary features must
     # not supply unrelated subcategories.
-    sub_text = primary + "\n" + body if cid == "ports" else (purpose if cid in purpose_matches else primary + "\n" + body)
+    # For game ports, use positive purpose clauses, never repo names or dependency text.
+    sub_text = "\n".join(part for _, part in purpose_segments(description, body)) if cid == "ports" else (purpose if cid in purpose_matches else primary + "\n" + body)
     if cid in strong:
         sub_text = subject
     # Extra subcategories are still checked against the live official IDs.
@@ -498,6 +499,9 @@ def classify_category(name, description, readme, project_type, categories):
     precise = reviewed_v71_purpose(description, opening, project_type, categories)
     if precise:
         return precise
+    general = general_game_product(description, opening, project_type, categories)
+    if general and baseline["state"] == "missing":
+        return general
     strong_port = (strong_game_port(description, opening, project_type, categories)
                    or reviewed_subject_port(description, opening, project_type, categories))
     if (strong_port and baseline.get("category_id") in {"", "games", "ports", "emulators"}
@@ -505,9 +509,13 @@ def classify_category(name, description, readme, project_type, categories):
                         for cid, score in baseline["scores"].items())):
         # The affirmative product claim outweighs a referenced original game
         # or an explicitly negated emulator in the implementation description.
-        if baseline.get("category_id") == "ports":
-            strong_port["subcategory_ids"] = list(dict.fromkeys(
-                baseline["subcategory_ids"] + strong_port["subcategory_ids"]))[:5]
+        # A corroborated product declaration outranks a broad keyword match.
+        # Never union weak legacy subcategories into the stronger proposal.
+        if not strong_port["subcategory_ids"] and baseline.get("category_id") == "ports":
+            allowed = next(({s["id"] for s in c.get("subcategories", [])} for c in categories if c["id"] == "ports"), set())
+            clauses = "\n".join(part for _, part in purpose_segments(description, opening))
+            strong_port["subcategory_ids"] = [sid for sid in baseline["subcategory_ids"]
+                if sid in allowed and sid in SUB_RULES["ports"] and re.search(SUB_RULES["ports"][sid], clauses, re.I)][:5]
         return strong_port
     if baseline["state"] not in {"missing", "suggested"}:
         return baseline
@@ -547,7 +555,8 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
         r"no (?:redistribuir|distribuir)|prohibida (?:su |la )?(?:re)?distribucion|"
         r"nao (?:redistribuir|distribuir)|ne pas (?:redistribuer|distribuer))\b",
         normalize(description + "\n" + opening + "\n" + release_intro))
-    primary = classify_category(name, description, opening, project_type, categories)
+    # Repository names and topics are advisory, never publication evidence.
+    primary = classify_category("", description, opening, project_type, categories)
     # A matched release can provide a missing product introduction, not an
     # override of conflicting or established project identity.
     if primary["state"] == "missing" and release_intro:
@@ -557,6 +566,10 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
                 cid != additional["category_id"] and score >= 5 for cid, score in primary["scores"].items()):
             primary = additional
             primary["classification_source"] = "project_and_matched_release"
+    if primary["state"] == "suggested":
+        allowed = next(({s["id"] for s in c.get("subcategories", [])} for c in categories if c["id"] == primary["category_id"]), set())
+        subs = list(dict.fromkeys(s for s in primary["subcategory_ids"] if s in allowed and s != "other"))
+        primary["subcategory_ids"] = subs or (["other"] if "other" in allowed else [])
     primary["source_topics"] = [str(topic)[:80] for topic in topics[:20] if isinstance(topic, str)]
     # Preservation metadata is not a category. Keep the technical suggestion
     # even when the source explicitly requests review before public mirroring.

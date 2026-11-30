@@ -20,3 +20,10 @@ Classification and historical registration are independent of redistribution. An
 - Source-confirmed Android game port declarations for Asphalt 7 and Reckless Racing 3 identify racing, independently of loader/plugin dependencies. Quick Menu sleep and FTP toggles with persistent plugin evidence are plugins/system and plugins/networking, not their installer packaging.
 - Revision 9 repairs matching, inspected cached source proposals before the next publication snapshot, including previous suggested categories. No new authorization, no identity, CRC, source proof or author gate removed. Already registered canonical apps are not rewritten by Orbit.
 - Strip v/V only before a digit; preserve release labels such as VPK and Final verbatim. A nonnumeric tag is not a fabricated numeric version. The canonical importer uses the same policy.
+
+## V8: evidence-led classification and publication freshness
+
+- Generic executable game loader, existing game port and reimplemented engine declarations can recover missing categories without adding game-name exceptions. Uncertain genre uses the official Other subcategory.
+- Strong port evidence no longer unions all legacy subcategory matches; technical frame rates and dependency clauses do not establish a genre.
+- Classifier revision 10 refreshes matching cached suggestions before publication and the receiving importer rejects older or unversioned classifications. Existing canonical apps remain maintainer-owned.
+- All identity, package, author, source proof and preservation gates remain in force.

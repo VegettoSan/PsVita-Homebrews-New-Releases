@@ -262,6 +262,24 @@ class QueueTests(unittest.TestCase):
                 q.publication_snapshot(state, candidates, apps, {}, taxonomy, now=now)
                 self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, now), [])
 
+    def test_v8_rechecks_existing_suggestion_from_same_source(self):
+        key = "gh:123"
+        entry = {"key": key, "platform": "github", "project_type": "homebrew",
+                 "project": "dev/demo", "app_draft": {"id": "demo"}}
+        state = q.reconcile(q.empty_state(), {key: entry})
+        result = {"state": "inspected", "ref": "abc",
+                  "category": {"state": "suggested", "category_id": "ports",
+                               "subcategory_ids": ["fps"], "classifier_revision": q.CATEGORY_REVISION - 1},
+                  "category_source": {"ref": "abc", "description": "A port for PS Vita of the Android version of the game Example",
+                                      "opening": "Runs at 60 FPS."}}
+        state["records"][key]["result"] = result
+        state["publication_queue"] = {"records": {key: {"state": "READY_TO_PUBLISH"}}}
+        taxonomy = [{"id": "ports", "subcategories": [{"id": "fps"}, {"id": "other"}]}]
+        self.assertEqual(q.recover_cached_categories(state, {key: entry}, taxonomy, self.now), [key])
+        self.assertEqual(result["category"]["subcategory_ids"], ["other"])
+        self.assertEqual(result["category"]["classifier_revision"], q.CATEGORY_REVISION)
+        self.assertEqual(q.recover_cached_categories(state, {key: entry}, taxonomy, self.now), [])
+
     def test_retry_backoff_and_fairness(self):
         q.checkpoint(self.state, "a", {"state": "candidate_error"}, self.now)
         self.assertEqual(self.state["records"]["a"]["state"], "retry")

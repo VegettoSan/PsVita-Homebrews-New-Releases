@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 9
+CATEGORY_REVISION = 10
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -299,11 +299,12 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
             proposed = classify_source_purpose("", stored.get("description", ""),
                 stored.get("opening", ""), stored.get("release_intro", ""),
                 stored.get("topics", []), entry.get("project_type"), taxonomy)
-            # Only reviewed purpose corrections may replace a prior suggestion.
-            # Missing categories follow the ordinary guarded recovery below.
-            if (proposed.get("classification_source", "").startswith("v71_")
-                    and proposed.get("state") == "suggested"
-                    and not proposed.get("distribution_note")):
+            # Re-evaluate previous suggestions against the same immutable source.
+            # A weaker result may revoke a stale suggestion, never retain it as ready.
+            # Missing/ambiguous records still follow the guarded recovery below.
+            if (category.get("state") == "suggested" or
+                    (proposed.get("classification_source", "").startswith(("v71_", "v8_"))
+                     and proposed.get("state") == "suggested" and not proposed.get("distribution_note"))):
                 proposed["classifier_revision"] = CATEGORY_REVISION
                 result["category"] = proposed
                 recovered.append(key)
@@ -421,10 +422,10 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
             continue
         # One revision-aware retry, not a reset of the queue. Automatic retries
         # require a verified package, high-confidence identity, author and icon.
-        revision_due = (prioritize_publication and record.get("state") == "pending"
-            and hint.get("state") == "PROMISING"
+        revision_due = (prioritize_publication and record.get("state") in ("pending", "metadata_complete")
+            and hint.get("state") in ("PROMISING", "READY_TO_PUBLISH")
             and result.get("state") == "inspected" and (result.get("vpk") or {}).get("state") == "verified"
-            and category.get("state") in ("missing", "ambiguous")
+            and category.get("state") in ("missing", "ambiguous", "suggested")
             and category.get("classifier_revision", 1) < CATEGORY_REVISION
             and publication_priority(candidates[key], now))
         automatic = (revision_due
@@ -457,7 +458,7 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
         index = (state.get("publication_queue") or {}).get("records", {})
         capacity = max(1, limit*4//5)
         eligible = [row for row in rows if publication_priority(candidates[row[2]], now)
-                    and (index.get(row[2], {}).get("state", "PROMISING") == "PROMISING" or row[1] < -100)]
+                    and (index.get(row[2], {}).get("state", "PROMISING") == "PROMISING" or row[2] in automatic_rechecks or row[1] < -100)]
         # Reserve at most 40% for revision recovery and 20% for new discoveries,
         # then fill the original publication lane by age. Keep the exploration lane.
         recent = [row for row in eligible if row[2] in fresh][:max(1, limit//5)]

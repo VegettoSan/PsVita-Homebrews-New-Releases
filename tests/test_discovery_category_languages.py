@@ -54,6 +54,27 @@ class MultilingualClassifierTest(unittest.TestCase):
         real_fps = self.classify("Game port of a first-person shooter", taxonomy=taxonomy)
         self.assertIn("fps", real_fps["subcategory_ids"])
 
+    def test_v8_generic_product_and_other_fallback(self):
+        from discovery_enrichment import classify_source_purpose
+        taxonomy = [{"id": "ports", "subcategories": [{"id": x} for x in ("fps", "racing", "engine-port", "other")]},
+                    {"id": "utilities", "subcategories": [{"id": "other"}]},
+                    {"id": "emulators", "subcategories": [{"id": "other"}]}]
+        cases = [
+            ("Native PS Vita loader for an unfamiliar game", "It runs the game's own binary from your APK.", "other"),
+            ("Reimplementation for PS Vita", "A standalone attempt at recreating the original game engine. Supply your own legally obtained copy of the games.", "engine-port"),
+            ("A port for PSVita of the Android version of the game Example", "Runs at 60 FPS.", "other"),
+        ]
+        for desc, body, sub in cases:
+            with self.subTest(desc=desc):
+                r = classify_source_purpose("", desc, body, "", [], "homebrew", taxonomy)
+                self.assertEqual((r["category_id"], r["subcategory_ids"]), ("ports", [sub]))
+        for desc in ("Unknown project", "Save editor for a game", "Android to PS Vita port of an unknown project"):
+            r = classify_source_purpose("racing game", desc, "", "", ["ports"], "homebrew", taxonomy)
+            self.assertNotEqual(r["category_id"], "ports")
+        r = classify_source_purpose("", "Native PS Vita port of a Game Boy Advance emulator",
+                                    "Uses game files.", "", [], "homebrew", taxonomy)
+        self.assertEqual(r["category_id"], "emulators")
+
     def test_all_categories_and_languages(self):
         cases = [
             ("Juego de plataformas para PS Vita", "games", "platformer"),
