@@ -349,6 +349,25 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertNotIn("launcher", opening)
         self.assertNotIn("file manager", opening)
 
+    def test_v16_explicit_platform_and_genre_evidence(self):
+        from discovery_purpose import root_purpose
+        from discovery_category_languages import structured_product_purpose, expanded_subcategories
+        taxonomy = [{"id":"ports","subcategories":[{"id":s} for s in ("engine-port","strategy","shooter","other")]},
+                    {"id":"games","subcategories":[{"id":"game-collection"},{"id":"other"}]}]
+        readme = "# Engine\nA standalone reimplementation of a game engine that runs on your own copy of the game.\n## Install\nDesktop instructions only.\n### PS Vita (early)\nThe project builds as a PS Vita app that plays in the Vita3K emulator.\n"
+        opening, _ = root_purpose([("README.md",readme)])
+        self.assertIn("Supported platform: PlayStation Vita (working build documented)",opening)
+        result = structured_product_purpose("A standalone game engine reimplementation",opening,"homebrew",taxonomy)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["category_id"],"ports")
+        self.assertIn("engine-port",result["subcategory_ids"])
+        future, _ = root_purpose([("README.md","# Engine\n## Install\n### PS Vita (early)\nThe app will build for PS Vita in the future.\n")])
+        self.assertNotIn("working build documented",future)
+        self.assertEqual(expanded_subcategories("ports","A twin-stick shooter for PS Vita","",["other"],{"shooter","other"}),["shooter"])
+        self.assertEqual(expanded_subcategories("ports","A real-time strategy game for PS Vita","",["engine-port"],{"strategy","engine-port"}),["strategy","engine-port"])
+        self.assertEqual(expanded_subcategories("ports","A platformer inspired by a twin-stick shooter","",["platformer"],{"platformer","shooter"}),["platformer"])
+        self.assertIsNone(structured_product_purpose("A Vita port of an app","Download and update games.","homebrew",taxonomy))
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")

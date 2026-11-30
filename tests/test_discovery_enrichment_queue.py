@@ -17,6 +17,24 @@ class QueueTests(unittest.TestCase):
                            for key in ("a", "b", "c")}
         self.state = q.reconcile(q.empty_state(), self.candidates)
 
+    def test_official_snapshot_uses_one_immutable_commit(self):
+        from preview_discovery_enrichment import official_snapshot
+        ref = "a" * 40
+        taxonomy = [{"id":"games","subs":[{"id":"game-collection"}]}]
+        responses = [{"sha":ref}, taxonomy, [{"id":"game"}], {"apps":{}}, [{"id":"dev"}]]
+        with patch.object(discovery, "request", side_effect=responses) as request:
+            snapshot, base, cats, _, _, _ = official_snapshot()
+        self.assertEqual(snapshot["commit"], ref)
+        self.assertEqual(snapshot["taxonomy_sha256"], q.taxonomy_fingerprint(cats))
+        self.assertEqual(cats[0]["subcategories"][0]["id"], "game-collection")
+        self.assertEqual(len(request.call_args_list), 5)
+        for call in request.call_args_list[1:]:
+            self.assertTrue(call.args[0].startswith(base))
+            self.assertIn("/" + ref + "/", call.args[0])
+        self.assertEqual(q.taxonomy_fingerprint(cats), q.taxonomy_fingerprint(list(reversed(cats))))
+        with self.assertRaises(ValueError):
+            q.taxonomy_fingerprint(cats + cats)
+
     def test_resume_after_persisted_checkpoint(self):
         self.assertEqual([k for k, _ in q.choose(self.state, self.candidates, 1, self.now)], ["a"])
         q.checkpoint(self.state, "a", {"state": "inspected", "readiness": {"required_present": 14}}, self.now)

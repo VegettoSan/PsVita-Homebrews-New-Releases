@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 15
+CATEGORY_REVISION = 16
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -142,6 +142,25 @@ def category_revision_current(category):
     """Match PSVitaAlive MIN_CLASSIFIER_REVISION; absent/malformed is stale."""
     revision = category.get("classifier_revision")
     return type(revision) is int and revision >= CATEGORY_REVISION
+
+
+def taxonomy_fingerprint(taxonomy):
+    """Validate the canonical ID graph and fingerprint it independent of order."""
+    if not isinstance(taxonomy, list) or not taxonomy:
+        raise ValueError("Official taxonomy unavailable")
+    graph = {}
+    for category in taxonomy:
+        if not isinstance(category, dict):
+            raise ValueError("Invalid canonical category")
+        cid = category.get("id")
+        subs = category.get("subcategories")
+        if not isinstance(cid, str) or not cid or cid in graph or not isinstance(subs, list):
+            raise ValueError("Invalid or duplicate canonical category")
+        ids = [s.get("id") if isinstance(s, dict) else None for s in subs]
+        if any(not isinstance(s, str) or not s for s in ids) or len(ids) != len(set(ids)):
+            raise ValueError("Invalid or duplicate canonical subcategory")
+        graph[cid] = sorted(ids)
+    return hashlib.sha256(json.dumps(graph, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def publication_blockers(entry, result, allowed, now):
@@ -275,6 +294,7 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
     now = now or now_utc()
     index = (state.get("publication_queue") or {}).get("records", {})
     recovered = []
+    digest = taxonomy_fingerprint(taxonomy)
     for key, record in state["records"].items():
         entry = candidates.get(key)
         result = record.get("result") or {}
@@ -285,7 +305,9 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
         if (entry and record.get("fingerprint") == fingerprint(entry)
                 and index.get(key, {}).get("state") in {"PROMISING", "READY_TO_PUBLISH"}
                 and category.get("state") in {"missing", "suggested", "ambiguous"}
-                and not category_revision_current(category)
+                and (not category_revision_current(category)
+                     or (category.get("taxonomy_sha256") != digest
+                         and "SUBCATEGORY_INVALID_OR_MISSING" in index.get(key, {}).get("blockers", [])))
                 and result.get("state") == "inspected"
                 and stored.get("ref") and stored.get("ref") == result.get("ref")
                 and not category.get("distribution_note")
@@ -296,10 +318,16 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
             # Re-evaluate previous suggestions against the same immutable source.
             # A weaker result may revoke a stale suggestion, never retain it as ready.
             # Missing/ambiguous records still follow the guarded recovery below.
+            if (category.get("state") == "suggested"
+                    and category.get("taxonomy_sha256") != digest
+                    and "SUBCATEGORY_INVALID_OR_MISSING" in index.get(key, {}).get("blockers", [])
+                    and proposed.get("subcategory_ids") in ([], ["other"])):
+                continue
             if (category.get("state") == "suggested" or
-                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_", "v12_", "v15_"))
+                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_", "v12_", "v15_", "v16_"))
                      and proposed.get("state") == "suggested" and not proposed.get("distribution_note"))):
                 proposed["classifier_revision"] = CATEGORY_REVISION
+                proposed["taxonomy_sha256"] = digest
                 result["category"] = proposed
                 recovered.append(key)
                 continue
@@ -365,6 +393,7 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
                 k != cid and score >= 5 for k, score in (category.get("scores") or {}).items()):
             continue
         proposed["classifier_revision"] = CATEGORY_REVISION
+        proposed["taxonomy_sha256"] = digest
         proposed["classification_source"] = "cached_inspected_source" if use_stored else "cached_source_prose"
         result["category"] = proposed
         recovered.append(key)

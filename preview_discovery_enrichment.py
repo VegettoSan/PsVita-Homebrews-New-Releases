@@ -26,8 +26,26 @@ from discovery_vpk_artwork import media_proposal
 import discovery_enrichment_queue as queue
 from discovery_requirements import extract_requirements, resolve_requirements, relevant_document
 
-BASE = "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/"
+OFFICIAL_REPO = "VegettoSan/PSVitaAlive"
+BASE = "https://raw.githubusercontent.com/" + OFFICIAL_REPO + "/main/"
 MAX_FILE_BYTES = 262144
+
+
+def official_snapshot():
+    """Read every official input at one immutable commit, not mixed main URLs."""
+    head = discovery.request("https://api.github.com/repos/" + OFFICIAL_REPO + "/commits/main")
+    ref = head.get("sha") if isinstance(head, dict) else None
+    if not isinstance(ref, str) or not re.fullmatch(r"[a-f0-9]{40}", ref):
+        raise ValueError("Official catalog commit unavailable")
+    base = "https://raw.githubusercontent.com/" + OFFICIAL_REPO + "/" + ref + "/"
+    taxonomy = to_v1(discovery.request(base + "categories.json"))
+    catalog = to_v1(discovery.request(base + "catalog.json"))
+    registry = discovery.request(base + "registry/retired_ids.json")
+    authors = to_v1(discovery.request(base + "authors.json"))
+    digest = queue.taxonomy_fingerprint(taxonomy)
+    snapshot = {"commit": ref, "taxonomy_sha256": digest}
+    print("Official catalog snapshot:", json.dumps(snapshot, sort_keys=True))
+    return snapshot, base, taxonomy, catalog, registry, authors
 
 
 def safe_project(value, platform):
@@ -206,6 +224,7 @@ def inspect(entry, taxonomy, official, retired, max_files):
     category_source = {"ref": ref, "description": description, "opening": opening,
                        "readme_paths": source_paths, "release_intro": matched_release_intro, "topics": topics}
     category["classifier_revision"] = queue.CATEGORY_REVISION
+    category["taxonomy_sha256"] = queue.taxonomy_fingerprint(taxonomy)
     return {"key": entry["key"], "project": entry["project"], "ref": ref,
             "title": identity, "category": category, "category_source": category_source,
             "requirements": resolve_requirements(requirements),
@@ -271,10 +290,7 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
                               "reset_at": state["resume_at"], "reason": "Persisted quota cooldown"},
                     "results": [], "internal_errors": 0, "budget_stopped": True,
                     "unattempted_keys": [], "queue": queue.summary(state, [])}
-    taxonomy = to_v1(discovery.request(BASE + "categories.json"))
-    catalog = to_v1(discovery.request(BASE + "catalog.json"))
-    registry = discovery.request(BASE + "registry/retired_ids.json")
-    authors = to_v1(discovery.request(BASE + "authors.json"))
+    snapshot, official_base, taxonomy, catalog, registry, authors = official_snapshot()
     if not isinstance(authors, list) or not authors:
         raise ValueError("Official author profiles unavailable")
     if not isinstance(taxonomy, list) or not taxonomy or not isinstance(registry, dict) or not isinstance(registry.get("apps", {}).get("title_ids"), list):
@@ -291,7 +307,7 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
         state = queue.reconcile(state, candidates)
         feedback = {}
         try:
-            cursor = discovery.request(BASE + "data/orbit_import_cursor.json")
+            cursor = discovery.request(official_base + "data/orbit_import_cursor.json")
             if isinstance(cursor, dict) and isinstance(cursor.get("feedback"), dict) and len(cursor["feedback"]) <= queue.MAX_RECORDS:
                 feedback = cursor["feedback"]
         except (requests.RequestException, ValueError, TypeError, KeyError, discovery.DiscoveryBudgetReached):
@@ -427,10 +443,11 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
     if state is not None:
         queue.apply_quota_pause(state, discovery.quota_status())
         queue.publication_snapshot(state, candidates, apps, registry, taxonomy, feedback)
+        state["publication_queue"]["official_snapshot"] = snapshot
         queue.save_state(state_path, state)
         batch["queue"] = queue.summary(state, [key for key, _ in rows], batch["results"])
     return {"mode": "queue_preview" if state is not None else "read_only", "offset": offset,
-            "requested": limit, "max_files": max_files,
+            "requested": limit, "max_files": max_files, "official_snapshot": snapshot,
             "http_requests": discovery.REQUEST_COUNT, "quota": discovery.quota_status(), **batch}
 
 

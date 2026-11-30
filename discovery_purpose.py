@@ -45,6 +45,8 @@ def paragraphs(raw, max_chars=3200):
     """Read introduction and explicit description/language sections only."""
     text = re.sub(r"<!--.*?-->", "", str(raw)[:24000], flags=re.S)
     out, current = [], []
+    vita_target = False
+    target_section = False
     fenced = False
     enabled = True
     introductory = True
@@ -72,6 +74,7 @@ def paragraphs(raw, max_chars=3200):
             flush()
             label = normalize(clean_line(heading.group(1))).strip(" :—–-")
             label = re.sub(r"^[^\w]+", "", label)
+            target_section = bool(re.fullmatch(r"(?:ps\s*vita|playstation vita)(?:\s*\((?:early|alpha|beta|experimental|preview|wip)\))?", label))
             platform_list = bool(re.fullmatch(r"(?:supported |target )?platforms|plataformas(?: compatibles)?|plateformes", label))
             if _PURPOSE_HEADING.fullmatch(label):
                 enabled = True
@@ -82,6 +85,16 @@ def paragraphs(raw, max_chars=3200):
                 if STOP_HEADING.match(label) or _EXTRA_STOP.match(label) or platform_list:
                     enabled = False
                 introductory = False
+            continue
+        if target_section:
+            # A dedicated platform section may follow long desktop install
+            # instructions. Only an actual build/working app is target proof;
+            # future plans, dependencies and heading alone are insufficient.
+            value = normalize(clean_line(line))
+            if (re.search(r"\b(?:builds?|runs?|plays?|works?|tested|playable)\b", value)
+                    and re.search(r"\b(?:ps\s*vita|playstation vita|vita3k|real vita)\b", value)
+                    and not re.search(r"\b(?:not|planned|planning|future|will|may|could|not yet|unsupported)\b", value)):
+                vita_target = True
             continue
         if platform_list:
             # Preserve only explicit Vita target rows, not other platform
@@ -127,6 +140,8 @@ def paragraphs(raw, max_chars=3200):
             continue
         current.append(value)
     flush()
+    if vita_target:
+        out.insert(0 if not out else 1, "Supported platform: PlayStation Vita (working build documented)")
     selected, used = [], 0
     for value in out:
         if value in selected or used + len(value) > max_chars:

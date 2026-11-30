@@ -650,7 +650,7 @@ def structured_product_purpose(description, opening, kind, taxonomy, release_int
     # Multiple playable games, not a collection of ROMs, assets, demos or
     # screenshots. Existing games explicitly ported -> ports; original
     # recreation/tribute with own code or art -> games.
-    collection = re.search(r"\b(?:collection|compilation|anthology|library)\s+of\s+(?:\w+\s+){0,4}(?:games|minigames)\b|\b(?:\d+|[a-z]+)\s+(?:full |playable )?games\b", primary)
+    collection = re.search(r"\b(?:collection|compilation|anthology)\s+of\s+(?:\w+\s+){0,4}(?:games|minigames)\b|\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten|fifty|dozens of)\s+(?:\w+\s+){0,4}(?:games|minigames)\b", primary)
     original_collection = re.search(r"\b(?:built|made|written|drawn|created)\s+from scratch\b|\b(?:our|my|its) own (?:art|code|music|levels)\b", primary)
     fictional = re.search(r"\b(?:pretend|fictional|imaginary)\s+[^.!?\n]{0,45}\bconsole\b", primary)
     cartridges = re.search(r"\bcartridges?\s+(?:play|contain|hold)\b|\b(?:with|of)\s+(?:\d+|[a-z]+)\s+cartridges\b", primary)
@@ -659,7 +659,7 @@ def structured_product_purpose(description, opening, kind, taxonomy, release_int
     launcher = re.search(r"(?m)^" + _PREFIX + r"(?:(?:ps\s*vita|playstation vita|vita)\s+)?(?:application |app |homebrew )?launcher\b", primary)
     educational = re.search(r"\b(?:trainer|visualizer|visualiser|visualizador|simulator)\b", primary)
     learning = re.search(r"\b(?:school|students?|learn(?:ing)?|teach(?:ing)?|train myself|practice)\b", primary)
-    algorithm = re.search(r"\b(?:algorithm|sorting|sort|stack|programming|coding|data structures)\b", primary)
+    algorithm = re.search(r"\b(?:algorithms?|sorting|sort(?:s|ed)?|stacks?|programming|coding|data structures)\b", primary)
     # Ports with actual engine/game data and corroborated game execution
     # in the matched release. A port of an Android app is not necessarily a game.
     directional = re.search(r"\b(?:vita|ps\s*vita|playstation vita)\s+port\b|\bport\b[^.!?\n]{0,120}\b(?:to|for)\s+(?:the\s+)?(?:ps\s*vita|playstation vita|vita)\b", primary)
@@ -671,7 +671,7 @@ def structured_product_purpose(description, opening, kind, taxonomy, release_int
         cid, tags, hit = "ports", ["engine-port"], reconstruction
     elif (collection or (fictional and cartridges)) and original_collection:
         cid, tags, hit = "games", ["game-collection"], collection or fictional
-    elif collection and directional and re.search(r"\b(?:playable|play|games)\b", primary):
+    elif collection and directional and re.search(r"\b(?:playable|plays?|runs?|collection|compilation|anthology)\b", primary):
         cid, tags, hit = "ports", ["game-collection"], collection
     elif launcher:
         cid, tags, hit = "utilities", ["launcher"], launcher
@@ -696,7 +696,7 @@ def structured_product_purpose(description, opening, kind, taxonomy, release_int
             "subcategory_ids": [tag for tag in tags if tag in allowed[cid]][:5],
             "scores": {cid: 16},
             "evidence": {cid: [{"match": hit.group(), "source": "structured_product_purpose"}]},
-            "classification_source": "v15_structured_product_purpose"}
+            "classification_source": "v16_structured_product_purpose"}
 
 
 # Subcategory-only evidence: never changes the selected main category or
@@ -722,6 +722,12 @@ _EXPANDED_GAME_GENRES = {
     "open-world": r"\b(?:open world game|open world (?:action|adventure|rpg|simulator)|juego de mundo abierto)\b",
     "metroidvania": r"\bmetroidvania\b",
     "fps": r"\b(?:first person shooter|first person shooting game)\b",
+    "shooter": r"\b(?:twin stick shooter|dual stick shooter|top down shooter|third person shooter|bullet hell|shoot em up|shmup|space shooter)\b",
+    "platformer": r"\b(?:platformer|platforming game|side scrolling platform game|juego de plataformas)\b",
+    "strategy": r"\b(?:real time strategy|turn based strategy|strategy game|juego de estrategia)\b",
+    "rpg": r"\b(?:role playing game|action rpg|jrpg|rpg|juego de rol)\b",
+    "action": r"\b(?:action game|action adventure game|hack and slash game|juego de accion)\b",
+    "puzzle": r"\b(?:puzzle game|logic game|juego de rompecabezas)\b",
 }
 _EXPANDED_SUBS = {
     "games": _EXPANDED_GAME_GENRES,
