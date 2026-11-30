@@ -531,7 +531,7 @@
           "fallback_images_available": 1
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1451382610": {
       "fingerprint": "fedcdb4e5c917c0d4f593fb98583693d8a7338829cae77c31c627f8a4820c391",
@@ -3005,7 +3005,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1335962126": {
       "fingerprint": "c8a45e9e8cb37a9af0084d953a3d0aa689fb527864d927b781a6928c9f2de878",
@@ -3410,10 +3410,10 @@
     },
     "gh:1421284415": {
       "fingerprint": "45627c8bb9d2771180a9bef888693da70fc7c52f7f8cd6f8f9fca957cc70a8f1",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-30T19:08:28.040968+00:00",
-      "last_at": "2026-11-29T19:08:28.040968+00:00",
+      "next_at": "2026-12-01T19:08:54.499013+00:00",
+      "last_at": "2026-11-30T19:08:54.499013+00:00",
       "result": {
         "key": "gh:1421284415",
         "project": "robin994/LiveAreaDesigner",
@@ -3480,12 +3480,47 @@
           ]
         },
         "category": {
-          "state": "missing",
-          "category_id": "",
-          "subcategory_ids": [],
-          "scores": {},
-          "evidence": {},
-          "classifier_revision": 2
+          "state": "suggested",
+          "category_id": "development",
+          "subcategory_ids": [
+            "editors",
+            "development-tools"
+          ],
+          "scores": {
+            "development": 10
+          },
+          "evidence": {
+            "development": [
+              {
+                "match": "editor for prototyping LiveArea",
+                "source": "primary_purpose"
+              }
+            ]
+          },
+          "source_topics": [
+            "homebrew",
+            "livearea",
+            "ps-vita",
+            "sdl2",
+            "vitasdk"
+          ],
+          "classifier_revision": 14
+        },
+        "category_source": {
+          "ref": "43aba8eb9987cbf83fd59765f26cf3fabb607cc0",
+          "description": "A PS Vita homebrew editor for prototyping LiveArea cards and buttons in pixel coordinates",
+          "opening": "PS Vita LiveArea editor — Web Editor 1.33.2 / native Vita VPK 1.33, lossless frame1 artwork, editable LiveArea gates and VPK editing.** Open-source C/SDL2 homebrew and a matching static web editor.\n\nLiveArea Designer helps homebrew authors prototype the images and layout of a PS Vita LiveArea page. The simulator has a **960 × 544** screen and a **840 × 500** card whose top 44 pixels are reserved for system controls. The editable **frame image/button** stays out of that area.\n\nThe preview uses **actual slot geometry**, but is **not** a pixel-perfect emulation of Sony's rendered LiveArea: system graphics, clipping, animations and reserved elements are not fully simulated. Moving the custom frame image does not move the actual startup gate. Test and adjust the exported XML on a real PS Vita.\n\nEverything runs in your browser; images never leave your computer. Choose PNG/JPG assets through the normal file picker or drag-and-drop. Layout settings use localStorage, images use IndexedDB. Supported on modern desktop and mobile browsers; the Vita's built-in browser is not a target.\n\nWeb 1.32 — issue #1:** When selecting ad0 (or another style without an RCO gate slot), the editor now shows **Include startup gate manually** above the gate image upload. It is **off by default**, so previously generated gate-less XML stays unchanged. Enable it to export a gate/startup-image declaration and the corresponding startup.png in the ZIP or patched VPK. Existing VPKs that already contain a gate retain this setting on import. The preview marks any manually enabled gate as **estimated**: without an RCO gate slot, its actual placement and visibility on hardware are unverified. The manual gate option is specific to the web editor.\n\nImported frame images that were not replaced or resized are reused **byte for byte** where feasible, avoiding an unnecessary PNG8 recompression. A source VPK is kept in browser memory only for the current page session, so reopen it after refreshing if you need another VPK export. There is no server-side upload.\n\nThe web importer supports **non-encrypted, single-volume ZIP32 archives up to 512 MiB** and common `template.xml` fields. It intentionally rejects corrupt or unsupported ZIPs. It edits typical homebrew LiveArea templates, **not** DRM-protected packages, and does not promise to preserve arbitrary custom XML extensions, complex language variants, multiple liveitems per frame or digital signatures. Its generated `template.xml` follows the editor's single-liveitem-per-frame model. Keep a backup and test the modified VPK on your Vita.\n\nNew in 1.28:** The old encoder mapped everything onto the same **7 x 8 x 4 RGB cube**, which made gradients and artwork visibly wrong. Both the web editor and the Vita app now build a **color palette tailored to each image** (weighted median-cut, refinement and controlled error diffusion). Artwork with **256 or fewer opaque colors** retains those exact RGB colors; more complex artwork gets an adaptive palette of up to 256. This is a locally implemented quality improvement inspired by the principles used by tools such as pngquant/TinyPNG; the app **does not call TinyPNG or upload images**.",
+          "readme_paths": [
+            "README.md"
+          ],
+          "release_intro": "Community-requested image quality improvement, implemented in **both the Web Editor and native PS Vita application**.\n\nPNG files always use lossless zlib/DEFLATE compression internally. This release removes **lossy palette conversion**, not PNG's mandatory, pixel-perfect compression.\n\nExperimental hardware compatibility:** inspection of stock Sony firmware found 8-bit RGBA LiveArea artwork, but full-color PNG support and size limits for every homebrew LiveArea frame are not yet verified. Very large RGB/RGBA files may fail to render or be rejected when installed. Validate on a real Vita before distributing VPKs with large frame1 images. No automatic fallback to PNG8 is applied to frame1 because that would defeat the purpose of this request.\n\nTitle ID: `LIVAREA01`.",
+          "topics": [
+            "homebrew",
+            "livearea",
+            "ps-vita",
+            "sdl2",
+            "vitasdk"
+          ]
         },
         "requirements": {
           "state": "detected",
@@ -3516,7 +3551,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:08:23.639738+00:00",
+          "checked_at": "2026-11-30T19:08:46.753873+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/robin994/LiveAreaDesigner/releases/download/v1.31/LIVAREA01.vpk",
@@ -3581,10 +3616,8 @@
         },
         "readiness": {
           "required_total": 15,
-          "required_present": 11,
+          "required_present": 13,
           "missing_required": [
-            "category_id",
-            "subcategory_ids",
             "status",
             "icon"
           ],
@@ -3614,12 +3647,12 @@
               "reason": ""
             },
             "category_id": {
-              "state": "pending",
-              "reason": "Need official category with sufficient evidence"
+              "state": "present",
+              "reason": ""
             },
             "subcategory_ids": {
-              "state": "pending",
-              "reason": "Canonical validator requires at least one valid subcategory"
+              "state": "present",
+              "reason": ""
             },
             "version": {
               "state": "present",
@@ -4679,10 +4712,10 @@
     },
     "gh:1466688444": {
       "fingerprint": "f26b667c041e24a879053c556e648fd682b8378985e1d586cad59501802880ef",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-11-30T19:08:27.770306+00:00",
-      "last_at": "2026-11-29T19:08:27.770306+00:00",
+      "next_at": "2026-12-01T19:08:54.446382+00:00",
+      "last_at": "2026-11-30T19:08:54.446382+00:00",
       "result": {
         "key": "gh:1466688444",
         "project": "MDashK/Rise-of-the-half-moon-vita",
@@ -4725,7 +4758,20 @@
               }
             ]
           },
-          "classifier_revision": 2
+          "source_topics": [],
+          "classifier_revision": 14
+        },
+        "category_source": {
+          "ref": "6f8d6ed066e8ce9f7102a0b6d2a70b1de5b5f293",
+          "description": "Port of the Google Doodles \"Rise of the Half Moon\" to the PSVita & PC",
+          "opening": "The 8 Google Doodle **Rise of the Half Moon** games (October 2024 to May 2025), playable without an internet connection:\n\noriginal source code; the graphics, sounds, video, and text are the original assets, downloaded by the app itself.\n\nPort by MDashK / AI-assisted by Claude.\n\nOn first launch, click **Download / update games** (an internet connection is only required this once).\n\nfrom the menu immediately changes both the interface and the language of the games. On first launch, the app uses the Windows language if it is one of the supported languages.\n\n(files that are already there are not downloaded again).\n\n(`Jogos/www.google.com/logos/2024/moon/...`, fonts in `Jogos/fonts.gstatic.com/...`, etc.).\n\nfrom `Jogos/`. No requests are sent out to the internet:\n\nOs 8 jogos Google Doodle **Rise of the Half Moon** (outubro 2024 a maio 2025), para jogar sem internet:\n\ncódigo original; gráficos, sons, vídeo e textos são os originais, descarregados pela própria app.\n\nPort by MDashK / AI assisted by Claude.\n\nNa primeira utilização, carregar em **Descarregar / atualizar jogos** (é preciso internet só dessa vez).\n\ncorrem na Vita, por isso as regras, a IA e os ecrãs foram reimplementados a partir do código original. Os gráficos, sons, vídeo e textos são os originais, descarregados pela própria app.",
+          "readme_paths": [
+            "README.md",
+            "README-PT.md",
+            "README-VITA-PT.md"
+          ],
+          "release_intro": "",
+          "topics": []
         },
         "requirements": {
           "state": "detected",
@@ -4763,7 +4809,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-29T19:08:10.420243+00:00",
+          "checked_at": "2026-11-30T19:08:43.809050+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/MDashK/Rise-of-the-half-moon-vita/releases/download/v1.10/RiseHalfMoon-PSVita-v1.10.vpk",
@@ -4788,6 +4834,7 @@
         "errors": [],
         "state": "inspected",
         "retry": false,
+        "category_similarity_advice": [],
         "author": {
           "state": "review",
           "reason": "Conflicting or retired account"
@@ -5945,7 +5992,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "41ad61822394b7a139488541ef5e79cf0c630d0d",
@@ -7294,7 +7341,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "9a0897022033858f9482e2b187a96f6e9469e692",
@@ -8472,10 +8519,10 @@
     },
     "gh:1413730887": {
       "fingerprint": "368b0c29d70433d37116208835240e8fef7d38f7f0cda4e2fcbaf6a00f5d4667",
-      "attempts": 3,
+      "attempts": 4,
       "state": "retry",
-      "next_at": "2026-11-30T10:11:11.356599+00:00",
-      "last_at": "2026-11-29T22:11:11.356599+00:00",
+      "next_at": "2026-12-01T07:08:54.625632+00:00",
+      "last_at": "2026-11-30T19:08:54.625632+00:00",
       "result": {
         "key": "gh:1413730887",
         "project": "Botarguirix/Vagante2Vita",
@@ -9530,10 +9577,10 @@
     },
     "gh:480113464": {
       "fingerprint": "835a5dc64a1db6b116bed1342cd5133be7cc830fb9767db74c1e16d335b34bb0",
-      "attempts": 6,
+      "attempts": 7,
       "state": "pending",
-      "next_at": "2026-12-01T18:31:58.731018+00:00",
-      "last_at": "2026-11-30T18:31:58.731018+00:00",
+      "next_at": "2026-12-01T19:08:33.156005+00:00",
+      "last_at": "2026-11-30T19:08:33.156005+00:00",
       "result": {
         "key": "gh:480113464",
         "project": "BurAndBY/raft_vita",
@@ -9561,7 +9608,7 @@
           "scores": {},
           "evidence": {},
           "source_topics": [],
-          "classifier_revision": 12
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "7534b63b514f31370a17745925f6e25804f5113a",
@@ -9594,7 +9641,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-30T18:31:44.512133+00:00",
+          "checked_at": "2026-11-30T19:08:23.092395+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/BurAndBY/raft_vita/releases/download/v4/raft_v4_quickfix.vpk",
@@ -9623,7 +9670,7 @@
           {
             "app_id": "raptor-vita-port",
             "category_id": "ports",
-            "similarity": 0.367,
+            "similarity": 0.3671,
             "shared_terms": [
               "engineered",
               "reverse",
@@ -9812,7 +9859,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1454680952": {
       "fingerprint": "197b8054de3782fa7ecd7bd3216bfe678a5256195e690a6aff33c8a7d6b9c18e",
@@ -10404,7 +10451,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "477355d5d73428e4d9eb43a95d79d3d303dd9cc6",
@@ -11961,10 +12008,10 @@
     },
     "gh:1412899458": {
       "fingerprint": "f7b9db89e3e7939c220f03cd01281fe392af9c00dc4ece7ded6687e4f4c41bc6",
-      "attempts": 3,
+      "attempts": 4,
       "state": "retry",
-      "next_at": "2026-11-30T10:11:11.315788+00:00",
-      "last_at": "2026-11-29T22:11:11.315788+00:00",
+      "next_at": "2026-12-01T07:08:54.583538+00:00",
+      "last_at": "2026-11-30T19:08:54.583538+00:00",
       "result": {
         "key": "gh:1412899458",
         "project": "stevenjc2009-byte/noctopage",
@@ -12872,7 +12919,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "cf67a407cd04f44924a6c9263eb9ecb432d53ef9",
@@ -14556,7 +14603,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "66c301c5ba091b5b6ee777962510a48c2aafddd0",
@@ -14752,10 +14799,10 @@
     },
     "gh:1451759736": {
       "fingerprint": "ca385396c37a12c2f58378f34e19dc6172fb9fa4a9f1d5dcef5149e0ca643784",
-      "attempts": 5,
+      "attempts": 6,
       "state": "pending",
-      "next_at": "2026-12-01T18:31:40.027598+00:00",
-      "last_at": "2026-11-30T18:31:40.027598+00:00",
+      "next_at": "2026-12-01T19:08:31.458430+00:00",
+      "last_at": "2026-11-30T19:08:31.458430+00:00",
       "result": {
         "key": "gh:1451759736",
         "project": "JJXB/Jill-EX",
@@ -14792,7 +14839,7 @@
           "scores": {},
           "evidence": {},
           "source_topics": [],
-          "classifier_revision": 12
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "a8368666f149c054031fd822c7def4d60957dcc1",
@@ -14847,7 +14894,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-30T18:31:27.993313+00:00",
+          "checked_at": "2026-11-30T19:08:18.928708+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/JJXB/Jill-EX/releases/download/1.0/jill.vpk",
@@ -15045,7 +15092,7 @@
           "fallback_images_available": 1
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1063344247": {
       "fingerprint": "9c7e6086c59a749256c7a83e12981d03846edcceae11efd88fbc4242374ef405",
@@ -15929,10 +15976,10 @@
     },
     "gh:966415701": {
       "fingerprint": "8a175c4f9a3f692451f4393261fca4aff4649ded1d3c919d33ad068a18c4e883",
-      "attempts": 6,
+      "attempts": 7,
       "state": "pending",
-      "next_at": "2026-12-01T18:31:59.401739+00:00",
-      "last_at": "2026-11-30T18:31:59.401739+00:00",
+      "next_at": "2026-12-01T19:08:33.742676+00:00",
+      "last_at": "2026-11-30T19:08:33.742676+00:00",
       "result": {
         "key": "gh:966415701",
         "project": "AntHJ/Rom-Downloader",
@@ -15960,7 +16007,7 @@
           "scores": {},
           "evidence": {},
           "source_topics": [],
-          "classifier_revision": 12
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "39e4c5cc753f42f59e87145a6ae35af2719e0e52",
@@ -15993,7 +16040,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-30T18:31:47.966262+00:00",
+          "checked_at": "2026-11-30T19:08:25.360835+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/AntHJ/Rom-Downloader/releases/download/v1/Rom.Downloader.vpk",
@@ -16179,7 +16226,7 @@
           "fallback_images_available": 1
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1037786940": {
       "fingerprint": "29426b19476c77399b3221c5ead99beb45a7c7a97f910cd29afa696e29aac04c",
@@ -16251,7 +16298,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "2685139315d2e4349adc2f5a70dec0d335ffea93",
@@ -17096,10 +17143,10 @@
     },
     "gh:296150916": {
       "fingerprint": "f308c1db2eb08c568ce7589a85fd09fa57e32c3d2755a2e7edb59b27fc86ddfb",
-      "attempts": 8,
+      "attempts": 9,
       "state": "pending",
-      "next_at": "2026-12-01T18:31:59.912905+00:00",
-      "last_at": "2026-11-30T18:31:59.912905+00:00",
+      "next_at": "2026-12-01T19:08:52.969082+00:00",
+      "last_at": "2026-11-30T19:08:52.969082+00:00",
       "result": {
         "key": "gh:296150916",
         "project": "Bunkai9448/BMAX",
@@ -17136,7 +17183,7 @@
           "scores": {},
           "evidence": {},
           "source_topics": [],
-          "classifier_revision": 12
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "102057433d31c0e9e46827c39abcc759f98a6808",
@@ -17177,7 +17224,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-30T18:31:49.686413+00:00",
+          "checked_at": "2026-11-30T19:08:35.688991+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/Bunkai9448/BMAX/releases/download/bmax-v2/BMAX-v2.vpk",
@@ -17376,7 +17423,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1372157659": {
       "fingerprint": "a559caf060a85c42a028b741ce7aa32bd946ddb4be0915a4de99ef678391c71f",
@@ -18671,10 +18718,10 @@
     },
     "gh:726577653": {
       "fingerprint": "4ea628eaa11832476fb5fb19604bb820904d45521caface6c5c034c86d4637c4",
-      "attempts": 7,
+      "attempts": 8,
       "state": "pending",
-      "next_at": "2026-12-01T18:47:22.987856+00:00",
-      "last_at": "2026-11-30T18:47:22.987856+00:00",
+      "next_at": "2026-12-01T19:08:54.117369+00:00",
+      "last_at": "2026-11-30T19:08:54.117369+00:00",
       "result": {
         "key": "gh:726577653",
         "project": "DRok17/Goodboy-Galaxy-GBA-Demo-Vita",
@@ -18709,7 +18756,7 @@
           "scores": {},
           "evidence": {},
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "c3c3bf9da334a398819632c9b87af46d0906376e",
@@ -18764,7 +18811,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-30T18:47:12.500391+00:00",
+          "checked_at": "2026-11-30T19:08:42.260830+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/DRok17/Goodboy-Galaxy-GBA-Demo-Vita/releases/download/v1.0/GDBOYGXDM.vpk",
@@ -18942,7 +18989,7 @@
           "fallback_images_available": 1
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:361545073": {
       "fingerprint": "e6b9825e0655300d3ac8bcf3a0fd79f8d81b4f5e32c27afc20454fc2fdbe0e96",
@@ -19019,7 +19066,7 @@
             "psvita",
             "psvita-homebrew"
           ],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "2a16dde4a95b4b48213cfcb9db0aa326933f0435",
@@ -21329,7 +21376,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1470738478": {
       "fingerprint": "decac217f0ca085c570186af43c2466e5dd15cdb23706f6bdbae8ee8f8b15776",
@@ -22150,10 +22197,10 @@
     },
     "gh:1408537385": {
       "fingerprint": "232519441b309de9328583f03fa4f225efa5c680e2d36e10be24fd05b92bc3ae",
-      "attempts": 3,
+      "attempts": 4,
       "state": "retry",
-      "next_at": "2026-11-30T10:06:09.609179+00:00",
-      "last_at": "2026-11-29T22:06:09.609179+00:00",
+      "next_at": "2026-12-01T07:08:33.868975+00:00",
+      "last_at": "2026-11-30T19:08:33.868975+00:00",
       "result": {
         "key": "gh:1408537385",
         "project": "hammerill/ps-vita-porter",
@@ -23685,7 +23732,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "6d851057b2d03ce19194e5f9cf6b019b7cab369b",
@@ -25261,10 +25308,10 @@
     },
     "gh:1474901948": {
       "fingerprint": "cdb8d079a5d3eab939d86fa4c19a7ba183db5a7663719f80b5103fcc9d0e1246",
-      "attempts": 2,
+      "attempts": 3,
       "state": "retry",
-      "next_at": "2026-11-30T10:11:11.274912+00:00",
-      "last_at": "2026-11-29T22:11:11.274912+00:00",
+      "next_at": "2026-12-01T07:08:54.541341+00:00",
+      "last_at": "2026-11-30T19:08:54.541341+00:00",
       "result": {
         "key": "gh:1474901948",
         "project": "liambsulliva/vitdirstat",
@@ -25558,10 +25605,10 @@
     },
     "gh:492996799": {
       "fingerprint": "6a0e66463f38f72967383a0cafe49a4bfb90c0c841d21259455e27cf8525fcad",
-      "attempts": 5,
+      "attempts": 6,
       "state": "pending",
-      "next_at": "2026-12-01T18:31:57.087759+00:00",
-      "last_at": "2026-11-30T18:31:57.087759+00:00",
+      "next_at": "2026-12-01T19:08:31.984304+00:00",
+      "last_at": "2026-11-30T19:08:31.984304+00:00",
       "result": {
         "key": "gh:492996799",
         "project": "l0wigh/push_swap_tester_vita",
@@ -25598,7 +25645,7 @@
           "scores": {},
           "evidence": {},
           "source_topics": [],
-          "classifier_revision": 12
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "9c07b183b226cc5774bcfccb4b9a57fb91a130ab",
@@ -25631,7 +25678,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-30T18:31:42.248666+00:00",
+          "checked_at": "2026-11-30T19:08:21.366512+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/l0wigh/push_swap_tester_vita/releases/download/3.0/push_swap_tester.vpk",
@@ -25818,7 +25865,7 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1476988809": {
       "fingerprint": "432c7b617d839a5cbe205f40e8991774fac3ac1be6bcca080c38acb702606fd5",
@@ -26419,7 +26466,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "173d81f3f881e76a1b87c0fe2cdaea695471e9f6",
@@ -26690,7 +26737,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "8b5e8ca393f102e084e23538082efeacad881205",
@@ -27212,10 +27259,10 @@
     },
     "gh:689557701": {
       "fingerprint": "f2943537b8e22906bfd13ca91915a1712d7d3d719740d0d25fb389f7a25b1d51",
-      "attempts": 1,
+      "attempts": 2,
       "state": "retry",
-      "next_at": "2026-11-30T10:06:09.584908+00:00",
-      "last_at": "2026-11-29T22:06:09.584908+00:00",
+      "next_at": "2026-12-01T07:08:33.827287+00:00",
+      "last_at": "2026-11-30T19:08:33.827287+00:00",
       "result": {
         "key": "gh:689557701",
         "project": "LiEnby/FasterARK",
@@ -27452,10 +27499,10 @@
     },
     "gh:571844640": {
       "fingerprint": "485e46659658185a83c7dcf4327f7d12c39098ae0d76beb73da7c6a86eb783a4",
-      "attempts": 1,
+      "attempts": 2,
       "state": "retry",
-      "next_at": "2026-11-30T10:06:09.560949+00:00",
-      "last_at": "2026-11-29T22:06:09.560949+00:00",
+      "next_at": "2026-12-01T07:08:33.785269+00:00",
+      "last_at": "2026-11-30T19:08:33.785269+00:00",
       "result": {
         "key": "gh:571844640",
         "project": "LiEnby/Vita-eCDPKeyGen",
@@ -27554,10 +27601,10 @@
     },
     "gh:1048681170": {
       "fingerprint": "a2ab8b9ab9493854b7b39c778a7ea7cd9daa4a8cd391a6eb4bbaf9290034da76",
-      "attempts": 4,
+      "attempts": 5,
       "state": "pending",
-      "next_at": "2026-12-01T18:47:22.478207+00:00",
-      "last_at": "2026-11-30T18:47:22.478207+00:00",
+      "next_at": "2026-12-01T19:08:53.613059+00:00",
+      "last_at": "2026-11-30T19:08:53.613059+00:00",
       "result": {
         "key": "gh:1048681170",
         "project": "weeniemount/googleballs-app",
@@ -27615,7 +27662,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "abfb2b15dc3ce6b005561725a2cc9fe19fdf6072",
@@ -27648,7 +27695,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-30T18:47:09.918843+00:00",
+          "checked_at": "2026-11-30T19:08:40.064836+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/weeniemount/googleballs-app/releases/download/1.9.0/google_balls-psvita.vpk",
@@ -27687,7 +27734,7 @@
           {
             "app_id": "save-keeper",
             "category_id": "utilities",
-            "similarity": 0.2213,
+            "similarity": 0.2212,
             "shared_terms": [
               "back",
               "google",
@@ -27856,14 +27903,14 @@
           "fallback_images_available": 0
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1476517230": {
       "fingerprint": "5d08fb014d1eb703fbfb4f213a99adce39dbcdfa4e2d7d017623671aa0a003dd",
-      "attempts": 1,
+      "attempts": 2,
       "state": "retry",
-      "next_at": "2026-11-30T10:11:11.193966+00:00",
-      "last_at": "2026-11-29T22:11:11.193966+00:00",
+      "next_at": "2026-12-01T07:08:33.995677+00:00",
+      "last_at": "2026-11-30T19:08:33.995677+00:00",
       "result": {
         "key": "gh:1476517230",
         "project": "hashi173/fieldOfMis_VITA",
@@ -27877,10 +27924,10 @@
     },
     "gh:1261639296": {
       "fingerprint": "e7be2d8e9712c3b989d615821dd068380f0ba165fd6f76922396ef1eba0326af",
-      "attempts": 1,
+      "attempts": 2,
       "state": "retry",
-      "next_at": "2026-11-30T10:11:02.930588+00:00",
-      "last_at": "2026-11-29T22:11:02.930588+00:00",
+      "next_at": "2026-12-01T07:08:33.910826+00:00",
+      "last_at": "2026-11-30T19:08:33.910826+00:00",
       "result": {
         "key": "gh:1261639296",
         "project": "lolhop/vitaspotify",
@@ -27894,10 +27941,10 @@
     },
     "gh:1265961845": {
       "fingerprint": "8742d1ce0e86428016dbb9d4456759a160ddf786c5632c1a0240f2f27264ce09",
-      "attempts": 1,
+      "attempts": 2,
       "state": "retry",
-      "next_at": "2026-11-30T10:11:02.973134+00:00",
-      "last_at": "2026-11-29T22:11:02.973134+00:00",
+      "next_at": "2026-12-01T07:08:33.953204+00:00",
+      "last_at": "2026-11-30T19:08:33.953204+00:00",
       "result": {
         "key": "gh:1265961845",
         "project": "lp1dev/VipperZero",
@@ -28424,10 +28471,10 @@
     },
     "gh:1474877638": {
       "fingerprint": "4d738792891b434cbc3acd67b5e35eec2b8d72d479701a3f846c095ab5049108",
-      "attempts": 1,
+      "attempts": 2,
       "state": "retry",
-      "next_at": "2026-11-30T10:41:40.514978+00:00",
-      "last_at": "2026-11-29T22:41:40.514978+00:00",
+      "next_at": "2026-12-01T07:08:54.668063+00:00",
+      "last_at": "2026-11-30T19:08:54.668063+00:00",
       "result": {
         "key": "gh:1474877638",
         "project": "Arterious/jade-empire-vita",
@@ -28788,7 +28835,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "328165ff9e21c6b0871f54d0b67d7570036623d5",
@@ -29611,7 +29658,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:841919290": {
       "fingerprint": "4ed970423dd1391756b5f9e9f2efa5c5b5a7f4609b2545c1838b5b90bd601bfa",
@@ -29901,7 +29948,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:222856520": {
       "fingerprint": "88e78d046b89131e45991c672df29ff3f7a875529a1a2c301f6ffb56b5ae1743",
@@ -30284,7 +30331,7 @@
             "tufty2350",
             "web-game"
           ],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "59f0a97030e8c272fd02263415036fec14831310",
@@ -31685,7 +31732,7 @@
             "tufty2350",
             "web-game"
           ],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "5296432c0cf96593490168a4718a73b1e5d7db85",
@@ -32585,7 +32632,7 @@
             "tufty2350",
             "web-game"
           ],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "b34bf1944b9913044a5e72dab95ac500593a6696",
@@ -33228,10 +33275,10 @@
     },
     "gh:1475218993": {
       "fingerprint": "fbdc09033952b8744cb1c92cc04d46a39a1341b8051e6a20396aa9c21f812963",
-      "attempts": 2,
+      "attempts": 3,
       "state": "pending",
-      "next_at": "2026-12-01T18:47:22.158991+00:00",
-      "last_at": "2026-11-30T18:47:22.158991+00:00",
+      "next_at": "2026-12-01T19:08:53.288561+00:00",
+      "last_at": "2026-11-30T19:08:53.288561+00:00",
       "result": {
         "key": "gh:1475218993",
         "project": "storxenon122-cmyk/Minigore2-vita",
@@ -33259,7 +33306,7 @@
           "scores": {},
           "evidence": {},
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "391a38d8f68779acae7afea6098e925326cd9c3a",
@@ -33321,7 +33368,7 @@
         },
         "publication_preflight": {
           "state": "verified",
-          "checked_at": "2026-11-30T18:47:07.077458+00:00",
+          "checked_at": "2026-11-30T19:08:37.426678+00:00",
           "asset": {
             "state": "selected",
             "url": "https://github.com/storxenon122-cmyk/Minigore2-vita/releases/download/v1.7/minigore2-v1.7.vpk",
@@ -33538,7 +33585,7 @@
           "fallback_images_available": 2
         }
       },
-      "category_recovery_revision": 13
+      "category_recovery_revision": 14
     },
     "gh:1431002774": {
       "fingerprint": "c05035a1a8d27fb7c0f604d77fc416ef88b187d0af324479976a86b2ce247a17",
@@ -34019,7 +34066,7 @@
             ]
           },
           "source_topics": [],
-          "classifier_revision": 13
+          "classifier_revision": 14
         },
         "category_source": {
           "ref": "84d73ce3275bb4b08b0ae75435ce12b1df60bdd6",
@@ -36232,17 +36279,14 @@
       "gh:1335962126": {
         "fingerprint": "c8a45e9e8cb37a9af0084d953a3d0aa689fb527864d927b781a6928c9f2de878",
         "sha256": "4260ddec00e286c8025598e73001704cc7ca6a50fbeb461134b6e0fbde3862ec",
-        "state": "READY_TO_PUBLISH",
-        "title_id": "SHBI00001",
-        "app_id": "subahibi-psvita"
+        "state": "DUPLICATE"
       },
       "gh:1421284415": {
         "fingerprint": "45627c8bb9d2771180a9bef888693da70fc7c52f7f8cd6f8f9fca957cc70a8f1",
         "sha256": "91a0a72dcca4ebe298d390c5f159c5902a0c377f19e46d211252dce98f654020",
         "state": "PROMISING",
         "blockers": [
-          "ICON_PENDING",
-          "CATEGORY_MISSING"
+          "ICON_PENDING"
         ]
       },
       "gh:1453098380": {
@@ -37767,8 +37811,7 @@
       "WAITING_RELEASE": 80,
       "RETRY_LATER": 7,
       "PREPARING": 28,
-      "READY_TO_PUBLISH": 1,
-      "DUPLICATE": 12
+      "DUPLICATE": 13
     },
     "blocker_counts": {
       "SOURCE_PROOF_PENDING_OR_EXPIRED": 3,
@@ -37776,7 +37819,7 @@
       "TITLE_ID_PENDING": 10,
       "VPK_PENDING": 10,
       "ICON_PENDING": 31,
-      "CATEGORY_MISSING": 35,
+      "CATEGORY_MISSING": 34,
       "AUTHOR_PENDING": 19,
       "DOWNLOAD_LINK_PENDING": 3,
       "CATEGORY_REVISION_STALE": 8
