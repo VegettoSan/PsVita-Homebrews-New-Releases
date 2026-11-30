@@ -13,7 +13,7 @@ _EXTRA_STOP = re.compile(r"^(?:known issues|disclaimer|legal|status|what.s new|r
                          r"troubleshooting|getting started|aviso legal|estado|capturas|"
                          r"项目截图|截图|更新日志|下载|操作说明|使用说明|已知问题)\b|^(?:项目截图|截图|更新日志|下载|操作说明|使用说明|已知问题)")
 _PURPOSE_HEADING = re.compile(r"^(?:description|descripcion|descricao|descrizione|beschreibung|"
-                              r"about|overview|acerca de|sobre|presentation|описание|概要|説明|简介|介绍|"
+                              r"about(?: (?:this|the) (?:project|game|app))?|overview|what is (?:this|it)\??|acerca de|sobre|presentation|описание|概要|説明|简介|介绍|"
                               r"espanol|english|portugues|francais|italiano|deutsch|русский|日本語|中文)$")
 _LINK = re.compile(r"\[([^\]]+)\]\([^)\n]+\)")
 
@@ -47,6 +47,8 @@ def paragraphs(raw, max_chars=3200):
     out, current = [], []
     fenced = False
     enabled = True
+    introductory = True
+    platform_list = False
     fence_token = ""
     def flush():
         if current:
@@ -70,17 +72,46 @@ def paragraphs(raw, max_chars=3200):
             flush()
             label = normalize(clean_line(heading.group(1))).strip(" :—–-")
             label = re.sub(r"^[^\w]+", "", label)
+            platform_list = bool(re.fullmatch(r"(?:supported |target )?platforms|plataformas(?: compatibles)?|plateformes", label))
             if _PURPOSE_HEADING.fullmatch(label):
                 enabled = True
-            elif STOP_HEADING.match(label) or _EXTRA_STOP.match(label):
-                enabled = False
+                introductory = True
+            elif heading.group(0).startswith("##") or STOP_HEADING.match(label) or _EXTRA_STOP.match(label):
+                # Only the document title and explicit introduction sections
+                # allow purpose bullets. Unknown subsections are not authority.
+                if STOP_HEADING.match(label) or _EXTRA_STOP.match(label) or platform_list:
+                    enabled = False
+                introductory = False
+            continue
+        if platform_list:
+            # Preserve only explicit Vita target rows, not other platform
+            # names, dependencies or feature lists. This is corroboration,
+            # never a product declaration.
+            bullet = re.match(r"^[-*+]\s+(.+)$", line)
+            if bullet:
+                value = clean_line(bullet.group(1))
+                if re.fullmatch(r"(?:PS\s*Vita|PlayStation Vita)(?:\s*\([^()\n]{1,100}\))?\.?", value, re.I):
+                    out.insert(0 if not out else 1, "Supported platform: " + value)
             continue
         if not enabled:
             continue
         if not line or re.fullmatch(r"[-=_*]{3,}", line) or navigation(line):
             flush()
             continue
-        if re.match(r"^(?:[-+*]\s+|\d+[.)]\s+|>|[|]|!\[|<img\b|<h[1-6]\b|</h[1-6]>)", line, re.I):
+        bullet = re.match(r"^[-+*]\s+(.+)$", line)
+        if bullet:
+            flush()
+            value = clean_line(bullet.group(1))
+            norm = normalize(value)
+            # An affirmative introductory product statement, not a bare
+            # feature, dependency, technology, command or supported game.
+            if (introductory and len(out) < 3 and 20 <= len(value) <= 320
+                    and re.match(r"^(?:(?:this (?:is|app is)|it is|a|an|the|un|una|um|uma|une|es|este es|c'est)\s+|(?:native|unofficial|open source)\s+)", norm)
+                    and re.search(r"\b(?:app(?:lication)?|game|launcher|engine|emulator|client|editor|visualizer|utility|tool|player|port|juego|aplicacion|emulador|gestor|reproductor|jeu|jogo)\b", norm)
+                    and not re.search(r"\b(?:requires?|depends on|install|download|supports?|features?|not an?|does not|example|dependency)\b", norm)):
+                out.append(value)
+            continue
+        if re.match(r"^(?:\d+[.)]\s+|>|[|]|!\[|<img\b|<h[1-6]\b|</h[1-6]>)", line, re.I):
             flush()
             continue
         value = clean_line(line)

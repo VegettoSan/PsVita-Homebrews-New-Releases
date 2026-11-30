@@ -604,10 +604,106 @@ def general_game_product(description, opening, kind, taxonomy):
             "classification_source": "v8_explicit_game_product"}
 
 
+
+def structured_product_purpose(description, opening, kind, taxonomy, release_intro=""):
+    """General source-purpose relations, independent of project names.
+
+    Match an affirmative product declaration plus corroboration. A client of
+    a single playable game is different from a generic browser or launcher;
+    a rebuilt game engine is different from an SDK. Never use a release
+    changelog alone to establish primary identity.
+    """
+    if kind != "homebrew":
+        return None
+    allowed = {c["id"]: {s["id"] for s in c.get("subcategories", [])}
+               for c in taxonomy}
+    desc, body, release = map(_clean_prose, (description, opening, release_intro))
+    segments = list(purpose_segments(description, opening))
+    primary = "\n".join(part for _, part in segments)
+    vita = r"\b(?:ps\s*vita|playstation vita|vita)\b"
+    if not re.search(vita, desc + "\n" + body):
+        return None
+    # Keep conflicting explicit declarations on the review path. Do not
+    # confuse implementation dependencies with the primary product.
+    auxiliary = r"\b(?:save editor|level editor|asset (?:editor|extractor|builder)|file manager|generic (?:web )?browser|general purpose (?:browser|client|engine)|development library|sdk|compiler|debugger|translation patch|texture pack|plugin manager|rom downloader)\b"
+    if re.search(auxiliary, desc):
+        return None
+    purpose = re.split(r"[.!?;\n]|\b(?:inspired by|similar to|with support for)\b", desc, maxsplit=1)[0]
+    if NEGATIVE.search(purpose) or DEPENDENCY.search(purpose):
+        return None
+    # Native game client: explicit execution of the existing game itself,
+    # not a chat client, statistics viewer, store or companion app.
+    client = re.search(r"\b(?:homebrew |native |unofficial )*client for\b[^.!?\n]{1,130}", primary)
+    play = re.search(r"\b(?:plays?|runs?)\s+(?:the\s+)?(?:live\s+|real\s+|original\s+)?[^.!?\n]{0,80}\bgame\b", primary)
+    runtime = re.search(r"\b(?:embedded|native|purpose built)\b[^.!?\n]{0,90}\b(?:runtime|rendering|browser|engine)\b|\boffline (?:build|version) of the game\b", primary)
+    companion = re.search(r"\b(?:companion|stats viewer|save editor|game guide|game launcher|remote desktop|streaming client)\b", purpose)
+    # Recreated engine: source explicitly states reverse engineering /
+    # reconstruction and execution of owned original game data.
+    reconstruction = re.search(r"\b(?:reimplementation|reimplementing|recreation|recreating|reverse engineering|reconstructed|reconstruction)\b", primary)
+    engine = re.search(r"\bengine\b", primary)
+    owned = re.search(r"\b(?:own (?:legally obtained )?copy of (?:the )?games?|original game (?:data|files)|(?:reads?|runs?)[^.!?\n]{0,90}files of your own copy)\b", primary)
+    # The negated "no game data shipped ... supply your own copy" is valid
+    # dependency corroboration, never by itself a product purpose.
+    if not owned:
+        owned = re.search(r"\b(?:supply|provide|bring|use|need)\s+your own (?:legally obtained )?copy of (?:the )?games?\b", body)
+    generic_engine = re.search(r"\b(?:framework|library|sdk|engine for (?:creating|developing|building) games|game development (?:engine|tool))\b", purpose)
+    # Multiple playable games, not a collection of ROMs, assets, demos or
+    # screenshots. Existing games explicitly ported -> ports; original
+    # recreation/tribute with own code or art -> games.
+    collection = re.search(r"\b(?:collection|compilation|anthology|library)\s+of\s+(?:\w+\s+){0,4}(?:games|minigames)\b|\b(?:\d+|[a-z]+)\s+(?:full |playable )?games\b", primary)
+    original_collection = re.search(r"\b(?:built|made|written|drawn|created)\s+from scratch\b|\b(?:our|my|its) own (?:art|code|music|levels)\b", primary)
+    fictional = re.search(r"\b(?:pretend|fictional|imaginary)\s+[^.!?\n]{0,45}\bconsole\b", primary)
+    cartridges = re.search(r"\bcartridges?\s+(?:play|contain|hold)\b|\b(?:with|of)\s+(?:\d+|[a-z]+)\s+cartridges\b", primary)
+    # Introductory launcher: its own declared purpose, never an emulator
+    # dependency or instructions for launching the main product.
+    launcher = re.search(r"(?m)^" + _PREFIX + r"(?:(?:ps\s*vita|playstation vita|vita)\s+)?(?:application |app |homebrew )?launcher\b", primary)
+    educational = re.search(r"\b(?:trainer|visualizer|visualiser|visualizador|simulator)\b", primary)
+    learning = re.search(r"\b(?:school|students?|learn(?:ing)?|teach(?:ing)?|train myself|practice)\b", primary)
+    algorithm = re.search(r"\b(?:algorithm|sorting|sort|stack|programming|coding|data structures)\b", primary)
+    # Ports with actual engine/game data and corroborated game execution
+    # in the matched release. A port of an Android app is not necessarily a game.
+    directional = re.search(r"\b(?:vita|ps\s*vita|playstation vita)\s+port\b|\bport\b[^.!?\n]{0,120}\b(?:to|for)\s+(?:the\s+)?(?:ps\s*vita|playstation vita|vita)\b", primary)
+    engine_data = re.search(r"\b(?:android|ios|pc|windows|original)\s+(?:game |engine )?(?:data|assets|files)\b", primary)
+    release_play = re.search(r"\b(?:the game starts|the game runs|play the game|gameplay|in game combat)\b", release)
+    if client and play and runtime and not companion:
+        cid, tags, hit = "ports", [], client
+    elif reconstruction and engine and owned and not generic_engine:
+        cid, tags, hit = "ports", ["engine-port"], reconstruction
+    elif (collection or (fictional and cartridges)) and original_collection:
+        cid, tags, hit = "games", ["game-collection"], collection or fictional
+    elif collection and directional and re.search(r"\b(?:playable|play|games)\b", primary):
+        cid, tags, hit = "ports", ["game-collection"], collection
+    elif launcher:
+        cid, tags, hit = "utilities", ["launcher"], launcher
+    elif educational and learning and algorithm:
+        cid, tags, hit = "education", ["programming"], educational
+    elif directional and engine_data and release_play:
+        cid, tags, hit = "ports", [], directional
+    else:
+        return None
+    if cid not in allowed:
+        return None
+    # A second independently declared primary purpose should stay ambiguous.
+    # Allow browser/runtime terminology in a game-specific client only when
+    # the evidence above proves that the client plays that one game.
+    for _, part in segments:
+        if re.match(r"^" + _PREFIX + auxiliary, part):
+            return None
+    genres = [sid for sid, pattern in PORT_GENRES.items()
+              if any(re.search(pattern, part) for _, part in segments)] if cid in {"ports", "games"} else []
+    tags = list(dict.fromkeys(genres + tags))
+    return {"state": "suggested", "category_id": cid,
+            "subcategory_ids": [tag for tag in tags if tag in allowed[cid]][:5],
+            "scores": {cid: 16},
+            "evidence": {cid: [{"match": hit.group(), "source": "structured_product_purpose"}]},
+            "classification_source": "v15_structured_product_purpose"}
+
+
 # Subcategory-only evidence: never changes the selected main category or
 # promotes a missing/ambiguous classification. Every tag is checked against
 # the live canonical taxonomy. Match affirmative primary product clauses.
 _EXPANDED_GAME_GENRES = {
+    "game-collection": r"\b(?:collection|compilation|anthology) of (?:\w+\s+){0,4}(?:games|minigames)\b",
     "fighting": r"\b(?:fighting game|versus fighting game|juego de lucha)\b",
     "sports": r"\b(?:sports game|football game|soccer game|basketball game|juego de futbol)\b",
     "horror": r"\b(?:survival horror|horror game|juego de terror)\b",

@@ -110,10 +110,12 @@ class QueueTests(unittest.TestCase):
                 "author": {"state": "draft"}}
             q.checkpoint(state, key, result, self.now)
         state["publication_queue"] = {"records": {k: {"state": "PROMISING"} for k in candidates}}
+        state["publication_queue"]["records"]["gh:5"]["blockers"] = ["CATEGORY_MISSING"]
         with patch.object(q, "operator_priority", return_value=set()):
             chosen = [k for k, _ in q.choose(state, candidates, 5, self.now, prioritize_publication=True)]
             self.assertEqual(len(set(chosen) & {"gh:6", "gh:7"}), 2)
             self.assertEqual(len(set(chosen) & set(list(candidates)[:6])), 2)
+            self.assertIn("gh:5", chosen)
             revised = next(k for k in chosen if k not in {"gh:6", "gh:7"})
             q.checkpoint(state, revised, {"state": "deferred"}, self.now)
             self.assertNotIn(revised, [k for k, _ in q.choose(state, candidates, 5, self.now, prioritize_publication=True)])

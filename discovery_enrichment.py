@@ -556,7 +556,7 @@ def classify_category(name, description, readme, project_type, categories):
 def classify_source_purpose(name, description, opening, release_intro, topics, project_type, categories):
     """Separate primary source prose from supplemental release/topic evidence."""
     from discovery_purpose import purpose_text
-    from discovery_category_languages import expanded_subcategories
+    from discovery_category_languages import expanded_subcategories, structured_product_purpose
     restriction = re.search(
         r"\b(?:not for (?:public )?(?:re)?distribution|do not (?:re)?distribute|"
         r"no (?:redistribution|re distribution) (?:allowed|permitted)|"
@@ -565,6 +565,15 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
         normalize(description + "\n" + opening + "\n" + release_intro))
     # Repository names and topics are advisory, never publication evidence.
     primary = classify_category("", description, opening, project_type, categories)
+    # Resolve missing or compatible classifications only; never override a
+    # conflicting primary product or a target-review state.
+    if primary["state"] in {"missing", "suggested"}:
+        structured = structured_product_purpose(description, opening, project_type, categories, release_intro)
+        if structured and (primary["state"] == "missing" or primary["category_id"] == structured["category_id"]) and not any(
+                cid != structured["category_id"] and score >= 5 for cid, score in primary["scores"].items()):
+            if primary["state"] == "suggested":
+                structured["subcategory_ids"] = list(dict.fromkeys(structured["subcategory_ids"] + primary["subcategory_ids"]))[:5]
+            primary = structured
     # A matched release can provide a missing product introduction, not an
     # override of conflicting or established project identity.
     if primary["state"] == "missing" and release_intro:

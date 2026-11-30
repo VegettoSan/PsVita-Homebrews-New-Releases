@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 14
+CATEGORY_REVISION = 15
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -297,7 +297,7 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
             # A weaker result may revoke a stale suggestion, never retain it as ready.
             # Missing/ambiguous records still follow the guarded recovery below.
             if (category.get("state") == "suggested" or
-                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_", "v12_"))
+                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_", "v12_", "v15_"))
                      and proposed.get("state") == "suggested" and not proposed.get("distribution_note"))):
                 proposed["classifier_revision"] = CATEGORY_REVISION
                 result["category"] = proposed
@@ -469,7 +469,9 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
         eligible = [row for row in eligible if row in rows]
         priority = recent + revision
         used = {row[2] for row in priority}
-        priority += [row for row in eligible if row[2] not in used][:max(0, capacity-len(priority))]
+        remaining = [row for row in eligible if row[2] not in used]
+        remaining.sort(key=lambda row: (not category_only(row), row))
+        priority += remaining[:max(0, capacity-len(priority))]
         keys = {row[2] for row in priority}
         rows = priority + [row for row in rows if row[2] not in keys]
         # Reserve at most one slot for a requested, unattempted promising candidate.

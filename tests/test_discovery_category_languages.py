@@ -298,6 +298,57 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertEqual(expanded_subcategories("emulators", "Multi-system emulator for 3DS", "", ["multi-system"], ids)[0], "multi-system")
         self.assertEqual(expanded_subcategories("emulators", "A 3DS emulator for PS Vita", "", ["other"], {"other"}), [])
 
+    def test_general_structured_purpose_and_intro_extraction(self):
+        from discovery_purpose import root_purpose
+        from discovery_enrichment import classify_source_purpose
+        from discovery_category_languages import structured_product_purpose
+        ids = {"ports": ["engine-port", "game-collection", "rpg", "strategy", "other"],
+               "games": ["game-collection", "other"],
+               "utilities": ["launcher", "other"],
+               "education": ["programming", "other"],
+               "networking": ["web-browser", "other"]}
+        taxonomy = [{"id": k, "subcategories": [{"id": x} for x in v]} for k, v in ids.items()]
+        source = "# Example\n\n- A PS Vita launcher with some mini apps/games.\n- Written in C language\n\n## Features\n- A music player for PS Vita.\n## Requirements\n- A file manager for PS Vita.\n"
+        opening, _ = root_purpose([("README.md", source)])
+        self.assertIn("launcher", opening)
+        self.assertNotIn("music player", opening)
+        self.assertNotIn("file manager", opening)
+        fixtures = [
+            ("Vita homebrew written in C", opening, "", "utilities", "launcher"),
+            ("A native PS Vita client for a fantasy RPG", "It runs the live web game in an embedded runtime. Offline build of the game also supported.", "", "ports", None),
+            ("A standalone engine reimplementation", "Recreating the game engine. Supply your own copy of the games.\nSupported platform: PlayStation Vita", "", "ports", "engine-port"),
+            ("A tribute to a fictional console for PS Vita", "A pretend console with fifty cartridges built from scratch. Our own art and music.", "", "games", "game-collection"),
+            ("Sorting exercise for PS Vita", "A trainer or visualizer for school students. Practice sorting algorithms and stack operations.", "", "education", "programming"),
+            ("A Vita port using the Android engine data", "A Vita port using the same Android engine data.", "The game starts and gameplay works.", "ports", None),
+            ("A port of a collection of eight games to PS Vita", "All games are playable offline.", "", "ports", "game-collection"),
+        ]
+        for desc, body, release, cid, tag in fixtures:
+            with self.subTest(description=desc):
+                result = structured_product_purpose(desc, body, "homebrew", taxonomy, release)
+                self.assertIsNotNone(result)
+                self.assertEqual(result["category_id"], cid)
+                if tag:
+                    self.assertIn(tag, result["subcategory_ids"])
+        # Integration uses the same semantic result, with canonical IDs.
+        result = classify_source_purpose("", "Vita homebrew written in C", opening, "", [], "homebrew", taxonomy)
+        self.assertEqual(result["category_id"], "utilities")
+        self.assertIn("launcher", result["subcategory_ids"])
+        for desc, body in [
+            ("A save editor for PS Vita", "It runs the live game in an embedded runtime."),
+            ("A native PS Vita client for a game", "Shows stats and cloud saves."),
+            ("A game development engine for PS Vita", "A library for creating games."),
+            ("A generic browser for PS Vita", "It runs the live game in an embedded runtime."),
+            ("An unknown project for PS Vita", "Requires an emulator and an original game."),
+            ("A collection of screenshots for PS Vita", "Built from scratch."),
+            ("An Android port for PS Vita", "Uses Android files."),
+        ]:
+            with self.subTest(negative=desc):
+                self.assertIsNone(structured_product_purpose(desc, body, "homebrew", taxonomy))
+        opening, _ = root_purpose([("README.md", "# Engine\nRecreating the engine.\n## Features\n- A launcher for PS Vita.\n### Platforms\n- Windows\n- PlayStation Vita (Tested on 3.65)\n## Requirements\n- A file manager\n")])
+        self.assertIn("Supported platform: PlayStation Vita", opening)
+        self.assertNotIn("launcher", opening)
+        self.assertNotIn("file manager", opening)
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")
