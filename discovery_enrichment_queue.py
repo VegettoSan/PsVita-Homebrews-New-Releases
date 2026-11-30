@@ -138,6 +138,12 @@ def source_proof_matches(result, now):
             and (not asset.get("digest") or asset["digest"] == "sha256:" + str(vpk.get("sha256", ""))))
 
 
+def category_revision_current(category):
+    """Match PSVitaAlive MIN_CLASSIFIER_REVISION; absent/malformed is stale."""
+    revision = category.get("classifier_revision")
+    return type(revision) is int and revision >= CATEGORY_REVISION
+
+
 def publication_blockers(entry, result, allowed, now):
     """Diagnostic mirror of READY gates, never publication authorization."""
     draft = entry.get("app_draft") or {}
@@ -163,6 +169,8 @@ def publication_blockers(entry, result, allowed, now):
                         .get(cat.get("state"), "CATEGORY_MISSING"))
     elif cat.get("category_id") not in allowed:
         blockers.append("CATEGORY_INVALID")
+    elif not category_revision_current(cat):
+        blockers.append("CATEGORY_REVISION_STALE")
     elif (not (cat.get("subcategory_ids") or "other" in allowed.get(cat.get("category_id"), set()))
           or not set(cat.get("subcategory_ids") or []) <= allowed.get(cat.get("category_id"), set())):
         blockers.append("SUBCATEGORY_INVALID_OR_MISSING")
@@ -220,21 +228,7 @@ def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=N
             item.update(state="NEEDS_REVIEW", reason="explicit_distribution_note")
         elif record.get("state") == "review":
             item["state"] = "NEEDS_REVIEW"
-        elif (source_proof_matches(result, now) and result.get("state") == "inspected" and title.get("state") == "high"
-                and isinstance(tid, str) and re.fullmatch(r"[A-Z0-9]{9}", tid)
-                and title.get("suggestion") == tid
-                and vpk.get("state") == "verified" and vpk.get("crc_checked") is True
-                and re.fullmatch(r"[a-f0-9]{64}", str(vpk.get("sha256", "")))
-                and type(vpk.get("bytes_read")) is int and 0 < vpk["bytes_read"] <= 64*1024*1024
-                and (vpk.get("artwork") or {}).get("icon")
-                and cat.get("state") == "suggested" and cat.get("category_id") in allowed
-                and bool(cat.get("subcategory_ids") or ("other" in allowed.get(cat.get("category_id"), set())))
-                and set(cat.get("subcategory_ids") or []) <= allowed.get(cat.get("category_id"), set())
-                and author.get("state") in ("existing", "draft") and req.get("state") != "review"
-                and publication_priority(entry, now)
-                and isinstance(app_id, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,70}", app_id)
-                and any(l.get("type") == "Download" and l.get("url") == vpk.get("url")
-                        for l in draft.get("links", []) if isinstance(l, dict))):
+        elif not publication_blockers(entry, result, allowed, now):
             item["state"] = "READY_TO_PUBLISH"
             item["title_id"] = tid
             item["app_id"] = app_id
@@ -291,7 +285,7 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
         if (entry and record.get("fingerprint") == fingerprint(entry)
                 and index.get(key, {}).get("state") in {"PROMISING", "READY_TO_PUBLISH"}
                 and category.get("state") in {"missing", "suggested", "ambiguous"}
-                and category.get("classifier_revision", 1) < CATEGORY_REVISION
+                and not category_revision_current(category)
                 and result.get("state") == "inspected"
                 and stored.get("ref") and stored.get("ref") == result.get("ref")
                 and not category.get("distribution_note")
@@ -426,7 +420,7 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
             and hint.get("state") in ("PROMISING", "READY_TO_PUBLISH")
             and result.get("state") == "inspected" and (result.get("vpk") or {}).get("state") == "verified"
             and category.get("state") in ("missing", "ambiguous", "suggested")
-            and category.get("classifier_revision", 1) < CATEGORY_REVISION
+            and not category_revision_current(category)
             and publication_priority(candidates[key], now))
         automatic = (revision_due
             and (result.get("title") or {}).get("state") == "high"

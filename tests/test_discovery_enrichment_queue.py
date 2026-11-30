@@ -142,7 +142,7 @@ class QueueTests(unittest.TestCase):
                   "vpk": {"state": "verified", "title_id": "DEMO00001", "crc_checked": True,
                           "bytes_read": 100, "sha256": "a"*64, "artwork": {"icon": True},
                           "url": entry["app_draft"]["links"][0]["url"]},
-                  "category": {"state": "suggested", "category_id": "demos", "subcategory_ids": ["other"]},
+                  "category": {"state": "suggested", "category_id": "demos", "subcategory_ids": ["other"], "classifier_revision": q.CATEGORY_REVISION},
                   "author": {"state": "draft"}, "requirements": {"state": "no_data"}}
         result["vpk"].update(tag="v1", asset_id=123)
         result["publication_preflight"] = {"state": "verified", "checked_at": self.now.isoformat(),
@@ -155,12 +155,37 @@ class QueueTests(unittest.TestCase):
         snap = q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
         self.assertEqual(snap["counts"], {"READY_TO_PUBLISH": 1})
         self.assertEqual(snap["category_only"], 0)
+        # Match the receiving importer's strict integer minimum revision.
+        for revision in (None, q.CATEGORY_REVISION - 1, "10", True):
+            with self.subTest(revision=revision):
+                result["category"]["classifier_revision"] = revision
+                snap = q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+                self.assertEqual(snap["counts"], {"PROMISING": 1})
+                self.assertEqual(snap["records"]["gh:123"]["blockers"], ["CATEGORY_REVISION_STALE"])
+                self.assertEqual(snap["category_only"], 1)
+                # Missing cached source must not be stamped current; select
+                # this verified candidate in the bounded revision retry lane.
+                self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [])
+                with patch.object(q, "operator_priority", return_value=set()):
+                    self.assertEqual([k for k, _ in q.choose(state, candidates, 1, self.now, True)], ["gh:123"])
+        result["category"]["classifier_revision"] = q.CATEGORY_REVISION + 1
+        self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)["counts"], {"READY_TO_PUBLISH": 1})
+        # Matching source evidence permits offline reclassification without
+        # touching package proof, author or retry count.
+        result["category"]["classifier_revision"] = q.CATEGORY_REVISION - 1
+        result["ref"] = "abc"
+        result["category_source"] = {"ref": "abc", "description": "Technical demo for PS Vita", "opening": ""}
+        q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), ["gh:123"])
+        self.assertEqual(result["category"]["classifier_revision"], q.CATEGORY_REVISION)
+        self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)["counts"], {"READY_TO_PUBLISH": 1})
+        self.assertEqual(state["records"]["gh:123"]["attempts"], 1)
         result["category"] = {"state": "missing"}
         snap = q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
         self.assertEqual(snap["category_only"], 1)
         self.assertEqual(snap["blocker_counts"], {"CATEGORY_MISSING": 1})
         self.assertEqual(snap["records"]["gh:123"]["blockers"], ["CATEGORY_MISSING"])
-        result["category"] = {"state": "suggested", "category_id": "demos", "subcategory_ids": ["other"]}
+        result["category"] = {"state": "suggested", "category_id": "demos", "subcategory_ids": ["other"], "classifier_revision": q.CATEGORY_REVISION}
         feedback = {"gh:123": {"evidence": q.evidence_key(entry, result), "reason": "upstream_missing",
                               "retry_at": (self.now + timedelta(days=7)).isoformat()}}
         self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, feedback, self.now)["counts"], {"RETRY_LATER": 1})

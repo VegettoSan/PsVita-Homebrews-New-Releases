@@ -27,3 +27,7 @@ Classification and historical registration are independent of redistribution. An
 - Strong port evidence no longer unions all legacy subcategory matches; technical frame rates and dependency clauses do not establish a genre.
 - Classifier revision 10 refreshes matching cached suggestions before publication and the receiving importer rejects older or unversioned classifications. Existing canonical apps remain maintainer-owned.
 - All identity, package, author, source proof and preservation gates remain in force.
+
+### V8 queue freshness alignment
+
+The queue now uses the same strict integer minimum classifier revision (10) as the canonical importer. Stale suggestions remain PROMISING with CATEGORY_REVISION_STALE, not READY_TO_PUBLISH. Existing bounded revision retries refresh candidates that cannot be reclassified from matching cached evidence. The readiness diagnostic function is also the readiness gate, avoiding duplicate conditions. No classifier rule or canonical schema change.
