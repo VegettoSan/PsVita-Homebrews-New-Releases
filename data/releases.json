@@ -21639,6 +21639,96 @@
   },
   {
     "platform": "github",
+    "repo": "haskou/subahibi-psvita",
+    "release_id": "421010384",
+    "tag": "v1.1.0",
+    "name": "Subahibi v1.1.0",
+    "url": "https://github.com/haskou/subahibi-psvita/releases/tag/v1.1.0",
+    "published": "2026-10-22T17:34:45Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Subahibi for PS Vita 1.1.0\n\nFaster startup, smaller downloads, save compatibility with the PC release and\nfixes for two errors that stopped the story in chapter 1-2.\n\n## Install with VitaShell\n\n1. Download `Subahibi.vpk`, all three `.rpa` files and `SHA256SUMS`.\n2. Verify the downloads against `SHA256SUMS`.\n3. Create `ux0:data/Subahibi/` and copy these files into it:\n   - `Subahibi-images.rpa`\n   - `Subahibi-audio-01.rpa`\n   - `Subahibi-audio-02.rpa`\n4. Copy `Subahibi.vpk` to `ux0:data/`.\n5. Select the VPK in VitaShell, press Cross and confirm installation.\n6. Leave the three RPA files in `ux0:data/Subahibi/` and launch **Subahibi**.\n\nDo not place the RPA files inside `ux0:app/SHBI00001/`; reinstalling the VPK\nreplaces that directory.\n\n### Updating from 1.0.0\n\n- Install the new `Subahibi.vpk`.\n- Replace `ux0:data/Subahibi/Subahibi-images.rpa` with the new one: the images\n  are now scaled to the Vita display.\n- Keep both audio archives: `Subahibi-audio-01.rpa` and\n  `Subahibi-audio-02.rpa` are byte-identical to 1.0.0.\n\nExisting saves stay where they are and load in 1.1.0.\n\n## Highlights\n\n- Fixed: the scene in `1-2_0714` that repeats \"NO!\" returned to the title\n  screen. The random-number helper it calls had no `return`, so it fell\n  through into the next helper, which leaves the story for the title screen.\n  The bug was present since the first import of the game sources.\n- Fixed: 112 dialogue lines that contain `{`, `[` or `%` stopped the game\n  with a Ren'Py error. The first one is in `1-2_0715`, right after the \"NO!\"\n  scene, and 106 are in `1-2_0719`. They are now shown as written.\n- Saves made with the PC release and with earlier Vita builds load and\n  continue: the build embeds the translation of their script layout to the\n  shipped one and checks it when a save is loaded.\n- Images are scaled to the 960×544 display, at the same on-screen size and\n  position: `Subahibi-images.rpa` went from 502 MB to 241 MB.\n- The VPK went from 52.8 MB to 43.9 MB: a 16 KB subset of `simhei.ttf`\n  replaces the 9.8 MB font, the unused Source Han Sans font is gone and the\n  main menu art is a 725×544 WebP.\n- L and R turn pages in the Save and Load screens.\n- Cross, Circle or Start skip the opening logos and warnings.\n- Reproducible builds: pinned Docker base image, hash-pinned Python tools and\n  byte-identical media archives from identical inputs.\n\n## Startup\n\nOn a real PS Vita, the instrumented startup phases went from 19.44 seconds to\n15.1–15.8 seconds over two launches:\n\n| Phase | 1.0.0 | 1.1.0 |\n|---|---|---|\n| Loading error handling | 3.69 s | 0.58 s |\n| Loading script | 4.73 s | 3.73–3.78 s |\n| Loader init | 2.12 s | 2.00–2.07 s |\n| Screen phases, first launch after install | 1.51 s | 0.38 s |\n| First main menu frame | 1.26 s | 0.35 s |\n| Main menu music lookup | 2.78 s | 0.056 s |\n\nEach story chapter now has its own bytecode cache, loaded when the chapter is\nentered, and the shipped screen cache is accepted by the Vita runtime instead\nof being rewritten on the first launch. A black screen during initialization\nis still expected.\n\n## Hardware status\n\nA build identical to 1.1.0 except for the two story fixes and the version\nnumber was tested on a real PS Vita: installation, first launch, and loading\nand advancing a PC save and an earlier Vita save. 1.1.0 itself was verified\nwith Ren'Py 7.4.9 on desktop: playing from a chapter 1 save through the \"NO!\"\nscene to the end of chapter 1-2 without errors, showing all 112 affected lines\nin both ADV and NVL text modes, and loading and advancing 11 existing saves.\nThis is not yet a complete start-to-finish playthrough verification.\n\nFor detailed installation, controls, build instructions and diagnostics, see\nthe repository README and `docs/` directory.\n",
+    "assets": [
+      {
+        "name": "SHA256SUMS",
+        "size": 341,
+        "download_url": "https://github.com/haskou/subahibi-psvita/releases/download/v1.1.0/SHA256SUMS",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Subahibi-audio-01.rpa",
+        "size": 996492889,
+        "download_url": "https://github.com/haskou/subahibi-psvita/releases/download/v1.1.0/Subahibi-audio-01.rpa",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Subahibi-audio-02.rpa",
+        "size": 823442453,
+        "download_url": "https://github.com/haskou/subahibi-psvita/releases/download/v1.1.0/Subahibi-audio-02.rpa",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Subahibi-images.rpa",
+        "size": 241480218,
+        "download_url": "https://github.com/haskou/subahibi-psvita/releases/download/v1.1.0/Subahibi-images.rpa",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Subahibi.vpk",
+        "size": 43860330,
+        "download_url": "https://github.com/haskou/subahibi-psvita/releases/download/v1.1.0/Subahibi.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "haskou",
+    "homebrew_name": "Subahibi",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/subahibi-psvita/b8b69b4b04d9c2b5bd8fc7e7f321199322d2a13ca7d146365b105f11a9e1ea89.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Wonderful Everyday PS Vita fan port",
+    "homebrew_long_description": "PS Vita port of *Wonderful Everyday Down the Rabbit-Hole* using the prebuilt RenPy-Vita 7 runtime. The port includes editable English compatibility sources, Vita UI, controller mappings and LiveArea files.",
+    "homebrew_id": "subahibi-psvita",
+    "homebrew_authors": [
+      "haskou"
+    ],
+    "homebrew_version": "1.1.0",
+    "catalog_apps": [
+      {
+        "id": "subahibi-psvita",
+        "name": "Subahibi",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/subahibi-psvita/b8b69b4b04d9c2b5bd8fc7e7f321199322d2a13ca7d146365b105f11a9e1ea89.png",
+        "category": "ports",
+        "description": "Wonderful Everyday PS Vita fan port",
+        "long_description": "PS Vita port of *Wonderful Everyday Down the Rabbit-Hole* using the prebuilt RenPy-Vita 7 runtime. The port includes editable English compatibility sources, Vita UI, controller mappings and LiveArea files.",
+        "version": "1.1.0",
+        "version_date": "2026-10-22",
+        "author_ids": [
+          "haskou"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/haskou/subahibi-psvita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/haskou/subahibi-psvita/releases/download/v1.1.0/Subahibi.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.1.0",
+    "catalog_version": "1.1.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "MetalSyntax/Snail-Mail-vita",
     "release_id": "420735260",
     "tag": "v1.0.3",
