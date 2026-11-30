@@ -507,6 +507,43 @@ def explicit_executable_game_product(description, opening, kind, taxonomy):
             "classification_source": "v11_executable_game_product"}
 
 
+def simulation_game_purpose(description, opening, kind, taxonomy):
+    """Distinguish a playable simulation from a general engine or a tool.
+
+    Only used for missing baseline classifications; no ambiguous result is
+    overridden. Require source prose establishing the playable product.
+    """
+    if kind != "homebrew":
+        return None
+    allowed = {row["id"]: {s["id"] for s in row.get("subcategories", [])}
+               for row in taxonomy if "id" in row}
+    desc, body = _clean_prose(description), _clean_prose(opening)
+    vita = r"\b(?:ps\s*vita|playstation vita)\b"
+    if not re.search(vita, desc) or _AUXILIARY.search(desc):
+        return None
+    if NEGATIVE.search(desc) or DEPENDENCY.search(desc):
+        return None
+    if any(re.match(r"^" + _PREFIX + _AUXILIARY.pattern, p)
+           for _, p in purpose_segments(description, opening)):
+        return None
+    engine = re.search(r"\blife simulation engine for\s+" + vita, body)
+    plays = re.search(r"\b(?:plays?|runs?)\s+[^.\n]{1,100}\bfrom (?:the )?files of your own copy\b", body)
+    original = re.search(r"\b(?:original pc game|original game|originally released)\b", body)
+    simulator = re.search(r"\bopen world(?:,\s*|\s+)(?:low poly\s+)?(?:police|farming|flight|train|driving|life)\s+simulator for (?:the\s+)?" + vita, desc)
+    game_world = re.search(r"\b(?:inside the game world|in the game world|in game world)\b", body)
+    if engine and plays and original and "ports" in allowed:
+        cid, subs, hit = "ports", {"simulation", "engine-port"}, engine
+    elif simulator and game_world and "games" in allowed:
+        cid, subs, hit = "games", {"simulation"}, simulator
+    else:
+        return None
+    return {"state": "suggested", "category_id": cid,
+            "subcategory_ids": sorted(subs & allowed[cid]),
+            "scores": {cid: 15},
+            "evidence": {cid: [{"match": hit.group(), "source": "playable_simulation_purpose"}]},
+            "classification_source": "v12_playable_simulation"}
+
+
 def general_game_product(description, opening, kind, taxonomy):
     """Explicit executable game/engine identity, independent of the game name.
 

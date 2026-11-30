@@ -7,7 +7,7 @@ from __future__ import annotations
 import re
 import struct
 
-from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port, reviewed_subject_port, reviewed_v71_purpose, general_game_product, explicit_executable_game_product, purpose_segments, PORT_GENRES
+from discovery_category_languages import DESCRIPTION_HEADING, STOP_HEADING, normalize, propose, foreign_target, strong_game_port, reviewed_subject_port, reviewed_v71_purpose, general_game_product, explicit_executable_game_product, simulation_game_purpose, purpose_segments, PORT_GENRES
 from pathlib import PurePosixPath
 
 TITLE = r"[A-Z0-9]{9}"
@@ -502,6 +502,10 @@ def classify_category(name, description, readme, project_type, categories):
     precise = reviewed_v71_purpose(description, opening, project_type, categories)
     if precise:
         return precise
+    if baseline["state"] == "missing":
+        simulation = simulation_game_purpose(description, opening, project_type, categories)
+        if simulation:
+            return simulation
     general = general_game_product(description, opening, project_type, categories)
     if general and baseline["state"] == "missing":
         return general

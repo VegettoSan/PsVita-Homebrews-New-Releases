@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 11
+CATEGORY_REVISION = 12
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -297,7 +297,7 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
             # A weaker result may revoke a stale suggestion, never retain it as ready.
             # Missing/ambiguous records still follow the guarded recovery below.
             if (category.get("state") == "suggested" or
-                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_"))
+                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_", "v12_"))
                      and proposed.get("state") == "suggested" and not proposed.get("distribution_note"))):
                 proposed["classifier_revision"] = CATEGORY_REVISION
                 result["category"] = proposed

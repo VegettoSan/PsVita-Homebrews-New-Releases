@@ -223,6 +223,35 @@ class MultilingualClassifierTest(unittest.TestCase):
                 result = classify_source_purpose("", desc, body, "", [], "homebrew", TAXONOMY)
                 self.assertNotEqual(result.get("classification_source"), "v11_executable_game_product")
 
+    def test_v12_playable_simulation_purpose(self):
+        from discovery_enrichment import classify_source_purpose
+        taxonomy = [
+            {"id": "games", "subcategories": [{"id": "simulation"}, {"id": "other"}]},
+            {"id": "ports", "subcategories": [{"id": "simulation"}, {"id": "engine-port"}, {"id": "other"}]},
+            {"id": "development", "subcategories": [{"id": "other"}]},
+            {"id": "utilities", "subcategories": [{"id": "other"}]},
+        ]
+        engine = "A life simulation engine for PlayStation Vita, compatible with The Sims Legacy Collection.\n\nVitaSim is a new engine, written from scratch for the PS Vita, that plays The Sims (2000) from the files of your own copy of The Sims Legacy Collection. It aims to look and behave as closely as possible to the original PC game."
+        police = "An open-world, low-poly police simulator for the PS Vita, inspired by LSPDFR."
+        for desc, body, cid, subs in [
+            ("The Sims1 PC Legacy Collection for PS Vita", engine, "ports", ["engine-port", "simulation"]),
+            (police, police + "\n\nAlmost everything you read is inside the game world.", "games", ["simulation"]),
+        ]:
+            with self.subTest(description=desc):
+                result = classify_source_purpose("", desc, body, "", [], "homebrew", taxonomy)
+                self.assertEqual(result["category_id"], cid)
+                self.assertEqual(result["subcategory_ids"], subs)
+                self.assertEqual(result["classification_source"], "v12_playable_simulation")
+        for desc, body in [
+            ("Game development library for PS Vita", engine),
+            ("PS Vita asset editor", engine),
+            ("Life simulation engine for PS Vita", "A reusable framework to develop games."),
+            (police, "A rendering experiment; no playable simulation."),
+        ]:
+            with self.subTest(description=desc):
+                result = classify_source_purpose("", desc, body, "", [], "homebrew", taxonomy)
+                self.assertNotEqual(result.get("classification_source"), "v12_playable_simulation")
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")
