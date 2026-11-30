@@ -56,6 +56,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Sync main before testing classifier and queue
+        if: github.ref == 'refs/heads/main'
+        run: git pull --ff-only origin main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -158,7 +161,29 @@ jobs:
           git add data/discovery/enrichment_state.json data/discovery/candidates.json
           if ! git diff --cached --quiet; then
             git commit -m "Checkpoint automatic discovery enrichment"
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                break
+              fi
+              git fetch origin main
+              if git merge-base --is-ancestor HEAD origin/main; then
+                break
+              fi
+              base=$(git rev-parse HEAD^)
+              # Never retry a stale classifier, taxonomy or discovery snapshot.
+              # Only unrelated documentation/dashboard HTML may be rebased.
+              if ! git merge-base --is-ancestor "$base" origin/main ||
+                 ! git diff --quiet "$base" origin/main -- . ':(exclude)README.md' ':(exclude)docs/**' ':(exclude)*.html'; then
+                echo "::error::Relevant main changes detected; checkpoint artifact retained for diagnosis."
+                exit 1
+              fi
+              if [ "$attempt" = 3 ]; then
+                echo "::error::Checkpoint push rejected after 3 attempts."
+                exit 1
+              fi
+              git rebase origin/main || { git rebase --abort || true; exit 1; }
+              sleep "$attempt"
+            done
           fi
       - name: Notify PSVitaAlive after enrichment checkpoint
         if: github.ref == 'refs/heads/main' && success()

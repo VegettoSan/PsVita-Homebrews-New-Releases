@@ -197,6 +197,32 @@ class MultilingualClassifierTest(unittest.TestCase):
             self.assertIn("racing", result["subcategory_ids"])
             self.assertEqual(result["distribution_note"]["source"], "developer_source")
 
+    def test_v11_executable_game_identity(self):
+        from discovery_enrichment import classify_source_purpose
+        cases = [
+            ("Galaxy on Fire 3D · PS Vita IPA Loader",
+             "This project is a loader that runs the iOS binary of Galaxy on Fire 3D directly on the PS Vita. It provides compatibility layers for Objective-C, OpenGL ES 1.1, audio and input, so the original ARMv6 executable runs without being rewritten."),
+            ("Illusion of Gaia (SNES) native port: Linux, Windows, macOS, Switch, Android, 3DS and PS Vita. Bring your own ROM.",
+             "A native PC and console port of Illusion of Gaia built on a static-recompilation framework, with languages, an MSU-1 soundtrack, HD scaling, New Game+ and more."),
+            ("Native ports of The Need for Speed: Special Edition for Windows (64-bit), macOS, PlayStation 3 and PlayStation Vita, made by static recompilation of the original game program.",
+             "The game runs natively without an emulator or compatibility layer."),
+        ]
+        for desc, body in cases:
+            with self.subTest(description=desc):
+                result = classify_source_purpose("", desc, body, "", [], "homebrew", TAXONOMY)
+                self.assertEqual(result["category_id"], "ports")
+                self.assertEqual(result["classification_source"], "v11_executable_game_product")
+        for desc, body in [
+            ("PS Vita IPA loader", "Install IPA files. Requires a separate game."),
+            ("PS Vita save editor", cases[0][1]),
+            ("PS Vita plugin for audio and input", cases[0][1]),
+            ("Static recompilation compiler tool for PS Vita", cases[1][1]),
+            ("Native port of a file manager for PS Vita", "Built with static recompilation. Bring your own ROM."),
+        ]:
+            with self.subTest(description=desc):
+                result = classify_source_purpose("", desc, body, "", [], "homebrew", TAXONOMY)
+                self.assertNotEqual(result.get("classification_source"), "v11_executable_game_product")
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")

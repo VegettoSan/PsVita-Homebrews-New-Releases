@@ -461,6 +461,52 @@ def reviewed_v71_purpose(description, opening, kind, taxonomy):
     return None
 
 
+def explicit_executable_game_product(description, opening, kind, taxonomy):
+    """Executable game identity outranks incidental implementation keywords.
+
+    Require affirmative source prose, never a repository name or topic alone.
+    A generic installer, editor or actual plugin must not be promoted.
+    """
+    if kind != "homebrew":
+        return None
+    allowed = next(({s["id"] for s in row.get("subcategories", [])}
+                    for row in taxonomy if row.get("id") == "ports"), None)
+    if allowed is None:
+        return None
+    desc, body = _clean_prose(description), _clean_prose(opening)
+    lead = re.split(r"[\n.!?;]|\s+(?:with|using)\s+", desc, maxsplit=1)[0]
+    if not lead or _AUXILIARY.search(lead) or NEGATIVE.search(lead) or DEPENDENCY.search(lead):
+        return None
+    segments = list(purpose_segments(description, opening))
+    if any(re.match(r"^" + _PREFIX + _AUXILIARY.pattern, part) for _, part in segments):
+        return None
+    vita = r"\b(?:ps\s*vita|playstation vita|vita)\b"
+    if not re.search(vita, desc):
+        return None
+    loader = re.search(r"\b(?:ipa|apk|binary|mach[ -]o|native|game)\s+loader\b|\bloader\s+for\b", desc)
+    execution = re.search(
+        r"\b(?:runs?|executes?|loads and executes)\s+(?:the\s+)?(?:original\s+)?"
+        r"(?:(?:ios|android|armv[67]|game)\s+)?(?:binary|executable)\s+(?:of\s+[^.\n]{2,100}|directly)\b",
+        body)
+    if not execution:
+        execution = re.search(r"\b(?:runs?|executes?)\s+(?:the\s+)?game(?:'s| s)\s+(?:own|original)\s+[^.\n]{0,60}\bbinary\b", body)
+    native_port = re.search(r"\bnative\s+ports?\b|\bports?\s+[^.\n]{0,90}\bnative\b", desc)
+    recompilation = re.search(r"\bstatic[ -]recompilation\b", desc + "\n" + body)
+    game_context = re.search(r"\b(?:own rom|original game (?:program|code|data|files|assets)|bring your own rom)\b", desc + "\n" + body)
+    if loader and execution and re.search(vita, body):
+        match = execution.group()
+    elif native_port and recompilation and game_context:
+        match = native_port.group()
+    else:
+        return None
+    genres = {sid for sid, pattern in PORT_GENRES.items() if re.search(pattern, desc)}
+    return {"state": "suggested", "category_id": "ports",
+            "subcategory_ids": sorted(genres & allowed)[:5],
+            "scores": {"ports": 18},
+            "evidence": {"ports": [{"match": match, "source": "explicit_executable_game_product"}]},
+            "classification_source": "v11_executable_game_product"}
+
+
 def general_game_product(description, opening, kind, taxonomy):
     """Explicit executable game/engine identity, independent of the game name.
 
