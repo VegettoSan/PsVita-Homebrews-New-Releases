@@ -252,6 +252,21 @@ class MultilingualClassifierTest(unittest.TestCase):
                 result = classify_source_purpose("", desc, body, "", [], "homebrew", taxonomy)
                 self.assertNotEqual(result.get("classification_source"), "v12_playable_simulation")
 
+    def test_expanded_subcategory_evidence(self):
+        from discovery_category_languages import expanded_subcategories
+        from discovery_enrichment import classify_source_purpose
+        taxonomy = [{"id":"ports","subcategories":[{"id":s} for s in ("sports","rhythm","fighting","horror","visual-novel","other")]},
+                    {"id":"utilities","subcategories":[{"id":s} for s in ("homebrew-store","other")]}]
+        for desc, tag in [("iOS to PSVita Port of PES 2011","sports"), ("PS Vita port of StepMania 5","rhythm")]:
+            result = classify_source_purpose("", desc, "", "", [], "homebrew", taxonomy)
+            self.assertEqual(result["category_id"], "ports")
+            self.assertIn(tag, result["subcategory_ids"])
+        self.assertEqual(expanded_subcategories("ports","A survival horror game","","other".split(),{"horror","survival","other"}),["horror","survival"])
+        self.assertEqual(expanded_subcategories("ports","A platformer inspired by a horror game","",["platformer"],{"platformer","horror"}),["platformer"])
+        self.assertEqual(expanded_subcategories("ports","A horror game","",["other"],{"other"}),[])
+        self.assertEqual(expanded_subcategories("utilities","A homebrew store for PS Vita","",["other"],{"homebrew-store","other"}),["homebrew-store"])
+        self.assertEqual(expanded_subcategories("media","Audiobookshelf client","",["audio"],{"audio","audiobooks"}),["audiobooks","audio"])
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")

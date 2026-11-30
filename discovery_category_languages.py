@@ -348,18 +348,23 @@ def strong_game_port(description, opening, project_type, taxonomy):
 
 
 # Reviewed subjects from developer introductions, not repository names.
-# Sports has no dedicated canonical ports subcategory, so leave it unset.
+# Genres are always checked against the current canonical taxonomy.
 _REVIEWED_SUBJECTS = (
     (r"temple run", "platformer"),
     (r"the sims 3", "simulation"),
     (r"the sims medieval", "simulation"),
     (r"rayman fiesta run", "platformer"),
     (r"real racing hd", "racing"),
-    (r"(?:pro evolution soccer 2011|pes 2011)", None),
+    (r"(?:pro evolution soccer 2011|pes 2011)", "sports"),
+    (r"nba jam(?: hd)?", "sports"),
+    (r"stepmania(?: 5)?", "rhythm"),
+    (r"marvel vs\.? capcom 2", "fighting"),
+    (r"resident evil(?: 1| 4| code veronica)?", "horror"),
+    (r"wonderful everyday(?: down the rabbit hole)?", "visual-novel"),
     (r"costume quest", "rpg"),
     (r"(?:openrct2|rollercoaster tycoon 2)", "simulation"),
     (r"gt racing\s*:?\s*(?:motor academy hd|hyundai edition)", "racing"),
-    (r"real soccer (?:2009|2010)", None),
+    (r"real soccer (?:2009|2010)", "sports"),
     (r"shrek kart", "racing"),
     (r"hero of sparta ii", "action"),
     (r"(?:tom clancy[\x27s ]+)?hawx", "simulation"),
@@ -597,3 +602,97 @@ def general_game_product(description, opening, kind, taxonomy):
             "scores": {"ports": 16},
             "evidence": {"ports": [{"match": match.group(), "source": "explicit_game_product"}]},
             "classification_source": "v8_explicit_game_product"}
+
+
+# Subcategory-only evidence: never changes the selected main category or
+# promotes a missing/ambiguous classification. Every tag is checked against
+# the live canonical taxonomy. Match affirmative primary product clauses.
+_EXPANDED_GAME_GENRES = {
+    "fighting": r"\b(?:fighting game|versus fighting game|juego de lucha)\b",
+    "sports": r"\b(?:sports game|football game|soccer game|basketball game|juego de futbol)\b",
+    "horror": r"\b(?:survival horror|horror game|juego de terror)\b",
+    "rhythm": r"\b(?:rhythm game|rhythm action game|juego de ritmo)\b",
+    "visual-novel": r"\b(?:visual novel|novela visual)\b",
+    "card": r"\b(?:card game|deckbuilding game|deck building game)\b",
+    "board": r"\b(?:board game|chess game|juego de mesa)\b",
+    "tower-defense": r"\b(?:tower defense game|tower defence game)\b",
+    "casual": r"\bcasual game\b",
+    "music": r"\bmusic game\b",
+    "trivia": r"\b(?:trivia game|quiz game)\b",
+    "survival": r"\b(?:survival game|survival horror|juego de supervivencia)\b",
+    "roguelike": r"\b(?:roguelike|rogue like)\b",
+    "roguelite": r"\b(?:roguelite|rogue lite)\b",
+    "sandbox": r"\b(?:sandbox game|juego sandbox)\b",
+    "open-world": r"\b(?:open world game|open world (?:action|adventure|rpg|simulator)|juego de mundo abierto)\b",
+    "metroidvania": r"\bmetroidvania\b",
+    "fps": r"\b(?:first person shooter|first person shooting game)\b",
+}
+_EXPANDED_SUBS = {
+    "games": _EXPANDED_GAME_GENRES,
+    "ports": _EXPANDED_GAME_GENRES,
+    "utilities": {
+        "document-reader": r"\b(?:pdf reader|document reader|pdf viewer)\b",
+        "ebook-reader": r"\b(?:ebook|e book|epub|novel|manga)\s+reader\b|\bapp for reading (?:ebooks|epubs|novels)\b",
+        "qr-scanner": r"\b(?:qr (?:code )?scanner|qr decoder)\b",
+        "activity-tracker": r"\b(?:activity log|activity tracker|playtime tracker)\b",
+        "homebrew-store": r"\bhomebrew (?:app )?(?:store|browser|shop|catalogue|catalog|downloader)\b",
+    },
+    "media": {
+        "audiobooks": r"\b(?:audiobook(?:shelf| shelf)? (?:client|player)|audiobook reader)\b",
+        "podcasts": r"\bpodcast (?:client|player)\b",
+        "radio": r"\b(?:internet radio|web radio|radio player)\b",
+        "iptv": r"\biptv (?:client|player)\b",
+        "camera": r"\b(?:camera app|photo camera)\b",
+    },
+    "networking": {
+        "social-networks": r"\b(?:bluesky|mastodon|twitter|reddit) (?:homebrew )?client\b|\bsocial network client\b",
+        "email": r"\b(?:email|e mail|imap) client\b",
+        "ai-assistants": r"\b(?:ai assistant|llm client|voice panel for [\w ]{1,40}agent)\b",
+        "wireless-display": r"\b(?:airplay|wireless display|screen mirroring)\b",
+    },
+    "emulators": {
+        "java-me": r"\b(?:java me|j2me)\b",
+        "psp": r"\b(?:psp|playstation portable) emulator\b",
+        "dreamcast": r"\bdreamcast emulator\b",
+        "dos": r"\b(?:dos emulator|dosbox)\b",
+        "android": r"\bandroid emulator\b",
+    },
+    "plugins": {
+        "quick-menu": r"\b(?:quick menu toggle|toggle for the ps vita quick menu|quick menu plugin)\b",
+        "notifications": r"\bnotification plugin\b",
+        "quality-of-life": r"\bquality of life plugin\b",
+        "battery": r"\b(?:battery indicator|battery plugin|battery alarm)\b",
+    },
+    "development": {
+        "asset-tools": r"\b(?:asset tool|asset editor|asset converter)\b",
+        "editors": r"\b(?:code editor|level editor|livearea editor)\b",
+        "build-tools": r"\b(?:build tool|build system)\b",
+    },
+    "modding": {
+        "save-editing": r"\b(?:save editor|save editing)\b",
+        "randomizers": r"\b(?:game randomizer|rom randomizer)\b",
+        "game-editors": r"\b(?:game editor|level editor)\b",
+    },
+    "system": {
+        "hardware-monitoring": r"\b(?:hardware monitor|hardware diagnostics|hardware test)\b",
+        "power-management": r"\b(?:power management tool|power management utility)\b",
+    },
+}
+
+
+def expanded_subcategories(cid, description, opening, existing, allowed):
+    patterns = _EXPANDED_SUBS.get(cid, {})
+    matches = []
+    for _, clause in purpose_segments(description, opening):
+        # Comparative and implementation-only language cannot supply tags.
+        clause = re.split(r"\b(?:inspired by|similar to|based on|such as|with support for)\b", clause, maxsplit=1)[0]
+        if cid in {"games", "ports"} and _AUXILIARY.search(clause):
+            continue
+        for tag, pattern in patterns.items():
+            if tag in allowed and re.search(pattern, clause) and tag not in matches:
+                matches.append(tag)
+    previous = [tag for tag in existing if tag in allowed and tag != "other"]
+    secondary = {"open-world", "sandbox", "survival", "roguelike", "roguelite", "metroidvania"}
+    leading = [tag for tag in matches if tag not in secondary]
+    trailing = [tag for tag in matches if tag in secondary]
+    return list(dict.fromkeys(leading + previous + trailing))[:5]

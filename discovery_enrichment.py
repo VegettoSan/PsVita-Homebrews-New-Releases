@@ -556,6 +556,7 @@ def classify_category(name, description, readme, project_type, categories):
 def classify_source_purpose(name, description, opening, release_intro, topics, project_type, categories):
     """Separate primary source prose from supplemental release/topic evidence."""
     from discovery_purpose import purpose_text
+    from discovery_category_languages import expanded_subcategories
     restriction = re.search(
         r"\b(?:not for (?:public )?(?:re)?distribution|do not (?:re)?distribute|"
         r"no (?:redistribution|re distribution) (?:allowed|permitted)|"
@@ -575,7 +576,7 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
             primary["classification_source"] = "project_and_matched_release"
     if primary["state"] == "suggested":
         allowed = next(({s["id"] for s in c.get("subcategories", [])} for c in categories if c["id"] == primary["category_id"]), set())
-        subs = list(dict.fromkeys(s for s in primary["subcategory_ids"] if s in allowed and s != "other"))
+        subs = expanded_subcategories(primary["category_id"], description, opening, primary["subcategory_ids"], allowed)
         primary["subcategory_ids"] = subs or (["other"] if "other" in allowed else [])
     primary["source_topics"] = [str(topic)[:80] for topic in topics[:20] if isinstance(topic, str)]
     # Preservation metadata is not a category. Keep the technical suggestion
