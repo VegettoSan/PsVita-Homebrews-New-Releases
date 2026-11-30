@@ -37,6 +37,8 @@ def file_priority(path):
         return 1
     if len(p.parts) == 1 and n.startswith("readme"):
         return 1
+    if len(p.parts) == 1 and n in {"core.txt", "rom.txt"}:
+        return 2
     if re.search(r"title.?id|param|manifest|version|config|build|package|vita|psp2", n) and p.suffix.casefold() in TEXT_SUFFIXES:
         return 2
     if n.startswith(("readme", "changelog", "release", "install")):
@@ -556,7 +558,7 @@ def classify_category(name, description, readme, project_type, categories):
 def classify_source_purpose(name, description, opening, release_intro, topics, project_type, categories):
     """Separate primary source prose from supplemental release/topic evidence."""
     from discovery_purpose import purpose_text
-    from discovery_category_languages import expanded_subcategories, structured_product_purpose
+    from discovery_category_languages import expanded_subcategories, structured_product_purpose, corroborated_sparse_product
     restriction = re.search(
         r"\b(?:not for (?:public )?(?:re)?distribution|do not (?:re)?distribute|"
         r"no (?:redistribution|re distribution) (?:allowed|permitted)|"
@@ -568,7 +570,8 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
     # Resolve missing or compatible classifications only; never override a
     # conflicting primary product or a target-review state.
     if primary["state"] in {"missing", "suggested"}:
-        structured = structured_product_purpose(description, opening, project_type, categories, release_intro)
+        structured = (structured_product_purpose(description, opening, project_type, categories, release_intro)
+                      or corroborated_sparse_product(description, opening, release_intro, project_type, categories))
         if structured and (primary["state"] == "missing" or primary["category_id"] == structured["category_id"]) and not any(
                 cid != structured["category_id"] and score >= 5 for cid, score in primary["scores"].items()):
             if primary["state"] == "suggested":

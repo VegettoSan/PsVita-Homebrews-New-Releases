@@ -18,7 +18,7 @@ from discovery_enrichment import (
     classify_category, classify_source_purpose, prioritized_paths, resolve_title, sfo_title_id, text_evidence,
 )
 
-from discovery_purpose import root_purpose, purpose_text, similarity_advice
+from discovery_purpose import root_purpose, purpose_text, similarity_advice, configured_game_launcher
 from discovery_readiness import readiness
 from discovery_author_profiles import author_proposal
 from discovery_vpk import select_vpk, verify_download, latest_publication_asset
@@ -138,6 +138,7 @@ def inspect(entry, taxonomy, official, retired, max_files):
     app = entry.get("app_draft") or {}
     readmes = []
     matched_release_intro = ""
+    launcher_config = {}
     skipped = []
     errors = []
     read_count = 0
@@ -167,7 +168,8 @@ def inspect(entry, taxonomy, official, retired, max_files):
                for asset in assets if isinstance(assets, list)):
             requirements.extend(extract_requirements(body, "release:" + tag, tag))
             if not matched_release_intro:
-                matched_release_intro = purpose_text(body)[:1200]
+                release_name = re.sub(r"[\r\n]+", " ", str(release.get("name") or ""))[:180].strip()
+                matched_release_intro = (("Release title: " + release_name + "\n\n") if release_name else "") + purpose_text(body)[:1200]
     for path in paths[:max_files]:
         try:
             raw = read_file(endpoint, platform, path, ref)
@@ -200,7 +202,9 @@ def inspect(entry, taxonomy, official, retired, max_files):
         build = name in {"cmakelists.txt", "makefile", "gnumakefile", "projectsettings.asset"} or name.endswith((".cmake", ".mk"))
         kind = "build" if build else "documentation" if doc else "code"
         if name.startswith("readme"):
-            readmes.append((path, body[:12000]))
+            readmes.append((path, body[:131072]))
+        if path.casefold() in {"core.txt", "rom.txt"} and len(body) <= 256:
+            launcher_config[path.casefold()] = body
         evidence.extend(text_evidence(body, path, kind, ref))
         if relevant_document(path):
             requirements.extend(extract_requirements(body, path, ref))
@@ -216,6 +220,9 @@ def inspect(entry, taxonomy, official, retired, max_files):
                       "fork": bool(repo.get("forked_from_project")), "group": namespace.get("kind") != "user"}
     # Read only root README translations; persist bounded source prose with ref.
     opening, source_paths = root_purpose(readmes)
+    if configured_game_launcher(launcher_config.get("core.txt", ""), launcher_config.get("rom.txt", "")):
+        opening = "Verified source configuration: one Libretro core and one ROM path.\n\n" + opening[:3450]
+        source_paths += ["core.txt", "rom.txt"]
     description = str(repo.get("description") or app.get("description") or "")[:1800]
     topics = repo.get("topics") or repo.get("tag_list") or []
     topics = [str(x)[:80] for x in topics[:20] if isinstance(x, str)] if isinstance(topics, list) else []

@@ -41,11 +41,56 @@ def navigation(line):
     return bool(pieces) and all(_NAV_WORDS.fullmatch(x) for x in pieces if x) and any(pieces)
 
 
+def documented_vita_target(raw):
+    """Scan a larger bounded root README only for explicit working Vita targets.
+
+    No new general-purpose prose enters the classifier from late sections.
+    Ignore code blocks, comments, plans, dependencies, and platform names alone.
+    """
+    raw = re.sub(r"<!--.*?-->", "", str(raw)[:131072], flags=re.S)
+    active, fence = False, ""
+    for line in raw.splitlines()[:3000]:
+        line = line.strip()
+        if line.startswith(("\x60\x60\x60", "~~~")):
+            token = line[:3]
+            if not fence:
+                fence = token
+            elif fence == token:
+                fence = ""
+            continue
+        if fence:
+            continue
+        heading = re.match(r"^#{1,6}\s+(.+)$", line)
+        if heading:
+            label = normalize(clean_line(heading.group(1))).strip(" :")
+            active = bool(re.fullmatch(r"(?:ps\s*vita|playstation vita)(?:\s*\((?:early|alpha|beta|experimental|preview|wip)\))?", label))
+            continue
+        if not active or line.startswith((">", "!", "|")):
+            continue
+        value = normalize(clean_line(line))
+        if (re.search(r"\b(?:builds?|runs?|plays?|works?|tested|playable)\b", value)
+                and re.search(r"\b(?:ps\s*vita|playstation vita|vita3k|real vita)\b", value)
+                and not re.search(r"\b(?:not|planned|planning|future|will|may|could|unsupported|requires?|install|dependencies|example)\b", value)):
+            return True
+    return False
+
+
+def configured_game_launcher(core, rom):
+    """Static evidence from a fixed root core/ROM configuration pair.
+
+    Never open the referenced files or treat their paths as download links.
+    """
+    core, rom = str(core).strip(), str(rom).strip()
+    return bool(re.fullmatch(r"(?:app0|ux0|uma0):/?[a-zA-Z0-9_./ -]{1,150}_libretro\.self", core, re.I)
+                and re.fullmatch(r"(?:ux0|uma0|app0):/?[a-zA-Z0-9_./ -]{1,180}\.(?:gba|gbc|gb|nes|sfc|smc|n64|z64|nds|md|gen|sms|gg|pce|ngp|ws|wsc|chd|cue|iso|bin|zip)", rom, re.I)
+                and ".." not in core and ".." not in rom)
+
+
 def paragraphs(raw, max_chars=3200):
     """Read introduction and explicit description/language sections only."""
     text = re.sub(r"<!--.*?-->", "", str(raw)[:24000], flags=re.S)
     out, current = [], []
-    vita_target = False
+    vita_target = documented_vita_target(raw)
     target_section = False
     fenced = False
     enabled = True
@@ -141,7 +186,7 @@ def paragraphs(raw, max_chars=3200):
         current.append(value)
     flush()
     if vita_target:
-        out.insert(0 if not out else 1, "Supported platform: PlayStation Vita (working build documented)")
+        out.insert(0, "Supported platform: PlayStation Vita (working build documented)")
     selected, used = [], 0
     for value in out:
         if value in selected or used + len(value) > max_chars:

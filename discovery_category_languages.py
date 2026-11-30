@@ -658,6 +658,9 @@ def structured_product_purpose(description, opening, kind, taxonomy, release_int
     # dependency or instructions for launching the main product.
     launcher = re.search(r"(?m)^" + _PREFIX + r"(?:(?:ps\s*vita|playstation vita|vita)\s+)?(?:application |app |homebrew )?launcher\b", primary)
     educational = re.search(r"\b(?:trainer|visualizer|visualiser|visualizador|simulator)\b", primary)
+    # Explicit correction of a label is different from a bare negated purpose.
+    if not educational:
+        educational = re.search(r"\bnot (?:an? )?tester\b[^.!?\n]{0,100}\b(?:more like|rather|instead)\s+(?:an? )?(?:trainer|visualizer|visualiser)\b", body)
     learning = re.search(r"\b(?:school|students?|learn(?:ing)?|teach(?:ing)?|train myself|practice)\b", primary)
     algorithm = re.search(r"\b(?:algorithms?|sorting|sort(?:s|ed)?|stacks?|programming|coding|data structures)\b", primary)
     # Ports with actual engine/game data and corroborated game execution
@@ -696,7 +699,63 @@ def structured_product_purpose(description, opening, kind, taxonomy, release_int
             "subcategory_ids": [tag for tag in tags if tag in allowed[cid]][:5],
             "scores": {cid: 16},
             "evidence": {cid: [{"match": hit.group(), "source": "structured_product_purpose"}]},
-            "classification_source": "v16_structured_product_purpose"}
+            "classification_source": "v17_structured_product_purpose"}
+
+
+
+def corroborated_sparse_product(description, opening, release_intro, kind, taxonomy):
+    """Resolve sparse but affirmative project identity, never names alone.
+
+    Release evidence is already bound to the selected VPK by the caller.
+    Reject companion tools and conflicts; do not infer genres from titles.
+    """
+    if kind != "homebrew":
+        return None
+    allowed = {c["id"]: {s["id"] for s in c.get("subcategories", [])} for c in taxonomy}
+    desc, body, release = map(_clean_prose, (description, opening, release_intro))
+    vita = r"(?:ps\s*vita|playstation vita|vita)"
+    if not re.search(r"\b" + vita + r"\b", desc + "\n" + body):
+        return None
+    # A direct game shortcut has both an explicit play-through-emulation
+    # purpose and a fixed ROM/core configuration pair in the same source.
+    config = "verified source configuration: one libretro core and one rom path." in body
+    play = re.search(r"\bplay\s+[^.!?\n]{3,160}\b(?:on|for)\s+(?:your |the )?" + vita + r"\b[^.!?\n]{0,100}\b(?:retroarch|libretro|emulator|emulation core)\b", body)
+    if config and play and not re.search(r"\b(?:multi system emulator|emulation frontend|rom downloader|rom manager)\b", desc):
+        cid, tags, hit = "utilities", ["launcher"], play
+    else:
+        if NEGATIVE.search(desc) or DEPENDENCY.search(desc) or _AUXILIARY.search(desc):
+            return None
+        # A reverse-engineered source port whose same named subject is
+        # explicitly declared a game by the asset-matched release title.
+        subject = re.search(r"\breverse engineered source code of\s+([a-z0-9][a-z0-9 :']{1,100}?)\s+with\s+" + vita + r"\s+port\b", desc)
+        label = re.search(r"(?m)^release title:\s*([^\n]{1,180})", release)
+        same_game = None
+        if subject and label:
+            name = subject.group(1).strip()
+            pattern = r"\b" + re.escape(name) + r"\b"
+            if (re.search(pattern, label.group(1)) and re.search(r"\bgame version\b", label.group(1))
+                    and re.search(pattern + r"[^.!?\n]{0,50}\bported\s+to\s+" + vita + r"\b", body)
+                    and not _AUXILIARY.search(label.group(1))):
+                same_game = subject
+        # A developer's affirmative "first game" label in the selected
+        # release is sufficient for Games/Other only when the same product
+        # title appears in the Vita-targeted primary description. No genre guess.
+        first_game = re.search(r"\b(?:my |our )?first game\b", release)
+        title = re.search(r"^([a-z0-9][a-z0-9 &' :]{2,100}?)\s+(?:v\d|for\s+(?:the\s+)?" + vita + r"\b)", desc)
+        if same_game:
+            cid, tags, hit = "ports", [], same_game
+        elif (first_game and title and not re.search(r"\b(?:port|remake|collection|compilation|demo|engine)\b", desc)
+                and re.search(r"\b" + re.escape(title.group(1).strip()) + r"\b", release)
+                and not re.search(r"\b(?:first game (?:to|that|supported|tested|in)|support for|editor|launcher|emulator|tool)\b", release)):
+            cid, tags, hit = "games", [], first_game
+        else:
+            return None
+    if cid not in allowed:
+        return None
+    return {"state":"suggested", "category_id":cid,
+            "subcategory_ids":[s for s in tags if s in allowed[cid]],
+            "scores":{cid:16}, "evidence":{cid:[{"match":hit.group(), "source":"asset_matched_source_product"}]},
+            "classification_source":"v17_corroborated_sparse_product"}
 
 
 # Subcategory-only evidence: never changes the selected main category or

@@ -368,6 +368,43 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertEqual(expanded_subcategories("ports","A platformer inspired by a twin-stick shooter","",["platformer"],{"platformer","shooter"}),["platformer"])
         self.assertIsNone(structured_product_purpose("A Vita port of an app","Download and update games.","homebrew",taxonomy))
 
+    def test_v17_long_documents_and_sparse_product_evidence(self):
+        from discovery_purpose import root_purpose, documented_vita_target, configured_game_launcher
+        from discovery_enrichment import classify_source_purpose
+        from discovery_category_languages import corroborated_sparse_product
+        ids = {"ports":["engine-port","other"], "games":["other"],
+               "utilities":["launcher","other"], "education":["programming","other"]}
+        taxonomy = [{"id":k,"subcategories":[{"id":v} for v in vs]} for k,vs in ids.items()]
+        intro = "A from-scratch reimplementation of the classic game engine that runs on your own copy of the game."
+        doc = "# Engine\n" + intro + "\n## Install\n" + ("Desktop instructions only. " * 1400) + "\n### PS Vita (early)\nThe app builds as a PS Vita app that plays in the Vita3K emulator.\n"
+        self.assertTrue(documented_vita_target(doc))
+        opening, _ = root_purpose([("README.md",doc)])
+        self.assertIn("Supported platform: PlayStation Vita",opening)
+        def classify(desc, body, rel=""):
+            return classify_source_purpose("",desc,body,rel,[],"homebrew",taxonomy)
+        self.assertEqual(classify(intro,opening)["category_id"],"ports")
+        self.assertFalse(documented_vita_target("### PS Vita (early)\nThe app will run on PS Vita in the future."))
+        self.assertFalse(documented_vita_target("### PS Vita (early)\nRequires Vita3K to build the example."))
+        self.assertFalse(documented_vita_target("\x60\x60\x60\n### PS Vita\nThe app runs on PS Vita.\n\x60\x60\x60"))
+        self.assertTrue(configured_game_launcher("app0:core_libretro.self","ux0:Roms/GBA/demo.gba"))
+        self.assertFalse(configured_game_launcher("app0:core_libretro.self","https://example.org/demo.gba"))
+        self.assertFalse(configured_game_launcher("app0:../core_libretro.self","ux0:demo.gba"))
+        body = "Verified source configuration: one Libretro core and one ROM path.\n\nPlay the demo of Space Adventure on your PS Vita with the power of RetroArch."
+        result = classify("Space Adventure GBA Demo for PS Vita",body)
+        self.assertEqual(result["category_id"],"utilities")
+        self.assertIn("launcher",result["subcategory_ids"])
+        self.assertIsNone(corroborated_sparse_product("Space Adventure GBA Demo for PS Vita",body.split("\n\n")[1],"","homebrew",taxonomy))
+        result = classify("Algorithm Trainer for PSVita","Made to train myself for school.\nThis is not a tester, it's more like a trainer or a visualizer.\nUse bubble sort to reset stacks.")
+        self.assertEqual(result["category_id"],"education")
+        self.assertEqual(result["subcategory_ids"],["programming"])
+        result = classify("Reverse-engineered source code of Ocean Journey with PSVita Port","Ocean Journey v2 is ported to PSVita.","Release title: Ocean Journey v2 game version")
+        self.assertEqual(result["category_id"],"ports")
+        self.assertIsNone(corroborated_sparse_product("Reverse-engineered source code of Ocean Journey with PSVita Port","Ocean Journey v2 is ported to PSVita.","Release title: Different Title game version","homebrew",taxonomy))
+        result = classify("Little Delivery V0.1 for the Playstation Vita","Little Delivery V0.1 for the Playstation Vita.","Little Delivery V0.1 (First game)")
+        self.assertEqual(result["category_id"],"games")
+        self.assertIsNone(corroborated_sparse_product("Little Delivery V0.1 for PS Vita","Little Delivery V0.1 for PS Vita.","Different Title (First game)","homebrew",taxonomy))
+        self.assertIsNone(corroborated_sparse_product("Little Delivery V0.1 for PS Vita","Little Delivery V0.1 for PS Vita.","Little Delivery first game supported","homebrew",taxonomy))
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")
