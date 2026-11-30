@@ -267,6 +267,37 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertEqual(expanded_subcategories("utilities","A homebrew store for PS Vita","",["other"],{"homebrew-store","other"}),["homebrew-store"])
         self.assertEqual(expanded_subcategories("media","Audiobookshelf client","",["audio"],{"audio","audiobooks"}),["audiobooks","audio"])
 
+    def test_precise_emulator_platforms(self):
+        from discovery_enrichment import classify_source_purpose
+        from discovery_category_languages import expanded_subcategories
+        ids = {"nintendo-3ds", "nintendo-ds", "amiga", "commodore",
+               "commodore-64", "chip-8", "pico-8", "atari", "atari-lynx",
+               "sega-model-1", "arcade", "macintosh", "ibm-pc", "zx-spectrum",
+               "game-runtimes", "multi-system", "psp", "other"}
+        taxonomy = [{"id":"emulators","subcategories":[{"id":x} for x in ids]}]
+        cases = [
+            ("Nintendo 3DS emulator for PS Vita", "nintendo-3ds"),
+            ("Emulador de Nintendo 3DS para PS Vita", "nintendo-3ds"),
+            ("Amiga 500/1200 emulator for PSVITA.", "amiga"),
+            ("Commodore 64 emulator.", "commodore-64"),
+            ("CHIP-8/SCHIP-8 emulator for PS Vita.", "chip-8"),
+            ("Atari Lynx emulator for PS Vita.", "atari-lynx"),
+            ("Sega Model 1 emulator for PS Vita.", "sega-model-1"),
+            ("68k Macintosh emulator for PSVITA.", "macintosh"),
+            ("Multiplatform x86 emulator.", "ibm-pc"),
+            ("ZX Spectrum 48k emulator.", "zx-spectrum"),
+        ]
+        for desc, tag in cases:
+            with self.subTest(description=desc):
+                result = classify_source_purpose("", desc, "", "", [], "homebrew", taxonomy)
+                self.assertEqual(result["category_id"], "emulators")
+                self.assertEqual(result["subcategory_ids"][0], tag)
+        self.assertEqual(expanded_subcategories("emulators", "A PICO-8 player for PS Vita", "", ["other"], ids), ["pico-8"])
+        self.assertEqual(expanded_subcategories("emulators", "A MUGEN interpreter for PS Vita", "", ["other"], ids), ["game-runtimes"])
+        self.assertEqual(expanded_subcategories("emulators", "A 3DS emulator for PS Vita inspired by a PSP emulator", "", ["other"], ids), ["nintendo-3ds"])
+        self.assertEqual(expanded_subcategories("emulators", "Multi-system emulator for 3DS", "", ["multi-system"], ids)[0], "multi-system")
+        self.assertEqual(expanded_subcategories("emulators", "A 3DS emulator for PS Vita", "", ["other"], {"other"}), [])
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")

@@ -651,6 +651,33 @@ _EXPANDED_SUBS = {
         "wireless-display": r"\b(?:airplay|wireless display|screen mirroring)\b",
     },
     "emulators": {
+        "nintendo-3ds": r"\b(?:nintendo\s+)?3ds\b",
+        "atari-lynx": r"\batari\s+lyn[xs]\b",
+        "atari-2600": r"\batari\s+2600\b",
+        "atari-5200": r"\batari\s+5200\b",
+        "atari-7800": r"\batari\s+7800\b",
+        "atari-st": r"\batari\s+st\b",
+        "atari-jaguar": r"\batari\s+jaguar\b",
+        "amiga": r"\b(?:commodore\s+)?amiga\b",
+        "commodore-64": r"\b(?:commodore\s+64|c64)\b",
+        "commodore-128": r"\b(?:commodore\s+128|c128)\b",
+        "macintosh": r"\b(?:68k\s+macintosh|macintosh emulator|emulator (?:for|of) (?:the )?macintosh|emulador de macintosh)\b",
+        "ibm-pc": r"\b(?:ibm\s+pc|x86 emulator|emulator (?:of|for) (?:the )?x86|emulador (?:de|x86) x86)\b",
+        "zx-spectrum": r"\b(?:sinclair\s+)?zx\s+spectrum\b",
+        "msx": r"\bmsx(?:2|\s+2)?\b",
+        "chip-8": r"\b(?:super\s*)?chip\s*8\b",
+        "pico-8": r"\bpico\s*8\b",
+        "tamagotchi": r"\btamagotchi\b",
+        "sega-model-1": r"\bsega\s+model\s+1\b",
+        "sega-32x": r"\b(?:sega\s+)?32x\b",
+        "gamecube": r"\b(?:nintendo\s+)?gamecube\b",
+        "playstation-2": r"\b(?:playstation\s*2|ps2)\b",
+        "wii": r"\bwii\b(?!\s+u\b)",
+        "intellivision": r"\bintellivision\b",
+        "3do": r"\b3do\b",
+        "pc-fx": r"\bpc\s*fx\b",
+        "super-game-boy": r"\bsuper\s+game\s+boy\b",
+        "game-runtimes": r"\b(?:mugen interpreter|rpg maker (?:2000|2003|2k|2k3)[^.\n]{0,40}(?:player|interpreter)|nscripter interpreter|scummvm|game maker studio games loader|gamemaker studio games loader)\b",
         "java-me": r"\b(?:java me|j2me)\b",
         "psp": r"\b(?:psp|playstation portable) emulator\b",
         "dreamcast": r"\bdreamcast emulator\b",
@@ -688,6 +715,15 @@ def expanded_subcategories(cid, description, opening, existing, allowed):
         clause = re.split(r"\b(?:inspired by|similar to|based on|such as|with support for)\b", clause, maxsplit=1)[0]
         if cid in {"games", "ports"} and _AUXILIARY.search(clause):
             continue
+        # A platform mentioned in a comparison or port's host requirements is
+        # not automatically the emulated system. Require target evidence in
+        # the same primary clause, including recognized runtime declarations.
+        if cid == "emulators" and not re.search(
+                r"\b(?:emulat\w*|emulad\w*|interpreter|player|games loader|runs? (?:games|software)|play your old|virtual machine)\b|エミュレータ|模拟器", clause):
+            continue
+        if cid == "emulators" and re.search(
+                r"\b(?:port from|ported from|based on|build for|available for)\b", clause):
+            continue
         for tag, pattern in patterns.items():
             if tag in allowed and re.search(pattern, clause) and tag not in matches:
                 matches.append(tag)
@@ -695,4 +731,6 @@ def expanded_subcategories(cid, description, opening, existing, allowed):
     secondary = {"open-world", "sandbox", "survival", "roguelike", "roguelite", "metroidvania"}
     leading = [tag for tag in matches if tag not in secondary]
     trailing = [tag for tag in matches if tag in secondary]
+    if cid == "emulators" and "multi-system" in previous:
+        return list(dict.fromkeys(["multi-system"] + leading + previous + trailing))[:5]
     return list(dict.fromkeys(leading + previous + trailing))[:5]
