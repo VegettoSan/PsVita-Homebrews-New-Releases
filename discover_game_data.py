@@ -156,6 +156,7 @@ def missing_ports(catalog):
             "id": app_id,
             "title_id": str(app.get("title_id") or ""),
             "name": name,
+            "version_date": str(app.get("version_date") or "").strip(),
             "icon": str(app.get("icon") or ""),
             "reason": note,
             "repositories": [list(r) for r in app_repos(app)],
