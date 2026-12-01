@@ -219,7 +219,9 @@ original, sin cambios en sus filtros) y **Búsqueda de Game Data**.
 **Solo aparecen ports con alguna referencia documentada** y que no tengan ya
 un enlace Game Files, Data Files ni un data_url en el catálogo oficial. Los
 ports sin evidencia se contabilizan internamente, pero no aparecen como
-tarjetas vacías.
+tarjetas vacías. Las tarjetas se muestran por fecha de versión del catálogo
+oficial, de más reciente a más antigua; los ports sin fecha válida quedan al
+final. La fecha del hallazgo de un archivo no se confunde con la del port.
 
 Fuentes reconocidas:
 
