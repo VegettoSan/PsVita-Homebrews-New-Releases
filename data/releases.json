@@ -271,6 +271,162 @@
   },
   {
     "platform": "github",
+    "repo": "MetalSyntax/Guitar-Rock-Tour-2-iOS-vita",
+    "release_id": "463852485",
+    "tag": "v0.1",
+    "name": "Guitar Rock Tour 2 (PS Vita) — Beta Release v0.1",
+    "url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-2-iOS-vita/releases/tag/v0.1",
+    "published": "2026-11-30T19:39:43Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Guitar Rock Tour 2 (PS Vita) — Beta Release v0.1\n\nFirst WIP / beta build of the native iOS-to-PS Vita wrapper port of *Guitar Rock Tour 2* (iOS v2.0.7). On physical PS Vita hardware (`logs/guitarrocktour2_004.log`), the game boots through the Mach-O loader and Objective-C runtime, initializes **Irrlicht Engine 1.4.2** over **vitaGL**, loads UI sprites, bitmap fonts, track covers, and 3D menu assets, renders frames on screen, and opens the **Select + Start** options menu. Song gameplay, fret/strum `controls.txt` calibration, audio playback, and save persistence still need console verification.\n\n## 📦 Release Package Contents\n\n- **`guitarrocktour2.vpk`** — the loader (Title ID `PSVGRT002`, version `01.00`), with the LiveArea. Contains no game code or assets.\n- **`rebase.bin`** — relocation table for the v2.0.7 `GuitarRockTour2` executable (`59,502` words).\n- **`binds.bin`** — import bindings for the Apple framework functions the executable uses (`5,108` slots / `391` symbols).\n- **`controls.txt`** — starter button → touch mapping file (currently still holds template labels and needs fret/strum calibration for *Guitar Rock Tour 2*; editable without recompiling).\n\n## 🛠️ What are rebase.bin and binds.bin?\n\nThe loader maps the armv6 iOS executable at a fixed slide (`0x98000000`). `rebase.bin` lists every word holding an absolute address that must be shifted by that slide, and `binds.bin` lists the slots the executable imports from Apple frameworks. Both are generated from your own decrypted executable by `tools/ios_prep.py` (invoked by `tools/stage_data.sh`); the attached copies match the v2.0.7 IPA.\n\n## 🚀 Player Installation Guide\n\n1. **Requirements**: PS Vita / PS TV on Enso 3.60 or 3.65 with **kubridge** (`ur0:tai/kubridge.skprx`) under `*KERNEL` in `ur0:tai/config.txt`, and `libshacccg.suprx` in `ur0:data/`.\n2. **Game files**: a decrypted *Guitar Rock Tour 2* **v2.0.7** IPA (`cryptid 0`). With Python 3 and `ffmpeg`, clone the repository, extract `Payload/GuitarRockTour2.app/`, link it as `game_app`, and run:\n   ```bash\n   tools/stage_data.sh\n   ```\n   This populates `ux0_data/guitarrocktour2/` with `game_app/`, `rebase.bin`, `binds.bin`, and `controls.txt`.\n3. **Copy** `ux0_data/guitarrocktour2/` to `ux0:data/guitarrocktour2/` on the PS Vita (`game_app/`, `rebase.bin`, `binds.bin`, `controls.txt`).\n4. **Install** `guitarrocktour2.vpk` with VitaShell.\n5. **Options**: hold **Select + Start** in game to change screen size, filter, MSAA, rotation, V-Sync, CPU/GPU clock, button guide, iPhone profile, or button bindings (saved to `options.txt` and `controls.txt`).\n\n## 🎮 Controls\n\n| Input | Current / Planned Action | Status |\n| :---: | :--- | :---: |\n| **Front Touchscreen** | Touch input for menus, frets, and strumming (up to 4 fingers) | ✅ Working |\n| **Left Stick / D-Pad Left–Right** | `UIAccelerometer` tilt input | 🧪 Not confirmed |\n| **Physical Buttons** (`CROSS`, `CIRCLE`, `SQUARE`, `TRIANGLE`, `LTRIGGER`, `RTRIGGER`, `START`, `SELECT`, D-Pad, Rear Touch) | Mapped to on-screen touch coordinates via `controls.txt` (currently placeholder template labels) | 🟡 Needs calibration |\n| **Select + Start** | Port options and button-remapping menu (game paused) | ✅ Working |\n\n## 📋 Changelog (v0.1)\n\n- **Mach-O loader & ObjC bootstrap**: the bundle has no `MainWindow.nib` → `UIApplicationMain` creates the `Framework` delegate directly, initializing `UIWindow`, `ScreenView`, and `EAGLContext` (`59,502` rebase words, `5,108` import slots, `309` global constructors, `20` game ObjC classes).\n- **Darwin `swscanf` import**: `GuitarRockTour2` imports `swscanf`, which was missing in the shared C shim → added `swscanf` to `source/darwin.c`.\n- **Landscape rotation**: the game calls `setStatusBarOrientation:1`, which caused `ui_status_portrait()` to force `gles_rotation()` to `0` and ignore `port_rotation` → removed `|| ui_status_portrait()` from `gles_rotation()` in `source/gles.c`.\n- **Options menu & multi-touch**: extended the **Select + Start** overlay with `FPS / V-Sync`, `CPU / GPU clock` (`444/222` vs `333/166` MHz), `Button guide`, `iPhone profile`, `vglUseTripleBuffering(GL_TRUE)`, and 4-finger multi-touch (`MAX_REAL_FINGERS 4`).\n- **Frame pacing & diagnostics**: `PORT_GL_DIAG` defaulted to `1`, triggering per-frame `glGetError()` checks, TGA frame captures, and synchronous touch logs → set `PORT_GL_DIAG 0` in `source/port_config.h`, defaulted `opt_btn_guide` to `0`, removed synchronous touch logging in `source/uikit.c`, and capped `sceKernelDelayThread` to `2 ms` during active rendering.\n\n## ⚠️ Known Issues\n\n- **Not yet verified on console**: full song gameplay, audio playback (`OpenAL` / `.mpc` track decoding), save persistence (`Documents/*.sav`), accelerometer tilt, and the post-log-004 rotation/performance changes.\n- **Placeholder `controls.txt`**: currently still uses racing template labels (`Gas`, `Brake`, `Nitro`, `Pause`) and needs calibration to *Guitar Rock Tour 2*'s fret and strum touch zones.\n- **Intro video (`Splash.mp4`)**: `MPMoviePlayerController` failed frame-buffer allocation (`0x80024302`, `1,048,576` bytes) in `logs/guitarrocktour2_004.log` and skipped cleanly (`0 frames`) to the menu.\n- **Online features disabled**: StoreKit (`CStore` / `SKPaymentQueue`) is stubbed; DLC songs cannot be downloaded (base setlist only).\n- **Harmless staging warning**: `UserSavedSettings.caf` is not an audio file; the `ffmpeg` warning during `tools/stage_data.sh` is harmless.\n\n## 🐛 Reporting Bugs & Crashes\n\nIf you run into a crash, freeze, or graphical/audio glitch, please open an issue on [GitHub Issues](https://github.com/MetalSyntax/Guitar-Rock-Tour-2-iOS-vita/issues) with:\n\n1. Your PS Vita / PS TV model, firmware/CFW version (e.g. Enso 3.60 / 3.65), and `kubridge` version.\n2. Steps to reproduce the issue (which song, menu, or option triggered it).\n3. The latest log file from `ux0:data/guitarrocktour2/logs/` (`guitarrocktour2_NNN.log`).\n4. Any crash dump (`ux0:data/psp2core-*.psp2dmp`, including `GPUCRASH` dumps) if the system generated one.\n\n---\n\nInstallation and build instructions: see [README.md](README.md).\n",
+    "assets": [
+      {
+        "name": "binds.bin",
+        "size": 162735,
+        "download_url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-2-iOS-vita/releases/download/v0.1/binds.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "guitarrocktour2.vpk",
+        "size": 2502653,
+        "download_url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-2-iOS-vita/releases/download/v0.1/guitarrocktour2.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "rebase.bin",
+        "size": 238016,
+        "download_url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-2-iOS-vita/releases/download/v0.1/rebase.bin",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "Guitar Rock Tour 2",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/guitar-rock-tour-2-ios-vita/42b2b2aece023ce0cfa9a072fbde3e07143a5426efe0e3536a4505d842834601.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "iOS to PSVita port of Guitar Rock Tour 2",
+    "homebrew_long_description": "Guitar Rock Tour 2 · PS Vita Port",
+    "homebrew_id": "guitar-rock-tour-2-ios-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "0.1",
+    "catalog_apps": [
+      {
+        "id": "guitar-rock-tour-2-ios-vita",
+        "name": "Guitar Rock Tour 2",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/guitar-rock-tour-2-ios-vita/42b2b2aece023ce0cfa9a072fbde3e07143a5426efe0e3536a4505d842834601.png",
+        "category": "ports",
+        "description": "iOS to PSVita port of Guitar Rock Tour 2",
+        "long_description": "Guitar Rock Tour 2 · PS Vita Port",
+        "version": "0.1",
+        "version_date": "2026-11-30",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-2-iOS-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-2-iOS-vita/releases/download/v0.1/guitarrocktour2.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.1",
+    "catalog_version": "0.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "MetalSyntax/Guitar-Rock-Tour-iOS-vita",
+    "release_id": "463852384",
+    "tag": "v0.1",
+    "name": "Guitar Rock Tour (PS Vita) — Beta Release v0.1",
+    "url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-iOS-vita/releases/tag/v0.1",
+    "published": "2026-11-30T19:39:38Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Guitar Rock Tour (PS Vita) — Beta Release v0.1\n\nFirst public build of the native iOS-to-PS Vita wrapper port of *Guitar Rock Tour* (iOS v1.3.7). On physical hardware, the intro movie (`Splash.mp4`), menus, and song gameplay all work with OpenAL `.ogg` audio, 4-finger front multitouch, and mapped fret/Star Power buttons (`logs/guitarrocktour_019.log`).\n\n## 📦 Release Package Contents\n\n- **`guitarrocktour.vpk`** — the loader and runtime (Title ID `PSVGRT001`, version `01.00`), including LiveArea assets. No game code or assets.\n- **`rebase.bin`** — relocation table for the v1.3.7 `GuitarRockTour` executable (12,062 words, with 7 false-positive literal-pool entries removed).\n- **`binds.bin`** — import slot table for the Apple framework symbols used by the executable (690 slots / 278 symbols).\n- **`controls.txt`** — default 7-button → touch mapping for the Guitar Rock Tour fret lane, Star Power, and Pause (editable without recompiling).\n\n## 🛠️ What are rebase.bin and binds.bin?\n\nThe Mach-O loader maps the 32-bit ARMv6 iOS executable at a fixed slide (`0x98000000`). `rebase.bin` lists every word holding an absolute address that must be offset by that slide, and `binds.bin` lists the import slots resolved to native Vita shims. Both files are generated from your own decrypted executable by `tools/ios_prep.py` (invoked by `tools/stage_data.sh`, using the command `python3 -I tools/ios_prep.py ux0_data/guitarrocktour/game_app/GuitarRockTour ux0_data/guitarrocktour`); the attached files match the v1.3.7 IPA.\n\n## 🚀 Player Installation Guide\n\n1. **Requirements**: Custom Firmware (**Enso 3.60 / 3.65** recommended), **`kubridge.skprx`** under `*KERNEL` in `ur0:tai/config.txt`, and **`libshacccg.suprx`** in `ur0:data/`.\n2. **Game files**: a legally obtained, decrypted (`cryptid 0`) *Guitar Rock Tour* **v1.3.7** IPA. Extract `Payload/GuitarRockTour.app/` and place its contents into `ux0:data/guitarrocktour/game_app/` (or run `tools/stage_data.sh path/to/GuitarRockTour.app` on a PC with Python 3 to generate `ux0_data/guitarrocktour/` automatically).\n3. **Copy** the prepared data (`game_app/`, `rebase.bin`, `binds.bin`, `controls.txt`, plus `nib.txt`/`nibs/` if generated) to `ux0:data/guitarrocktour/` on the PS Vita.\n4. **Install** `guitarrocktour.vpk` using **VitaShell**.\n5. **Options**: hold **Select + Start** in game to configure screen size, filter, MSAA, rotation, V-Sync, CPU/GPU clock, button guide overlay, iPhone profile, and live button remapping (saved to `options.txt` and `controls.txt`).\n\n## 🎮 Controls\n\n| Input | Action | Status |\n| :---: | :--- | :---: |\n| **Front Touchscreen** | 4-finger multitouch for frets, strum, and menus | ✅ Working |\n| **D-Pad Left** | Fret 1 — Green `(40, 445)` | ✅ Working |\n| **D-Pad Down** | Fret 2 — Red `(120, 445)` | ✅ Working |\n| **Circle (●)** | Fret 3 — Yellow `(200, 445)` | ✅ Working |\n| **Cross (✖)** | Fret 4 — Blue `(280, 445)` | ✅ Working |\n| **L Trigger / R Trigger** | Star Power `(240, 70)` | ✅ Working |\n| **Start** | In-game Pause `(295, 25)` (triggers on release) | ✅ Working |\n| **Select + Start** | Port Options & Controls menu | ✅ Working |\n\n## 📋 Changelog (v0.1)\n\n- **Invisible falling notes (`PaintNote`)**: heuristic rebasing in `ios_prep.py` offset fixed-point literal constant `0x001dffff` (`479.999` threshold in `CGameplayElement::Paint`) to `0x981dffff`, making signed `cmp posY, r6; bgt` skip every `PaintNote` draw call → restored `0x128dc` and 6 other literal-pool constants in `source/patch.c` (`patch_init`) and removed the 7 false entries from `rebase.bin` (`12,069 → 12,062` words).\n- **3D stage & GLES stability**: `GL_UNPACK_ALIGNMENT` / `GL_PACK_ALIGNMENT` returned `GL_INVALID_ENUM` in vitaGL and broke 3D model/texture uploads → ignored in `source/gles.c` alongside VBO validation and client-state enable/disable filtering.\n- **Loading & menu watchdog hangs**: excessive synchronous writes to `ux0:` during texture uploads triggered 8-second stalls → throttled texture logging and added loading ticks in `source/gles.c`.\n- **Mid-song stutter & diagnostic overlay**: synchronous touch/GL logging and an active button-guide box overlay impacted frame pacing → gated GL diagnostics behind `PORT_GL_DIAG 0`, removed per-touch `l_info` spam in `source/uikit.c`, disabled the default button guide (`opt_btn_guide = 0`), and capped `ui_runloop_tick()` delay to `2 ms` during active presentation.\n- **Multitouch & physical controls**: added 4-finger simultaneous front touch (`MAX_REAL_FINGERS 4`), calibrated 7-button `controls.txt` mapping (4 frets, Star Power, Pause), rear touch quadrant support, and live remapping in the **Select + Start** menu.\n- **Audio & video**: wired 113 bundled `.ogg` music/SFX tracks through OpenAL (`openal.c` mixer thread pinned to CPU core 2) and `Splash.mp4` playback via `sceAvPlayer` (`movie.c`).\n\n## ⚠️ Known Issues\n\n- **Loading dips**: brief drops to ~16–22 FPS occur when opening `.bar` character/animation archives and `.ogg` tracks; gameplay otherwise runs around ~40–50 FPS (menus ~56 FPS).\n- **Career save (`data.sav`) & PS TV**: `setting_data.sav` is verified on console, while full career progression (`data.sav`) across restarts and standalone PS TV runs remain unverified.\n- **Online / DLC features disabled**: `IGPInfoSender` and Store/DLC calls are stubbed/bypassed.\n\n## 🐛 Reporting Bugs & Crashes\n\nIf you run into a crash, freeze, or graphical/audio glitch, please open an issue on [GitHub Issues](https://github.com/MetalSyntax/Guitar-Rock-Tour-iOS-vita/issues) with:\n\n1. Your PS Vita / PS TV model, firmware/CFW version (e.g. Enso 3.60 / 3.65), and `kubridge` version.\n2. Steps to reproduce the issue (which song, menu, or option triggered it).\n3. The latest log file from `ux0:data/guitarrocktour/logs/` (`guitarrocktour_NNN.log`).\n4. Any crash dump (`ux0:data/psp2core-*.psp2dmp`, including `GPUCRASH` dumps) if the system generated one.\n\n---\n\nInstallation and build instructions: see [README.md](README.md).\n",
+    "assets": [
+      {
+        "name": "binds.bin",
+        "size": 23203,
+        "download_url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-iOS-vita/releases/download/v0.1/binds.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "guitarrocktour.vpk",
+        "size": 2551399,
+        "download_url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-iOS-vita/releases/download/v0.1/guitarrocktour.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "rebase.bin",
+        "size": 48256,
+        "download_url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-iOS-vita/releases/download/v0.1/rebase.bin",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "Guitar Rock Tour",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/guitar-rock-tour-ios-vita/e19e5175e194733c150e236263a48c3c9031eac4966b59a7d8c7faa629d15585.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "iOS to PSVita port of Guitar Rock Tour",
+    "homebrew_long_description": "Guitar Rock Tour · PS Vita Port",
+    "homebrew_id": "guitar-rock-tour-ios-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "0.1",
+    "catalog_apps": [
+      {
+        "id": "guitar-rock-tour-ios-vita",
+        "name": "Guitar Rock Tour",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/guitar-rock-tour-ios-vita/e19e5175e194733c150e236263a48c3c9031eac4966b59a7d8c7faa629d15585.png",
+        "category": "ports",
+        "description": "iOS to PSVita port of Guitar Rock Tour",
+        "long_description": "Guitar Rock Tour · PS Vita Port",
+        "version": "0.1",
+        "version_date": "2026-11-30",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-iOS-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/Guitar-Rock-Tour-iOS-vita/releases/download/v0.1/guitarrocktour.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.1",
+    "catalog_version": "0.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "josephinoo/vitaForge",
     "release_id": "463799023",
     "tag": "v0.1.16",
@@ -316,7 +472,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/josephinoo/vitaForge/releases/download/v0.1.16/vitaforge.vpk",
+            "url": "https://archive.org/download/psvitaalive-vitaforge/vitaforge%20v0.1.16.vpk",
             "recommended": true
           },
           {
@@ -345,10 +501,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.1.16",
     "catalog_version": "0.1.16",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vitaforge/vitaforge%20v0.1.16.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -409,7 +565,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/danos-x5/NFSUG2_VITA/releases/download/v0.9.3/NFSU2VITA.vpk",
+            "url": "https://archive.org/download/NFSUG2_VITA/nfs-underground-2%20v0.9.3.vpk",
             "size": 12509680,
             "recommended": true
           },
@@ -444,10 +600,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.9.3",
     "catalog_version": "0.9.3",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/NFSUG2_VITA/nfs-underground-2%20v0.9.3.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -507,7 +663,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/noxgp/fnaf2_ps_vita/releases/download/v1.0.3/FNAF2_Vita_Update3.vpk",
+            "url": "https://archive.org/download/psvitaalive-fnaf2-ps-vita/fnaf2-ps-vita%20v1.0.3.vpk",
             "recommended": true
           }
         ]
@@ -516,6 +672,84 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 1.0.3",
     "catalog_version": "1.0.3",
+    "archive_current_link": "https://archive.org/download/psvitaalive-fnaf2-ps-vita/fnaf2-ps-vita%20v1.0.3.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "MetalSyntax/Block-Breaker-Deluxe-2-iOS-vita",
+    "release_id": "463669854",
+    "tag": "v0.1",
+    "name": "Block Breaker Deluxe 2 (PS Vita) — Beta Release v0.1",
+    "url": "https://github.com/MetalSyntax/Block-Breaker-Deluxe-2-iOS-vita/releases/tag/v0.1",
+    "published": "2026-11-30T16:55:42Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Block Breaker Deluxe 2 (PS Vita) — Beta Release v0.1\n\nFirst public beta build of the native iOS-to-PS Vita wrapper port of *Block Breaker Deluxe 2* (iOS v1.1.7, Gameloft). On real PS Vita hardware, the game boots through `BBD2App`, displays the title screen and world map, runs active brick-breaking gameplay at ~30 fps, saves progress to `BBD2.sav`, and returns to menus cleanly; background music via AudioQueue is not implemented yet.\n\n## 📦 Release Package Contents\n\n- **`bbdeluxe2.vpk`** — the Mach-O loader and runtime (Title ID `PSVBBD002`, `param.sfo` version `01.00`), including LiveArea assets. Contains no original game code or assets.\n- **`rebase.bin`** — relocation table for the 1.1.7 `BBD2` executable (`3,390` words loaded in the v0.1 console build).\n- **`binds.bin`** — import bind table (`354` slots / `251` symbols) for the Apple frameworks used by `BBD2`.\n- **`controls.txt`** — default button → touch mapping for the 320×480 portrait layout (editable without recompiling).\n\n## 🛠️ What are rebase.bin and binds.bin?\n\nThe loader maps the armv6/Thumb-1 iOS executable into PS Vita memory at a fixed slide (`0x98000000`). `rebase.bin` lists every word holding an absolute address that must be shifted by that slide, and `binds.bin` lists the slots imported from Apple frameworks. Both files are generated directly from your own `BBD2` binary by `tools/ios_prep.py` (invoked by `tools/stage_data.sh`); the attached copies match the v1.1.7 IPA.\n\n## 🚀 Player Installation Guide\n\n1. **Requirements**: PS Vita on Enso 3.60/3.65 (or HENkaku), `kubridge.skprx` under `*KERNEL` in `ur0:tai/config.txt`, and `libshacccg.suprx` in `ur0:data/`.\n2. **Game files**: a decrypted *Block Breaker Deluxe 2* **v1.1.7** IPA (`cryptid 0`). With Python 3 and `ffmpeg` (for `.m4a` → `.ogg` conversion), clone the repo, extract `Payload/BBD2.app/`, link it as `game_app`, and run:\n   ```bash\n   tools/stage_data.sh\n   ```\n   This stages `ux0_data/bbdeluxe2/` with `game_app/`, `rebase.bin`, `binds.bin`, `nibs/`, `controls.txt`, and converted `.ogg` music files.\n3. **Copy** `ux0_data/bbdeluxe2/` to `ux0:data/bbdeluxe2/` on your PS Vita.\n4. **Install** `bbdeluxe2.vpk` with VitaShell and launch from LiveArea.\n5. **Options**: hold **Select + Start** in game to adjust screen size, filter (`sharp` / `bilinear` / `pixel`), MSAA, rotation, and button bindings (saved to `options.txt` and `controls.txt`).\n\n## 🎮 Controls\n\n| Input | Action | Status |\n| :---: | :--- | :---: |\n| **Front Touchscreen** | Menu navigation and paddle drag | ✅ Working |\n| **Left Stick / D-Pad** | Virtual touch pad at `(160, 420)`, radius `140` (`STICK 160 420 140`) / tilt (`UIAccelerometer`) | 🧪 Not confirmed |\n| **Cross (✖)** | Touch at `(160, 420)` — Launch / Fire | 🧪 Not confirmed |\n| **Circle (●)** | Touch at `(160, 420)` — Action (alt) | 🧪 Not confirmed |\n| **Start** | Touch at `(308, 31)` — Pause | 🧪 Not confirmed |\n| **Select + Start** | Opens video options & button remapping menu (`options.c`) | 🧪 Not confirmed |\n\n## 📋 Changelog (v0.1)\n\n- **Save system (`source/patch.c`)**: `SaveWrite` (`0x1519E`) and `SaveRead` (`0x15526`) copied `0x1C8` bytes using unaligned `LDM`/`STM` loops that trigger Data Aborts on Cortex-A9 → patched at load time to byte-by-byte `ldrb`/`strb` loops; `Documents/BBD2.sav` now reads and writes cleanly on console.\n- **Thumb-1 jump tables & PIC literals (`tools/ios_prep.py`)**: Thumb-1 inline switch helpers (`___switch8`, `___switchu8`, `___switch16`, `___switch32`) and Thumb `add rX, pc` / high-register struct offsets were missed during static analysis → added switch-table traversal and Thumb operand rules so code literals are rebased accurately.\n- **OpenGL ES VBO guards (`source/gles.c`)**: unbound or zero-sized buffer calls (e.g., `glBufferData` with no VBO bound) caused invalid operations → added `bound_buffer_for` validation across `glBufferData`, `glBufferSubData`, `glBindBuffer`, `glDeleteBuffers`, `glMapBuffer`, and `glGetBufferParameteriv`.\n- **32-bit `sprintf` wrap (`source/darwin_printf.c`)**: `sprintf` passes `INT_MAX` as size, which could wrap 32-bit pointer arithmetic for buffers in `0x98xxxxxx` → clamped remaining buffer room in `darwin_vformat`.\n- **2D presentation & performance (`source/port_config.h`, `CMakeLists.txt`)**: configured 320×480 portrait rendering (`PORT_ROTATION=0`, `PORT_2D=1`, `PORT_ACCEL_FROM_STICK=1`, `PORT_GL_DIAG=0`) and forced `-O3` in Debug builds so the game holds ~30 fps on hardware.\n\n## ⚠️ Known Issues\n\n- **Background music silent**: `_AudioQueueStart` and `_AudioQueueStop` are unimplemented in v0.1 (`unimpl` in `logs/bbdeluxe2_006.log`), so `media/BGM/*.ogg` tracks do not play.\n- **Not separately confirmed on console yet**: `controls.txt` physical button bindings, left-stick tilt, Select + Start menu navigation, and OpenAL `.wav` SFX/VFX playback.\n- **Portrait aspect ratio**: renders centered at 320×480 with black side bars on the 960×544 screen unless Full Screen is enabled.\n- **Online features disabled**: `SCNetworkReachability` is stubbed offline (`source/foundation.c`).\n\nInstallation and build instructions: see [README.md](README.md).\n",
+    "assets": [
+      {
+        "name": "bbdeluxe2.vpk",
+        "size": 2396449,
+        "download_url": "https://github.com/MetalSyntax/Block-Breaker-Deluxe-2-iOS-vita/releases/download/v0.1/bbdeluxe2.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "binds.bin",
+        "size": 10373,
+        "download_url": "https://github.com/MetalSyntax/Block-Breaker-Deluxe-2-iOS-vita/releases/download/v0.1/binds.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "rebase.bin",
+        "size": 13568,
+        "download_url": "https://github.com/MetalSyntax/Block-Breaker-Deluxe-2-iOS-vita/releases/download/v0.1/rebase.bin",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "Block Breaker Deluxe 2",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/block-breaker-deluxe-2-ios-vita/434e68fd29e921c294684f68e9fb850ea1f1de52ef085d383127db612c6de373.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "iOS to PSVita port of Block Breaker Deluxe 2",
+    "homebrew_long_description": "Block Breaker Deluxe 2 · PS Vita Port",
+    "homebrew_id": "block-breaker-deluxe-2-ios-vita",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "0.1",
+    "catalog_apps": [
+      {
+        "id": "block-breaker-deluxe-2-ios-vita",
+        "name": "Block Breaker Deluxe 2",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/block-breaker-deluxe-2-ios-vita/434e68fd29e921c294684f68e9fb850ea1f1de52ef085d383127db612c6de373.png",
+        "category": "ports",
+        "description": "iOS to PSVita port of Block Breaker Deluxe 2",
+        "long_description": "Block Breaker Deluxe 2 · PS Vita Port",
+        "version": "0.1",
+        "version_date": "2026-11-30",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MetalSyntax/Block-Breaker-Deluxe-2-iOS-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/MetalSyntax/Block-Breaker-Deluxe-2-iOS-vita/releases/download/v0.1/bbdeluxe2.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.1",
+    "catalog_version": "0.1",
     "archive_current_link": "",
     "archive_media_item": "",
     "backup_status": "missing",
@@ -684,7 +918,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v1.7.0/LinuxOnVita.vpk",
+            "url": "https://archive.org/download/psvitaalive-linuxonvita/linuxonvita%20v1.7.0.vpk",
             "recommended": true
           }
         ]
@@ -693,10 +927,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 1.7.0",
     "catalog_version": "1.7.0",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-linuxonvita/linuxonvita%20v1.7.0.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -780,7 +1014,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.5.1/NFSSE-v1.5.1-PSVita-nodata.vpk",
+            "url": "https://archive.org/download/psvitaalive-nfsse/nfsse%20v1.5.1.vpk",
             "recommended": true
           }
         ]
@@ -789,10 +1023,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 1.5.1",
     "catalog_version": "1.5.1",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-nfsse/nfsse%20v1.5.1.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
