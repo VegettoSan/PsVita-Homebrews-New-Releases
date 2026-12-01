@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html
 import json
+from datetime import date
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse
 from external_game_data import archive_url, KIND as EXTERNAL_KIND
@@ -75,6 +76,17 @@ def esc(value):
     return html.escape(str(value or ""), quote=True)
 
 
+def port_version_date(app):
+    """Return a valid catalog version date, or empty for missing/invalid dates."""
+    value = str(app.get("version_date") or "").strip()
+    if len(value) != 10:
+        return ""
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return ""
+
+
 def safe_href(url, *, external_archive=False):
     if not isinstance(url, str):
         return ""
@@ -99,6 +111,11 @@ def render_panel(report):
     if not isinstance(apps, list):
         apps = []
     matches = [a for a in apps if isinstance(a, dict) and a.get("candidates")]
+    # Stable alphabetical tie-break; newest catalog version dates first.
+    # Unknown/invalid dates are empty and therefore always appear last.
+    matches.sort(key=lambda app: (str(app.get("name") or "").casefold(),
+                                  str(app.get("id") or "")))
+    matches.sort(key=port_version_date, reverse=True)
     with_matches = len(matches)
     official_count = sum(any(c.get("kind") == "possible-archive" for c in a["candidates"])
                          for a in matches)
@@ -112,6 +129,9 @@ def render_panel(report):
         name = esc(app.get("name"))
         app_id = esc(app.get("id"))
         title_id = esc(app.get("title_id"))
+        version_date = port_version_date(app)
+        date_info = (" · Fecha de versión: " + esc(version_date)
+                     if version_date else " · Sin fecha de versión")
         reason = esc(app.get("reason"))
         icon = safe_href(app.get("icon"))
         icon_html = ('<img class="gd-icon" alt="" loading="lazy" src="' +
@@ -192,7 +212,7 @@ def render_panel(report):
             ) +
             '" data-search="' + search_text + '"><div class="gd-top">' + icon_html +
             '<div><div class="gd-title">' + name + '</div><div class="gd-id">' +
-            title_id + ' · ' + app_id + '</div></div></div><p class="gd-note">' +
+            title_id + ' · ' + app_id + date_info + '</div></div></div><p class="gd-note">' +
             reason + '</p>' +
             ("".join(options) if options else '<p class="gd-no-match">Sin pistas detectadas todavía.</p>') +
             '<div class="gd-links">' + "".join(projects) + '</div></article>'
