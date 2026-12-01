@@ -21,6 +21,7 @@ class DiscoveryTests(unittest.TestCase):
         catalog = [
             port("without-data", extra={
                 "requirements": "You need to copy your original game assets.",
+                "version_date": "2026-11-29",
                 "links": [{"type": "Repository", "url": "https://github.com/dev/game"}],
             }),
             port("with-game", links=[{"type": "Game Files", "url": "https://files.example/zip"}]),
@@ -32,13 +33,44 @@ class DiscoveryTests(unittest.TestCase):
         result = gd.missing_ports(catalog)
         self.assertEqual([a["id"] for a in result], ["without-data"])
         self.assertEqual(result[0]["repositories"], [["github", "dev/game"]])
+        self.assertEqual(result[0]["version_date"], "2026-11-29")
         self.assertIn("menciona archivos externos", result[0]["reason"])
 
     def test_compact_catalog_fields_supported(self):
         compact = [{"id": "old", "n": "Old", "cid": "ports",
-                    "tid": "PORT10000", "l": [{"t": "Download", "n": "VPK",
+                    "tid": "PORT10000", "vd": "2026-11-25",
+                    "l": [{"t": "Download", "n": "VPK",
                                               "u": "https://github.com/x/y"}]}]
         self.assertEqual(gd.missing_ports(to_v1(compact))[0]["name"], "Old")
+        self.assertEqual(gd.missing_ports(to_v1(compact))[0]["version_date"],
+                         "2026-11-25")
+
+    def test_game_data_dashboard_sorts_newest_port_versions_first(self):
+        def item(name, version_date):
+            return {
+                "id": name.lower(), "name": name, "title_id": "PORT12345",
+                "version_date": version_date,
+                "candidates": [{
+                    "kind": "possible-archive",
+                    "source": "GitHub Releases",
+                    "url": "https://github.com/dev/game/releases/tag/v2",
+                    "title": "Posible paquete: game-data.zip",
+                }],
+            }
+        report = {"apps": [
+            item("Alpha", "2024-01-01"),
+            item("Bravo", ""),
+            item("Zulu", "2026-11-20"),
+            item("Beta", "2026-11-20"),
+            item("Invalid", "2026-11-40"),
+        ]}
+        page = ui.render_panel(report)
+        names = ["Beta", "Zulu", "Alpha", "Bravo", "Invalid"]
+        positions = [page.index('class="gd-title">' + name + '</div>')
+                     for name in names]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("Fecha de versión: 2026-11-20", page)
+        self.assertIn("Sin fecha de versión", page)
 
     def test_guard_against_untrusted_and_incorrect_repos(self):
         self.assertIsNone(gd.repo_from_url("http://github.com/example/app"))
