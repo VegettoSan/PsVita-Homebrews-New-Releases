@@ -214,6 +214,22 @@ class QueueTests(unittest.TestCase):
         q.reconcile(state, candidates)
         self.assertEqual(q.publication_snapshot(state, candidates, [], {}, taxonomy, feedback, self.now)["counts"], {"PROMISING": 1})
 
+    def test_recover_cached_author_without_native_icon(self):
+        key = "gh:123"
+        entry = {"key":key, "platform":"github", "project_type":"homebrew", "project":"dev/demo",
+                 "author_profile":"https://github.com/dev"}
+        state = q.reconcile(q.empty_state(), {key: entry})
+        result = {"state":"inspected", "vpk":{"state":"verified", "artwork":{"icon":None}},
+                  "owner_profile":{"url":entry["author_profile"],"id":123,"fork":False,"group":False},
+                  "author":{"state":"review","reason":"Conflicting or retired account"}}
+        q.checkpoint(state, key, result, self.now)
+        authors = [{"id":"dev","name":"Dev","links":[{"url":entry["author_profile"]}]},
+                   {"id":"collab","name":"Collab","links":[{"url":entry["author_profile"]}]}]
+        self.assertEqual(q.recover_cached_authors(state,{key:entry},authors,{"authors":{"ids":[]}}), [key])
+        self.assertEqual(result["author"]["author_ids"], ["dev"])
+        self.assertEqual(q.recover_cached_authors(state,{key:entry},authors,{}), [])
+        self.assertNotIn("ICON_PENDING", q.publication_blockers(entry,result,{},self.now))
+
     def test_cached_category_recovery_preserves_all_publication_gates(self):
         key = "gh:123"
         entry = {"key": key, "platform": "github", "project_type": "homebrew",
