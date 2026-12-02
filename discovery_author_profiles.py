@@ -43,6 +43,18 @@ def author_proposal(entry, owner, authors, registry, request):
     retired = set(registry.get("authors", {}).get("ids", []))
     matches = [a for a in authors if any(account_key(l.get("url")) == key
                for l in a.get("links", []) if isinstance(l, dict))]
+    # A collaborator's project or mirror URL is not a personal profile.
+    direct = [a for a in matches if any(account_key(l.get("url"), True) == key
+              for l in a.get("links", []) if isinstance(l, dict))]
+    if direct:
+        matches = direct
+    if len(matches) > 1:
+        handle = key.split("/", 1)[1]
+        preferred = {"applelo": "appleio"}.get(handle, slugify(handle))
+        exact = [a for a in matches if a.get("id") == preferred
+                 or slugify(a.get("name")) == slugify(handle)]
+        if len(exact) == 1:
+            matches = exact
     if len(matches) > 1 or any(a.get("id") in retired for a in matches):
         return {"state": "review", "reason": "Conflicting or retired account"}
     if len(matches) == 1:

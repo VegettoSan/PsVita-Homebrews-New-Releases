@@ -26,6 +26,24 @@ class AuthorTests(unittest.TestCase):
         result = author_proposal(self.entry, self.owner, [author], self.registry, None)
         self.assertEqual(result, {"state": "existing", "author_ids": ["existing"]})
 
+    def test_prefer_direct_personal_profile_over_collaborators(self):
+        url = self.entry["author_profile"]
+        authors = [{"id": "testdev", "name": "TestDev", "links": [{"url": url}]},
+                   {"id": "collaborator", "name": "Collaborator", "links": [{"url": url}]},
+                   {"id": "mirror", "name": "Mirror", "links": [{"url": url+"/project"}]}]
+        self.assertEqual(author_proposal(self.entry, self.owner, authors, self.registry, None),
+                         {"state": "existing", "author_ids": ["testdev"]})
+        authors[0]["id"] = "other"
+        authors[0]["name"] = "Other"
+        self.assertEqual(author_proposal(self.entry, self.owner, authors, self.registry, None)["state"], "review")
+
+    def test_applelo_existing_alias_requires_exact_profile_link(self):
+        entry = {"author_profile": "https://github.com/Applelo"}
+        owner = {**self.owner, "url": entry["author_profile"]}
+        authors = [{"id":"appleio","name":"AppleIo","links":[{"url":owner["url"]}]},
+                   {"id":"wth","name":"wth","links":[{"url":owner["url"]}]}]
+        self.assertEqual(author_proposal(entry, owner, authors, self.registry, None)["author_ids"], ["appleio"])
+
     def test_fork_or_owner_mismatch(self):
         for owner in [{**self.owner, "fork": True}, {**self.owner, "url": "https://github.com/other"}]:
             self.assertEqual(author_proposal(self.entry, owner, [], self.registry, None)["state"], "review")

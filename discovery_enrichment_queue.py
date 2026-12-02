@@ -181,8 +181,6 @@ def publication_blockers(entry, result, allowed, now):
             or not re.fullmatch(r"[a-f0-9]{64}", str(vpk.get("sha256", "")))
             or type(vpk.get("bytes_read")) is not int or not 0 < vpk["bytes_read"] <= 64*1024*1024):
         blockers.append("VPK_PENDING")
-    if not (vpk.get("artwork") or {}).get("icon"):
-        blockers.append("ICON_PENDING")
     if cat.get("state") != "suggested":
         blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW"}
                         .get(cat.get("state"), "CATEGORY_MISSING"))
@@ -282,6 +280,33 @@ def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=N
     return state["publication_queue"]
 
 
+def recover_cached_authors(state, candidates, authors, registry):
+    """Resolve old profile-link conflicts from the current official snapshot.
+    No network, no package changes, and no authorization to publish.
+    """
+    from discovery_author_profiles import author_proposal
+    recovered = []
+    for key, record in state["records"].items():
+        entry = candidates.get(key)
+        result = record.get("result") or {}
+        owner = result.get("owner_profile") or {}
+        previous = result.get("author") or {}
+        if (not entry or record.get("fingerprint") != fingerprint(entry)
+                or result.get("state") != "inspected"
+                or (result.get("vpk") or {}).get("state") != "verified"
+                or previous.get("state") != "review"
+                or previous.get("reason") != "Conflicting or retired account"
+                or owner.get("fork") is not False or owner.get("group") is not False
+                or type(owner.get("id")) is not int or owner["id"] <= 0):
+            continue
+        # Existing matches require no profile fetch; never create one here.
+        proposed = author_proposal(entry, owner, authors, registry, lambda url: None)
+        if proposed.get("state") == "existing":
+            result["author"] = proposed
+            recovered.append(key)
+    return recovered
+
+
 def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
     """Resolve missing categories from already collected source prose, without I/O.
 
@@ -361,7 +386,6 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
                 or not re.fullmatch(r"[a-f0-9]{64}", str(vpk.get("sha256", "")))
                 or not re.fullmatch(r"[A-Z0-9]{9}", str(vpk.get("title_id", "")))
                 or title.get("state") != "high" or title.get("suggestion") != vpk.get("title_id")
-                or not (vpk.get("artwork") or {}).get("icon")
                 or (result.get("author") or {}).get("state") not in ("existing", "draft")
                 or (result.get("requirements") or {}).get("state") == "review"):
             continue
@@ -454,7 +478,6 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
         automatic = (revision_due
             and (result.get("title") or {}).get("state") == "high"
             and (result.get("author") or {}).get("state") in ("existing", "draft")
-            and bool(((result.get("vpk") or {}).get("artwork") or {}).get("icon"))
             and (result.get("requirements") or {}).get("state") != "review")
         category_recheck = revision_due and (key in requested or automatic)
         if automatic:

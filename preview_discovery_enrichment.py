@@ -320,8 +320,10 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
         except (requests.RequestException, ValueError, TypeError, KeyError, discovery.DiscoveryBudgetReached):
             # The hint is optional. Missing feedback must not prevent discovery.
             pass
+        recovered_authors = queue.recover_cached_authors(state, candidates, authors, registry)
         queue.publication_snapshot(state, candidates, apps, registry, taxonomy, feedback)
         recovered = queue.recover_cached_categories(state, candidates, taxonomy, apps=apps)
+        recovered = list(dict.fromkeys(recovered_authors + recovered))
         if recovered:
             for key in recovered:
                 result = state["records"][key]["result"]
@@ -339,7 +341,8 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
                     # Preserve the previous evidence; the importer is independent.
                     pass
             queue.publication_snapshot(state, candidates, apps, registry, taxonomy, feedback)
-        print("Recovered cached categories:", len(recovered), recovered)
+        print("Recovered cached metadata:", len(recovered), recovered,
+              "authors:", len(recovered_authors))
         queue.save_state(state_path, state)
         rows = queue.choose(state, candidates, limit, prioritize_publication=True)
     else:

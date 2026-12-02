@@ -38,6 +38,10 @@ jobs:
         run: python -m unittest discover -s tests -p test_game_data_discovery.py -v
       - name: Verify additional public Game Data catalog ingestion
         run: python -m unittest discover -s tests -p test_external_game_data.py -v
+      - name: Discovery author and publication queue regression tests
+        run: |
+          python -m unittest discover -s tests -p test_discovery_author_vpk.py -v
+          python -m unittest discover -s tests -p test_discovery_enrichment_queue.py -v
       - name: Check workflow, snapshot and dispatch contracts
         run: |
           python - <<'PY'
