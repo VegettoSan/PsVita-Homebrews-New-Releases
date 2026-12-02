@@ -20,8 +20,10 @@ from discovery_enrichment import (
 
 from discovery_purpose import root_purpose, purpose_text, similarity_advice, configured_game_launcher
 from discovery_readiness import readiness
+from discovery_readme_description import supplement_description, recover_cached_descriptions
 from discovery_author_profiles import author_proposal
 from discovery_vpk import select_vpk, verify_download, latest_publication_asset
+from initial_release_channel import PRERELEASE_QUERY
 from discovery_vpk_artwork import media_proposal
 import discovery_enrichment_queue as queue
 from discovery_requirements import extract_requirements, resolve_requirements, relevant_document
@@ -113,11 +115,17 @@ def inspect(entry, taxonomy, official, retired, max_files):
     repo, endpoint, ref = provider_repo(entry)
     platform = entry["platform"]
     preflight = None
+    prereleases = None
+    not_found = object()
     if platform == "github" and entry.get("project_type") == "homebrew":
         # Do not spend tree, README or binary budget on a known bad publication source.
         try:
-            latest = discovery.request(endpoint + "/releases/latest")
+            latest = discovery.request(endpoint + "/releases/latest", not_found=not_found)
             preflight = latest_publication_asset(entry, repo, latest)
+            # Never fall back on throttling, transport errors or a malformed 200.
+            if latest is not_found and preflight.get("reason") == "no_stable_release":
+                prereleases = discovery.request(endpoint + "/" + PRERELEASE_QUERY)
+                preflight = latest_publication_asset(entry, repo, None, prereleases=prereleases)
         except discovery.DiscoveryBudgetReached:
             raise
         except requests.HTTPError as exc:
@@ -126,6 +134,7 @@ def inspect(entry, taxonomy, official, retired, max_files):
                          "reason": "no_stable_release" if code == 404 else "upstream_http"}
         except (requests.RequestException, ValueError, RuntimeError):
             preflight = {"state": "RETRY_LATER", "reason": "upstream_unavailable"}
+        preflight["channel_policy"] = 2
         if preflight["state"] != "verified":
             return {"key": entry["key"], "project": entry["project"], "state": "source_wait",
                     "publication_preflight": preflight, "publication_allowed": False}
@@ -145,7 +154,12 @@ def inspect(entry, taxonomy, official, retired, max_files):
     # Inspect the release metadata already exposed by the official APIs. A
     # different ID in an older release is conservatively treated as ambiguous.
     try:
-        releases = discovery.request(endpoint + "/releases", {"per_page": 5}, gitlab=platform == "gitlab") or []
+        releases = prereleases if prereleases is not None else (
+            discovery.request(endpoint + "/releases", {"per_page": 5}, gitlab=platform == "gitlab") or [])
+        if isinstance(prereleases, list) and preflight and preflight.get("channel") == "prerelease_only":
+            # Always include the matching release in the bounded metadata scan.
+            tag = preflight["asset"]["tag"]
+            releases = sorted(prereleases, key=lambda r: r.get("tag_name") != tag)
     except discovery.DiscoveryBudgetReached:
         raise
     except (requests.RequestException, ValueError, RuntimeError) as exc:
@@ -230,6 +244,10 @@ def inspect(entry, taxonomy, official, retired, max_files):
                 description, opening, matched_release_intro, topics, entry.get("project_type"), taxonomy)
     category_source = {"ref": ref, "description": description, "opening": opening,
                        "readme_paths": source_paths, "release_intro": matched_release_intro, "topics": topics}
+    if not errors and preflight and preflight.get("state") == "verified":
+        described = supplement_description(app, category_source, ref)
+        if described is not app:
+            preflight["draft_update"] = described
     category["classifier_revision"] = queue.CATEGORY_REVISION
     category["taxonomy_sha256"] = queue.taxonomy_fingerprint(taxonomy)
     return {"key": entry["key"], "project": entry["project"], "ref": ref,
@@ -320,17 +338,20 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
         except (requests.RequestException, ValueError, TypeError, KeyError, discovery.DiscoveryBudgetReached):
             # The hint is optional. Missing feedback must not prevent discovery.
             pass
+        recovered_descriptions = recover_cached_descriptions(state, candidates)
+        if recovered_descriptions:
+            queue.save_state(Path("data/discovery/candidates.json"), candidates)
         recovered_authors = queue.recover_cached_authors(state, candidates, authors, registry)
         queue.publication_snapshot(state, candidates, apps, registry, taxonomy, feedback)
         recovered = queue.recover_cached_categories(state, candidates, taxonomy, apps=apps)
-        recovered = list(dict.fromkeys(recovered_authors + recovered))
+        recovered = list(dict.fromkeys(recovered_authors + recovered + recovered_descriptions))
         if recovered:
             for key in recovered:
                 result = state["records"][key]["result"]
                 draft = dict(candidates[key].get("app_draft") or {})
                 if result.get("name_proposal"):
                     draft["name"] = result["name_proposal"]["name"]
-                if result["author"]["state"] == "existing":
+                if result.get("author", {}).get("state") == "existing":
                     draft["author_ids"] = result["author"]["author_ids"]
                 try:
                     current = readiness({**candidates[key], "app_draft": draft},
@@ -362,7 +383,7 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
             queue.save_state(Path("data/discovery/candidates.json"), candidates)
             queue.reconcile(state, candidates)
             queue.save_state(state_path, state)
-        print("Stable release discovery drafts refreshed:", refreshed)
+        print("Official release discovery drafts refreshed:", refreshed)
     binary_budget = 128 * 1024 * 1024
     deadline = min(time.monotonic() + 180, discovery.START_TIME + discovery.MAX_SECONDS)
     author_cache = {}
@@ -425,7 +446,7 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
             draft = dict(entry.get("app_draft") or {})
             if result.get("name_proposal"):
                 draft["name"] = result["name_proposal"]["name"]
-            if result["author"]["state"] == "existing":
+            if result.get("author", {}).get("state") == "existing":
                 draft["author_ids"] = result["author"]["author_ids"]
             result["readiness"] = readiness({**entry, "app_draft": draft}, result, taxonomy, authors, apps, registry)
             result["readiness"]["vpk_verified"] = result["vpk"]["state"] == "verified"

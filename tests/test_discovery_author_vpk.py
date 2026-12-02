@@ -22,7 +22,7 @@ class AuthorTests(unittest.TestCase):
                 "url": "https://github.com/testdev", "recommended": True}]})
 
     def test_existing_account_reuses_id(self):
-        author = {"id": "existing", "links": [{"url": "https://github.com/testdev/project"}]}
+        author = {"id": "existing", "links": [{"url": "https://github.com/testdev"}]}
         result = author_proposal(self.entry, self.owner, [author], self.registry, None)
         self.assertEqual(result, {"state": "existing", "author_ids": ["existing"]})
 
@@ -47,6 +47,44 @@ class AuthorTests(unittest.TestCase):
     def test_fork_or_owner_mismatch(self):
         for owner in [{**self.owner, "fork": True}, {**self.owner, "url": "https://github.com/other"}]:
             self.assertEqual(author_proposal(self.entry, owner, [], self.registry, None)["state"], "review")
+
+    def test_repo_link_alone_cannot_reuse_a_collaborator_profile(self):
+        author = {"id": "collaborator", "links": [{"url": "https://github.com/testdev/project"}]}
+        self.assertEqual(author_proposal(self.entry, self.owner, [author], self.registry, None)["state"], "review")
+
+    def test_existing_author_does_not_bypass_lineage_or_provider_id(self):
+        author = {"id": "existing", "links": [{"url": self.entry["author_profile"]}]}
+        for update in ({"fork": True}, {"group": True}, {"fork": None}, {"id": True}, {"id": 0}):
+            with self.subTest(update=update):
+                result = author_proposal(self.entry, {**self.owner, **update}, [author], self.registry, None)
+                self.assertEqual(result["state"], "review")
+
+    def test_github_user_payload_must_match_handle_and_numeric_id(self):
+        profile = {"id": 42, "login": "TestDev", "type": "User", "html_url": self.owner["url"]}
+        for change in ({"id": 41}, {"login": "different-handle"}, {"type": "Organization"}):
+            result = author_proposal(self.entry, self.owner, [], self.registry, lambda url: {**profile, **change})
+            self.assertEqual(result["state"], "review")
+
+    def test_gitlab_profile_must_match_repository_owner_id(self):
+        url = "https://gitlab.com/TestDev"
+        entry = {"author_profile": url}
+        owner = {**self.owner, "url": url}
+        events = []
+
+        def request(url, params=None, gitlab=False):
+            self.assertTrue(gitlab)
+            events.append(url)
+            profile = {"id": 42, "username": "testdev", "web_url": entry["author_profile"]}
+            return [{**profile, "id": account_id}] if params else {**profile, "name": "Test Developer"}
+
+        account_id = 41
+        self.assertEqual(author_proposal(entry, owner, [], self.registry, request)["state"], "review")
+        self.assertEqual(events, ["https://gitlab.com/api/v4/users"])
+        account_id = 42
+        result = author_proposal(entry, owner, [], self.registry, request)
+        self.assertEqual(result["state"], "draft")
+        self.assertEqual(result["draft"]["name"], "Test Developer")
+        self.assertEqual(events[-1], "https://gitlab.com/api/v4/users/42")
 
     def test_retired_slug(self):
         profile = {"id": 42, "login": "TestDev", "type": "User", "html_url": self.owner["url"]}

@@ -127,7 +127,8 @@ def source_proof_matches(result, now):
         age = now - datetime.fromisoformat(proof["checked_at"])
     except (TypeError, ValueError, KeyError):
         return False
-    return (proof.get("state") == "verified" and timedelta(0) <= age <= timedelta(hours=24)
+    return (proof.get("state") == "verified" and proof.get("channel", "stable") in ("stable", "prerelease_only")
+            and timedelta(0) <= age <= timedelta(hours=24)
             and asset.get("state") == "selected"
             and isinstance(asset.get("tag"), str) and bool(asset["tag"])
             and isinstance(asset.get("url"), str) and bool(asset["url"])
@@ -448,6 +449,7 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
     requested = operator_priority(now) if prioritize_publication else set()
     category_rechecks = set()
     automatic_rechecks = set()
+    prerelease_rechecks = set()
     fresh = set()
     index = (state.get("publication_queue") or {}).get("records", {})
     for key, record in state["records"].items():
@@ -491,8 +493,14 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
                     fresh.add(key)
             except (ValueError, TypeError, KeyError):
                 pass
-        if not due(record, now) and not migration and not category_recheck:
+        prerelease_recheck = (prioritize_publication and hint.get("state") == "WAITING_RELEASE"
+                              and proof.get("reason") == "no_stable_release"
+                              and proof.get("channel_policy") != 2
+                              and publication_priority(candidates[key], now))
+        if not due(record, now) and not migration and not category_recheck and not prerelease_recheck:
             continue
+        if prerelease_recheck and not due(record, now):
+            prerelease_rechecks.add(key)
         if category_recheck:
             category_rechecks.add(key)
         readiness = record.get("result", {}).get("readiness", {})
@@ -527,7 +535,13 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
         remaining.sort(key=lambda row: (not category_only(row), row))
         priority += remaining[:max(0, capacity-len(priority))]
         keys = {row[2] for row in priority}
-        rows = priority + [row for row in rows if row[2] not in keys]
+        # Spend at most one exploration slot retrying old stable-only
+        # waits early, not the entire batch on migration.
+        waiting = next((row for row in rows if row[2] in prerelease_rechecks and row[2] not in keys), None)
+        if waiting is not None and len(priority) < limit:
+            priority.append(waiting)
+            keys.add(waiting[2])
+        rows = priority + [row for row in rows if row[2] not in keys and row[2] not in prerelease_rechecks]
         # Reserve at most one slot for a requested, unattempted promising candidate.
         # The ordinary due/duplicate/feedback filters above still apply.
         selected = next((row for row in rows if row[2] in requested

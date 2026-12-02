@@ -11,6 +11,7 @@ from urllib.parse import urlsplit, unquote, urljoin
 import requests
 from discovery_enrichment import sfo_title_id
 from vpk_display_name import sfo_display_name
+from initial_release_channel import initial_prerelease, prerelease_label
 
 MAX_BYTES = 64 * 1024 * 1024
 MAX_UNPACKED = 256 * 1024 * 1024
@@ -56,8 +57,8 @@ def release_version_label(tag):
     return re.sub(r"^[vV](?=\d)", "", tag)
 
 
-def latest_publication_asset(entry, repo, latest, now=None):
-    """Check the same stable release and attribution policy as PSVitaAlive.
+def latest_publication_asset(entry, repo, latest, now=None, prereleases=None):
+    """Prefer stable; accept public prerelease only after a confirmed 404.
 
     A changed release may refresh only the discovery draft, never canonical apps.
     """
@@ -69,7 +70,10 @@ def latest_publication_asset(entry, repo, latest, now=None):
             or not isinstance(owner.get("login"), str)
             or str(entry.get("author_profile", "")).rstrip("/").casefold() != ("https://github.com/" + owner["login"]).casefold()):
         return {"state": "NEEDS_REVIEW", "reason": "repository_or_author_identity"}
-    if not isinstance(latest, dict) or latest.get("draft") is not False or latest.get("prerelease") is not False:
+    is_pre = latest is None and prereleases is not None
+    if is_pre:
+        latest = initial_prerelease(prereleases, now)
+    if not isinstance(latest, dict) or latest.get("draft") is not False or latest.get("prerelease") is not is_pre:
         return {"state": "WAITING_RELEASE", "reason": "no_stable_release"}
     tag = latest.get("tag_name")
     try:
@@ -90,7 +94,8 @@ def latest_publication_asset(entry, repo, latest, now=None):
     links = [l for l in old.get("links", []) if isinstance(l, dict) and l.get("type") != "Download"]
     links.append({"type": "Download", "name": "VPK (revisión pendiente)", "url": url})
     # Preserve all other discovery metadata and verify URL provenance before proposing any change.
-    refreshed = {**old, "links": links, "version": release_version_label(tag),
+    version = release_version_label(tag)
+    refreshed = {**old, "links": links, "version": prerelease_label(version) if is_pre else version,
                  "version_date": published.isoformat(), "size": a["size"]}
     asset = select_vpk({**entry, "app_draft": refreshed}, [latest])
     if asset.get("state") != "selected":
@@ -98,6 +103,7 @@ def latest_publication_asset(entry, repo, latest, now=None):
     old_urls = {l.get("url") for l in old.get("links", []) if isinstance(l, dict) and l.get("type") == "Download"}
     changed = old_urls != {url} or any(old.get(k) != refreshed[k] for k in ("version", "version_date", "size"))
     return {"state": "verified", "checked_at": now.isoformat(), "asset": asset,
+            "channel": "prerelease_only" if is_pre else "stable",
             **({"draft_update": refreshed} if changed else {})}
 
 

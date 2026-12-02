@@ -38,16 +38,17 @@ def author_proposal(entry, owner, authors, registry, request):
     """Reuse exact account matches, otherwise fetch public profile like the web."""
     profile = entry.get("author_profile")
     key = account_key(profile, profile_only=True)
-    if not key or key != account_key(owner.get("url"), profile_only=True):
+    owner_id = owner.get("id")
+    if (not key or key != account_key(owner.get("url"), profile_only=True)
+            or type(owner_id) is not int or owner_id <= 0):
         return {"state": "review", "reason": "Owner/profile identity unconfirmed"}
+    # Existing catalog profiles do not establish authorship of a fork or group project.
+    if owner.get("fork") is not False or owner.get("group") is not False:
+        return {"state": "review", "reason": "Fork/group ownership is not original author attribution"}
     retired = set(registry.get("authors", {}).get("ids", []))
-    matches = [a for a in authors if any(account_key(l.get("url")) == key
+    # Project and mirror links cannot identify the canonical account.
+    matches = [a for a in authors if any(account_key(l.get("url"), True) == key
                for l in a.get("links", []) if isinstance(l, dict))]
-    # A collaborator's project or mirror URL is not a personal profile.
-    direct = [a for a in matches if any(account_key(l.get("url"), True) == key
-              for l in a.get("links", []) if isinstance(l, dict))]
-    if direct:
-        matches = direct
     if len(matches) > 1:
         handle = key.split("/", 1)[1]
         preferred = {"applelo": "appleio"}.get(handle, slugify(handle))
@@ -59,24 +60,33 @@ def author_proposal(entry, owner, authors, registry, request):
         return {"state": "review", "reason": "Conflicting or retired account"}
     if len(matches) == 1:
         return {"state": "existing", "author_ids": [matches[0]["id"]]}
-    if owner.get("fork") or owner.get("group"):
-        return {"state": "review", "reason": "Fork/group ownership is not original author attribution"}
+    if request is None:
+        return {"state": "review", "reason": "Canonical author requires a direct account profile"}
     host, handle = key.split("/", 1)
     if host == "github.com":
         data = request("https://api.github.com/users/" + quote(handle, safe=""))
-        if not isinstance(data, dict) or data.get("type") != "User" or account_key(data.get("html_url"), True) != key or data.get("id") != owner.get("id"):
+        if (not isinstance(data, dict) or data.get("type") != "User"
+                or account_key(data.get("html_url"), True) != key
+                or str(data.get("login") or "").casefold() != handle
+                or type(data.get("id")) is not int or data["id"] != owner_id):
             return {"state": "review", "reason": "GitHub public user identity not confirmed"}
         username, name, bio, avatar = data.get("login"), data.get("name"), data.get("bio"), data.get("avatar_url")
         provider = "GitHub"
     else:
         users = request("https://gitlab.com/api/v4/users", {"username": handle}, gitlab=True)
-        matches = [u for u in users or [] if isinstance(u, dict) and
-                   account_key(u.get("web_url"), True) == key and str(u.get("username", "")).casefold() == handle]
+        matches = [u for u in users if isinstance(u, dict)
+                   and account_key(u.get("web_url"), True) == key
+                   and str(u.get("username") or "").casefold() == handle
+                   and type(u.get("id")) is int and u["id"] == owner_id
+                   and u.get("state", "active") == "active"] if isinstance(users, list) else []
         if len(matches) != 1:
             return {"state": "review", "reason": "GitLab public user identity not confirmed"}
         data = matches[0]
-        details = request("https://gitlab.com/api/v4/users/" + str(int(data["id"])), gitlab=True)
-        if isinstance(details, dict) and details.get("id") == data["id"]:
+        details = request("https://gitlab.com/api/v4/users/" + str(owner_id), gitlab=True)
+        if (isinstance(details, dict) and type(details.get("id")) is int and details["id"] == owner_id
+                and account_key(details.get("web_url"), True) == key
+                and str(details.get("username") or "").casefold() == handle
+                and details.get("state", "active") == "active"):
             data = {**data, **details}
         username, name, bio, avatar = data.get("username"), data.get("name"), data.get("bio"), data.get("avatar_url")
         provider = "GitLab"

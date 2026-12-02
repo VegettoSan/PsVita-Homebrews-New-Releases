@@ -501,5 +501,116 @@ class OptimizationTests(unittest.TestCase):
             self.assertEqual(get.call_count, 2)
 
 
+
+from datetime import datetime, timezone
+import unittest
+from unittest.mock import patch
+
+import requests
+import preview_discovery_enrichment as preview
+from discovery_vpk import latest_publication_asset
+from initial_release_channel import initial_prerelease, prerelease_label, PRERELEASE_QUERY
+
+
+def release(tag, day, pre=True, assets=1):
+    return {"draft": False, "prerelease": pre, "tag_name": tag,
+            "published_at": f"2026-12-{day:02}T00:00:00Z",
+            "assets": [{"id": i+1, "size": 500, "state": "uploaded", "name": f"demo{i}.vpk",
+                        "browser_download_url": f"https://github.com/dev/demo/releases/download/{tag}/demo{i}.vpk"}
+                       for i in range(assets)]}
+
+
+class ReleaseChannel(unittest.TestCase):
+    def test_select_latest_by_publication_with_safe_evidence(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        old, new = release("0.1-beta", 1), release("v0.2", 2)
+        self.assertEqual(initial_prerelease([old, new], now), new)
+        for bad in ([old, release("v1", 2, False)], [new, {**old, "published_at": ""}],
+                    [release("v3", 4)], [new, {**old, "published_at": new["published_at"]}], {},
+                    [{**new, "draft": True}]):
+            self.assertIsNone(initial_prerelease(bad, now))
+        self.assertEqual(prerelease_label("0.2"), "0.2-preview")
+        self.assertEqual(prerelease_label("0.2.0-beta.2"), "0.2.0-beta.2")
+
+    def test_stable_wins_prerelease_uses_same_identity_and_package_gates(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        entry = {"key": "gh:1", "author_profile": "https://github.com/dev", "project": "dev/demo",
+                 "platform": "github", "project_type": "homebrew", "app_draft": {}}
+        repo = {"id": 1, "full_name": "dev/demo", "fork": False, "owner": {"type": "User", "login": "dev"}}
+        beta = release("v0.2", 2)
+        stable = release("v0.1", 1, False)
+        self.assertEqual(latest_publication_asset(entry, repo, stable, now, prereleases=[beta])["channel"], "stable")
+        result = latest_publication_asset(entry, repo, None, now, prereleases=[beta])
+        self.assertEqual(result["channel"], "prerelease_only")
+        self.assertEqual(result["draft_update"]["version"], "0.2-preview")
+        self.assertEqual(latest_publication_asset(entry, repo, None, now, prereleases=[release("v0.2", 2, assets=2)])["reason"],
+                         "no_unique_vpk")
+        self.assertEqual(latest_publication_asset(entry, {**repo, "fork": True}, None, now, prereleases=[beta])["state"],
+                         "NEEDS_REVIEW")
+
+    def test_only_real_404_queries_prereleases(self):
+        entry = {"key": "gh:1", "author_profile": "https://github.com/dev", "project": "dev/demo",
+                 "platform": "github", "project_type": "homebrew", "app_draft": {}}
+        repo = {"id": 1, "full_name": "dev/demo", "fork": False, "owner": {"type": "User", "login": "dev"}}
+        for scenario in ("404", "malformed", "forbidden"):
+            calls = []
+            def get(url, **kwargs):
+                calls.append(url)
+                if not url.endswith("/latest"):
+                    return []
+                if scenario == "404":
+                    return kwargs["not_found"]
+                if scenario == "malformed":
+                    return None
+                err = requests.Response()
+                err.status_code = 403
+                raise requests.HTTPError(response=err)
+            with patch.object(preview, "provider_repo", return_value=(repo, "https://api.github.com/repos/dev/demo", "a"*40)), \
+                 patch.object(preview.discovery, "request", side_effect=get):
+                result = preview.inspect(entry, [], [], [], 1)
+            self.assertEqual(result["state"], "source_wait")
+            self.assertEqual(any(c.endswith(PRERELEASE_QUERY) for c in calls), scenario == "404")
+
+
+import unittest
+from discovery_enrichment_queue import fingerprint
+from discovery_readme_description import readme_description, recover_cached_descriptions, supplement_description
+
+
+class ReadmeDescription(unittest.TestCase):
+    def setUp(self):
+        self.ref = 'a'*40
+        self.product = 'A lightweight music player for the PlayStation Vita.'
+        self.source = {'ref': self.ref, 'opening': self.product, 'readme_paths': ['README.md']}
+
+    def test_description_is_bounded_and_source_bound(self):
+        self.assertEqual(readme_description(self.source, self.ref), self.product)
+        self.assertEqual(readme_description({**self.source, 'opening': 'Supported platform: PS Vita.\n\n'+self.product}, self.ref), self.product)
+        for source, ref in ((self.source, 'b'*40), ({**self.source, 'readme_paths': ['docs/README.md']}, self.ref),
+                            ({**self.source, 'opening': 'Download this music player for PlayStation Vita.\n\n'+self.product}, self.ref),
+                            ({**self.source, 'opening': 'A player for the PS Vita; run this command.'}, self.ref),
+                            ({**self.source, 'opening': 'A tool for PS Vita. https://example.org'}, 'b'*40)):
+            self.assertFalse(readme_description(source, ref))
+        draft = {'description': 'Original'}
+        self.assertIs(supplement_description(draft, self.source, self.ref), draft)
+
+    def test_recovers_only_matching_cache_and_never_refreshes_proof(self):
+        key = 'gh:1'
+        entry = {'key': key, 'project': 'dev/demo', 'app_draft': {'description': '', 'version': '0.1'}}
+        pack = {'state': 'verified'}
+        proof = {'checked_at': '2026-01-01T00:00:00Z'}
+        result = {'state': 'inspected', 'key': key, 'project': entry['project'], 'ref': self.ref,
+                  'category_source': self.source, 'publication_preflight': proof, 'vpk': pack}
+        cache = {'fingerprint': 'mismatch', 'result': result}
+        state, candidates = {'records': {key: cache}}, {key: entry}
+        self.assertEqual(recover_cached_descriptions(state, candidates), [])
+        cache['fingerprint'] = fingerprint(entry)
+        self.assertEqual(recover_cached_descriptions(state, candidates), [key])
+        self.assertEqual(cache['fingerprint'], fingerprint(entry))
+        self.assertEqual(entry['app_draft']['description'], self.product)
+        self.assertIs(result['vpk'], pack)
+        self.assertIs(result['publication_preflight'], proof)
+        self.assertEqual(recover_cached_descriptions(state, candidates), [])
+
 if __name__ == "__main__":
     unittest.main()

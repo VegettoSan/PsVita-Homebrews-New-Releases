@@ -88,7 +88,7 @@ def quota_status():
             "reason": RATE_STOP_REASON}
 
 
-def request(url, params=None, gitlab=False, plain=False):
+def request(url, params=None, gitlab=False, plain=False, *, not_found=None):
     global REQUEST_COUNT, CORE_REQUEST_COUNT, LOW_RATE_LIMIT, RATE_REMAINING, RATE_RESET, RATE_STOP_REASON
     if LOW_RATE_LIMIT:
         raise DiscoveryBudgetReached(RATE_STOP_REASON or "API reserve reached")
@@ -140,7 +140,7 @@ def request(url, params=None, gitlab=False, plain=False):
                 pass
             raise DiscoveryBudgetReached(RATE_STOP_REASON)
     if response.status_code == 404:
-        return None
+        return not_found
     if response.status_code == 409 and "/git/trees/" in url:
         return {"tree": []}
     response.raise_for_status()
