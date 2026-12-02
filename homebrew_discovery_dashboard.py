@@ -6,8 +6,11 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
+from discovery_enrichment_queue import fingerprint
+
 SOURCE = Path("data/discovery/candidates.json")
 STATE = Path("data/discovery/state.json")
+ENRICHMENT = Path("data/discovery/enrichment_state.json")
 OUTPUT = Path("docs/discoveries.html")
 DATA = Path("docs/discoveries.json")
 AUTHORS = Path("docs/discovery-authors")
@@ -95,7 +98,63 @@ def fork_origin(entry):
     return "", ""
 
 
-def card(entry):
+QUEUE_LABELS = {
+    "READY_TO_PUBLISH": "Listo para revisión del importador",
+    "PROMISING": "En preparación",
+    "WAITING_RELEASE": "Esperando publicación compatible",
+    "NEEDS_REVIEW": "Revisión manual",
+    "RETRY_LATER": "Reintento pendiente",
+    "PREPARING": "En preparación",
+    "DUPLICATE": "Coincide con el catálogo",
+    "DISCOVERED": "Descubierto",
+}
+QUEUE_DETAILS = {
+    "no_stable_release": "Sin release estable",
+    "no_unique_vpk": "Sin VPK directo único",
+    "asset_not_publishable": "VPK fuera de las condiciones de publicación",
+    "repository_or_author_identity": "Identidad de repositorio o autor no confirmada",
+    "explicit_distribution_note": "Restricción de distribución pendiente de revisión",
+    "CATEGORY_MISSING": "Falta categoría",
+    "CATEGORY_AMBIGUOUS": "Categoría ambigua",
+    "CATEGORY_INVALID": "Categoría no válida",
+    "CATEGORY_REVISION_STALE": "Clasificación pendiente de actualizar",
+    "SUBCATEGORY_INVALID_OR_MISSING": "Subcategoría pendiente",
+    "SOURCE_PROOF_PENDING_OR_EXPIRED": "Fuente pendiente de confirmar o vencida",
+    "INSPECTION_PENDING": "Inspección pendiente",
+    "TITLE_ID_PENDING": "Title ID pendiente",
+    "VPK_PENDING": "VPK pendiente de verificar",
+    "AUTHOR_PENDING": "Autor pendiente",
+    "REQUIREMENTS_REVIEW": "Requisitos pendientes de revisión",
+    "DOWNLOAD_LINK_PENDING": "Enlace de descarga pendiente",
+    "APP_ID_INVALID": "ID de catálogo no válido",
+    "TARGET_REVIEW": "Destino PS Vita pendiente de revisión",
+    "PRIORITY_OR_RELEASE_AGE": "Fuera de las condiciones de publicación automática",
+}
+CATEGORY_PREFIXES = ("CATEGORY_", "SUBCATEGORY_")
+
+
+def checkpoint_details(entry, enrichment):
+    key = entry.get("key")
+    record = (enrichment.get("records") or {}).get(key, {})
+    hint = ((enrichment.get("publication_queue") or {}).get("records") or {}).get(key, {})
+    mark = fingerprint(entry)
+    if record.get("fingerprint") != mark or hint.get("fingerprint") != mark:
+        return {}, {}
+    state = hint.get("state")
+    if state not in QUEUE_LABELS:
+        return {}, {}
+    return hint, (record.get("result") or {}).get("category") or {}
+
+
+def category_block_kind(hint):
+    blockers = hint.get("blockers") or []
+    if hint.get("state") != "PROMISING" or not any(b.startswith(CATEGORY_PREFIXES) for b in blockers):
+        return ""
+    return "only" if all(b.startswith(CATEGORY_PREFIXES) for b in blockers) else "mixed"
+
+
+def card(entry, hint=None, category=None):
+    hint, category = hint or {}, category or {}
     app = entry.get("app_draft") or {}
     key = str(entry.get("key") or "").replace(":", "_")
     if not re.fullmatch(r"(gh|gl)_[0-9]+", key):
@@ -127,11 +186,20 @@ def card(entry):
                       " " + str(app.get("description") or "") +
                       " " + author_name + " " + origin_name).lower())
     platform = esc(entry.get("platform"))
-    missing_note = ('<p class="muted"><strong>Faltan:</strong> ' + esc(missing) + '</p>') if missing else ""
+    details = [QUEUE_DETAILS.get(b, b) for b in hint.get("blockers", [])]
+    reason = QUEUE_DETAILS.get(hint.get("reason"))
+    if reason:
+        details.insert(0, reason)
+    checkpoint_note = ('<p class="muted"><strong>Cola de publicación:</strong> ' + esc(", ".join(details)) + '</p>') if details else ""
+    category_id = category.get("category_id")
+    category_note = ('<p class="muted"><strong>Categoría sugerida:</strong> ' + esc(category_id) + '</p>'
+                     if category.get("state") == "suggested" and category_id else "")
+    missing_note = ('<p class="muted"><strong>Faltan en el JSON borrador:</strong> ' + esc(missing) + '</p>') if missing else ""
+    state_label = QUEUE_LABELS.get(hint.get("state"), "Sin diagnóstico vigente")
     return ('<article class="entry" data-search="' + searchable + '" data-platform="' + platform + '" '
             'data-media="' + ("yes" if icon_link or images else "no") +
             '" data-author="' + esc(author_key) +
-            '" data-fork="' + ("yes" if is_fork else "no") + '">'
+            '" data-fork="' + ("yes" if is_fork else "no") + '" data-category-block="' + category_block_kind(hint) + '">'
             '<div class="top">' + poster + '<div><h2>' + title + '</h2>'
             '<p class="muted">' + esc(entry.get("project")) + '</p>' +
             (('<p class="muted">Autor / cuenta: <strong>' + esc(author_name) + '</strong></p>')
@@ -141,7 +209,7 @@ def card(entry):
             '</span>' +
             ('<span class="tag-fork" title="Repositorio derivado de otro proyecto">Fork</span>'
              if is_fork else '') +
-            '<span>Pendiente de revisión</span></div>'
+            '<span>' + esc(state_label) + '</span></div>'
             '<details><summary>Ver ficha y datos encontrados</summary>'
             '<p class="muted"><strong>Destino:</strong> ' + esc(destination) + '</p>'
             '<p class="muted"><strong>Indicios:</strong> ' + esc(evidence) + '</p>' +
@@ -150,7 +218,7 @@ def card(entry):
                 esc(origin_name) + '</a>') if original_repo else 'origen no disponible') +
               '</p>') if is_fork else '') +
             (('<p class="long-desc">' + esc(app.get("long_description")) + '</p>') if app.get("long_description") else "") +
-            missing_note + (('<div class="shots">' + previews + '</div>') if images else '') +
+            checkpoint_note + category_note + missing_note + (('<div class="shots">' + previews + '</div>') if images else '') +
             '<p class="muted">Descubierto: ' + esc(str(entry.get("discovered_at") or "")[:10]) + '</p></details>'
             '<div class="links"><a href="' + repo_link + '" target="_blank" rel="noopener noreferrer">Repositorio</a>' +
             (('<a href="' + author_link + '" target="_blank" rel="noopener noreferrer">Autor / perfil</a>')
@@ -164,10 +232,13 @@ def card(entry):
             '<a href="' + GENERATE_URL + '" target="_blank" rel="noopener noreferrer">Abrir generador</a></div></article>')
 
 
-def render(entries, state):
+def render(entries, state, enrichment=None):
     entries = sorted((v for v in entries.values() if isinstance(v, dict)),
                      key=lambda x: x.get("discovered_at") or "", reverse=True)
-    cards = "".join(card(item) for item in entries)
+    details = [checkpoint_details(item, enrichment or {}) for item in entries]
+    cards = "".join(card(item, *diagnosis) for item, diagnosis in zip(entries, details))
+    category_only = sum(category_block_kind(hint) == "only" for hint, _ in details)
+    category_mixed = sum(category_block_kind(hint) == "mixed" for hint, _ in details)
     choices = author_options(entries)
     count = len(entries)
     fork_count = sum(entry.get("lineage_is_fork") is True for entry in entries)
@@ -211,28 +282,29 @@ details{margin:12px 0;border-top:1px solid var(--border);padding-top:11px}summar
 .long-desc{white-space:normal;overflow-wrap:anywhere}#empty{padding:30px;text-align:center}
 @media(max-width:800px){.grid{grid-template-columns:1fr}}a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style></head><body><div class="wrap">
-<header><h1>Nuevos descubrimientos</h1><p class="muted">Proyectos encontrados automáticamente; ninguno está verificado ni publicado en el catálogo por este sistema.</p></header>
+<header><h1>Nuevos descubrimientos</h1><p class="muted">Proyectos encontrados automáticamente; el importador de PSVitaAlive verifica y decide qué puede publicar.</p></header>
 <nav aria-label="Herramientas"><a href="index.html#releases">Actualizaciones Homebrew</a><a href="index.html#game-data">Búsqueda de Game Data</a><a href="discoveries.html" class="active" aria-current="page">Nuevos descubrimientos</a></nav>
 <section class="summary"><strong>Exploración incremental</strong><p class="muted">Cada ejecución conserva el progreso y analiza otro lote. Los JSON son borradores incompletos para revisar en el generador de PSVitaAlive.</p>
-<div class="counts"><span>Descubrimientos pendientes de publicar: <strong>__COUNT__</strong></span><span>Procesados históricamente: <strong>__PROCESSED__</strong></span><span>Revisados en última ronda: <strong>__SCANNED__</strong></span><span>Nuevos en última ronda: <strong>__NEW_FOUND__</strong></span><span>Retirados por estar en catálogo: <strong>__CATALOGUED__</strong></span><span>En cola: <strong>__QUEUED__</strong></span><span>Forks identificados: <strong>__FORKS__</strong></span></div><p class="muted">Solo aparecen los proyectos con indicios de ejecutarse o aplicarse en PS Vita. Los demás se conservan en el historial de búsqueda, sin saturar esta página.</p></section>
+<div class="counts"><span>Descubrimientos pendientes de publicar: <strong>__COUNT__</strong></span><span>Procesados históricamente: <strong>__PROCESSED__</strong></span><span>Revisados en última ronda: <strong>__SCANNED__</strong></span><span>Nuevos en última ronda: <strong>__NEW_FOUND__</strong></span><span>Retirados por estar en catálogo: <strong>__CATALOGUED__</strong></span><span>En cola: <strong>__QUEUED__</strong></span><span>Forks identificados: <strong>__FORKS__</strong></span><span>Solo categoría: <strong>__CATEGORY_ONLY__</strong></span><span>Categoría y otros bloqueos: <strong>__CATEGORY_MIXED__</strong></span></div><p class="muted">Solo aparecen los proyectos con indicios de ejecutarse o aplicarse en PS Vita. Los demás se conservan en el historial de búsqueda, sin saturar esta página.</p></section>
 <div class="filters" id="filters"><input id="search" type="search" aria-label="Buscar proyectos" placeholder="Buscar por nombre, autor o descripción">
 <label for="author">Autor <select id="author" aria-label="Filtrar por autor"><option value="all">Todos los autores</option>__AUTHORS__</select></label>
 <select id="platform" aria-label="Filtrar plataforma"><option value="all">GitHub y GitLab</option><option value="github">GitHub</option><option value="gitlab">GitLab</option></select>
 <select id="media" aria-label="Filtrar recursos"><option value="all">Con y sin imágenes</option><option value="yes">Con imágenes</option><option value="no">Sin imágenes</option></select>
-<select id="fork" aria-label="Filtrar forks"><option value="all">Todos los proyectos</option><option value="no">No marcados como fork</option><option value="yes">Solo forks</option></select></div>
+<select id="fork" aria-label="Filtrar forks"><option value="all">Todos los proyectos</option><option value="no">No marcados como fork</option><option value="yes">Solo forks</option></select>
+<select id="category-block" aria-label="Filtrar bloqueos de categoría"><option value="all">Todos los bloqueos</option><option value="only">Solo categoría</option><option value="mixed">Categoría y otros</option></select></div>
 <p class="muted">La agrupación por autor utiliza la cuenta que publica el repositorio en GitHub o GitLab; la autoría definitiva se verifica al registrar el Homebrew. La etiqueta Fork se basa en la procedencia confirmada por el proveedor y no significa que el proyecto sea una versión nueva o independiente.</p>
 <p id="visible-count" class="results-meta" aria-live="polite"></p>
 <main class="grid" id="cards">__CARDS__</main><p id="empty" hidden>No hay resultados para estos filtros.</p>
 </div><script>
 (function(){
-const search=document.getElementById('search'),author=document.getElementById('author'),platform=document.getElementById('platform'),media=document.getElementById('media'),fork=document.getElementById('fork');
+const search=document.getElementById('search'),author=document.getElementById('author'),platform=document.getElementById('platform'),media=document.getElementById('media'),fork=document.getElementById('fork'),category=document.getElementById('category-block');
 const cards=Array.from(document.querySelectorAll('.entry')),empty=document.getElementById('empty'),visible=document.getElementById('visible-count');
 const start=new URLSearchParams(window.location.search).get('autor');
 if(start && Array.from(author.options).some(function(option){return option.value===start;})){author.value=start;}
 function apply(){
 const q=search.value.trim().toLowerCase();let shown=0;
 cards.forEach(function(card){
-const match=(!q||card.dataset.search.includes(q))&&(author.value==='all'||card.dataset.author===author.value)&&(platform.value==='all'||card.dataset.platform===platform.value)&&(media.value==='all'||card.dataset.media===media.value)&&(fork.value==='all'||card.dataset.fork===fork.value);
+const match=(!q||card.dataset.search.includes(q))&&(author.value==='all'||card.dataset.author===author.value)&&(platform.value==='all'||card.dataset.platform===platform.value)&&(media.value==='all'||card.dataset.media===media.value)&&(fork.value==='all'||card.dataset.fork===fork.value)&&(category.value==='all'||card.dataset.categoryBlock===category.value);
 card.hidden=!match;if(match)shown++;
 });
 visible.textContent='Mostrando '+shown+' de '+cards.length+' descubrimientos';
@@ -254,13 +326,14 @@ document.getElementById('filters').scrollIntoView({behavior:'smooth',block:'star
 });
 search.addEventListener('input',apply);
 author.addEventListener('change',function(){selectAuthor(author.value);});
-platform.addEventListener('change',apply);media.addEventListener('change',apply);fork.addEventListener('change',apply);apply();
+platform.addEventListener('change',apply);media.addEventListener('change',apply);fork.addEventListener('change',apply);category.addEventListener('change',apply);apply();
 }());
 </script></body></html>"""
     return (page.replace("__COUNT__", str(count)).replace("__SCANNED__", str(scanned))
             .replace("__PROCESSED__", str(processed)).replace("__NEW_FOUND__", str(new_found))
             .replace("__CATALOGUED__", str(catalogued))
             .replace("__QUEUED__", str(queued)).replace("__FORKS__", str(fork_count))
+            .replace("__CATEGORY_ONLY__", str(category_only)).replace("__CATEGORY_MIXED__", str(category_mixed))
             .replace("__AUTHORS__", choices)
             .replace("__CARDS__", cards))
 
@@ -278,7 +351,8 @@ def main():
             for file in folder.glob("*.json"):
                 if re.fullmatch(r"(gh|gl)_[0-9]+", file.stem) and file.stem.replace("_", ":", 1) not in candidates:
                     file.unlink()
-    OUTPUT.write_text(render(candidates, state), encoding="utf-8")
+    enrichment = json.loads(ENRICHMENT.read_text(encoding="utf-8")) if ENRICHMENT.exists() else {}
+    OUTPUT.write_text(render(candidates, state, enrichment), encoding="utf-8")
     DATA.write_text(json.dumps(list(candidates.values()), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     AUTHORS.mkdir(parents=True, exist_ok=True)
     for key, entry in candidates.items():

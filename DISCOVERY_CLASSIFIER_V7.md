@@ -31,3 +31,13 @@ Classification and historical registration are independent of redistribution. An
 ### V8 queue freshness alignment
 
 The queue now uses the same strict integer minimum classifier revision (10) as the canonical importer. Stale suggestions remain PROMISING with CATEGORY_REVISION_STALE, not READY_TO_PUBLISH. Existing bounded revision retries refresh candidates that cannot be reclassified from matching cached evidence. The readiness diagnostic function is also the readiness gate, avoiding duplicate conditions. No classifier rule or canonical schema change.
+
+### V19: versioned game-port evidence and taxonomy recovery
+
+- A bounded dotted version immediately after a matched title in Vita-targeted
+  README evidence no longer breaks the reverse-engineered port rule. The
+  repository description and asset-matched release must still corroborate the
+  same subject, and genre is not inferred from the title.
+- Cache a recovery attempt against both classifier and taxonomy revisions, so
+  a canonical taxonomy change can trigger a retry without downloading the VPK
+  again. No source-proof, archive, author, integrity or identity gate changes.

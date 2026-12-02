@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 18
+CATEGORY_REVISION = 19
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -380,7 +380,8 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
                 or index.get(key, {}).get("state") != "PROMISING"
                 or record.get("state") != "pending" or record.get("budget_deferred")
                 or result.get("state") != "inspected" or category.get("state") != "missing"
-                or record.get("category_recovery_revision") == CATEGORY_REVISION
+                or (record.get("category_recovery_revision") == CATEGORY_REVISION
+                    and record.get("category_recovery_taxonomy") == digest)
                 or not publication_priority(entry, now) or not source_proof_matches(result, now)
                 or vpk.get("state") != "verified" or vpk.get("crc_checked") is not True
                 or not re.fullmatch(r"[a-f0-9]{64}", str(vpk.get("sha256", "")))
@@ -398,6 +399,7 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
         if not isinstance(description, str) or not isinstance(long_description, str):
             continue
         record["category_recovery_revision"] = CATEGORY_REVISION
+        record["category_recovery_taxonomy"] = digest
         stored = result.get("category_source") or {}
         use_stored = bool(stored.get("ref") and stored.get("ref") == result.get("ref"))
         if use_stored:

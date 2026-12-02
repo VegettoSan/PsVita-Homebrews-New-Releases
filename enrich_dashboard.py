@@ -394,6 +394,17 @@ def version_signature(value: Any) -> tuple[tuple[int, ...] | None, str]:
 
 
 def compare_versions(catalog_version: Any, release_version: Any) -> int | None:
+    # Match the canonical updater: compare attached c-z revisions only
+    # against the identical numeric core; a/b still mean alpha/beta.
+    letter = re.compile(r"v?\.?(\d+(?:\.\d+){1,3})([c-z])", re.I)
+    catalog_letter = letter.fullmatch(str(catalog_version or "").strip().lower())
+    release_letter = letter.fullmatch(str(release_version or "").strip().lower())
+    if catalog_letter or release_letter:
+        if not (catalog_letter and release_letter and catalog_letter[1] == release_letter[1]):
+            return None
+        c_patch, r_patch = catalog_letter[2], release_letter[2]
+        return -1 if c_patch < r_patch else (1 if c_patch > r_patch else 0)
+
     c_numbers, c_stage = version_signature(catalog_version)
     r_numbers, r_stage = version_signature(release_version)
 

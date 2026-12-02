@@ -737,7 +737,8 @@ def corroborated_sparse_product(description, opening, release_intro, kind, taxon
             name = subject.group(1).strip()
             pattern = r"\b" + re.escape(name) + r"\b"
             if (re.search(pattern, label.group(1)) and re.search(r"\bgame version\b", label.group(1))
-                    and re.search(pattern + r"[^.!?\n]{0,50}\bported\s+to\s+" + vita + r"\b", body)
+                    and re.search(pattern + r"(?:\s+v(?:ersion\s+)?\d+(?:\.\d+){0,5}[a-z0-9]{0,4})?"
+                                  + r"[^.!?\n]{0,50}\bported\s+to\s+" + vita + r"\b", body)
                     and not _AUXILIARY.search(label.group(1))):
                 same_game = subject
         # A developer's affirmative "first game" label in the selected
