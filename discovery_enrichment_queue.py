@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 17
+CATEGORY_REVISION = 18
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -349,7 +349,7 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
                     and proposed.get("subcategory_ids") in ([], ["other"])):
                 continue
             if (category.get("state") == "suggested" or
-                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_", "v12_", "v15_", "v16_", "v17_"))
+                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_", "v12_", "v15_", "v16_", "v17_", "v18_"))
                      and proposed.get("state") == "suggested" and not proposed.get("distribution_note"))):
                 proposed["classifier_revision"] = CATEGORY_REVISION
                 proposed["taxonomy_sha256"] = digest
@@ -468,7 +468,7 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
                 (hint.get("state") == "RETRY_LATER" and hint.get("retry_at") and not migration)):
             continue
         # One revision-aware retry, not a reset of the queue. Automatic retries
-        # require a verified package, high-confidence identity, author and icon.
+        # require a verified package, high-confidence identity and author.
         revision_due = (prioritize_publication and record.get("state") in ("pending", "metadata_complete")
             and hint.get("state") in ("PROMISING", "READY_TO_PUBLISH")
             and result.get("state") == "inspected" and (result.get("vpk") or {}).get("state") == "verified"

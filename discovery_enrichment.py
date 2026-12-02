@@ -558,7 +558,8 @@ def classify_category(name, description, readme, project_type, categories):
 def classify_source_purpose(name, description, opening, release_intro, topics, project_type, categories):
     """Separate primary source prose from supplemental release/topic evidence."""
     from discovery_purpose import purpose_text
-    from discovery_category_languages import expanded_subcategories, structured_product_purpose, corroborated_sparse_product
+    from discovery_category_languages import (expanded_subcategories, structured_product_purpose,
+        corroborated_sparse_product, affirmative_product_v18)
     restriction = re.search(
         r"\b(?:not for (?:public )?(?:re)?distribution|do not (?:re)?distribute|"
         r"no (?:redistribution|re distribution) (?:allowed|permitted)|"
@@ -577,6 +578,15 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
             if primary["state"] == "suggested":
                 structured["subcategory_ids"] = list(dict.fromkeys(structured["subcategory_ids"] + primary["subcategory_ids"]))[:5]
             primary = structured
+    # Revision 18 is a conservative recovery lane. Existing different or
+    # ambiguous product classifications are not overwritten by this rule.
+    if primary["state"] in {"missing", "suggested"}:
+        affirmative = affirmative_product_v18(description, opening, release_intro, topics, project_type, categories)
+        if affirmative and (primary["state"] == "missing" or primary["category_id"] == affirmative["category_id"]) and not any(
+                cid != affirmative["category_id"] and score >= 5 for cid, score in primary["scores"].items()):
+            if primary["state"] == "suggested":
+                affirmative["subcategory_ids"] = list(dict.fromkeys(affirmative["subcategory_ids"] + primary["subcategory_ids"]))[:5]
+            primary = affirmative
     # A matched release can provide a missing product introduction, not an
     # override of conflicting or established project identity.
     if primary["state"] == "missing" and release_intro:
