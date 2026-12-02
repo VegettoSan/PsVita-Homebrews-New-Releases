@@ -409,12 +409,8 @@ class MultilingualClassifierTest(unittest.TestCase):
         import json
         from pathlib import Path
         from discovery_enrichment import classify_source_purpose
-        ids = {"ports":["other","game-collection"], "games":["puzzle","racing","other"],
-               "utilities":["installer","downloader","homebrew-store","other"],
-               "media":["audio","other"], "plugins":["input","other"],
-               "development":["interpreter","scripting","other"],
-               "emulators":["game-runtimes","other"], "modding":["mods","other"]}
-        taxonomy = [{"id":k,"subcategories":[{"id":v} for v in vs]} for k,vs in ids.items()]
+        # Full canonical taxonomy snapshot, not a reduced test-only set.
+        taxonomy = json.loads((Path(__file__).parent/"fixtures/category_revision18_taxonomy.json").read_text("utf-8"))
         rows = json.loads((Path(__file__).parent/"fixtures/category_revision18.json").read_text("utf-8"))
         self.assertGreaterEqual(len(rows), 15)
         for row in rows:
