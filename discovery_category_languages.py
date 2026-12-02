@@ -779,7 +779,8 @@ def affirmative_product_v18(description, opening, release_intro, topics, kind, t
     primary = desc + "\n" + body
     vita = r"(?:ps\s*vita|playstation vita|vita)"
     topicset = {normalize(t).strip() for t in topics[:20] if isinstance(t, str)}
-    target = re.search(r"\b" + vita + r"\b", primary) or "ps vita game" in topicset
+    target = (re.search(r"\b" + vita + r"\b", primary) or "ps vita game" in topicset
+              or re.search(r"\b(?:vitaftpi|vitashell|vitasdk)\b", desc))
     if not target:
         return None
     # Negative/dependency-only statements cannot introduce a product.
