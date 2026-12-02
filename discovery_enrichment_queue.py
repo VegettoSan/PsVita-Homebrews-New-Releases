@@ -11,6 +11,8 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from discovery_package_limits import MAX_VPK_BYTES
+
 SCHEMA_VERSION = 1
 CATEGORY_REVISION = 19
 MAX_RECORDS = 5000
@@ -100,7 +102,7 @@ def publication_priority(entry, now):
         prefix = "https://github.com/" + project.casefold() + "/releases/download/"
         return (bool(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", project))
                 and date.fromisoformat(draft["version_date"]) <= now.date()
-                and type(draft.get("size")) is int and 0 < draft["size"] <= 64*1024*1024
+                and type(draft.get("size")) is int and 0 < draft["size"] <= MAX_VPK_BYTES
                 and isinstance(draft.get("description"), str) and bool(draft["description"].strip())
                 and any(l.get("type") == "Download" and str(l.get("url", "")).casefold().startswith(prefix)
                         and str(l.get("url", "")).casefold().endswith(".vpk")
@@ -180,7 +182,7 @@ def publication_blockers(entry, result, allowed, now):
         blockers.append("TITLE_ID_PENDING")
     if (vpk.get("state") != "verified" or vpk.get("crc_checked") is not True
             or not re.fullmatch(r"[a-f0-9]{64}", str(vpk.get("sha256", "")))
-            or type(vpk.get("bytes_read")) is not int or not 0 < vpk["bytes_read"] <= 64*1024*1024):
+            or type(vpk.get("bytes_read")) is not int or not 0 < vpk["bytes_read"] <= MAX_VPK_BYTES):
         blockers.append("VPK_PENDING")
     if cat.get("state") != "suggested":
         blockers.append({"ambiguous": "CATEGORY_AMBIGUOUS", "target_review": "TARGET_REVIEW"}

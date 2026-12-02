@@ -10,10 +10,11 @@ from pathlib import PurePosixPath
 from urllib.parse import urlsplit, unquote, urljoin
 import requests
 from discovery_enrichment import sfo_title_id
+from discovery_package_limits import MAX_VPK_BYTES
 from vpk_display_name import sfo_display_name
 from initial_release_channel import initial_prerelease, prerelease_label
 
-MAX_BYTES = 64 * 1024 * 1024
+MAX_BYTES = MAX_VPK_BYTES
 MAX_UNPACKED = 256 * 1024 * 1024
 DOWNLOAD_HOSTS = {"github.com", "release-assets.githubusercontent.com",
                   "objects.githubusercontent.com", "github-releases.githubusercontent.com"}

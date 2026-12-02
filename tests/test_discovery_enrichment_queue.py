@@ -17,6 +17,34 @@ class QueueTests(unittest.TestCase):
                            for key in ("a", "b", "c")}
         self.state = q.reconcile(q.empty_state(), self.candidates)
 
+    def test_vpk_capacity_agrees_in_preflight_queue_and_readiness(self):
+        from discovery_vpk import latest_publication_asset, MAX_BYTES, MAX_UNPACKED
+        limit = 96 * 1024 * 1024
+        self.assertEqual(MAX_BYTES, limit)
+        self.assertEqual(MAX_UNPACKED, 256 * 1024 * 1024)
+        url = "https://github.com/dev/demo/releases/download/v1/demo.vpk"
+        repo = {"id": 123, "full_name": "dev/demo", "fork": False,
+                "owner": {"login": "dev", "type": "User"}}
+        entry = {"key": "gh:123", "platform": "github", "project": "dev/demo",
+                 "project_type": "homebrew", "author_profile": "https://github.com/dev",
+                 "app_draft": {"id": "demo", "description": "A Vita demo."}}
+        for size in (64 * 1024 * 1024 + 1, limit, limit + 1):
+            with self.subTest(size=size):
+                release = {"tag_name": "v1", "draft": False, "prerelease": False,
+                           "published_at": "2026-11-26T00:00:00Z",
+                           "assets": [{"id": 1, "state": "uploaded", "size": size,
+                                       "name": "demo.vpk", "browser_download_url": url}]}
+                proof = latest_publication_asset(entry, repo, release, now=self.now)
+                self.assertEqual(proof["state"] == "verified", size <= limit)
+                draft = {**entry["app_draft"], "size": size, "version_date": "2026-11-26",
+                         "links": [{"type": "Download", "url": url}]}
+                raw = {**entry, "app_draft": draft}
+                self.assertEqual(q.publication_priority(raw, self.now), size <= limit)
+                r = {"state": "inspected", "vpk": {"state": "verified", "crc_checked": True,
+                     "sha256": "a"*64, "bytes_read": size, "url": url}}
+                blockers = q.publication_blockers(raw, r, {}, self.now)
+                self.assertEqual("VPK_PENDING" in blockers, size > limit)
+
     def test_official_snapshot_uses_one_immutable_commit(self):
         from preview_discovery_enrichment import official_snapshot
         ref = "a" * 40
