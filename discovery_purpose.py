@@ -200,6 +200,33 @@ def purpose_text(raw):
     return "\n\n".join(paragraphs(raw))
 
 
+def explicit_original_game_context(raw):
+    """Bounded corroboration from a root README, not arbitrary feature prose.
+
+    Some game ports place their required original-copy statement below the
+    introduction. Preserve the actual sentence, excluding code and examples.
+    """
+    raw = re.sub(r"<!--.*?-->", "", str(raw)[:131072], flags=re.S)
+    fence = ""
+    for line in raw.splitlines()[:3000]:
+        line = line.strip()
+        if line.startswith(("\x60\x60\x60", "~~~")):
+            token = line[:3]
+            if not fence:
+                fence = token
+            elif fence == token:
+                fence = ""
+            continue
+        if fence:
+            continue
+        value = clean_line(line.lstrip("> "))
+        norm = normalize(value)
+        if (len(value) <= 240 and re.search(r"\b(?:must own (?:a |your )?legal copy of the game|must (?:supply|provide) your own (?:original )?game (?:data|assets|files))\b", norm)
+                and not re.search(r"\b(?:example|hypothetical|planned|if this|may|might)\b", norm)):
+            return value
+    return ""
+
+
 def root_purpose(readmes):
     """Combine only root READMEs (including translated variants)."""
     root = [(path, text) for path, text in readmes if "/" not in path.strip("/")]
@@ -210,6 +237,10 @@ def root_purpose(readmes):
     parts, sources = [], []
     for path, raw in ordered:
         value = purpose_text(raw)
+        game_context = explicit_original_game_context(raw)
+        # Do not introduce a new primary purpose from a late section.
+        if game_context and value and game_context not in value:
+            value = value[:3250] + "\n\n" + game_context
         if value:
             parts.append(value)
             sources.append(path)

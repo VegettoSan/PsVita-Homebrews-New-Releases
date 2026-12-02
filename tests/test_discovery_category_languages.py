@@ -405,6 +405,52 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertIsNone(corroborated_sparse_product("Little Delivery V0.1 for PS Vita","Little Delivery V0.1 for PS Vita.","Different Title (First game)","homebrew",taxonomy))
         self.assertIsNone(corroborated_sparse_product("Little Delivery V0.1 for PS Vita","Little Delivery V0.1 for PS Vita.","Little Delivery first game supported","homebrew",taxonomy))
 
+    def test_v18_affirmative_source_cases(self):
+        import json
+        from pathlib import Path
+        from discovery_enrichment import classify_source_purpose
+        # Full canonical taxonomy snapshot, not a reduced test-only set.
+        taxonomy = json.loads((Path(__file__).parent/"fixtures/category_revision18_taxonomy.json").read_text("utf-8"))
+        rows = json.loads((Path(__file__).parent/"fixtures/category_revision18.json").read_text("utf-8"))
+        self.assertGreaterEqual(len(rows), 15)
+        for row in rows:
+            with self.subTest(project=row["project"]):
+                result = classify_source_purpose("",row["description"],row["opening"],
+                    row["release_intro"],row["topics"],"homebrew",taxonomy)
+                self.assertEqual(result["state"], "suggested")
+                self.assertEqual(result["category_id"],row["expected"][0])
+                # A more specific supported subcategory is allowed for a port.
+                if row["expected"][1] != "other":
+                    self.assertIn(row["expected"][1],result["subcategory_ids"])
+        # Unknown, conflicting, and destructive declarations remain unresolved.
+        for desc, body, topics in [
+            ("Android to PS Vita port of an unknown project", "", ["ps-vita-game"]),
+            ("Unknown app for PS Vita", "", ["ps-vita-game"]),
+            ("Brick your PS Vita in 1 click", "", ["ps-vita-game"]),
+            ("Save editor for an Android game port to PS Vita", "The game runs on Vita.", []),
+            ("A maze generator library for embedded systems", "Examples show a game.", ["ps-vita-game"]),
+        ]:
+            result = classify_source_purpose("",desc,body,"",topics,"homebrew",taxonomy)
+            self.assertNotIn(result["category_id"], ("ports","games"))
+        # Explicit restriction remains independent of technical classification.
+        result = classify_source_purpose("", "Mod engine for the Vita versions of a game",
+            "It applies the mods you choose. Not for distribution.", "", [], "homebrew",taxonomy)
+        self.assertEqual(result["category_id"],"modding")
+        self.assertIn("distribution_note",result)
+
+    def test_v18_original_game_context_from_root_readme(self):
+        from discovery_purpose import root_purpose
+        from discovery_enrichment import classify_source_purpose
+        desc = "Port of Example Title (Xbox 360 version) to PlayStation Vita."
+        raw = "# Example\n" + desc + "\n## Download\n> Original game assets are not included; you must own a legal copy of the game."
+        body,_ = root_purpose([("README.md",raw)])
+        self.assertIn("must own a legal copy of the game",body)
+        taxonomy = [{"id":"ports","subcategories":[{"id":"other"}]}]
+        result = classify_source_purpose("",desc,body,"",[],"homebrew",taxonomy)
+        self.assertEqual(result["category_id"],"ports")
+        from discovery_purpose import explicit_original_game_context
+        self.assertEqual(explicit_original_game_context("~~~\nYou must own a legal copy of the game.\n~~~"),"")
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")

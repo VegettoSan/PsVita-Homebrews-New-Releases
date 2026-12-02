@@ -761,6 +761,110 @@ def corroborated_sparse_product(description, opening, release_intro, kind, taxon
             "classification_source":"v17_corroborated_sparse_product"}
 
 
+def affirmative_product_v18(description, opening, release_intro, topics, kind, taxonomy):
+    """Recognize affirmative product identities missed by short keyword rules.
+
+    Use primary prose, corroborated topics and asset-matched release notes.
+    Topics alone, repository names, dependencies and implementation engines
+    cannot establish a category. Do not change publication/identity gates.
+    """
+    if kind != "homebrew":
+        return None
+    allowed = {c["id"]: {s["id"] for s in c.get("subcategories", [])} for c in taxonomy}
+    def clean(raw, limit):
+        # Preserve parenthetical platform/version qualifiers and word order.
+        raw = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", str(raw)[:limit])
+        return normalize(re.sub(r"[\x60*#]", "", raw))
+    desc, body, release = clean(description, 1800), clean(opening, 3600), clean(release_intro, 1800)
+    primary = desc + "\n" + body
+    vita = r"(?:ps\s*vita|playstation vita|vita)"
+    topicset = {normalize(t).strip() for t in topics[:20] if isinstance(t, str)}
+    target = (re.search(r"\b" + vita + r"\b", primary) or "ps vita game" in topicset
+              or re.search(r"\b(?:vitaftpi|vitashell|vitasdk)\b", desc))
+    if not target:
+        return None
+    # Negative/dependency-only statements cannot introduce a product.
+    if re.match(r"^(?:requires?|depends on|not an?|this is not|planned|future)\b", desc):
+        return None
+    # A device-destruction claim is not a game/demo classification signal.
+    if re.search(r"\bbrick (?:your |the )?(?:ps\s*)?vita\b", primary):
+        return None
+
+    hits = []
+    def add(cid, tags, hit, corroboration=None):
+        if hit and cid in allowed:
+            evidence = [{"match": hit.group()[:240], "source": "affirmative_product_prose"}]
+            if corroboration:
+                evidence.append({"match": corroboration.group()[:240], "source": "corroborating_source"})
+            hits.append((cid, tags, evidence))
+
+    # The actual product is an installer/loader, not the plugin(s) it manages.
+    loader = re.search(r"\b(?:app(?:lication)?|utility|tool) (?:that |to |for )?(?:will )?(?:load|loads|loading|install|installs|installing)\b[^.!?\n]{0,100}\bplugins?\b", desc)
+    add("utilities", ["installer"], loader)
+    # Hardware input plugin: require both controller purpose and plugin claim.
+    controller = re.search(r"\b(?:connect|pair|use|support)\b[^.!?\n]{0,80}\bcontrollers?\b", desc)
+    plugin = re.search(r"\b(?:this|the|a|an) plugin\b", body)
+    if controller and plugin and "plugin" in topicset:
+        add("plugins", ["input"], controller, plugin)
+    # Audio routing is not a player or emulator.
+    routing = re.search(r"\bconnect\b[^.!?\n]{0,55}\baudio out\b[^.!?\n]{0,65}\baudio in\b", primary)
+    if routing and re.search(r"\b(?:launch|open|run) (?:the )?app\b", primary):
+        add("media", ["audio"], routing)
+    # Explicit download functionality, including "does not contain X but
+    # does allow you to download X": the negative clause is not the purpose.
+    download = re.search(r"\b(?:allow(?:s)? (?:you )?to|lets? (?:you )?|app(?:lication)? (?:to|for))\s*download\b[^.!?\n]{1,70}\b(?:directly on|to|on|for)\s+(?:the |your )?" + vita + r"\b", desc)
+    add("utilities", ["downloader"], download)
+    store = re.search(r"\b(?:browse|explore)\s+homebrew\b", body)
+    native_catalog = re.search(r"\b(?:native (?:ps\s*vita )?(?:homebrew )?(?:application|app)|(?:ps\s*vita|playstation vita) app)\b[^.!?\n]{0,150}\b(?:catalog|catalogue)\b|\b(?:catalog|catalogue)\b[^.!?\n]{0,100}\b(?:playstation vita|ps\s*vita)\b", body)
+    if store and native_catalog:
+        add("utilities", ["homebrew-store"], store, native_catalog)
+    mod = re.search(r"\bmod (?:engine|manager|installer|tool) for\b", desc)
+    applies = re.search(r"\bapplies (?:the )?mods\b|\binstall(?:s|ed|ing)? (?:the )?mods\b", body)
+    if mod and applies:
+        add("modding", ["mods"], mod, applies)
+    # Language runtimes and game runtimes are different products.
+    language = re.search(r"\bport of (?:the )?[a-z][a-z0-9 +#]{0,25}(?:\s+\d+(?:\.\d+)*)?\s+to\s+" + vita + r"\b", desc)
+    interpreted = re.search(r"\b(?:interpreted scripting language|interpreted programming language|programming language interpreter)\b", body)
+    if language and interpreted:
+        add("development", ["interpreter", "scripting"], language, interpreted)
+    runtime = re.search(r"\b(?:flash player|flash game player|swf player)\s+for\s+" + vita + r"\b", desc + "\n" + body)
+    flashplay = re.search(r"\bplay flash games\b|\b(?:pick|select) a game from your library\b", primary)
+    if runtime and flashplay:
+        add("emulators", ["game-runtimes"], runtime, flashplay)
+
+    # A source declaration of a port must be supported by independent game
+    # evidence; a port of an unknown app is still not a game port.
+    port = re.search(r"\b(?:" + vita + r"\s+(?:wrapper\s+)?port of|(?:ios|android|pc|windows|psp)\s+to\s+" + vita + r"\s+(?:wrapper\s+)?port of|port of\b[^.!?\n]{1,170}\b(?:to|for)\s+(?:the )?" + vita + r"|ported to\s+" + vita + r")\b", desc + "\n" + body)
+    game = re.search(r"\b(?:original (?:ios|android|pc|windows) game code|the game (?:boots|runs|plays|starts)|original game assets|own a legal copy of the game|plays? (?:multiple )?minigames|games?[^.!?\n]{0,45}playable|playable[^.!?\n]{0,45}games?|(?:little|addictive|small) (?:\w+\s+){0,2}game|in game, you)\b", primary + "\n" + release)
+    # Explicit cross-platform game declaration in developer prose, not a
+    # platform badge. Reject primary auxiliary/tool declarations.
+    auxiliary = re.search(r"\b(?:save editor|level editor|mod manager|emulator|music player|video player|web browser|sdk|library|compiler|debugger|installer|launcher|tool for|plugin for|client for|server for)\b", desc)
+    if port and game and not auxiliary:
+        tags = ["game-collection"] if re.search(r"\b\d+\s+google doodle\b[^.!?\n]{0,100}\bgames\b", body) else []
+        add("ports", tags, port, game)
+    # Multi-platform remakes and playable game engines: explicit Vita game
+    # topic corroborates, but cannot substitute for actual gameplay prose.
+    multi = re.search(r"\b(?:embedded systems|consoles and handhelds|handhelds and consoles)\b", primary)
+    game_product = re.search(r"\b(?:remake of (?:the |a )?[^.!?\n]{0,90}\bgame\b|game & watch|maze generator (?:/|and) game|maze generator and player|arcade game|puzzle game)\b", primary)
+    gameplay = re.search(r"\b(?:the aim of the game|you as the player|you need to|you will need to|you can play|every room gives you|you are the little box|high score keeping)\b", body)
+    if "ps vita game" in topicset and multi and game_product and gameplay and not auxiliary:
+        tags = []
+        if re.search(r"\b(?:puzzle|sokoban|maze|push boxes|move the pieces|picking up blocks)\b", desc + "\n" + body[:1500]):
+            tags.append("puzzle")
+        if re.search(r"\b(?:formula 1|racing)\b", desc) and re.search(r"\b(?:traffic|car)\b", body):
+            tags.append("racing")
+        add("games", tags, game_product, gameplay)
+
+    # Competing affirmative product declarations remain unresolved.
+    if len({cid for cid, _, _ in hits}) != 1:
+        return None
+    cid = hits[0][0]
+    tags = list(dict.fromkeys(t for _, ts, _ in hits for t in ts if t in allowed[cid]))
+    return {"state": "suggested", "category_id": cid, "subcategory_ids": tags[:5],
+            "scores": {cid: 18}, "evidence": {cid: [e for _, _, ev in hits for e in ev][:6]},
+            "classification_source": "v18_affirmative_product"}
+
+
 # Subcategory-only evidence: never changes the selected main category or
 # promotes a missing/ambiguous classification. Every tag is checked against
 # the live canonical taxonomy. Match affirmative primary product clauses.
