@@ -16,6 +16,10 @@ from initial_release_channel import initial_prerelease, prerelease_label
 
 MAX_BYTES = MAX_VPK_BYTES
 MAX_UNPACKED = 256 * 1024 * 1024
+# This lane is used once per retry round; keep it aligned with the catalogue importer.
+MAX_LARGE_UNPACKED = 640 * 1024 * 1024
+DOWNLOAD_BUDGET = "VPK exceeds pilot download budget"
+EXPANSION_BUDGET = "Uncompressed package exceeds pilot budget"
 DOWNLOAD_HOSTS = {"github.com", "release-assets.githubusercontent.com",
                   "objects.githubusercontent.com", "github-releases.githubusercontent.com"}
 
@@ -108,7 +112,7 @@ def latest_publication_asset(entry, repo, latest, now=None, prereleases=None):
             **({"draft_update": refreshed} if changed else {})}
 
 
-def validate_package(file, expected="", deadline=None):
+def validate_package(file, expected="", deadline=None, *, large=False):
     """Validate ZIP structure, CRC, and the bounded SFO identity; no extraction."""
     try:
         with zipfile.ZipFile(file) as z:
@@ -116,8 +120,11 @@ def validate_package(file, expected="", deadline=None):
             names = [i.filename for i in infos]
             if len(infos) > 10000 or len(set(names)) != len(names) or names.count("sce_sys/param.sfo") != 1 or names.count("eboot.bin") != 1:
                 raise ValueError("Missing or duplicate required ZIP entries")
-            if sum(i.file_size for i in infos) > MAX_UNPACKED:
-                return {"state": "deferred", "reason": "Uncompressed package exceeds pilot budget"}
+            expanded = sum(i.file_size for i in infos)
+            if expanded > MAX_LARGE_UNPACKED:
+                return {"state": "review", "reason": "Uncompressed package exceeds large-lane limit"}
+            if expanded > MAX_UNPACKED and not large:
+                return {"state": "deferred", "reason": EXPANSION_BUDGET}
             for i in infos:
                 name = i.filename
                 p = PurePosixPath(name)
@@ -132,27 +139,36 @@ def validate_package(file, expected="", deadline=None):
                 tid = sfo_title_id(raw)
             if not tid or (expected and expected != tid):
                 raise ValueError("Invalid or mismatched internal Title ID")
+            total = 0
             for i in infos:
                 if i.is_dir():
+                    if i.file_size:
+                        raise ValueError("Directory contains data")
                     continue
                 with z.open(i) as src:
-                    while src.read(262144):
+                    while chunk := src.read(262144):
+                        total += len(chunk)
+                        if total > expanded:
+                            raise ValueError("VPK expanded size mismatch")
                         if deadline is not None and time.monotonic() >= deadline:
                             return {"state": "deferred", "reason": "Package verification time budget"}
+            if total != expanded:
+                raise ValueError("VPK expanded size mismatch")
             name, field = sfo_display_name(raw)
             return {"state": "verified", "title_id": tid, "crc_checked": True,
-                    "display_name": name, "display_name_field": field}
+                    "display_name": name, "display_name_field": field,
+                    **({"expanded_bytes": expanded} if expanded > MAX_UNPACKED else {})}
     except (ValueError, OSError, RuntimeError, NotImplementedError, zipfile.BadZipFile, EOFError) as exc:
         return {"state": "invalid", "reason": type(exc).__name__ + ": " + str(exc)[:160]}
 
 
-def verify_download(asset, expected="", deadline=None, byte_budget=MAX_BYTES, media_dir=None):
+def verify_download(asset, expected="", deadline=None, byte_budget=MAX_BYTES, media_dir=None, *, large=False):
     if asset.get("state") != "selected":
         return asset
     size = asset["size"]
     if size > min(MAX_BYTES, byte_budget):
-        return {"state": "deferred", "reason": "VPK exceeds pilot download budget"}
-    deadline = min(deadline or float("inf"), time.monotonic() + 45)
+        return {"state": "deferred" if size <= MAX_BYTES else "review", "reason": DOWNLOAD_BUDGET}
+    deadline = min(deadline or float("inf"), time.monotonic() + (90 if large else 45))
     url = asset["url"]
     total = 0
     try:
@@ -184,7 +200,7 @@ def verify_download(asset, expected="", deadline=None, byte_budget=MAX_BYTES, me
                     if asset.get("digest") and asset["digest"] != "sha256:" + sha:
                         return {"state": "invalid", "reason": "Official digest mismatch", "bytes_read": total}
                     file.seek(0)
-                    result = validate_package(file, expected, deadline)
+                    result = validate_package(file, expected, deadline, large=large)
                     if result.get("state") == "verified" and media_dir is not None:
                         from discovery_vpk_artwork import extract_artwork
                         try:

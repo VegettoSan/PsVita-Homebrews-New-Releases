@@ -387,6 +387,8 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
     binary_budget = 128 * 1024 * 1024
     deadline = min(time.monotonic() + 180, discovery.START_TIME + discovery.MAX_SECONDS)
     author_cache = {}
+    large_key = next((row[0] for row in rows[:1]
+                      if state is not None and queue.needs_large_vpk_turn(state["records"][row[0]])), None)
     for result in batch["results"]:
         if result.get("state") not in {"inspected", "partial"}:
             if state is not None:
@@ -419,7 +421,9 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
                 if cached is not None and ("display_name_field" not in cached or
                         (media_dir is not None and cached.get("artwork", {}).get("version") != 1)):
                     cached = None  # Revalidate old records that lack native title/artwork inspection.
-                result["vpk"] = cached or verify_download(result["vpk_asset"], title.get("suggestion", ""), deadline, binary_budget, media_dir)
+                result["vpk"] = cached or verify_download(
+                    result["vpk_asset"], title.get("suggestion", ""), deadline, binary_budget, media_dir,
+                    large=result["key"] == large_key)
                 if result["vpk"].get("artwork"):
                     artwork = result["vpk"]["artwork"]
                     result["media_proposal"] = media_proposal(entry.get("app_draft") or {}, artwork, discovery.media_image_fallback)

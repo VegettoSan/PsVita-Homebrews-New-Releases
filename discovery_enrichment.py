@@ -555,6 +555,40 @@ def classify_category(name, description, readme, project_type, categories):
             "evidence": evidence}
 
 
+def integrated_multisystem_product(description, opening, release_intro, project_type, categories):
+    """Distinguish a playable library from tools that only install/manage emulators."""
+    if project_type != "homebrew":
+        return None
+    allowed = next(({tag["id"] for tag in c.get("subcategories", [])}
+                    for c in categories if c["id"] == "emulators"), set())
+    if "multi-system" not in allowed:
+        return None
+    for clause in (normalize(str(description)[:1800]), normalize(str(opening)[:2400])):
+        intro = re.split(r"[.!?\n]", clause.strip(), maxsplit=1)[0]
+        if not re.search(r"\b(?:ps ?vita|playstation vita|vita)\b", intro):
+            continue
+        if re.search(r"\b(?:not|without|planned|future|requires?|external|only)\b", intro):
+            continue
+        product = re.search(r"\b(?:game|rom) (?:library|frontend|front end) with "
+                            r"(?:built in|integrated) emulation\b", intro)
+        explicit = re.search(r"\b(?:multi system|multi console|multiple systems) emulator\b", intro)
+        if not (product or explicit):
+            continue
+        context = normalize(str(opening)[:2400] + "\n" + str(release_intro)[:1500])
+        families = (r"\b(?:nes|snes)\b", r"\b(?:game boy|gb|gbc|gba)\b",
+                    r"\b(?:nintendo ds|nds)\b", r"\b(?:sega|game gear|genesis|mega drive)\b",
+                    r"\b(?:playstation|ps1) games\b", r"\batari\b",
+                    r"\b(?:commodore|amiga)\b")
+        plays = re.search(r"\b(?:play|plays|launch|run) (?:the |your |these )?games\b", context)
+        if explicit or (plays and sum(bool(re.search(pattern, context)) for pattern in families) >= 2):
+            hit = product or explicit
+            return {"state": "suggested", "category_id": "emulators",
+                    "subcategory_ids": ["multi-system"], "scores": {"emulators": 16},
+                    "evidence": {"emulators": [{"match": hit.group(), "source": "primary_multisystem_product"}]},
+                    "classification_source": "v20_integrated_multisystem"}
+    return None
+
+
 def classify_source_purpose(name, description, opening, release_intro, topics, project_type, categories):
     """Separate primary source prose from supplemental release/topic evidence."""
     from discovery_purpose import purpose_text
@@ -568,6 +602,14 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
         normalize(description + "\n" + opening + "\n" + release_intro))
     # Repository names and topics are advisory, never publication evidence.
     primary = classify_category("", description, opening, project_type, categories)
+    # Only supersede an incidental installer match, never another product or
+    # a platform/identity conflict.
+    incidental_installer = (primary["state"] == "suggested"
+        and primary["category_id"] == "utilities" and primary["subcategory_ids"] == ["installer"]
+        and not re.search(r"\b(?:app|utility|tool) (?:that |to |for )?(?:installs?|installing)\b",
+                          normalize(description)))
+    if primary["state"] == "missing" or incidental_installer:
+        primary = integrated_multisystem_product(description, opening, release_intro, project_type, categories) or primary
     # Resolve missing or compatible classifications only; never override a
     # conflicting primary product or a target-review state.
     if primary["state"] in {"missing", "suggested"}:

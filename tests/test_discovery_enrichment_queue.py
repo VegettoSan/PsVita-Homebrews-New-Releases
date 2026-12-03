@@ -104,6 +104,20 @@ class QueueTests(unittest.TestCase):
             state["records"]["gh:3"]["attempts"] = 1
             self.assertEqual(chosen(), ["gh:1", "gh:2"])
 
+    def test_one_oldest_due_vpk_budget_retry_goes_first(self):
+        from discovery_vpk import DOWNLOAD_BUDGET, EXPANSION_BUDGET
+        for key, hours, reason in (("b", 4, DOWNLOAD_BUDGET), ("c", 5, EXPANSION_BUDGET)):
+            q.checkpoint(self.state, key, {"state": "inspected",
+                "vpk": {"state": "deferred", "reason": reason},
+                "vpk_asset": {"state": "selected", "size": 68_218_032}}, self.now - timedelta(hours=hours))
+        def chosen():
+            return [key for key, _ in q.choose(self.state, self.candidates, 2, self.now, prioritize_publication=True)]
+        self.assertEqual(chosen(), ["c", "a"])
+        self.state["publication_queue"] = {"records": {"c": {"state": "DUPLICATE"}}}
+        self.assertEqual(chosen(), ["b", "a"])
+        self.state["records"]["b"]["next_at"] = (self.now + timedelta(hours=1)).isoformat()
+        self.assertEqual(chosen(), ["a"])
+
     def test_operator_priority_rechecks_stale_missing_category_once(self):
         key = "gh:3"
         entry = {"key": key, "platform": "github", "project_type": "homebrew",

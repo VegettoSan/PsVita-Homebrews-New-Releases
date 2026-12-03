@@ -155,6 +155,18 @@ class VpkTests(unittest.TestCase):
                                (package(extra="../evil"), ""), (io.BytesIO(b"<html>404</html>"), "")]:
             self.assertEqual(validate_package(data, expected)["state"], "invalid")
 
+    def test_large_package_requires_dedicated_lane_and_still_checks_identity_and_limits(self):
+        from unittest.mock import patch
+        import discovery_vpk as vpk
+        with patch.object(vpk, "MAX_UNPACKED", 50), patch.object(vpk, "MAX_LARGE_UNPACKED", 200):
+            self.assertEqual(validate_package(package())["reason"], vpk.EXPANSION_BUDGET)
+            full = validate_package(package(), large=True)
+            self.assertTrue(full["crc_checked"])
+            self.assertGreater(full["expanded_bytes"], 50)
+            self.assertEqual(validate_package(package(), "OTHER0001", large=True)["state"], "invalid")
+            with patch.object(vpk, "MAX_LARGE_UNPACKED", 60):
+                self.assertEqual(validate_package(package(), large=True)["state"], "review")
+
     def test_budget_defers_without_download(self):
         self.assertEqual(verify_download({"state": "selected", "size": 100}, byte_budget=10)["state"], "deferred")
 

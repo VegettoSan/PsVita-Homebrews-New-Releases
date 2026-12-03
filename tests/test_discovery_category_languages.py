@@ -451,6 +451,24 @@ class MultilingualClassifierTest(unittest.TestCase):
         from discovery_purpose import explicit_original_game_context
         self.assertEqual(explicit_original_game_context("~~~\nYou must own a legal copy of the game.\n~~~"),"")
 
+    def test_integrated_multisystem_overrides_incidental_installer_only(self):
+        from discovery_enrichment import classify_source_purpose
+        taxonomy = [{"id": "emulators", "subcategories": [{"id": "multi-system"}]},
+                    {"id": "utilities", "subcategories": [{"id": "installer"}]}]
+        intro = ("A native PS Vita game library with integrated emulation. "
+                 "The installer includes no ROMs.")
+        notes = "Supports NES, Game Boy and Sega Genesis. Play your games from the same installation."
+        def category(desc, opening=intro, release=notes):
+            return classify_source_purpose("", desc, opening, release, [], "homebrew", taxonomy)
+        product = "Native PS Vita game library with integrated emulation, cover lookup and Wi-Fi imports."
+        result = category(product)
+        self.assertEqual((result["category_id"], result["subcategory_ids"]), ("emulators", ["multi-system"]))
+        self.assertNotEqual(category("A utility that installs emulator plugins for PS Vita.")["subcategory_ids"], ["multi-system"])
+        self.assertNotEqual(category("A PS Vita game library with external emulation.",
+                                     "PS Vita game library with external emulation.")["subcategory_ids"], ["multi-system"])
+        self.assertNotEqual(category(product, release="Supports NES only. Play your games.")["subcategory_ids"],
+                            ["multi-system"])
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")

@@ -14,7 +14,7 @@ from pathlib import Path
 from discovery_package_limits import MAX_VPK_BYTES
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 19
+CATEGORY_REVISION = 20
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -444,6 +444,17 @@ def operator_priority(now, path=None):
     return set(keys) if now < expiry else set()
 
 
+def needs_large_vpk_turn(record):
+    from discovery_vpk import DOWNLOAD_BUDGET, EXPANSION_BUDGET
+    result = record.get("result") or {}
+    vpk, asset = result.get("vpk") or {}, result.get("vpk_asset") or {}
+    size = asset.get("size")
+    return (vpk.get("state") == "deferred"
+            and vpk.get("reason") in (DOWNLOAD_BUDGET, EXPANSION_BUDGET)
+            and asset.get("state") == "selected"
+            and type(size) is int and 0 < size <= MAX_VPK_BYTES)
+
+
 def choose(state, candidates, limit, now=None, prioritize_publication=False):
     """Rotate by last attempt; prefer nearly complete candidates among equal age."""
     now = now or now_utc()
@@ -552,6 +563,12 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
                          and index.get(row[2], {}).get("state", "PROMISING") == "PROMISING"), None)
         if selected is not None:
             rows = [selected] + [row for row in rows if row[2] != selected[2]]
+        # Reserve one slot for the oldest eligible size-deferred verification.
+        # Keep the same total round budget and the normal slots behind it.
+        large = next((row for row in sorted(rows) if due(state["records"][row[2]], now)
+                      and needs_large_vpk_turn(state["records"][row[2]])), None)
+        if large is not None:
+            rows = [large] + [row for row in rows if row[2] != large[2]]
     return [(key, candidates[key]) for _, _, key in rows[:limit]]
 
 
