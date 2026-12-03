@@ -169,8 +169,11 @@ def render_panel(report):
                 size = candidate.get("size")
                 if isinstance(size, int) and size > 0:
                     source += " · Tamaño declarado: " + format(size / (1024**2), ".1f") + " MiB"
+                languages = candidate.get("languages")
                 language = str(candidate.get("language") or "").strip()
-                if language:
+                if isinstance(languages, list) and languages:
+                    source += " · Idiomas: " + esc(", ".join(str(code) for code in languages))
+                elif language:
                     source += " · Idioma: " + esc(language)
             else:
                 source += " · Archivo identificado en release oficial"

@@ -43,6 +43,40 @@ class PublicSnapshotTests(unittest.TestCase):
         self.assertEqual(result["test-port"][1]["language"], "es")
         self.assertNotIn("VitaForge", repr(result))
 
+    def test_duplicate_general_url_preserves_declared_language(self):
+        record = snapshot_record()
+        record["game_data_languages"] = [
+            {"language": "EN", "url": record["data_url"], "size": 1234},
+            *record["game_data_languages"],
+        ]
+        report, _ = discovery.build_report(
+            [port()], {}, scanner=lambda _: ([], []),
+            external_rows=[record], sheet_rows=[])
+        candidates = report["apps"][0]["candidates"]
+        self.assertEqual(len(candidates), 2)
+        self.assertEqual(candidates[0]["url"], record["data_url"])
+        self.assertEqual(candidates[0]["size"], 1234)
+        self.assertEqual(candidates[0]["variant"], "language")
+        self.assertEqual([candidate["language"] for candidate in candidates], ["en", "es"])
+        page = dashboard.render_panel(report)
+        self.assertEqual(page.count('href="' + record["data_url"] + '"'), 1)
+        self.assertIn("Idioma: en", page)
+
+    def test_shared_url_keeps_all_declared_languages_on_one_link(self):
+        record = snapshot_record()
+        record["game_data_languages"] = [
+            {"language": code, "url": record["data_url"]}
+            for code in ("es", "en", "ES")
+        ]
+        report, _ = discovery.build_report(
+            [port()], {}, scanner=lambda _: ([], []),
+            external_rows=[record], sheet_rows=[])
+        candidates = report["apps"][0]["candidates"]
+        self.assertEqual(len(candidates), 1)
+        self.assertNotIn("language", candidates[0])
+        self.assertEqual(candidates[0]["languages"], ["es", "en"])
+        self.assertIn("Idiomas: es, en", dashboard.render_panel(report))
+
     def test_duplicate_title_ids_and_commercial_games_are_not_matched(self):
         records = [snapshot_record(),
                    snapshot_record("https://cdn.example.org/other.zip"),

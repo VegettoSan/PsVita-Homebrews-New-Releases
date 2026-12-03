@@ -145,12 +145,26 @@ def match_apps(missing, records):
                            variant="language")
             if c:
                 candidates.append(c)
-        deduped = []
-        seen = set()
-        for c in candidates:
-            if c["url"] not in seen:
-                deduped.append(c)
-                seen.add(c["url"])
-        if deduped:
-            result[wanted[tid]["id"]] = deduped[:5]
+        # A localized entry can point at the same archive as a general
+        # package. Keep one link, but collect every declared language.
+        by_url = {}
+        languages_by_url = {}
+        for candidate in candidates:
+            url = candidate["url"]
+            by_url.setdefault(url, candidate)
+            language = candidate.get("language")
+            if language:
+                languages_by_url.setdefault(url, {})[language] = None
+        for url, codes in languages_by_url.items():
+            languages = list(codes)
+            candidate = by_url[url]
+            candidate["variant"] = "language"
+            candidate["title"] = "Posible archivo Game Data (" + ", ".join(languages) + ")"
+            if len(languages) == 1:
+                candidate["language"] = languages[0]
+            else:
+                candidate.pop("language", None)
+                candidate["languages"] = languages
+        if by_url:
+            result[wanted[tid]["id"]] = list(by_url.values())[:5]
     return result
