@@ -869,6 +869,81 @@ def affirmative_product_v18(description, opening, release_intro, topics, kind, t
 # Subcategory-only evidence: never changes the selected main category or
 # promotes a missing/ambiguous classification. Every tag is checked against
 # the live canonical taxonomy. Match affirmative primary product clauses.
+def sparse_corroborated_purpose(description, opening, release_intro, kind, taxonomy):
+    """Combine positive product intent with a second signal; names alone never count."""
+    if kind != "homebrew":
+        return None
+    allowed = {c["id"]: {s["id"] for s in c.get("subcategories", [])} for c in taxonomy}
+
+    def clean(value, limit):
+        return normalize(re.sub(r"[#*`]", "", str(value)[:limit]))
+
+    desc, readme, release = clean(description, 1800), clean(opening, 3600), clean(release_intro, 1400)
+    vita = r"(?:ps\s*vita|playstation vita)"
+    primary = desc + "\n" + readme
+    if not re.search(r"\b" + vita + r"\b", primary):
+        return None
+
+    def proposal(cid, sid, evidence):
+        if sid not in allowed.get(cid, ()):
+            return None
+        return {"state": "suggested", "category_id": cid, "subcategory_ids": [sid],
+                "scores": {cid: 16}, "evidence": {cid: [
+                    {"match": source.group()[:180], "source": label} for source, label in evidence]},
+                "classification_source": "v21_corroborated_sparse_purpose"}
+
+    # File sync is a networking purpose only if both endpoints or protocols
+    # confirm transfer. Cloud saves mentioned as a feature are not enough.
+    sync = re.search(
+        r"\b(?:sync(?:hroni[sz]\w+)?|sincroniz\w+|synchronis\w+|синхронизац\w*)\b"
+        r"[^.!?\n]{0,120}\b(?:rom[\w']*|files?|archivos?|fichiers?|файл\w*)\b"
+        r"[^.!?\n]{0,120}\b(?:cloud|nube|nuage|облак\w*)\b", desc)
+    protocols = re.search(r"\b(?:webdav|smb|sftp)\b", readme)
+    paired = re.search(r"\b(?:between|entre|между)\b[^.!?\n]{0,110}\b" + vita + r"\b", desc)
+    if sync and (paired or protocols) and not re.search(r"\b(?:adds?|adds support|plugin|not|without)\b", desc):
+        return proposal("networking", "file-sharing", [(sync, "primary_purpose"),
+                                                        (paired or protocols, "transfer_evidence")])
+
+    # Original releases can describe mechanics without naming their genre.
+    # Require first/second-person gameplay corroborated by mechanics, not
+    # a franchise name or an "inspired by" comparison alone.
+    comparison = re.search(r"\b\w+ (?:like|style)\b|\b(?:prototype|simulation)\b", desc)
+    player = re.search(r"\byou (?:are|play|control|manage|lead)\b", readme)
+    mechanic = re.search(r"\b(?:generators?|prestige|milestones?|upgrade trees?|resource cycles?)\b", readme)
+    world = re.search(r"\b(?:spreads? across|world map|global response|runs?|turns?)\b", readme)
+    if comparison and player and mechanic and world:
+        return proposal("games", "simulation", [(player, "player_role"), (mechanic, "game_mechanic")])
+
+    choices = re.search(r"\byou (?:can|will be able to|must) (?:decide|choose) what to (?:do|say)\b", readme)
+    setting = re.search(r"\byou (?:are|will be|wake up) (?:trapped|alone|locked)\b", readme)
+    progression = re.search(r"\b(?:levels?|endings?|story branches?|situations)\b", readme)
+    if choices and setting and progression:
+        return proposal("games", "adventure", [(choices, "player_choice"), (setting, "narrative_setting")])
+
+    # Ports also admits non-game projects. For sparse remakes, require an
+    # explicit product lineage and Vita target; assign no unsupported genre.
+    native_port = re.search(r"\bport of (?:a |the )?(?:remake|recreation|reimplementation) of\b"
+                            r"[^.!?\n]{0,180}\b" + vita + r"\b", desc)
+    remake = re.search(r"^(?P<subject>[a-z0-9][a-z0-9 ]{4,76}?)\s+(?:unity|godot|unreal(?: engine)?) "
+                       r"remake for (?:the )?" + vita + r"\b", desc.strip())
+    release_port = (re.search(r"\bport of (?:the )?" + re.escape(remake.group("subject").strip()) + r"\b", release)
+                    if remake else None)
+    if (native_port or (remake and release_port)) and not re.search(
+            r"\b(?:wip|planned|not yet|installer for|editor for|documentation for|tool for)\b", desc):
+        return proposal("ports", "other", [(native_port or remake, "port_declaration"),
+                                            (release_port or native_port, "matched_target_or_release")])
+    return None
+
+
+def destructive_vita_claim(description, opening):
+    """An affirmative device-destruction claim needs review, even if called a prank."""
+    return re.search(
+        r"(?:^|[.!?\n])\s*(?:\(april fools'?\)\s*)?"
+        r"(?:this (?:app|tool) (?:will )?)?(?:brick|bricks|destroy|destroys) "
+        r"(?:your|the) (?:ps\s*vita|playstation vita)\b",
+        normalize(str(description)[:1800] + "\n" + str(opening)[:1800]))
+
+
 _EXPANDED_GAME_GENRES = {
     "game-collection": r"\b(?:collection|compilation|anthology) of (?:\w+\s+){0,4}(?:games|minigames)\b",
     "fighting": r"\b(?:fighting game|versus fighting game|juego de lucha)\b",

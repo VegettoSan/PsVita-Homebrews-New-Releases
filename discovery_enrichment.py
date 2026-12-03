@@ -593,7 +593,8 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
     """Separate primary source prose from supplemental release/topic evidence."""
     from discovery_purpose import purpose_text
     from discovery_category_languages import (expanded_subcategories, structured_product_purpose,
-        corroborated_sparse_product, affirmative_product_v18)
+        corroborated_sparse_product, affirmative_product_v18,
+        sparse_corroborated_purpose, destructive_vita_claim)
     restriction = re.search(
         r"\b(?:not for (?:public )?(?:re)?distribution|do not (?:re)?distribute|"
         r"no (?:redistribution|re distribution) (?:allowed|permitted)|"
@@ -602,6 +603,11 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
         normalize(description + "\n" + opening + "\n" + release_intro))
     # Repository names and topics are advisory, never publication evidence.
     primary = classify_category("", description, opening, project_type, categories)
+    risk = destructive_vita_claim(description, opening)
+    if risk:
+        return {"state": "target_review", "category_id": "", "subcategory_ids": [],
+                "scores": {}, "evidence": {"review": [{"match": risk.group(), "source": "developer_source"}]},
+                "reason": "explicit_device_destruction_claim", "classification_source": "v21_source_review"}
     # Only supersede an incidental installer match, never another product or
     # a platform/identity conflict.
     incidental_installer = (primary["state"] == "suggested"
@@ -629,6 +635,13 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
             if primary["state"] == "suggested":
                 affirmative["subcategory_ids"] = list(dict.fromkeys(affirmative["subcategory_ids"] + primary["subcategory_ids"]))[:5]
             primary = affirmative
+    # Sparse inference only fills an otherwise missing category. Do not
+    # resolve conflicting purposes by keyword priority.
+    if primary["state"] == "missing":
+        recovered = sparse_corroborated_purpose(description, opening, release_intro, project_type, categories)
+        if recovered and not any(
+                cid != recovered["category_id"] and score >= 5 for cid, score in primary["scores"].items()):
+            primary = recovered
     # A matched release can provide a missing product introduction, not an
     # override of conflicting or established project identity.
     if primary["state"] == "missing" and release_intro:

@@ -451,6 +451,42 @@ class MultilingualClassifierTest(unittest.TestCase):
         from discovery_purpose import explicit_original_game_context
         self.assertEqual(explicit_original_game_context("~~~\nYou must own a legal copy of the game.\n~~~"),"")
 
+    def test_sparse_corroborated_purpose_and_negative_evidence(self):
+        from discovery_enrichment import classify_source_purpose
+        tags = {"networking": ["file-sharing"], "games": ["simulation", "adventure"],
+                "ports": ["other"], "utilities": ["installer"], "demos": ["other"]}
+        taxonomy = [{"id": cat, "subcategories": [{"id": tag} for tag in ids]}
+                    for cat, ids in tags.items()]
+        cases = [
+            ("Ручная синхронизация ROM'ов между облаком и PS Vita", "Supports WebDAV and SMB.", "",
+             "networking", "file-sharing"),
+            ("Prototype for PS Vita", "You control a system across a world map, with milestones and prestige.", "",
+             "games", "simulation"),
+            ("Quiet Room for PlayStation Vita", "You will be trapped. You can decide what to say. Choices lead to endings.", "",
+             "games", "adventure"),
+            ("A port of the remake of a desktop artwork for mobile and PS Vita.", "", "",
+             "ports", "other"),
+            ("Quiet Lab Unity Remake for the PlayStation Vita.", "", "Release title: v1.0\nA port of Quiet Lab.",
+             "ports", "other"),
+        ]
+        for desc, body, release, cid, sid in cases:
+            with self.subTest(desc=desc):
+                found = classify_source_purpose("", desc, body, release, [], "homebrew", taxonomy)
+                self.assertEqual((found["category_id"], found["subcategory_ids"]), (cid, [sid]))
+        for desc, body, release in (
+            ("My Vita app supports saving to the cloud.", "Mentions SMB and downloads.", ""),
+            ("Prototype for PS Vita", "You control the volume.", ""),
+            ("Quiet Room for PlayStation Vita", "The room has a light.", ""),
+            ("Quiet Lab Unity Remake for the PlayStation Vita.", "", "A port of a different project."),
+            ("A port of the remake of a desktop artwork for mobile. This site discusses PS Vita.", "", ""),
+        ):
+            with self.subTest(desc=desc):
+                found = classify_source_purpose("", desc, body, release, [], "homebrew", taxonomy)
+                self.assertNotEqual(found.get("classification_source"), "v21_corroborated_sparse_purpose")
+        for desc, state in (("(April Fools) Brick your PS Vita in one click", "target_review"),
+                            ("This app does not brick your PS Vita", "missing")):
+            self.assertEqual(classify_source_purpose("", desc, "", "", [], "homebrew", taxonomy)["state"], state)
+
     def test_integrated_multisystem_overrides_incidental_installer_only(self):
         from discovery_enrichment import classify_source_purpose
         taxonomy = [{"id": "emulators", "subcategories": [{"id": "multi-system"}]},

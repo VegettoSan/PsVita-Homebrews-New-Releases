@@ -337,6 +337,16 @@ class QueueTests(unittest.TestCase):
         snap = q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
         self.assertEqual(snap["counts"], {"NEEDS_REVIEW": 1})
         self.assertEqual(snap["records"][key]["reason"], "explicit_distribution_note")
+        # Cached safety holds are review, not a fake category or a ready package.
+        state, result = fixture()
+        result["ref"] = "abc"
+        result["category_source"] = {"ref": "abc", "description": "Brick your PS Vita in one click"}
+        q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(q.recover_cached_categories(state, candidates, taxonomy, self.now), [key])
+        self.assertEqual(result["category"]["state"], "target_review")
+        snap = q.publication_snapshot(state, candidates, [], {}, taxonomy, now=self.now)
+        self.assertEqual(snap["records"][key]["reason"], "explicit_device_destruction_claim")
+        self.assertEqual(snap["counts"], {"NEEDS_REVIEW": 1})
         # Historical review records gain a category, not publication approval.
         state, result = fixture()
         result["category"] = {"state": "distribution_review", "evidence": {

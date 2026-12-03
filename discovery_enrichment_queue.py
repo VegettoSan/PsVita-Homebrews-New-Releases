@@ -14,7 +14,7 @@ from pathlib import Path
 from discovery_package_limits import MAX_VPK_BYTES
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 20
+CATEGORY_REVISION = 21
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -246,6 +246,8 @@ def publication_snapshot(state, candidates, apps, registry, taxonomy, feedback=N
         elif cat.get("distribution_note") or cat.get("state") == "distribution_review":
             # Separate explicit public redistribution review from classification.
             item.update(state="NEEDS_REVIEW", reason="explicit_distribution_note")
+        elif cat.get("reason") == "explicit_device_destruction_claim":
+            item.update(state="NEEDS_REVIEW", reason=cat["reason"])
         elif record.get("state") == "review":
             item["state"] = "NEEDS_REVIEW"
         elif not publication_blockers(entry, result, allowed, now):
@@ -351,8 +353,10 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
                     and "SUBCATEGORY_INVALID_OR_MISSING" in index.get(key, {}).get("blockers", [])
                     and proposed.get("subcategory_ids") in ([], ["other"])):
                 continue
-            if (category.get("state") == "suggested" or
-                    (proposed.get("classification_source", "").startswith(("v71_", "v8_", "v11_", "v12_", "v15_", "v16_", "v17_", "v18_"))
+            if (category.get("state") == "suggested"
+                    or proposed.get("reason") == "explicit_device_destruction_claim" or
+                    (proposed.get("classification_source", "").startswith(
+                        ("v71_", "v8_", "v11_", "v12_", "v15_", "v16_", "v17_", "v18_", "v20_", "v21_"))
                      and proposed.get("state") == "suggested" and not proposed.get("distribution_note"))):
                 proposed["classifier_revision"] = CATEGORY_REVISION
                 proposed["taxonomy_sha256"] = digest
