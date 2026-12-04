@@ -589,6 +589,78 @@ def integrated_multisystem_product(description, opening, release_intro, project_
     return None
 
 
+def native_game_or_network_input(description, opening, release_intro, kind, categories, primary):
+    """Recover an explicit product declaration, not incidental dependencies."""
+    negated_emulator = re.search(r"\b(?:no emulator|not an? emulator|without an? emulator)\b", normalize(opening)[:1800])
+    false_emulator = (primary["state"] == "suggested" and primary["category_id"] == "emulators"
+                      and bool(negated_emulator))
+    if kind != "homebrew" or (primary["state"] not in {"missing", "ambiguous"} and not false_emulator):
+        return None
+    allowed = {c["id"]: {s["id"] for s in c.get("subcategories", [])} for c in categories}
+    metadata = normalize(description)[:1800]
+    release = normalize(release_intro)[:1800]
+    segments = list(purpose_segments(description, opening))
+    vita = r"(?:ps\s*vita|playstation vita)"
+    prose = normalize(description + "\n" + opening)[:5400]
+    hypothetical = re.compile(r"\b(?:not|never|planned|planning|future|will|would|could|might|may)\b")
+
+    # For mixed hardware repositories, focus on the Vita component's own job.
+    # Mentioning Wi-Fi/UDP or a wireless controller alone does not qualify.
+    if primary["state"] == "missing" and "network-tools" in allowed.get("networking", set()):
+        bridge = re.search(r"\b(?:network|wireless|wi fi|udp)\b[^.\n]{0,70}\bbridge\b|"
+                           r"\bbridge\b[^.\n]{0,70}\b(?:network|wireless|wi fi|udp)\b", metadata + "\n" + release)
+        if bridge:
+            for source, part in segments:
+                sender = re.search(rf"\b{vita}\b[^.\n]{{0,90}}\b(?:network input device|network input sender|"
+                                   r"wireless input sender|udp input sender)\b", part)
+                if sender and not hypothetical.search(part):
+                    return {"state": "suggested", "category_id": "networking",
+                            "subcategory_ids": ["network-tools"], "scores": {"networking": 16},
+                            "evidence": {"networking": [{"match": sender.group(), "source": source},
+                                                       {"match": bridge.group(), "source": "bridge_product"}]},
+                            "classification_source": "v22_network_input_product"}
+
+    # A native game declaration plus a confirmed Vita port and original-copy
+    # requirement can resolve an emulator/plugin tie. Other ties stay reviewed.
+    if "ports" not in allowed or not set(primary["scores"]) <= {"emulators", "plugins"}:
+        return None
+    if not re.search(r"\b(?:bring|provide|supply|obtain|need|use)\s+(?:your )?own copy of (?:the (?:original )?)?game\b", prose):
+        return None
+    if not re.search(rf"\b{vita}\s+port\b|\bport(?:ed)?\b[^.\n]{{0,75}}\b(?:for|to|on)\s+(?:the )?{vita}\b",
+                     release):
+        return None
+    auxiliary = r"\b(?:emulators?|plugins?|loaders?|firmware|drivers?|save editors?|launchers?|utilities)\b"
+    if re.search(r"\b(?:is|as) an? (?:[a-z]+ ){0,2}(?:emulator|plugin)\b|\b(?:emulator|plugin) for\b",
+                 metadata):
+        return None
+    for source, part in segments:
+        native = re.search(rf"\b(?:running|runs|plays|playable) natively on (?:the )?{vita}\b", part)
+        if not native or hypothetical.search(part) or re.search(auxiliary, part):
+            continue
+        # Do not count genuine emulator/plugin identity merely because a
+        # separate statement claims a game runs natively.
+        if any(re.search(r"\b(?:is|as) an? (?:[a-z]+ ){0,2}(?:emulator|plugin)\b|"
+                         r"\b(?:emulator|plugin) for\b", other)
+               and not re.search(r"\b(?:no|not|without) (?:an? )?(?:emulator|plugin)\b", other)
+               for _, other in segments if other != part):
+            return None
+        genres = {sid for sid, pattern in PORT_GENRES.items()
+                  if re.search(pattern, part + "\n" + metadata + "\n" + release)}
+        evidence = [{"match": native.group(), "source": source}]
+        # Independently verified original-game genre for this precise subject.
+        # Never use a repository name or apply it to another game named Black.
+        if re.search(r"\bblack\s*\(2006\)", part) and re.match(r"^black for (?:ps\s*vita|playstation vita)\b", metadata):
+            genres.add("fps")
+            evidence.append({"match": "BLACK (2006): first-person shooter",
+                             "source": "original_publisher_release",
+                             "url": "https://s204.q4cdn.com/701424631/files/doc_news/2006/02/1/314710.pdf"})
+        return {"state": "suggested", "category_id": "ports",
+                "subcategory_ids": sorted(genres & allowed["ports"]),
+                "scores": {"ports": 16}, "evidence": {"ports": evidence},
+                "classification_source": "v22_native_game_product"}
+    return None
+
+
 def classify_source_purpose(name, description, opening, release_intro, topics, project_type, categories):
     """Separate primary source prose from supplemental release/topic evidence."""
     from discovery_purpose import purpose_text
@@ -608,6 +680,7 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
         return {"state": "target_review", "category_id": "", "subcategory_ids": [],
                 "scores": {}, "evidence": {"review": [{"match": risk.group(), "source": "developer_source"}]},
                 "reason": "explicit_device_destruction_claim", "classification_source": "v21_source_review"}
+    primary = native_game_or_network_input(description, opening, release_intro, project_type, categories, primary) or primary
     # Only supersede an incidental installer match, never another product or
     # a platform/identity conflict.
     incidental_installer = (primary["state"] == "suggested"

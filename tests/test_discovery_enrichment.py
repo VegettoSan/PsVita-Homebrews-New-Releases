@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from discovery_enrichment import (
-    classify_category, prioritized_paths, resolve_title, sfo_title_id, text_evidence,
+    classify_category, classify_source_purpose, prioritized_paths, resolve_title, sfo_title_id, text_evidence,
 )
 from catalog_schema_v2_compat import to_v1
 import preview_discovery_enrichment as pilot
@@ -68,6 +68,41 @@ class TaxonomyTests(unittest.TestCase):
 
     def classify(self, desc, kind="homebrew"):
         return classify_category("", desc, "", kind, self.taxonomy)
+
+    def test_revision_22_native_game_and_component_purpose(self):
+        taxonomy = [{**row, "subcategories": row["subcategories"] + [{"id": "network-tools"}]}
+                    if row["id"] == "networking" else row for row in self.taxonomy]
+        black_metadata = "BLACK for PS Vita: releases (bring your own copy of the game)"
+        black_intro = ("BLACK (2006) running natively on the PS Vita. No emulator.\n\n"
+                       "To install CapUnlocker, copy CapUnlocker.skprx to ur0:tai/.")
+        release = "BLACK for PS Vita v0.3.1: test version. PS Vita port by HenryKun55."
+        black = classify_source_purpose("", black_metadata, black_intro, release, [], "homebrew", taxonomy)
+        self.assertEqual((black["category_id"], black["subcategory_ids"]), ("ports", ["fps"]))
+        self.assertEqual(black["classification_source"], "v22_native_game_product")
+        self.assertEqual(black["evidence"]["ports"][-1]["source"], "original_publisher_release")
+        new_game = classify_source_purpose("", "Indie title for PS Vita, bring your own copy of the game",
+                    "Indie title running natively on the PS Vita. No emulator.",
+                    "Matched release: PS Vita port.", [], "homebrew", taxonomy)
+        self.assertEqual(new_game["category_id"], "ports")
+        self.assertNotIn("fps", new_game["subcategory_ids"])
+        for opening in ("BLACK (2006) is not running natively on the PS Vita. No emulator.",
+                        "An emulator for Xbox. The game runs natively on the PS Vita.",
+                        "An Xbox emulator running natively on the PS Vita."):
+            row = classify_source_purpose("", black_metadata, opening, release, [], "homebrew", taxonomy)
+            self.assertNotEqual(row.get("classification_source"), "v22_native_game_product")
+        distribution = classify_source_purpose("", black_metadata, black_intro,
+                        release + " Do not redistribute.", [], "homebrew", taxonomy)
+        self.assertEqual(distribution["category_id"], "ports")
+        self.assertIn("distribution_note", distribution)
+        network = classify_source_purpose("", "Wireless tablet bridge with PC or PS Vita senders.",
+                      "A Raspberry Pi is the USB HID receiver and the PlayStation Vita is the network input device.",
+                      "Stable wireless tablet bridge.", [], "homebrew", taxonomy)
+        self.assertEqual((network["category_id"], network["subcategory_ids"]), ("networking", ["network-tools"]))
+        for opening in ("The PlayStation Vita will be a network input device.",
+                        "The PlayStation Vita connects over UDP for matches.",
+                        "A Windows PC is the network input device."):
+            row = classify_source_purpose("", "Wireless tablet bridge", opening, "", [], "homebrew", taxonomy)
+            self.assertNotEqual(row.get("classification_source"), "v22_network_input_product")
 
     def test_game_port(self):
         res = self.classify("Game port of a first-person shooter")
