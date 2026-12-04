@@ -1,6 +1,210 @@
 [
   {
     "platform": "github",
+    "repo": "Humpelfunftel/RetroVault-Vita",
+    "release_id": "469682664",
+    "tag": "v1.18",
+    "name": "RetroVaultBeta v1.18 User Account added and GBA Cover fix ",
+    "url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/tag/v1.18",
+    "published": "2026-12-04T20:35:25Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "RetroVaultBeta 1.17 → 1.18 — private milestone changelog\r\n\r\nScope: the native Vita app adds optional offline name/password profiles and changes only GBA cover frames from 3:2 to square 1:1. This is not a public release, publication request or physical Vita qualification. Use the complete cumulative 1.18 user guide for all retained features and the README for installation/build instructions. Historical 1.17 documentation remains unchanged.\r\n\r\nAdded: optional local profiles\r\nOpen START → Library & browsing → Profiles. This adds a row within the existing category; the seven Settings categories remain. The active local name appears to the left of Wi-Fi, safely shortened when needed. Up/Down or left stick selects, X opens/actions, and visible rows can be tapped. Circle/Back returns to the parent; START/Library returns to the library; footer arrows page the list.\r\nEvery ordinary cold boot starts as Guest, with no forced login. Guest retains all existing browsing, gameplay, save, Favorites, metadata, Settings, online and file features. Profiles are optional offline identities, not hosted accounts or separate game/save libraries. No subscription, fee, cloud or synchronization is introduced.\r\n\r\nCreate: enter a nonblank name (maximum 24 UTF-16 units), password (4–64 UTF-16 units) and repeated password. Creation logs in locally. Names cannot be all spaces or contain line breaks/tabs. Unit limits are not byte or universal visible-character counts.\r\n\r\nLog in / Log out: login requires the profile password; logout returns to Guest. A profile's name/statistics can be viewed without logging in. Only a fully validated successful game return may restore its captured profile without a fresh password prompt; ordinary cold boot never does.\r\nChange password: a cancel-first confirmation precedes entry of the current password, new password and repeated new password.\r\nDelete profile: a cancel-first confirmation precedes its password check. Only that profile and its statistics are removed; shared content is not erased. \r\n\r\nDeleting the active profile leaves Guest.\r\nPassword keyboard: the integrated keyboard masks drafts while expanded and minimized. System fallback is disabled for passwords. Close/Circle cancels; Done/START submits a draft for bounds validation, so empty input is an error rather than cancellation.\r\n\r\nThere is no password reset/recovery service. Finish or safely cancel updates, lookup, file work and Wi-Fi transfers before changing profiles.\r\nAdded: new per-profile statistics, not migrated global history\r\n\r\nA profile screen displays:\r\nValue\r\nMeaning\r\nInstalled library count\r\nGames in the shared installed library, not profile-owned games or the offline catalog size.\r\nDistinct games played\r\nDifferent game IDs with a successful recorded session for that profile; a valid zero-second session counts.\r\nTotal recorded time\r\nSum of that profile's recorded session durations, in h:mm:ss.\r\nMost-played Top 3\r\n\r\nThat profile's three highest game totals, each with its time; equal times retain stable game-ID order.\r\nNew profiles start at zero. No old global play time/history is migrated or assigned to them. Existing library Most played sorting, Recent and global history remain shared and unchanged. Removed ROMs can remain in profile history, shown by game ID if no current title is available.\r\nAttribution captures the profile before launch and credits it once, only after a valid, normal, successful completed return. \r\n\r\nEmbedded NES/GB/GBC uses its successful player result; SNES/GBA/DS/Sega requires a fully validated helper return and matching local pending session. Guest, failed launch and stale/corrupt/mismatched or unverified returns earn no named-profile credit. A safe-preparation failure stops authenticated launch for storage/error investigation instead of silently misattributing it.\r\n\r\nTiming uses the existing player/helper session report, not a new active-frame stopwatch. DS includes native pause/menu time. Common-player pause handling is not a universal helper pause-exclusion promise. Crash, force-close or power loss may lose the unfinished session's time. Use normal Return to library, or DS PS → Quit game → Yes, and wait for completed return; neither continuous crash-proof accounting nor hardware timing accuracy is claimed.\r\n\r\nShared storage, access-gate limits and backup\r\nROMs, Favorites, metadata, covers, screenshots, normal saves, states, settings, music and existing global history remain shared. Switching/deleting profiles does not isolate saves, choose private slots or erase those files. DS control/layout profiles remain separate backend configuration.\r\nThe local profile database is ux0:/data/RetroVault/profiles.json. Password verification uses salted PBKDF2 hashes, not plaintext password storage. It is a local access gate, not encryption of the profile file, ROMs or saves, and does not protect against device/file access or a modified app. \r\n\r\nNames and statistics are not private encrypted vault contents.\r\nHost/backend bounds are 16 profiles, 8,192 total game-stat records across the entire database (not per profile) and 8 MiB profile database size. These are implementation bounds, not native capacity/performance qualifications. Preserve malformed/unavailable data and investigate errors rather than deleting the database or assuming a failed action saved.\r\n\r\nLeave games normally, wait for writes, close RetroVault, then back up/restore the entire ux0:/data/RetroVault/ root, including profiles.json, as one consistent off-device copy. Do not mix partial roots, restore a profile file into an unrelated library/save backup or merge profile databases. A whole-root backup preserves local profiles alongside shared content; it is not password recovery, sync or a replacement for preserving uncertain updater transaction records.\r\nChanged: GBA square cover frames only\r\nGBA's fixed presentation frame changes from 3:2 to 1:1. \r\n\r\nSquare/portrait artwork can occupy a larger area while the entire image remains aspect-fitted, centered and neither stretched nor cropped. No artwork files are rewritten or new artwork supplied. All other systems' frame geometry, card/title alignment, controls and artwork file bytes remain unchanged. This is a cover-presentation change, not an emulation/display-aspect or save-format change.\r\n\r\nRetained cumulative features\r\nThe complete 1.18 guide carries forward the 1.17 instructions for all nine systems; ROM folders; saved grid/list views; tabs/search/exact filters/Favorites/Recent; cover viewing/search/import; the compact keyboard; all Settings, fonts/audio and offline help; common-player controls, hotkeys, state slots and normal saves; DS prerequisites, touch/layout/runtime settings, native saves/states/cheats and normal exit; screenshots/gallery; local/LAN imports; offline metadata/provenance and conservative matching; optional verified-HTTPS lookup; manual metadata editing; fast return; updater/recovery/rollback; backup, troubleshooting and legal/source limits.\r\nThe offline EN/DE/ES chapter map adds Local profiles & statistics, taking the complete manual from sixteen to seventeen chapters. Hosted accounts/cross-Vita sync remain dropped. Friends/chat, Spotify, RetroAchievements and local RetroVault achievements remain absent and not promised.\r\n\r\nPerformance and validation status\r\nProfile totals and Top 3 are cached for display. There is no per-frame crypto, profile storage or history sorting, and login/logout does not scan the library. Create/login/password changes can briefly show a working screen for bounded hashing/storage; session launch/return checkpoints can write. This design is not a promise of zero overhead or hardware-validated performance.\r\n\r\nObserved standalone backend, actual-main UI, full regression and native package results are recorded in the accompanying final build report and manifest. This changelog does not replace that evidence or claim physical Vita performance, installation, updater/recovery or gameplay qualification. Those still require separate device testing. Historical reports describe only their own milestones.\r\n\r\nNo publication or commit is requested or performed as part of this documentation update.",
+    "assets": [
+      {
+        "name": "RetroVaultBeta-1.1.zip",
+        "size": 263770872,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.18/RetroVaultBeta-1.1.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "RetroVaultBeta-1.18.vpk",
+        "size": 69981345,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.18/RetroVaultBeta-1.18.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "RetroVaultBeta.1.18.user.guide.md",
+        "size": 74103,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.18/RetroVaultBeta.1.18.user.guide.md",
+        "content_type": "text/markdown"
+      }
+    ],
+    "author": "Humpelfunftel",
+    "no_stable_release": true,
+    "homebrew_name": "RetroVault Vita",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-retrovault-vita/icon0.png",
+    "homebrew_category": "emulators",
+    "homebrew_description": "Native PS Vita game library with integrated emulation, offline metadata, online cover/details lookup, screenshots and Wi-Fi imports. Bring your own lawful ROMs. Public beta.",
+    "homebrew_long_description": "A native PS Vita game library with integrated emulation, offline game information, online cover/details lookup, and manual customization. Browse your collection, open a game's details, and play from the same RetroVault installation.",
+    "homebrew_id": "retrovault-vita",
+    "homebrew_authors": [
+      "humpelfunftel"
+    ],
+    "homebrew_version": "1.10-preview",
+    "catalog_apps": [
+      {
+        "id": "retrovault-vita",
+        "name": "RetroVault Vita",
+        "icon": "https://archive.org/download/psvitaalive-retrovault-vita/icon0.png",
+        "category": "emulators",
+        "description": "Native PS Vita game library with integrated emulation, offline metadata, online cover/details lookup, screenshots and Wi-Fi imports. Bring your own lawful ROMs. Public beta.",
+        "long_description": "A native PS Vita game library with integrated emulation, offline game information, online cover/details lookup, and manual customization. Browse your collection, open a game's details, and play from the same RetroVault installation.",
+        "version": "1.10-preview",
+        "version_date": "2026-12-02",
+        "author_ids": [
+          "humpelfunftel"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Humpelfunftel/RetroVault-Vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-retrovault-vita/retrovault-vita%20v1.10-preview.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.10-preview → release v1.18",
+    "catalog_version": "1.10-preview",
+    "archive_current_link": "https://archive.org/download/psvitaalive-retrovault-vita/retrovault-vita%20v1.10-preview.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "ai7en/Visincy",
+    "release_id": "469603460",
+    "tag": "build-18",
+    "name": "Visincy build 18",
+    "url": "https://github.com/ai7en/Visincy/releases/tag/build-18",
+    "published": "2026-12-04T19:14:27Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "",
+    "assets": [
+      {
+        "name": "Visincy.vpk",
+        "size": 2226461,
+        "download_url": "https://github.com/ai7en/Visincy/releases/download/build-18/Visincy.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "Visincy",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/visincy/a48830c7df0db55b9c82f9da0e60c2fd8ee4de6779f871a4b5e69100147df950.png",
+    "homebrew_category": "networking",
+    "homebrew_description": "Ручная синхронизация ROM'ов между облаком и PS Vita (по мотивам ai7en/Synchronality).",
+    "homebrew_long_description": "Ручная синхронизация ROM'ов между облаком и PS Vita (по мотивам ai7en/Synchronality).",
+    "homebrew_id": "visincy",
+    "homebrew_authors": [
+      "ai7en"
+    ],
+    "homebrew_version": "build-15",
+    "catalog_apps": [
+      {
+        "id": "visincy",
+        "name": "Visincy",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/visincy/a48830c7df0db55b9c82f9da0e60c2fd8ee4de6779f871a4b5e69100147df950.png",
+        "category": "networking",
+        "description": "Ручная синхронизация ROM'ов между облаком и PS Vita (по мотивам ai7en/Synchronality).",
+        "long_description": "Ручная синхронизация ROM'ов между облаком и PS Vita (по мотивам ai7en/Synchronality).",
+        "version": "build-15",
+        "version_date": "2026-12-04",
+        "author_ids": [
+          "ai7en"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/ai7en/Visincy"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/ai7en/Visincy/releases/download/build-15/Visincy.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive build-15 → release build-18",
+    "catalog_version": "build-15",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "hide1983/air-vita",
+    "release_id": "469572848",
+    "tag": "v1.05",
+    "name": "AirVita 1.05",
+    "url": "https://github.com/hide1983/air-vita/releases/tag/v1.05",
+    "published": "2026-12-04T18:44:35Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# AirVita – no-router mode (version 1.05)\r\n \r\n4 December 2026\r\n \r\n## Goal\r\n \r\nVersion 1.05 lets AirVita work while travelling, with no router: everything goes through the ESP32-S3 adapter, plugged into the Mac by a single USB port. Pushed to GitHub on 4 December 2026 (commit aa114e9).\r\n \r\n```\r\n                                 ┌──────────────────────────────┐\r\n                                 │       ESP32-S3 adapter       │          ┌─────────────┐\r\n┌──────────────┐  1 USB port     │  ┌────────────────────────┐  │- - - - ->│ Router      │\r\n│ Mac          │<───────────────>│  │ USB network card (NCM) │  │          │ if present  │\r\n│ agent,       │                 │  ├────────────────────────┤  │          └──────┬──────┘\r\n│ AirPlay      │                 │  │ Wired PS4 ctrl (HID)   │  │                 ¦ router's Wi-Fi\r\n└──────────────┘                 │  ├────────────────────────┤  │ board's         ¦\r\n                                 │  │ Bridge, DHCP,          │<─┼─ Wi-Fi ──>┌─────┴───────┐\r\n                                 │  │ own Wi-Fi              │  │           │ PS Vita     │\r\n                                 │  └────────────────────────┘  │           │ AirVita     │\r\n                                 └──────────────────────────────┘           └─────────────┘\r\n```\r\n \r\nFor the Mac, the board is both a network card and a PS4 controller; its own Wi-Fi carries the AirPlay picture and the buttons. At home it also joins the router, and the Vita can stay on the router.\r\n \r\n## Firmware code\r\n \r\nThe firmware lives in `AirVita/esp32-pad/adapter` (ESP-IDF 5.3.2, esp_tinyusb 1.7, led_strip 2.5). The complete prebuilt image is `adapter/prebuilt/airvita_pad.bin`, written at 0x0; the GitHub build installs ESP-IDF and rebuilds it from source. The former Arduino sketch (`airvita_pad/`) is kept for reference.\r\n \r\n| File | Role |\r\n| --- | --- |\r\n| `airvita_pad.c` | USB (HID controller, NCM network card), USB ↔ Wi-Fi Ethernet bridge, access point |\r\n| `sta.c` | joining the router, reading the avcfg sector |\r\n| `dhcp_server.c` | addresses handed out on both sides |\r\n| `pad.c` | controller protocol (UDP 47820/47821), DualShock 4 reports |\r\n| `netlog.c` | log sent to the Mac (UDP 47822) |\r\n| `status.c` | LED (GPIO 21/48/38), `AVPAD-STATUS` line every 3 s |\r\n \r\n## Key points\r\n \r\n- **USB**: the ESP32-S3 takes 5 IN endpoints at most; the controller and the network card use them, so there is no room for a serial port. The log goes over UDP 47822 (`nc -ukl 47822`, or \"Board log\" in the installer).\r\n- **Bridge**: the USB network card carries the access point's MAC address; for the Vita the Mac is the access point's host, and Bonjour works with no setting.\r\n- **Router**: the board joins it while keeping its own Wi-Fi; the controller answers on both networks. It stops looking for the router while a device is on its Wi-Fi, otherwise the picture stutters. Its Wi-Fi follows the router's channel.\r\n- **Settings (avcfg)**: sector at 0x290000. AVCFG02 (240 bytes): router SSID @8, password @41, name @106, board SSID @138, board password @171, CRC @236. AVCFG01 is still read. Defaults: AirVita-Pad / airvita2026; the installer draws a password `airvita-xxxxxx`.\r\n- **Bitrate**: link reported at 1 Gbit/s instead of 12 Mbit/s, wait up to 30 × 1 ms when the Wi-Fi queue is full instead of dropping the packet, IPv6 not passed to the Vita, 128 transmit buffers, CPU at 240 MHz.\r\n- **Wi-Fi choice on the Vita**: a homebrew cannot choose the network (SceNetCtl only reads). AirVita's Wi-Fi bar opens `settings_dlg:wifi`; AirVita then sees the new address, announces the AirPlay screen again and searches for the controller again.\r\n \r\n| Device | Address on the board's network |\r\n| --- | --- |\r\n| Mac (USB network card) | 192.168.77.1, no gateway: the Internet stays on its Wi-Fi |\r\n| Vita | 192.168.77.10 and up (gateway and DNS = .1) |\r\n| the board | 192.168.77.254 |\r\n \r\nA request for an address from another network is refused at once, and answers from other DHCP servers are blocked. The Mac's Internet Sharing must stay off for this board.\r\n \r\n## Vita (AirVita 1.05) and Mac\r\n \r\n- **Wi-Fi bar** under the title: the Vita's network and address; touching it opens the Wi-Fi settings. A new address triggers a new AirPlay announcement and a new controller search.\r\n- **\"Fast · 60 / Sharp · 30\" button**: frames per second asked from the Mac. At 30, each picture gets twice as much data. Switching restarts the mirroring. The 45 mode was removed: a 30 fps game then came out at 15 fps.\r\n- **Decoder backlog**: empty-unit calls with a NULL buffer of size 0, only after the first picture comes out (the Vitaki and wiliwili method). The backlog drops from 7 to 4 pictures.\r\n- **Video receive**: 512 KB window on the mirroring socket.\r\n- **Mac agent**: \"Maximum sharpness\" choice on the Mac screen page; the main screen copies the Vita, set to 1270×720. Little visible effect.\r\n- **Installer**: new firmware, router Wi-Fi optional, board's own Wi-Fi settings, log over the USB network, no fixed adapter address on the Vita; `make_release.sh` no longer needs Arduino.\r\n \r\n## Measurements and what is left to check\r\n \r\nMeasured on 4 December 2026, mirroring Zelda:\r\n \r\n| Setup | Bitrate to the Vita | Losses | Decoder delay |\r\n| --- | --- | --- | --- |\r\n| Router | 4.0 to 4.8 Mbit/s, ~60 fps | — | ~120 ms |\r\n| Board, first firmware | 1.4 to 1.9 Mbit/s, ~30 fps | none | ~250 to 300 ms |\r\n| Board, version 1.05, \"Sharp · 30\" | 1.8 to 3.4 Mbit/s | almost none | ~143 ms |\r\n \r\nThe user noticed a few milliseconds of network delay added by the board.\r\n \r\nLeft to check:\r\n \r\n- [ ] Program the board with the 1.05 installer (LED, status line, board Wi-Fi settings).\r\n- [ ] First GitHub build with ESP-IDF, when the v1.05 release is published.\r\n- [ ] A full Vita freeze seen once during mirroring, cause unknown.\r\n \r\n \r\n \r\n # AirVita – mode sans box (version 1.05)\r\n \r\n4 décembre 2026\r\n \r\n## Objectif\r\n \r\nLa version 1.05 permet d'utiliser AirVita en déplacement, sans routeur : tout passe par l'adaptateur ESP32-S3 branché au Mac par une seule prise USB. Poussée sur GitHub le 4 décembre 2026 (commit aa114e9).\r\n \r\n```\r\n                                 ┌──────────────────────────────┐\r\n                                 │     Adaptateur ESP32-S3      │          ┌─────────────┐\r\n┌──────────────┐  1 prise USB    │  ┌────────────────────────┐  │- - - - ->│ Box         │\r\n│ Mac          │<───────────────>│  │ Carte réseau USB (NCM) │  │          │ si présente │\r\n│ agent,       │                 │  ├────────────────────────┤  │          └──────┬──────┘\r\n│ AirPlay      │                 │  │ Manette PS4 (HID)      │  │                 ¦ Wi-Fi de la box\r\n└──────────────┘                 │  ├────────────────────────┤  │ Wi-Fi de la     ¦\r\n                                 │  │ Pont, DHCP, Wi-Fi      │<─┼─ carte ──>┌─────┴───────┐\r\n                                 │  │ propre                 │  │           │ PS Vita     │\r\n                                 │  └────────────────────────┘  │           │ AirVita     │\r\n                                 └──────────────────────────────┘           └─────────────┘\r\n```\r\n \r\nPour le Mac, la carte est à la fois une carte réseau et une manette PS4 ; son propre Wi-Fi porte l'image AirPlay et les touches. À la maison, elle rejoint aussi la box, et la Vita peut rester sur la box.\r\n \r\n## Code du firmware\r\n \r\nLe firmware est dans `AirVita/esp32-pad/adapter` (ESP-IDF 5.3.2, esp_tinyusb 1.7, led_strip 2.5). L'image complète précompilée est `adapter/prebuilt/airvita_pad.bin`, écrite à 0x0 ; la fabrication GitHub installe ESP-IDF et la recompile depuis le code. L'ancien croquis Arduino (`airvita_pad/`) est gardé pour référence.\r\n \r\n| Fichier | Rôle |\r\n| --- | --- |\r\n| `airvita_pad.c` | USB (manette HID, carte réseau NCM), pont Ethernet USB ↔ Wi-Fi, point d'accès |\r\n| `sta.c` | connexion à la box, lecture du secteur avcfg |\r\n| `dhcp_server.c` | adresses distribuées des deux côtés |\r\n| `pad.c` | protocole de la manette (UDP 47820/47821), rapports DualShock 4 |\r\n| `netlog.c` | journal envoyé au Mac (UDP 47822) |\r\n| `status.c` | voyant (GPIO 21/48/38), ligne `AVPAD-STATUS` toutes les 3 s |\r\n \r\n## Points clés\r\n \r\n- **USB** : l'ESP32-S3 n'accepte que 5 points d'entrée IN ; la manette et la carte réseau les prennent, il ne reste pas de place pour un port série. Le journal passe donc par l'UDP 47822 (`nc -ukl 47822`, ou « Journal de la carte » dans l'installateur).\r\n- **Pont** : la carte réseau USB porte l'adresse MAC du point d'accès ; pour la Vita, le Mac est l'hôte du point d'accès, et Bonjour passe sans réglage.\r\n- **Box** : la carte s'y connecte en même temps que son propre Wi-Fi ; la manette répond sur les deux réseaux. Elle arrête de chercher la box tant qu'un appareil est sur son Wi-Fi, sinon l'image saute. Son Wi-Fi suit le canal de la box.\r\n- **Réglages (avcfg)** : secteur à 0x290000. AVCFG02 (240 octets) : box SSID @8, mot de passe @41, nom @106, SSID de la carte @138, mot de passe de la carte @171, CRC @236. AVCFG01 est encore lu. Par défaut : AirVita-Pad / airvita2026 ; l'installateur tire un mot de passe `airvita-xxxxxx`.\r\n- **Débit** : lien annoncé à 1 Gbit/s au lieu de 12 Mbit/s, attente jusqu'à 30 × 1 ms quand la file Wi-Fi est pleine au lieu de jeter le paquet, IPv6 non transmis à la Vita, 128 tampons d'envoi, processeur à 240 MHz.\r\n- **Choix du Wi-Fi sur la Vita** : un homebrew ne peut pas choisir le réseau (SceNetCtl ne fait que lire). La barre Wi-Fi d'AirVita ouvre `settings_dlg:wifi` ; AirVita détecte ensuite la nouvelle adresse, réannonce l'écran AirPlay et relance la recherche de la manette.\r\n \r\n| Appareil | Adresse sur le réseau de la carte |\r\n| --- | --- |\r\n| Mac (carte réseau USB) | 192.168.77.1, sans passerelle : Internet reste sur son Wi-Fi |\r\n| Vita | 192.168.77.10 et suivantes (passerelle et DNS = .1) |\r\n| la carte | 192.168.77.254 |\r\n \r\nUne adresse demandée d'un autre réseau reçoit un refus immédiat, et les réponses des autres serveurs DHCP sont bloquées. Le Partage Internet du Mac doit rester désactivé pour cette carte.\r\n \r\n## Vita (AirVita 1.05) et Mac\r\n \r\n- **Barre Wi-Fi** sous le titre : réseau et adresse de la Vita ; la toucher ouvre les Paramètres Wi-Fi. Une adresse qui change relance l'annonce AirPlay et la recherche de la manette.\r\n- **Bouton « Réactif · 60 / Net · 30 »** : images par seconde demandées au Mac. À 30, chaque image reçoit deux fois plus de données. Changer de mode relance la recopie. Le mode 45 a été retiré : un jeu à 30 i/s sortait alors à 15 i/s.\r\n- **Réserve du décodeur** : appels à vide avec un tampon NULL de taille 0, seulement après la première image rendue (méthode de Vitaki et wiliwili). La réserve passe de 7 à 4 images.\r\n- **Réception vidéo** : fenêtre de 512 Ko sur la socket de la recopie.\r\n- **Agent du Mac** : choix « Netteté maximale » dans la page Écran du Mac ; l'écran principal recopie la Vita, mise en 1270×720. Effet visible faible.\r\n- **Installateur** : nouveau firmware, Wi-Fi de la box facultatif, Wi-Fi de la carte réglable, journal par le réseau USB, plus d'adresse fixe de l'adaptateur sur la Vita ; `make_release.sh` n'a plus besoin d'Arduino.\r\n \r\n## Mesures et reste à vérifier\r\n \r\nMesures du 4 décembre 2026, avec Zelda en recopie :\r\n \r\n| Situation | Débit vers la Vita | Pertes | Retard du décodeur |\r\n| --- | --- | --- | --- |\r\n| Box | 4,0 à 4,8 Mbit/s, ~60 i/s | — | ~120 ms |\r\n| Carte, firmware de départ | 1,4 à 1,9 Mbit/s, ~30 i/s | aucune | ~250 à 300 ms |\r\n| Carte, version 1.05, « Net · 30 » | 1,8 à 3,4 Mbit/s | quasi aucune | ~143 ms |\r\n \r\nL'utilisateur a constaté quelques millisecondes de retard réseau ajoutées par la carte.\r\n \r\nÀ vérifier :\r\n \r\n- [ ] Programmer la carte avec l'installateur 1.05 (voyant, ligne d'état, réglage du Wi-Fi de la carte).\r\n- [ ] Première fabrication GitHub avec ESP-IDF, à la publication de la release v1.05.\r\n- [ ] Un gel complet de la Vita observé une fois pendant une recopie, cause inconnue.\r\n ",
+    "assets": [],
+    "author": "hide1983",
+    "homebrew_name": "AirVita",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-air-vita/icon0.png",
+    "homebrew_category": "networking",
+    "homebrew_description": "Homebrew to connect PS vita to a mac using air play",
+    "homebrew_long_description": "PS Vita homebrew that turns the console into an **AirPlay display for the Mac** (screen mirroring with sound) and a **controller** for the Mac's games.",
+    "homebrew_id": "air-vita",
+    "homebrew_authors": [
+      "hide1983"
+    ],
+    "homebrew_version": "1.03",
+    "catalog_apps": [
+      {
+        "id": "air-vita",
+        "name": "AirVita",
+        "icon": "https://archive.org/download/psvitaalive-air-vita/icon0.png",
+        "category": "networking",
+        "description": "Homebrew to connect PS vita to a mac using air play",
+        "long_description": "PS Vita homebrew that turns the console into an **AirPlay display for the Mac** (screen mirroring with sound) and a **controller** for the Mac's games.",
+        "version": "1.03",
+        "version_date": "2026-12-04",
+        "author_ids": [
+          "hide1983"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/hide1983/air-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/hide1983/air-vita/releases/download/v1.03/AirVita.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.03 → release v1.05 · Revisión manual: release sin VPK",
+    "catalog_version": "1.03",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "josephinoo/vitaForge",
     "release_id": "469367437",
     "tag": "v0.1.18",
@@ -133,7 +337,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/CuriousFox446/Metroid-Prime-Vita-Port/releases/download/1.1/MetroidPrimeVita.vpk",
+            "url": "https://archive.org/download/psvitaalive-metroid-prime-ps-vita/metroid-prime%20v1.1.vpk",
             "size": 14133699,
             "recommended": true
           },
@@ -168,106 +372,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 1.1",
     "catalog_version": "1.1",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-metroid-prime-ps-vita/metroid-prime%20v1.1.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "hide1983/air-vita",
-    "release_id": "468957277",
-    "tag": "v1.03",
-    "name": "AirVita 1.0.3",
-    "url": "https://github.com/hide1983/air-vita/releases/tag/v1.03",
-    "published": "2026-12-04T09:48:39Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## AirVita 1.0.3 — DualShock 4 Bluetooth fixes, no more crash without \"unsafe homebrew\"\r\n\r\nThis release fixes the Vita-as-DualShock-4 Bluetooth controller on macOS (Steam losing the controller, games not recognising it) and makes AirVita explain a missing HENkaku setting instead of crashing.\r\n\r\n### Fixed\r\n\r\n| Problem | Where | Cause | Fix |\r\n|---|---|---|---|\r\n| **Steam finds the controller, then loses it** a moment later | `vita-ns-controller/trace.c` (Bluetooth plugin, DS4 mode) | When nothing was pressed, the plugin sent one report per second. A real DualShock 4 streams continuously, and SDL/Steam treat a Bluetooth DS4 that is silent for about half a second as gone. | Reports are now sent every 15 ms (about 66 per second), pressed or not. |\r\n| **The controller stays \"connected\" but nothing works** after a while | `vita-ns-controller/trace.c` | macOS sometimes closes the controller's HID channels while keeping the Bluetooth link. The plugin kept sending into the closed channel. | The plugin now notices it, stops sending, drops the link and reconnects to the Mac after 1.5 s. |\r\n| **Games don't recognise the controller** (e.g. *The Binding of Isaac: Rebirth*: \"Unrecognized Gamepad\") | `vita-ns-controller/trace.c` (Bluetooth SDP record) | The HID record had no service name, so macOS named the device after the Vita (\"PSVita\") instead of \"Wireless Controller\" like a real DS4. | The record now carries the name \"Wireless Controller\". |\r\n| Gyro timing jumps | `vita-ns-controller/protocol/ds4.c` | The motion timestamp went back to 0 every 64 reports. | It now follows the real clock. |\r\n| **Error C2-12828-1 when starting AirVita** | `AirVita/src/main.c` | With \"Enable unsafe homebrew\" off in HENkaku Settings, AirVita ran in safe mode and crashed. | AirVita checks first and says what to turn on. |\r\n\r\n### Files\r\n\r\n| File | What |\r\n|---|---|\r\n| `Installer-AirVita-01.03.zip` | Mac installer (AirVita, plugins, Mac agent, ESP32-S3 firmware) |\r\n| `AirVita.vpk` | Vita app |\r\n| `vita_ns_controller.skprx` | Bluetooth controller kernel plugin (firmware 3.60) |\r\n| `airvita_remote_pad.suprx` | controller plugin for the separate Moonlight apps (unchanged) |\r\n| `AirVita-debug-symbols.zip` | unstripped ELFs, to read a Vita crash dump |\r\n| `SHA256SUMS.txt` | checksums |\r\n\r\nAll files are built by GitHub Actions from this release's source, with signed build provenance.\r\n\r\n### Updating\r\n\r\n- **Vita:** install the new installer (or copy `AirVita.vpk` with VitaShell and `vita_ns_controller.skprx` to `ur0:tai/`), then reboot the Vita.\r\n- **Mac:** after updating the plugin, open System Settings > Bluetooth, choose **Forget This Device** for the controller and pair it again, so macOS picks up the new name.\r\n- **Wi-Fi controller adapter:** nothing to do (no change).\r\n\r\n### Known issue\r\n\r\nThe DualShock 4 changes are new. One random Vita shutdown (\"the system did not power off correctly\") was reported while testing them and is still being investigated. If it happens to you, please open an issue with `ux0:data/scebt-trace.txt` and any `ux0:data/psp2core-*.psp2dmp` file, and remove `ur0:tai/vita_ns_controller.skprx` until it is fixed.\r\n\r\nFeedback and bug reports are welcome in the GitHub issues.\n\n---\n**Verify the files**: built by GitHub Actions from commit `0192d8fa9ed9428c517b718af8061a806374a629` ([run](https://github.com/hide1983/air-vita/actions/runs/47309996994)).\n\n```sh\ngh attestation verify <file> -R hide1983/air-vita\nshasum -a 256 -c SHA256SUMS.txt\n```\n",
-    "assets": [
-      {
-        "name": "AirVita-debug-symbols.zip",
-        "size": 3854497,
-        "download_url": "https://github.com/hide1983/air-vita/releases/download/v1.03/AirVita-debug-symbols.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AirVita.vpk",
-        "size": 3550898,
-        "download_url": "https://github.com/hide1983/air-vita/releases/download/v1.03/AirVita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "airvita_remote_pad.suprx",
-        "size": 9246,
-        "download_url": "https://github.com/hide1983/air-vita/releases/download/v1.03/airvita_remote_pad.suprx",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "Installer-AirVita-01.03.zip",
-        "size": 66360993,
-        "download_url": "https://github.com/hide1983/air-vita/releases/download/v1.03/Installer-AirVita-01.03.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 446,
-        "download_url": "https://github.com/hide1983/air-vita/releases/download/v1.03/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "vita_ns_controller.skprx",
-        "size": 33205,
-        "download_url": "https://github.com/hide1983/air-vita/releases/download/v1.03/vita_ns_controller.skprx",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "hide1983",
-    "homebrew_name": "AirVita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-air-vita/icon0.png",
-    "homebrew_category": "networking",
-    "homebrew_description": "Homebrew to connect PS vita to a mac using air play",
-    "homebrew_long_description": "PS Vita homebrew that turns the console into an **AirPlay display for the Mac** (screen mirroring with sound) and a **controller** for the Mac's games.",
-    "homebrew_id": "air-vita",
-    "homebrew_authors": [
-      "hide1983"
-    ],
-    "homebrew_version": "1.03",
-    "catalog_apps": [
-      {
-        "id": "air-vita",
-        "name": "AirVita",
-        "icon": "https://archive.org/download/psvitaalive-air-vita/icon0.png",
-        "category": "networking",
-        "description": "Homebrew to connect PS vita to a mac using air play",
-        "long_description": "PS Vita homebrew that turns the console into an **AirPlay display for the Mac** (screen mirroring with sound) and a **controller** for the Mac's games.",
-        "version": "1.03",
-        "version_date": "2026-12-04",
-        "author_ids": [
-          "hide1983"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/hide1983/air-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/hide1983/air-vita/releases/download/v1.03/AirVita.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.03",
-    "catalog_version": "1.03",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -578,72 +686,6 @@
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "No se puede identificar una única descarga principal"
-  },
-  {
-    "platform": "github",
-    "repo": "ai7en/Visincy",
-    "release_id": "468765990",
-    "tag": "build-15",
-    "name": "Visincy build 15",
-    "url": "https://github.com/ai7en/Visincy/releases/tag/build-15",
-    "published": "2026-12-04T06:19:47Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "",
-    "assets": [
-      {
-        "name": "Visincy.vpk",
-        "size": 2224903,
-        "download_url": "https://github.com/ai7en/Visincy/releases/download/build-15/Visincy.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "Visincy",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/visincy/a48830c7df0db55b9c82f9da0e60c2fd8ee4de6779f871a4b5e69100147df950.png",
-    "homebrew_category": "networking",
-    "homebrew_description": "Ручная синхронизация ROM'ов между облаком и PS Vita (по мотивам ai7en/Synchronality).",
-    "homebrew_long_description": "Ручная синхронизация ROM'ов между облаком и PS Vita (по мотивам ai7en/Synchronality).",
-    "homebrew_id": "visincy",
-    "homebrew_authors": [
-      "ai7en"
-    ],
-    "homebrew_version": "build-15",
-    "catalog_apps": [
-      {
-        "id": "visincy",
-        "name": "Visincy",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/visincy/a48830c7df0db55b9c82f9da0e60c2fd8ee4de6779f871a4b5e69100147df950.png",
-        "category": "networking",
-        "description": "Ручная синхронизация ROM'ов между облаком и PS Vita (по мотивам ai7en/Synchronality).",
-        "long_description": "Ручная синхронизация ROM'ов между облаком и PS Vita (по мотивам ai7en/Synchronality).",
-        "version": "build-15",
-        "version_date": "2026-12-04",
-        "author_ids": [
-          "ai7en"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/ai7en/Visincy"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/ai7en/Visincy/releases/download/build-15/Visincy.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive build-15",
-    "catalog_version": "build-15",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -2986,97 +3028,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Humpelfunftel/RetroVault-Vita",
-    "release_id": "465985883",
-    "tag": "v1.10",
-    "name": "RetroVaultBeta 1.10 — Public Beta",
-    "url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/tag/v1.10",
-    "published": "2026-12-02T08:12:46Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "RetroVaultBeta 1.10 — Public Beta\r\n\r\nSource Code (GPL):*\r\n> Complete corresponding source for this exact build is in `RetroVaultBeta-1.10.zip`\r\n> Contains: `src/`, `third_party/` (FCEUmm, Gambatte, etc.), `CMakeLists.txt`, `Makefile`, `LICENSE`, `THIRD_PARTY_NOTICES.md`\r\n> This builds the `eboot.bin` in `RetroVaultBeta-1.10.vpk`.\r\n\r\nRetroVault Vita is a native PS Vita game library with integrated emulation. Browse your own collection, view game information, add artwork, and launch games from the same installation.\r\n\r\nThis public beta supports NES, SNES, GB, GBC, GBA, Nintendo DS, Sega Master System, Game Gear, and Mega Drive / Genesis. Users must supply their own lawful games. No ROMs, dumped BIOS, commercial box art, or DS device plugins are included.\r\n\r\nDownload:\r\nInstall on Vita: RetroVaultBeta-1.10.vpk\r\nComplete matching source and build recipes: RetroVaultBeta-1.10-source.zip\r\nInstallation/update guide: RetroVaultBeta-1.10-Upgrade-Guide.md\r\nTechnical validation report: RetroVaultBeta-1.10-Build-Report.md\r\nChecksums: RetroVaultBeta-1.10-SHA256SUMS.txt\r\n\r\nUse the explicitly named full source asset above, not GitHub's automatic “Source code (zip)”, which initially contains only the project-page repository snapshot.\r\n\r\nHighlights:\r\n\r\nCover-based browsing, offline metadata, per-game online cover/details lookup, manual artwork and metadata editing, Favorites/Recent, screenshots, temporary Wi-Fi imports, and integrated playback. Non-DS players include configurable hotkeys, two savestate slots, safe state-only deletion, display modes, and an FPS option. DS has its own two-screen layout and native pause menu.\r\n\r\nCorrections in 1.10:\r\n\r\nCorrected Vita-specific permissions used when creating online download directories/files, with more useful native storage errors.\r\n\r\nAdded fresh local CRC32 and exact-size verification for supported filename region/revision formatting cases that previously stopped before any network request. No ROM renaming or ROM upload is performed by this process.\r\n\r\nClarified zero-request results and separate metadata/cover outcomes.\r\n\r\nKept the emulator cores and the two offline databases unchanged from the preceding build.\r\n\r\nThese changes do not provide unrestricted fuzzy matching or artwork for every title.\r\n\r\nInstall or update safely:\r\n\r\nUse a homebrew-enabled Vita with VitaShell. Close RetroVault and back up ux0:/data/RetroVault/ before updating. Install the VPK over the existing bubble; do not uninstall or delete your data first. Launch it once, put extracted ROM files directly in ux0:/data/RetroVault/roms/<console>/, and use START → Rescan ROMs. The VPK already includes offline metadata.\r\n\r\nNintendo DS additionally requires kubridge ≥0.3.1 and libshacccg.suprx, installed separately. DS remains experimental; compatibility and speed vary. Do not assume the common non-DS quick-menu controls apply to DS.\r\n\r\nKnown limitations:\r\n\r\nMissing artwork or descriptions may reflect identification or source-coverage gaps, not a faulty ROM. Some revision/alternate-title/combined-game artwork mappings are known to be absent in 1.10. Suitable artwork existing upstream does not guarantee the app has an approved link for that exact entry.\r\n\r\nAutomatic lookup does not replace protected existing covers or manual metadata. Manual cover selection remains available.\r\n\r\nEditing metadata can pause while opening the keyboard or saving larger libraries. The on-device Description editor supports up to 512 characters and preserves longer existing descriptions.\r\n\r\nFilename changes can affect library/save associations. Back up before renaming; display-title editing is preferable for cosmetic changes.\r\n\r\nTemporary Wi-Fi import is unencrypted and intended only for a trusted LAN. Do not expose it to the internet.\r\n\r\nNo in-app update checker/downloader, Neo Geo, Sega CD, or 32X support in this build.\r\n\r\nTesting and feedback:\r\n\r\nThe build was qualified with 52 host regression suites, 15 online UI cases, VitaSDK build/package checks, and sandbox public-source download/save checks; see the attached report for details and test boundaries. Subsequent maintainer testing reports successful gameplay and many successful on-device lookups. This is still a beta, not a universal compatibility guarantee.\r\n\r\nPlease report issues with the app version, Vita model/firmware, console, exact filename, reproduction steps, and screenshots. For online lookup, include the full result screen with counters and any hexadecimal error. Do not upload ROMs, BIOS, saves, credentials, or private data.\r\n\r\nSource, licenses, and artwork:\r\n\r\nThe original frontend is MIT-licensed, but the entire bundled VPK is not MIT-only. Preserve the complete corresponding source and all component notices. Bundled SNES and Genesis Plus GX components carry noncommercial restrictions; do not sell or commercially redistribute this build. Full GPL/LGPL and other component terms remain applicable.\r\n\r\nWikipedia-derived text retains contributor attribution, article/revision links, modification notices, and CC BY-SA terms. Thanks to the credited upstream emulator/toolchain projects and metadata providers, including GameTDB.\r\n\r\nPersonal-use commercial box-art packs are not attached to this public release without the necessary redistribution rights. Public availability of an image is not permission to redistribute it.",
-    "assets": [
-      {
-        "name": "Build-Report.pdf",
-        "size": 85351,
-        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.10/Build-Report.pdf",
-        "content_type": "application/pdf"
-      },
-      {
-        "name": "RetroVaultBeta-1.10.vpk",
-        "size": 68218032,
-        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.10/RetroVaultBeta-1.10.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "RetroVaultBeta-1.10.zip",
-        "size": 260030449,
-        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.10/RetroVaultBeta-1.10.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 392,
-        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.10/SHA256SUMS.txt",
-        "content_type": "text/plain"
-      },
-      {
-        "name": "Uograde-Guide.pdf",
-        "size": 71709,
-        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.10/Uograde-Guide.pdf",
-        "content_type": "application/pdf"
-      }
-    ],
-    "author": "Humpelfunftel",
-    "no_stable_release": true,
-    "homebrew_name": "RetroVault Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-retrovault-vita/icon0.png",
-    "homebrew_category": "emulators",
-    "homebrew_description": "Native PS Vita game library with integrated emulation, offline metadata, online cover/details lookup, screenshots and Wi-Fi imports. Bring your own lawful ROMs. Public beta.",
-    "homebrew_long_description": "A native PS Vita game library with integrated emulation, offline game information, online cover/details lookup, and manual customization. Browse your collection, open a game's details, and play from the same RetroVault installation.",
-    "homebrew_id": "retrovault-vita",
-    "homebrew_authors": [
-      "humpelfunftel"
-    ],
-    "homebrew_version": "1.10-preview",
-    "catalog_apps": [
-      {
-        "id": "retrovault-vita",
-        "name": "RetroVault Vita",
-        "icon": "https://archive.org/download/psvitaalive-retrovault-vita/icon0.png",
-        "category": "emulators",
-        "description": "Native PS Vita game library with integrated emulation, offline metadata, online cover/details lookup, screenshots and Wi-Fi imports. Bring your own lawful ROMs. Public beta.",
-        "long_description": "A native PS Vita game library with integrated emulation, offline game information, online cover/details lookup, and manual customization. Browse your collection, open a game's details, and play from the same RetroVault installation.",
-        "version": "1.10-preview",
-        "version_date": "2026-12-02",
-        "author_ids": [
-          "humpelfunftel"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Humpelfunftel/RetroVault-Vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-retrovault-vita/retrovault-vita%20v1.10-preview.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 1.10-preview → release v1.10",
-    "catalog_version": "1.10-preview",
-    "archive_current_link": "https://archive.org/download/psvitaalive-retrovault-vita/retrovault-vita%20v1.10-preview.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)"
   },
   {
     "platform": "github",
