@@ -1,6 +1,226 @@
 [
   {
     "platform": "github",
+    "repo": "Swisha33/NFSCVita",
+    "release_id": "469824323",
+    "tag": "v0.5.0",
+    "name": "v0.5.0 — Tune-Up",
+    "url": "https://github.com/Swisha33/NFSCVita/releases/tag/v0.5.0",
+    "published": "2026-12-04T23:15:05Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "Memory fixes, smoother movies, a steadier touch screen, and several fixes found by reviewing another fork's\nchange list. Install the new `NFSCVita.vpk` over the old one with VitaShell; your game files, saves and settings\nstay.\n\n**An early release.** My Vita is on its last legs (failing charging port and cable), so I am putting out what is\nfinished and tested now instead of waiting. Some things still need more work: real races run slower than free\nroam, the sound can still double, and the items under Known issues below are still open.\n\n**PlayStation buttons in the menus:** the port cannot ship the button icons, so you fetch them yourself once. Download\n`NFSCVita-button-icons.zip` below, double-click `Get button icons.bat` on your PC and copy the\n`XtendedInputButtons.tpk` it fetches to `ux0:data/NFSCVITA/GLOBAL/`. Without that file the menus show the PC's\nkeys. Already did this for v0.4.0? The file stays, nothing to do.\n\n**Required plugins:** [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker) (the fourth CPU core) and\n[PSVshell](https://github.com/Electry/PSVshell) with the CPU at 500 MHz. The port still leaves the CPU clock to\nPSVshell (`cpu_clock=0`).\n\n### Fixed\n- **Memory is given back.** Textures and vertex buffers the game had queued for release are now freed at once\n  instead of three per frame, and the cars the game keeps loaded \"just in case\" are unloaded at loading screens\n  (24-26 cars before a career race; video memory in use dropped from 67 to 45 MB in our test). Not in the menus\n  and not while driving, where the game needs them (car-select preview, traffic).\n- **Car select browses at full speed again** with the above: video memory blocks are kept for 2 seconds before\n  they go back to the system, so browsing cars no longer frees and re-maps 16 MB blocks every few seconds.\n- **Camera switching between first and third person by itself** (reported on Reddit): a palm or finger resting\n  on the touch screen's edge could tap the camera zone. The front touch halves now need 60 ms of contact to\n  press and 150 ms without contact to let go, and the front panel has a 5 % dead border by default\n  (`front_touch_dead_border`).\n- **The EA timer** never ticked: GetSystemTime returned local time where the game expects UTC.\n- **Boss races:** the picture-in-picture inset showed only its mask; it now shows the boss's face.\n- **Car reflections:** a reflection face can no longer stay stale; faces are redrawn by age.\n- **Video memory:** finished releases are freed before the GPU memory grows, and render targets are retried with\n  fewer scenes when memory runs out instead of the game closing.\n- Award points / cash are skipped safely when the racer is not found.\n- The movies use less memory (3 decoded frames instead of 6): the 720p attract movie no longer brings the heap\n  close to its end.\n\n### Faster\n- **High preset: about +1.8 fps in free roam.** The six car reflection faces are no longer drawn while no car\n  shader reads them (race cars use a shader without the environment map).\n- **Movies:** the colour conversion of each movie frame runs on two spare CPU cores instead of the game thread.\n  The 720p attract movie (6.4 s of video) now plays in about 8.7 s instead of about 11.5 s; the other movies\n  play 5-8 % faster.\n- **Scenery:** the game's scenery tree walk runs as native code (checked against the game's own walk: 300 of 300\n  identical). Free roam is often at the 30 fps cap already, so the frame rate barely changes on its own, but the\n  game thread has more room.\n\n**v0.4.0 vs v0.5.0, frame rate per detail preset** (the same 150 s free-roam drive for both versions, back to back\non one Vita, 500 MHz, 30 fps lock, 640x480; average of the 10-second windows while driving, worst window in\nbrackets):\n\n| Preset | v0.4.0 | v0.5.0 |\n|---|---|---|\n| Low | 29.4 fps (27.1) | 29.3 fps (26.7) |\n| Medium | 28.4 fps (25.7) | 29.1 fps (27.0) |\n| High | 26.4 fps (21.0) | 28.2 fps (25.1) |\n\nLow already sits at the 30 fps lock, so it cannot gain. One run each: differences of a few tenths are noise.\nReal races with AI cars run slower than free roam (about 19-20 fps on Low in a Quick Race);\nspeeding up races is next.\n\n### Changed\n- The online dialogs say \"Online play: coming soon.\" instead of \"Cannot connect to EA Nation\".\n\n### Thanks: valentinorzusa's fork\n[valentinorzusa's fork](https://github.com/valentinorzusa/NFSCVita) (based on our v0.1.8) lists many changes. We\nchecked each one against the game's code and our port, and wrote our own fixes; no code was copied.\n\nHelped us (their finding, our own fix):\n- the EA timer (UTC), the boss picture-in-picture inset, car reflection faces by age, safe award points / cash,\n  render target retries, video memory freed before it grows;\n- skipping the car reflection faces nobody reads (+1.8 fps on High in free roam);\n- releasing queued textures / vertex buffers at once and trimming the car cache (our rule: only at loading\n  screens; trimming in the menus left the car-select preview loading forever, and while driving the game reloads\n  its traffic cars at once);\n- the scenery tree walk as native code (ours follows the game's code exactly and leaves out their extra culling);\n- the \"coming soon\" text for the online dialogs.\n\nNot useful for our port:\n- dimmer characters and world brightness changes (ours already match the PC's techniques);\n- a file-handle cache (files are never reopened in our port);\n- NEON swizzle / audio mixing, RPM sync, digital gas (well under 1 % of a frame, or not needed);\n- linker symbol ordering (tested: 27.4 vs 27.3 fps, no gain);\n- car_reflect_dist (our car shader has no reflection to cull) and world_detail (the game's Video menu sets it);\n- an offline online server: we want real online servers later instead.\n\nAlready in our port before we knew of the fork:\n- movies with native VP6 decoding and the Vita's hardware decoder (v0.4.0);\n- console button prompts (v0.4.0);\n- the mesh flush running off the game thread (v0.2.0);\n- effect constant caching (skipping unchanged shader constants, v0.2.0).\n\nNot tried yet: their track-pool overflow (we have not seen a track section dropped yet), faster loading, the\nmissing-LOD switch, a native SetTransforms, and their audio changes.\n\n### Tips\n- Choppy frame rate? Keep `frame_rate=30` (the default). `60` turns the 30 fps lock off and the frame rate then\n  swings between about 15 and 60.\n- Buildings or signs appearing late? `scenery_scale=1` draws small scenery as far as the PC does (default 0.5,\n  about 1.3 fps faster).\n\n### Known issues\n- The sound can double (repeat a short piece) in busy races, as in v0.4.0.\n- High preset with `racing_resolution=manual` at 1024x768 runs out of memory (the default 640x480 is fine).\n- Depth of field is not drawn.\n- A small mouse arrow (the PC's cursor) stays in the middle of the menus.\n- The career is tested up to just after the first boss; please report anything that stops you later on, with\n  `nfscvita.log` and `nfscvita.prev.log` attached.\n\nIcon and LiveArea artwork by u/Either-Version-9577.\n\nUnofficial, non-commercial fan port, not affiliated with or endorsed by Electronic Arts.\n",
+    "assets": [
+      {
+        "name": "LICENSE",
+        "size": 1240,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.5.0/LICENSE",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFSCVita-button-icons.zip",
+        "size": 2448,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.5.0/NFSCVita-button-icons.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "NFSCVita-movie-converter.zip",
+        "size": 5384,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.5.0/NFSCVita-movie-converter.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "NFSCVita.vpk",
+        "size": 15590349,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.5.0/NFSCVita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 421,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.5.0/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "THIRD_PARTY.md",
+        "size": 4998,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.5.0/THIRD_PARTY.md",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Swisha33",
+    "no_stable_release": true,
+    "homebrew_name": "NFS Carbon",
+    "homebrew_icon": "https://archive.org/download/NFSCVita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Need for Speed Carbon, on the PS Vita",
+    "homebrew_long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
+    "homebrew_id": "nfs-carbon",
+    "homebrew_authors": [
+      "swisha33"
+    ],
+    "homebrew_version": "0.4.0",
+    "catalog_apps": [
+      {
+        "id": "nfs-carbon",
+        "name": "NFS Carbon",
+        "icon": "https://archive.org/download/NFSCVita/icon0.png",
+        "category": "ports",
+        "description": "Need for Speed Carbon, on the PS Vita",
+        "long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
+        "version": "0.4.0",
+        "version_date": "2026-12-04",
+        "author_ids": [
+          "swisha33"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.4.0.vpk",
+            "size": 15909594,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/NFSCVita/Game%20Files%20for%20PSVA.zip",
+            "size": 4187593114,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "NFSCVITA"
+            ]
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Recommended)",
+            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
+            "size": 5222,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": false
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/Swisha33/NFSCVita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.4.0 → release v0.5.0",
+    "catalog_version": "0.4.0",
+    "archive_current_link": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.4.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Buyukcaglar/NFSSE",
+    "release_id": "469816687",
+    "tag": "v1.6.2",
+    "name": "v1.6.2 — I-Force sticks without a helper",
+    "url": "https://github.com/Buyukcaglar/NFSSE/releases/tag/v1.6.2",
+    "published": "2026-12-04T23:04:53Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# NFSSE v1.6.2 — I-Force sticks without a helper\n\nv1.6.2 updates the native port of The Need for Speed: Special Edition for\n**Windows**. The PS3 version stays at [v1.6.1](RELEASE_NOTES_v1.6.1.md), the\nmacOS and PS Vita versions at [v1.6.0](RELEASE_NOTES_v1.6.0.md); their files\nare attached here unchanged. Network play works between v1.5.0 and later.\n\n**The downloads contain no game data. You need your own copy of the game**\n(the CD, or a full copy of it): `NFS_WIN.EXE` (1,069,056 bytes) with the\n`FRONTEND`, `GAMEDATA` and `SIMDATA` folders. The English files are used.\n\n## Changed\n\n- **Windows: the original I-Force sticks without a helper program.** In v1.6.1\n  a small 32-bit helper, `NFSSE-iforce32.exe`, loaded the game's own\n  `IFORCE.DLL`, and some virus scanners flagged that helper (falsely).\n  `NFSSE.exe` now talks to the stick over the serial port itself, with the\n  same protocol as the game's driver: start-up, forces, jolts, vibrations,\n  and effects sent again when the stick reports them lost were compared byte\n  for byte with the original driver. The helper is gone from the zip.\n  Tried by a player with a CH Products I-Force stick.\n- As before, `IFORCE.DLL` from your game disc next to `NFSSE.exe` (or in the\n  game folder) tells the program you have such a stick, so it looks for it on\n  the serial ports; the DLL itself is no longer loaded. `iforce_port=n` in\n  `USER\\nfsse.ini` does the same without the DLL, and `iforce_invert=1` still\n  turns the forces round.\n\n## Fixed\n\n- **Windows: a stick or adapter that stops taking data no longer freezes the\n  game.** Forces the port has no room for are left out; after 2 seconds of\n  that, `nfsse.log` says the stick is stuck, and the forces start again as\n  soon as it takes data.\n\n## Files\n\n- `NFSSE-v1.6.2-Windows-x64.zip`: `NFSSE.exe`, `README.txt`, `LICENSE.txt`,\n  `recomplauncher.json`. Replace the old `NFSSE.exe`; settings and saves\n  stay. `NFSSE-iforce32.exe` from v1.6.1 is no longer used and can be deleted.\n- Unchanged from v1.6.1: `NFSSE-v1.6.1-PS3-NFSSE0001-nodata.pkg` and\n  `README-PS3.txt`.\n- Unchanged from v1.6.0: `NFSSE-v1.6.0-macOS-universal.zip`,\n  `NFSSE-v1.6.0-PSVita-nodata.vpk` and `README-PSVita.txt`.\n- `SHA256SUMS.txt`: checksums of all files.\n\nBy Onur BUYUKCAGLAR, with Anthropic Claude AI assistance.\n",
+    "assets": [
+      {
+        "name": "NFSSE-v1.6.0-macOS-universal.zip",
+        "size": 5955777,
+        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.2/NFSSE-v1.6.0-macOS-universal.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "NFSSE-v1.6.0-PSVita-nodata.vpk",
+        "size": 3932478,
+        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.2/NFSSE-v1.6.0-PSVita-nodata.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFSSE-v1.6.1-PS3-NFSSE0001-nodata.pkg",
+        "size": 3096336,
+        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.2/NFSSE-v1.6.1-PS3-NFSSE0001-nodata.pkg",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFSSE-v1.6.2-Windows-x64.zip",
+        "size": 3115435,
+        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.2/NFSSE-v1.6.2-Windows-x64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "README-PS3.txt",
+        "size": 10594,
+        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.2/README-PS3.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "README-PSVita.txt",
+        "size": 9528,
+        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.2/README-PSVita.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 560,
+        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.2/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "Buyukcaglar",
+    "homebrew_name": "The Need for Speed: Special Edition",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-nfsse/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Native ports of The Need for Speed: Special Edition for Windows (64-bit), macOS, PlayStation 3 and PlayStation Vita, made by static recompilation of the original game program.",
+    "homebrew_long_description": "program by static recompilation and run natively, with no emulator or compatibility layer: Enhanced 3D at the display's resolution, a widescreen race, a longer draw distance, controllers with analog steering, force feedback, and network races between all of them on a local network. The downloads contain no game data: you need your own copy of the game.",
+    "homebrew_id": "nfsse",
+    "homebrew_authors": [
+      "buyukcaglar"
+    ],
+    "homebrew_version": "1.6.1",
+    "catalog_apps": [
+      {
+        "id": "nfsse",
+        "name": "The Need for Speed: Special Edition",
+        "icon": "https://archive.org/download/psvitaalive-nfsse/icon0.png",
+        "category": "ports",
+        "description": "Native ports of The Need for Speed: Special Edition for Windows (64-bit), macOS, PlayStation 3 and PlayStation Vita, made by static recompilation of the original game program.",
+        "long_description": "program by static recompilation and run natively, with no emulator or compatibility layer: Enhanced 3D at the display's resolution, a widescreen race, a longer draw distance, controllers with analog steering, force feedback, and network races between all of them on a local network. The downloads contain no game data: you need your own copy of the game.",
+        "version": "1.6.1",
+        "version_date": "2026-12-04",
+        "author_ids": [
+          "buyukcaglar"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Buyukcaglar/NFSSE"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-nfsse/nfsse%20v1.6.1.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.6.1 → release v1.6.2",
+    "catalog_version": "1.6.1",
+    "archive_current_link": "https://archive.org/download/psvitaalive-nfsse/nfsse%20v1.6.1.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
     "repo": "Humpelfunftel/RetroVault-Vita",
     "release_id": "469682664",
     "tag": "v1.18",
@@ -457,124 +677,6 @@
   },
   {
     "platform": "github",
-    "repo": "Swisha33/NFSCVita",
-    "release_id": "468844258",
-    "tag": "v0.4.0",
-    "name": "v0.4.0",
-    "url": "https://github.com/Swisha33/NFSCVita/releases/tag/v0.4.0",
-    "published": "2026-12-04T07:57:25Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "Headlights on every preset, a faster High preset, and movies. Install the new `NFSCVita.vpk` over the old one with\nVitaShell; your game files, saves and settings stay.\n\n**Required plugins:** [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker) (the fourth CPU core) and\n[PSVshell](https://github.com/Electry/PSVshell) with the CPU at 500 MHz. The port still leaves the CPU clock to\nPSVshell (`cpu_clock=0`).\n\n### New\n- **Movies at full speed.** Unpack `NFSCVita-movie-converter.zip` (a download of this release) on your PC,\n  double-click `Convert movies.bat`, choose your Carbon folder (about 10 minutes), and copy the `MOVIES` folder\n  with the new `.mp4` files to `ux0:data/NFSCVITA/MOVIES`. The movies then play by themselves: the Vita's video\n  decoder plays the pictures (the approach of [NFSUG2_VITA](https://github.com/danos-x5/NFSUG2_VITA)). The\n  converter downloads ffmpeg once, names every file correctly and checks each result. Without the `.mp4` copies\n  the movies stay skipped (`skip_movies=auto`, new default); `skip_movies=off` plays them from the game's own\n  `.vp6` files at about half speed.\n- **PlayStation button prompts in the menus.** Double-click `Get button icons.bat` (in\n  `NFSCVita-button-icons.zip`, a download of this release) and copy the `XtendedInputButtons.tpk` it fetches to\n  `ux0:data/NFSCVITA/GLOBAL/`: the menus then show the console versions' prompts with PlayStation buttons\n  (`button_prompts`). The icons come from [XtendedInput](https://github.com/xan1242/NFS-XtendedInput) (art by\n  Aero_), which the port cannot ship; without the file the PC's keys stay.\n- **Touch moved to the front screen.** The menu and map cursor now follows your finger on the touch screen (tap to\n  click), and while driving the touch screen's left half looks back, the right half changes the camera. The rear\n  panel now holds the menus' extra buttons: upper corners for the L2 / R2 prompts, lower corners for L3 / R3, and\n  Select for the SELECT prompt (L / R were doing double duty before). Every touch zone (the screen's two halves,\n  the four rear corners) can be given another action, for driving and for menus separately, in the Settings\n  screen (`touch_*` settings), and each panel can have dead areas along its edges and between the zones\n  (`front_touch_dead_border` and others) so resting fingers press nothing.\n- **Every button can be changed** in the Settings screen, for driving and for menus separately (`btn_*`), and\n  the stick dead zones, outer zones and response curve (`left_stick_deadzone` and others).\n- **The console on-screen keyboard** for the profile name and other text fields (`text_entry=console`; the Vita's\n  keyboard stays the default): Cross types the letter, Square deletes, Start finishes.\n- New settings: `motion_blur`, `shader_detail`, `racing_resolution` (now `640x480`, `960x544` or `manual`),\n  `button_prompts`, `text_entry`, `front_touch`, the `touch_*` zones, `button_layout`, `btn_*` and the stick settings (all in the Settings screen, see the README).\n\n### Faster\n- **High preset: about 26 fps in races instead of 20.** Motion blur alone added about 40 render passes a frame; it\n  is now off by default (`motion_blur=game` brings it back). Medium runs at about 28 fps, Low at the 30 fps cap\n  most of the time. The speed profile (PGO) was re-recorded for this build.\n\n### Fixed\n- **Headlight beam on Medium and High.** Those presets picked a shader level whose headlight the port does not\n  draw, so the beam on the road was missing. The port now keeps the level it draws fully (`shader_detail=vita`,\n  same speed).\n- Movies fill the screen and keep their speed (the picture conversion and the copies of the decoder's rows are\n  native now).\n- The headlight beam also stays when the shader detail is raised in the game's Video options while playing.\n- The racing resolution is fixed unless `racing_resolution=manual`: a higher choice in the Video options no longer\n  takes effect by surprise.\n- The detail preset is now written by the port itself when `gfx_detail` changes, so the limits above also hold on\n  the very first start.\n\n### Known issues\n- Depth of field is not drawn.\n- Movies without the `.mp4` copies play at about half speed.\n- A small mouse arrow (the PC's cursor) stays in the middle of the menus.\n- The career is tested up to just after the first boss; please report anything that stops you later on, with\n  `nfscvita.log` and `nfscvita.prev.log` attached.\n\nIcon and LiveArea artwork by u/Either-Version-9577.\n\nUnofficial, non-commercial fan port, not affiliated with or endorsed by Electronic Arts.\n",
-    "assets": [
-      {
-        "name": "LICENSE",
-        "size": 1240,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.4.0/LICENSE",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFSCVita-button-icons.zip",
-        "size": 2448,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.4.0/NFSCVita-button-icons.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "NFSCVita-movie-converter.zip",
-        "size": 5384,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.4.0/NFSCVita-movie-converter.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "NFSCVita.vpk",
-        "size": 15909594,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.4.0/NFSCVita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 421,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.4.0/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "THIRD_PARTY.md",
-        "size": 4998,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.4.0/THIRD_PARTY.md",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Swisha33",
-    "no_stable_release": true,
-    "homebrew_name": "NFS Carbon",
-    "homebrew_icon": "https://archive.org/download/NFSCVita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Need for Speed Carbon, on the PS Vita",
-    "homebrew_long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
-    "homebrew_id": "nfs-carbon",
-    "homebrew_authors": [
-      "swisha33"
-    ],
-    "homebrew_version": "0.4.0",
-    "catalog_apps": [
-      {
-        "id": "nfs-carbon",
-        "name": "NFS Carbon",
-        "icon": "https://archive.org/download/NFSCVita/icon0.png",
-        "category": "ports",
-        "description": "Need for Speed Carbon, on the PS Vita",
-        "long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
-        "version": "0.4.0",
-        "version_date": "2026-12-04",
-        "author_ids": [
-          "swisha33"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.4.0.vpk",
-            "size": 15909594,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/NFSCVita/Game%20Files%20for%20PSVA.zip",
-            "size": 4187593114,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "NFSCVITA"
-            ]
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Recommended)",
-            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
-            "size": 5222,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": false
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/Swisha33/NFSCVita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.4.0",
-    "catalog_version": "0.4.0",
-    "archive_current_link": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.4.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "originalflava/vitaflux",
     "release_id": "468793287",
     "tag": "v0.0.2",
@@ -815,108 +917,6 @@
     "catalog_update_detail": "PSVitaAlive 01.01",
     "catalog_version": "01.01",
     "archive_current_link": "https://archive.org/download/psvitaalive-gofvita/gofvita%20v01.01.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Buyukcaglar/NFSSE",
-    "release_id": "468510296",
-    "tag": "v1.6.1",
-    "name": "v1.6.1 — Wheels and I-Force sticks",
-    "url": "https://github.com/Buyukcaglar/NFSSE/releases/tag/v1.6.1",
-    "published": "2026-12-04T00:01:17Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "v1.6.1 updates the native ports of The Need for Speed: Special Edition for\n**Windows and PlayStation 3**. The macOS and PS Vita versions stay at\n[v1.6.0](https://github.com/Buyukcaglar/NFSSE/blob/main/docs/RELEASE_NOTES_v1.6.0.md); their files are attached here unchanged.\nNetwork play works between v1.5.0 and later.\n\n**The downloads contain no game data. You need your own copy of the game**\n(the CD, or a full copy of it): `NFS_WIN.EXE` (1,069,056 bytes) with the\n`FRONTEND`, `GAMEDATA` and `SIMDATA` folders. The English files are used.\n\n## New\n\n- **PS3: Logitech steering wheels with force feedback.** Driving Force EX,\n  Driving Force Pro, G25, Driving Force GT, G27, and a G29 with its switch on\n  PS3, connected by USB before the game starts. The wheel steers, the pedals\n  accelerate and brake, the paddles change gear, the buttons are those of the\n  controller. A G25, DFGT, G27 or G29 is switched into its full mode (fine\n  steering, separate pedals) and back when you quit. In a race the game's\n  force feedback effects become forces on the wheel: the weight of the\n  steering in bends, jolts in collisions, the shaking of rough ground. 5 %\n  either side of the middle counts as straight ahead. Tried by a player on\n  RPCS3 with a Driving Force EX-class wheel. Files in `USER` turn the forces\n  round (`wheel_invert`), set the rotation (`wheel_range`) or leave the wheel\n  alone (`no_wheel`); see `README-PS3.txt`.\n- **Windows: original I-Force force feedback sticks.** The sticks the game was\n  made for (Immersion I-Force, 1996: forces over a serial port) are driven by\n  the game's own driver again. Copy `IFORCE.DLL` from your game disc next to\n  `NFSSE.exe`; a small 32-bit helper, `NFSSE-iforce32.exe` (in the zip, keep it\n  next to `NFSSE.exe`), loads it, as this 64-bit program cannot. Tried by a\n  player with a CH Products I-Force stick. `iforce_invert=1` in\n  `USER\\nfsse.ini` turns the forces round for a stick that pushes away from the\n  middle in bends. Should the stick or its adapter stop taking data, its input\n  is left out until it answers again, so the car does not drive on by itself.\n\n## Changed\n\n- **Windows: joysticks accelerate and brake with their forward / back axis**\n  whatever other axes they report. A stick whose unused axes rest at one end\n  had them taken for pedals before, and only steered. `wheel_gas` and\n  `wheel_brake` naming the same axis in `USER\\nfsse.ini` now make it a\n  forward / back lever too.\n\n## Files\n\n- `NFSSE-v1.6.1-Windows-x64.zip`: `NFSSE.exe`, `NFSSE-iforce32.exe`,\n  `README.txt`, `LICENSE.txt`, `recomplauncher.json`. Replace the old\n  `NFSSE.exe` and add `NFSSE-iforce32.exe`; settings and saves stay.\n- `NFSSE-v1.6.1-PS3-NFSSE0001-nodata.pkg` and `README-PS3.txt`: install over\n  the old version; the game files and settings stay.\n- Unchanged from v1.6.0: `NFSSE-v1.6.0-macOS-universal.zip`,\n  `NFSSE-v1.6.0-PSVita-nodata.vpk` and `README-PSVita.txt`.\n- `SHA256SUMS.txt`: checksums of all files.\n\nBy Onur BUYUKCAGLAR, with Anthropic Claude AI assistance.\n",
-    "assets": [
-      {
-        "name": "NFSSE-v1.6.0-macOS-universal.zip",
-        "size": 5955777,
-        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.1/NFSSE-v1.6.0-macOS-universal.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "NFSSE-v1.6.0-PSVita-nodata.vpk",
-        "size": 3932478,
-        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.1/NFSSE-v1.6.0-PSVita-nodata.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFSSE-v1.6.1-PS3-NFSSE0001-nodata.pkg",
-        "size": 3096336,
-        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.1/NFSSE-v1.6.1-PS3-NFSSE0001-nodata.pkg",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFSSE-v1.6.1-Windows-x64.zip",
-        "size": 3199906,
-        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.1/NFSSE-v1.6.1-Windows-x64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "README-PS3.txt",
-        "size": 10594,
-        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.1/README-PS3.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "README-PSVita.txt",
-        "size": 9528,
-        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.1/README-PSVita.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 560,
-        "download_url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.1/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ],
-    "author": "Buyukcaglar",
-    "homebrew_name": "The Need for Speed: Special Edition",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-nfsse/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Native ports of The Need for Speed: Special Edition for Windows (64-bit), macOS, PlayStation 3 and PlayStation Vita, made by static recompilation of the original game program.",
-    "homebrew_long_description": "program by static recompilation and run natively, with no emulator or compatibility layer: Enhanced 3D at the display's resolution, a widescreen race, a longer draw distance, controllers with analog steering, force feedback, and network races between all of them on a local network. The downloads contain no game data: you need your own copy of the game.",
-    "homebrew_id": "nfsse",
-    "homebrew_authors": [
-      "buyukcaglar"
-    ],
-    "homebrew_version": "1.6.1",
-    "catalog_apps": [
-      {
-        "id": "nfsse",
-        "name": "The Need for Speed: Special Edition",
-        "icon": "https://archive.org/download/psvitaalive-nfsse/icon0.png",
-        "category": "ports",
-        "description": "Native ports of The Need for Speed: Special Edition for Windows (64-bit), macOS, PlayStation 3 and PlayStation Vita, made by static recompilation of the original game program.",
-        "long_description": "program by static recompilation and run natively, with no emulator or compatibility layer: Enhanced 3D at the display's resolution, a widescreen race, a longer draw distance, controllers with analog steering, force feedback, and network races between all of them on a local network. The downloads contain no game data: you need your own copy of the game.",
-        "version": "1.6.1",
-        "version_date": "2026-12-04",
-        "author_ids": [
-          "buyukcaglar"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Buyukcaglar/NFSSE"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-nfsse/nfsse%20v1.6.1.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.6.1",
-    "catalog_version": "1.6.1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-nfsse/nfsse%20v1.6.1.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -50131,280 +50131,5 @@
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
     "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita",
-    "release_id": "286290400",
-    "tag": "v1.0",
-    "name": "v.1.0",
-    "url": "https://github.com/Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita/releases/tag/v1.0",
-    "published": "2026-02-14T00:10:07Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**Toziuha Night Dracula's Revenge — PSVita Patch**\r\n\r\n**Known issues:**\r\n\r\n- Small sttuters while loading some assets.\r\n- translations not working.\r\n\r\n",
-    "assets": [
-      {
-        "name": "Toziuha.Night.-.Dracula.s.Revenge.vpk",
-        "size": 15739918,
-        "download_url": "https://github.com/Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita/releases/download/v1.0/Toziuha.Night.-.Dracula.s.Revenge.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rocroverss",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.0",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "Toziuha Night Dracula's Revenge Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-toziuha-night-dracula-s-revenge-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Toziuha Night Dracula's Revenge for PSVita.",
-    "homebrew_long_description": "Toziuha Night Dracula's Revenge is a 2D side-scrolling action platformer with classicvania style. Travel through different linear maps set in a dark fantasy world; such as a gloomy forest and Count Dracula's castle.\nPlay as Xandria, a beautiful and skilled alchemist who, using an iron whip, fights against the most fearsome demons and other alchemists.\nIt is recommended to change the graphic quality setting to 1 on the options tab to get better performance.\n\n- PsVitaAlive -",
-    "homebrew_id": "toziuha-night-dracula-s-revenge-vita",
-    "homebrew_authors": [
-      "rocroverss"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "toziuha-night-dracula-s-revenge-vita",
-        "name": "Toziuha Night Dracula's Revenge Vita",
-        "icon": "https://archive.org/download/psvitaalive-toziuha-night-dracula-s-revenge-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Toziuha Night Dracula's Revenge for PSVita.",
-        "long_description": "Toziuha Night Dracula's Revenge is a 2D side-scrolling action platformer with classicvania style. Travel through different linear maps set in a dark fantasy world; such as a gloomy forest and Count Dracula's castle.\nPlay as Xandria, a beautiful and skilled alchemist who, using an iron whip, fights against the most fearsome demons and other alchemists.\nIt is recommended to change the graphic quality setting to 1 on the options tab to get better performance.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2026-02-14",
-        "author_ids": [
-          "rocroverss"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-toziuha-night-dracula-s-revenge-vita/toziuha-night-dracula-s-revenge-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Repository",
-            "url": "https://github.com/Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita/releases/tag/v1.0"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-toziuha-night-dracula-s-revenge-vita/toziuha-night-dracula-s-revenge-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "ZFhuang/ZATO-vita",
-    "release_id": "284199644",
-    "tag": "v01_00",
-    "name": "v01_00",
-    "url": "https://github.com/ZFhuang/ZATO-vita/releases/tag/v01_00",
-    "published": "2026-02-08T18:21:44Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "",
-    "assets": [
-      {
-        "name": "Z.A.T.O.I.Love.the.World.and.Everything.In.It-01.00.vpk",
-        "size": 21298478,
-        "download_url": "https://github.com/ZFhuang/ZATO-vita/releases/download/v01_00/Z.A.T.O.I.Love.the.World.and.Everything.In.It-01.00.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "ZFhuang",
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive v.1.00 → release v01_00",
-    "catalog_version": "v.1.00",
-    "homebrew_name": "ZATO Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-zato-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Z.A.T.O for PSVita.",
-    "homebrew_long_description": "Port of Z.A.T.O. // I Love the World and Everything In It for PSVita.\nThis is a visual novel made in RenPy.\n\n- PsVitaAlive -",
-    "homebrew_id": "zato-vita",
-    "homebrew_authors": [
-      "zfhuang"
-    ],
-    "homebrew_version": "v.1.00",
-    "catalog_apps": [
-      {
-        "id": "zato-vita",
-        "name": "ZATO Vita",
-        "icon": "https://archive.org/download/psvitaalive-zato-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Z.A.T.O for PSVita.",
-        "long_description": "Port of Z.A.T.O. // I Love the World and Everything In It for PSVita.\nThis is a visual novel made in RenPy.\n\n- PsVitaAlive -",
-        "version": "v.1.00",
-        "version_date": "2026-02-08",
-        "author_ids": [
-          "zfhuang"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-zato-vita/zato-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Repository",
-            "url": "https://github.com/ZFhuang/ZATO-vita"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/ZFhuang/ZATO-vita/releases/tag/v01_00"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-zato-vita/zato-vita.vpk",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Comet-Games/SuperMarioKartPSVita",
-    "release_id": "85638453",
-    "tag": "00.03",
-    "name": "Version 00.03",
-    "url": "https://github.com/Comet-Games/SuperMarioKartPSVita/releases/tag/00.03",
-    "published": "2022-12-10T21:49:01Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "Added Time Trials",
-    "assets": [
-      {
-        "name": "Build9.vpk",
-        "size": 52232846,
-        "download_url": "https://github.com/Comet-Games/SuperMarioKartPSVita/releases/download/00.03/Build9.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Comet-Games",
-    "no_stable_release": true,
-    "homebrew_name": "MarioKartVita",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/supermariokartpsvita/6ff2ceb7d9a17487b6adbf7a774b37121cc7cb2d5660c2c6c9abadd2e377a78b.png",
-    "homebrew_category": "games",
-    "homebrew_description": "A Super Mario Kart style game for the PS Vita",
-    "homebrew_long_description": "A Super Mario Kart style game for the PS Vita",
-    "homebrew_id": "supermariokartpsvita",
-    "homebrew_authors": [
-      "comet-games"
-    ],
-    "homebrew_version": "00.03-preview",
-    "catalog_apps": [
-      {
-        "id": "supermariokartpsvita",
-        "name": "MarioKartVita",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/supermariokartpsvita/6ff2ceb7d9a17487b6adbf7a774b37121cc7cb2d5660c2c6c9abadd2e377a78b.png",
-        "category": "games",
-        "description": "A Super Mario Kart style game for the PS Vita",
-        "long_description": "A Super Mario Kart style game for the PS Vita",
-        "version": "00.03-preview",
-        "version_date": "2022-12-10",
-        "author_ids": [
-          "comet-games"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Comet-Games/SuperMarioKartPSVita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/Comet-Games/SuperMarioKartPSVita/releases/download/00.03/Build9.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 00.03-preview → release 00.03",
-    "catalog_version": "00.03-preview",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "BurAndBY/raft_vita",
-    "release_id": "65432696",
-    "tag": "v4",
-    "name": "Raft v4 - 1.05b game version",
-    "url": "https://github.com/BurAndBY/raft_vita/releases/tag/v4",
-    "published": "2022-04-27T06:37:27Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "### **Changelog:**\r\n* Weapon fixed\r\n* Adjusted sensitivity, hopefully it will be better now.\r\n\r\n[GDrive Link.](https://drive.google.com/file/d/1c6y9DvZyP6tIS68rSQGXNIMMMCCJcAhh/view?usp=sharing)\r\n\r\nP.S.: \r\n### **Why don't I use Mediafire?**\r\n Mediafire has an annoying pop-up ad when you download the file, so I recommend you avoiding Mediafire links",
-    "assets": [
-      {
-        "name": "raft_v4_quickfix.vpk",
-        "size": 46309882,
-        "download_url": "https://github.com/BurAndBY/raft_vita/releases/download/v4/raft_v4_quickfix.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "BurAndBY",
-    "homebrew_name": "raft",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/raft-vita/e9b8eea35af9412c6cde5787973051c748fb321cf23f4d5cb4cec1cca66c4d07.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Reverse-engineered source code of Raft with PSVita Port",
-    "homebrew_long_description": "Reverse-engineered source code of Raft with PSVita Port",
-    "homebrew_id": "raft-vita",
-    "homebrew_authors": [
-      "burandby"
-    ],
-    "homebrew_version": "4",
-    "catalog_apps": [
-      {
-        "id": "raft-vita",
-        "name": "raft",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/raft-vita/e9b8eea35af9412c6cde5787973051c748fb321cf23f4d5cb4cec1cca66c4d07.png",
-        "category": "ports",
-        "description": "Reverse-engineered source code of Raft with PSVita Port",
-        "long_description": "Reverse-engineered source code of Raft with PSVita Port",
-        "version": "4",
-        "version_date": "2022-04-27",
-        "author_ids": [
-          "burandby"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/BurAndBY/raft_vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/BurAndBY/raft_vita/releases/download/v4/raft_v4_quickfix.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 4",
-    "catalog_version": "4",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   }
 ]
