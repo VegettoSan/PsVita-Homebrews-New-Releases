@@ -1,103 +1,199 @@
 [
   {
     "platform": "github",
+    "repo": "Humpelfunftel/RetroVault-Vita",
+    "release_id": "470096211",
+    "tag": "v1.21",
+    "name": "RetroVaultBeta 1.21 - Final Release",
+    "url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/tag/v1.21",
+    "published": "2026-12-05T06:54:20Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "\r\n<img width=\"840\" height=\"500\" alt=\"IMG-20261205-WA2506\" src=\"https://github.com/user-attachments/assets/2f72dc46-c08a-426f-bf7b-d47b939994f0\" />\r\n\r\n\r\n\r\nRetroVault Vita — 1.20 to 1.21 changelog\r\nVersion: 1.21 · APP_VER: 01.21 · \r\nTitle ID: RETROVLT1\r\nBubble: RetroVault Vita · \r\nInstaller: RetroVaultBeta-1.21.vpk\r\nData root: ux0:/data/RetroVault/\r\n\r\nThis release combines the four planned frontend improvements: less browsing work, single-pass cold startup, validated faster helper initialization, and an additional exact-match Square cover/description source. Four licensed descriptions are also added to the automatically bundled offline text layer. All nine systems and existing saves, states, tools and optional Guest/profiles remain.\r\n\r\nA fresh native 1.21 VPK has been built. No physical Vita performance timing or new-build device qualification is claimed. The user confirmed that the frozen 1.20 profile-storage fix works on their Vita; profile code is unchanged in 1.21. That confirmation does not qualify this new build. No updater HTTP 403 repair or complete updater download/install/restart qualification is claimed.\r\nChanged: library browsing work\r\nPadded visible-card culling: the grid avoids work for cards outside its padded visible region while retaining the existing layout and navigation behavior.\r\n\r\nClipped tabs: offscreen/clipped tabs retain their hit rectangles but skip drawing. Pending-tab versus applied-tab behavior and X confirmation remain unchanged.\r\n\r\nTrue-recency texture caching: positive and negative cache entries follow actual recency. The existing 20-entry / 20 MiB soft budgets remain; previous-frame pins and GPU fences are retained. These are not new hard memory guarantees.\r\nOne JPEG identification probe: JPEG identification happens during the same image-validation probe instead of reopening the file just to identify its format. Image limits and full-quality rendering remain unchanged.\r\n\r\nExact fitted-text reuse: a 128-entry LRU caches exact UTF-8 fitted text with retained strings bounded to 1,024 bytes, with full font, font-size, language and font-handle invalidation. This is a bounded rendering cache, not truncation of saved titles or descriptions.\r\n\r\nVisible cold-cover decoding is still synchronous and full quality. This is not an asynchronous artwork loader, lower-quality cover mode or promise of stall-free cold scrolling.\r\nRecorded host operation counts, not Vita timing\r\nThe actual main-app comparison uses frozen 1.20 as its baseline with a long-title grid fixture:\r\nFirst-frame cover/decode operations: 12 → 8.\r\nInstrumented fopen operations: 24 → 8.\r\nIdle text-width operations: 1,353 → 2.\r\nA separate direct fitted-text cache check records 44 cold operations → 0 warm operations. It is not a second device benchmark or a whole-app frame-time result.\r\n\r\nThese are host operation counts, not physical Vita FPS, milliseconds, startup times or measured speedup percentages. They show removed work in the tested paths, not guaranteed hardware responsiveness, gameplay speed, audio quality or memory behavior.\r\n\r\nChanged: cold startup and scan presentation\r\nStartup strictly parses the library cache, then performs exactly one scan plus metadata pass, or one metadata refresh, according to the startup path. Manual metadata, accepted online overrides, intentional clears, statistics and validated return gates are preserved. The existing Scan on startup setting remains; disabling it does not suppress required missing/invalid-cache recovery, manual or import scans.\r\n\r\nThe old 18 initial decorative frames and 1.6-second decorative minimum were removed. Six fenced fade frames remain. These removed waits are implementation facts, not a measured 1.6-second Vita startup improvement. Actual scanning, metadata, storage and initialization work can still take time.\r\n\r\nIntermediate scan presentations are limited to at most 10 per second; the first and final presentations always occur. This limits presentation work, not scan coverage or correctness. No new setting, mandatory rescan or cache wipe is required.\r\n\r\nChanged: validated helper initialization\r\nFor GBA, all three Sega systems (Master System / Mark III, Game Gear, Mega Drive / Genesis), and the shared SNES helper path, a valid fresh pending session and cache fingerprint, plus ROM/cache validation, permit cache-only helper loading. Invalid, stale or missing proof falls back to normal initialization rather than trusting unverified state.\r\nEmulator cores, actual ROM loading, SRAM, save-state formats, state slots, normal return and statistics-validation gates are unchanged. This removes redundant frontend initialization only where validation permits it; it is not a universal instant-launch promise. \r\n\r\nDS keeps its existing separate helper and return rules.\r\nRetained functionality and historical fixes\r\nAll nine systems, optional offline profiles, Guest, existing controls and settings, ordinary cartridge/battery saves, state slots, metadata editing, manual/online overrides, intentional clears, Favorites, Recent, covers, screenshots, imports, trusted-LAN transfers and optional online tools remain. No new account, required login, emulator installation, mandatory scan or cache reset is introduced.\r\n\r\nThe 1.20 profile-storage repair is retained unchanged. It is the frozen build's profile fix that the user confirmed on Vita, not a new 1.21 profile repair or a 1.21 hardware pass.\r\n\r\nThe native updater worker repair dates to 1.19. Updater source is unchanged in this milestone. Certificate verification, host restrictions, SHA-256, package identity, battery/space checks, separate confirmations and recovery safeguards are not relaxed. A successful release check is not a full installation test; no HTTP 403 fix is claimed.\r\nThe square 1:1 GBA cover frame dates to 1.18, not 1.20 or 1.21. It remains centered with preserved artwork aspect, without stretching, cropping or rewriting image files.\r\n\r\nThe updater continues to consider up to the returned 20 published releases, including published prereleases, and select the highest eligible numeric version strictly newer than installed. It does not offer same-version reinstall or downgrade. This changelog makes no assertion about currently published GitHub versions and requests no publication.\r\n\r\nAdded: richer Square lookup and four bundled descriptions\r\nBundled descriptions: 4,873 → 4,877 across 26,542 title/qualifier groups. The four additions are NES Final Fantasy II and the three original GBA Phoenix Wright games, excerpted from Wikibooks under CC BY-SA 4.0 with revision/history/transformation and origin credits. The sparse pair is now 3,608,576 bytes; original large databases, aliases, fingerprints and existing extended text remain unchanged. No commercial cover pixels are bundled.\r\n\r\nTheGamesDB adds an account-free, on-demand Square source through a 1,306,624-byte identifier-only index: 6,775 exact title/platform references, including 4,968 substantive description references and 6,238 observed front-cover references. Of these, 3,048 description references address currently blank bundled descriptions. Together with the existing eligible artwork index, there are 16,552 distinct indexed cover-source IDs, 884 more than the previous eligible online cover index. These are de-duplicated source opportunities, not guaranteed successful downloads or newly bundled image/text files. Existing Wikipedia discovery can find further eligible titles, so there is no honest fixed count of every possible live lookup.\r\n\r\nOnly explicit Square lookup opens this small index or uses the network; startup and scanning do not preload it. A description request downloads only the exact selected record range, never the full 146 MB source snapshot. Verified HTTPS, exact HTTP 206/range/length, raw-record SHA-256 and game ID/native platform/full title must agree. If the provider changes the pinned snapshot, stale text ranges fail closed and the existing Wikipedia paths remain available; a maintained index update may be needed. Artwork uses only explicitly observed front-cover paths. Existing libretro/GameTDB sources remain first choice for covers, with TheGamesDB as fallback. \r\n\r\nSuccessful per-game descriptions and covers are cached for offline browsing, with attribution retained. Manual edits, intentional clears and installed/manual covers remain protected. No open redistribution license is asserted for TheGamesDB text/artwork: its prose and images are not bundled. No player account, API key or payment is required. New covers automatically use existing aligned console-specific frames and preserve aspect ratio, including the retained square GBA frame.\r\n\r\nManual metadata and intentional clears still win. Existing custom-catalog identity protections, exact matching requirements, source gaps and artwork-rights limits remain. Do not delete a database or cover collection to try to unlock nonexistent new coverage.\r\n\r\nVerification and remaining limits\r\nAll 98 current registered regression suites passed, including all 16 actual-main UI suites and new range, scanner, module, identifier-data and worker/cache tests. Four additional cached-provider attribution UI cases also passed. The earlier performance-only checkpoint passed 93 suites and remains separate historical evidence. The matching final report/manifest records current membership, source pins and package gates; the old pass is not reused as a claim about new source code.\r\n\r\nA fresh native 1.21 VPK was built, but host tests and native compilation do not qualify a physical Vita installation. Real Vita timing, scrolling feel, startup with both scan settings, helper starts/returns, saves, statistics and profiles still need backed-up checks on this build. Full updater installation/relaunch, native recovery behavior and power-loss safety remain unqualified. The updater is not atomic or power-loss-safe.\r\n\r\nUse the matching 1.21 build report and checksum manifest/SHA256SUMS, when supplied, for exact archive size, expanded-package size and digest. Those values are not supplied here and are deliberately not guessed. A filename alone is not artifact verification.\r\n\r\nSafe installation\r\nLeave any running game normally and wait for saves and the library return. Close RetroVault.\r\nCopy the entire ux0:/data/RetroVault/ root off-device, including ROMs, SRAM, state slots, DS files, settings, metadata, covers, screenshots, caches and profiles.json. Keep one consistent whole-root backup and a known-working VPK; do not merge profile databases or partial backups.\r\n\r\nIn VitaShell, install the supplied RetroVaultBeta-1.21.vpk over the existing RetroVault Vita bubble. Do not uninstall, delete data, clear the cache or force a rescan as an upgrade step. If installation is refused, retain the exact error rather than erasing data to bypass it.\r\n\r\nOpen the same bubble and check 1.21 / 01.21 / RETROVLT1 in Settings/About. Test a familiar normal save before relying on the build.\r\nThe complete controls, limits, updater/recovery precautions and save guidance remain in the full 1.21 user guide.\r\n\r\nPriority backed-up Vita checks for 1.21\r\nAll Games grid: sustained scrolling in both directions, first/last cards, mixed portrait/square/wide/missing/invalid covers, pending/applied tabs and their touch targets. Try long titles, all fonts/sizes and rapid Details/viewer/Settings → Circle/back. Check grid/list selection and persistence without assuming host counts imply FPS.\r\n\r\nCold app startup: check Scan on startup ON and OFF with a valid existing library. Confirm startup reaches the grid, first/final scan presentation and recovery behavior where appropriate. Do not wipe real caches or ROMs merely to manufacture a failure.\r\n\r\nHelper start and return: test GBA and each of SMS, GG and MD, plus the shared SNES path. Check Continue/New game, ordinary SRAM, both common state slots, normal L + R + START → Return to library, navigation restoration, global statistics and valid named-profile attribution. Retain the rest of the nine-system/DS regression checks in the full guide.\r\n\r\nSquare lookup: try safely matched games missing a description or cover. Read separate outcomes, source attribution and request counts. Reopen cached results without Wi-Fi; confirm new covers use existing console frames. Keep manual edits and existing covers; do not erase them just to force a test.\r\n\r\nGuest and profiles: cold boot must start as Guest without a forced login. Check existing profile login/logout, the name beside Wi-Fi, shared saves and a successful normal game return with statistics. Retest bounded create/password/delete behavior only with backed-up data; never send passwords or credential files in a report.\r\nReport the exact screen/action/error, font/size/language/theme, approximate library size, input method, cold/warm startup and scan setting, system/game/revision, normal-return outcome and whether the observation came from a physical Vita. Do not intentionally interrupt an updater commit or risk primary saves to test recovery.",
+    "assets": [
+      {
+        "name": "RetroVaultBeta-1.21.SHA256SUMS.txt",
+        "size": 781,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.21/RetroVaultBeta-1.21.SHA256SUMS.txt",
+        "content_type": "text/plain"
+      },
+      {
+        "name": "RetroVaultBeta-1.21.source.code.zip",
+        "size": 264749379,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.21/RetroVaultBeta-1.21.source.code.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "RetroVaultBeta-1.21.vpk",
+        "size": 70721709,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.21/RetroVaultBeta-1.21.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "RetroVaultBeta_1.content.md",
+        "size": 6016,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.21/RetroVaultBeta_1.content.md",
+        "content_type": "text/markdown"
+      },
+      {
+        "name": "RetroVaultBeta_1.user.guide.md",
+        "size": 86338,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.21/RetroVaultBeta_1.user.guide.md",
+        "content_type": "text/markdown"
+      },
+      {
+        "name": "RetroVault_Vita.change.log.md",
+        "size": 13163,
+        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.21/RetroVault_Vita.change.log.md",
+        "content_type": "text/markdown"
+      }
+    ],
+    "author": "Humpelfunftel",
+    "homebrew_name": "RetroVault Vita",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-retrovault-vita/icon0.png",
+    "homebrew_category": "emulators",
+    "homebrew_description": "Native PS Vita game library with integrated emulation, offline metadata, online cover/details lookup, screenshots and Wi-Fi imports. Bring your own lawful ROMs. Public beta.",
+    "homebrew_long_description": "A native PS Vita game library with integrated emulation, offline game information, online cover/details lookup, and manual customization. Browse your collection, open a game's details, and play from the same RetroVault installation.",
+    "homebrew_id": "retrovault-vita",
+    "homebrew_authors": [
+      "humpelfunftel"
+    ],
+    "homebrew_version": "1.10-preview",
+    "catalog_apps": [
+      {
+        "id": "retrovault-vita",
+        "name": "RetroVault Vita",
+        "icon": "https://archive.org/download/psvitaalive-retrovault-vita/icon0.png",
+        "category": "emulators",
+        "description": "Native PS Vita game library with integrated emulation, offline metadata, online cover/details lookup, screenshots and Wi-Fi imports. Bring your own lawful ROMs. Public beta.",
+        "long_description": "A native PS Vita game library with integrated emulation, offline game information, online cover/details lookup, and manual customization. Browse your collection, open a game's details, and play from the same RetroVault installation.",
+        "version": "1.10-preview",
+        "version_date": "2026-12-02",
+        "author_ids": [
+          "humpelfunftel"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Humpelfunftel/RetroVault-Vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-retrovault-vita/retrovault-vita%20v1.10-preview.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.10-preview → release v1.21",
+    "catalog_version": "1.10-preview",
+    "archive_current_link": "https://archive.org/download/psvitaalive-retrovault-vita/retrovault-vita%20v1.10-preview.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)"
+  },
+  {
+    "platform": "github",
     "repo": "isledecomp/isle-portable",
-    "release_id": "469962945",
+    "release_id": "470076016",
     "tag": "continuous",
     "name": "Continuous build",
     "url": "https://github.com/isledecomp/isle-portable/releases/tag/continuous",
-    "published": "2026-12-05T02:45:53Z",
+    "published": "2026-12-05T06:18:16Z",
     "prerelease": true,
     "draft": false,
-    "body": "GitHub Actions build log: https://github.com/isledecomp/isle-portable/actions/runs/47468212016",
+    "body": "GitHub Actions build log: https://github.com/isledecomp/isle-portable/actions/runs/47487174269",
     "assets": [
       {
         "name": "app-debug.apk",
-        "size": 13665326,
+        "size": 13665938,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/app-debug.apk",
         "content_type": "application/vnd.android.package-archive"
       },
       {
         "name": "app-release.apk",
-        "size": 12594945,
+        "size": 12595214,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/app-release.apk",
         "content_type": "application/vnd.android.package-archive"
       },
       {
         "name": "isle-0.1-Darwin-arm64.dmg",
-        "size": 23599777,
+        "size": 23599704,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Darwin-arm64.dmg",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Darwin-x64.dmg",
-        "size": 24117639,
+        "size": 24117754,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Darwin-x64.dmg",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-DOS-x86.tar.gz",
-        "size": 2388356,
+        "size": 2388496,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-DOS-x86.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Emscripten-emscripten.tar.gz",
-        "size": 1091921,
+        "size": 1091926,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Emscripten-emscripten.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-FreeBSD-x64.tar.gz",
-        "size": 3471579,
+        "size": 3471494,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-FreeBSD-x64.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-iOS-arm64.ipa",
-        "size": 2410195,
+        "size": 2410086,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-iOS-arm64.ipa",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Linux-x64.tar.gz",
-        "size": 4197351,
+        "size": 4197929,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Linux-x64.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Windows-arm64.zip",
-        "size": 2231909,
+        "size": 2231846,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Windows-arm64.zip",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Windows-x64.tar.gz",
-        "size": 20042035,
+        "size": 20042217,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Windows-x64.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Windows-x64.zip",
-        "size": 21395885,
+        "size": 21395798,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Windows-x64.zip",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Windows-x86.zip",
-        "size": 1456759,
+        "size": 1456823,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Windows-x86.zip",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Xbox_One_Series_XS-x64.zip",
-        "size": 2315345,
+        "size": 2315425,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Xbox_One_Series_XS-x64.zip",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-assets.zip",
-        "size": 457393244,
+        "size": 457393245,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-assets.zip",
         "content_type": "application/octet-stream"
       },
@@ -109,7 +205,7 @@
       },
       {
         "name": "isle.3dsx",
-        "size": 3060660,
+        "size": 3060812,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle.3dsx",
         "content_type": "application/octet-stream"
       },
@@ -127,7 +223,7 @@
       },
       {
         "name": "isle.vpk",
-        "size": 7202114,
+        "size": 7201997,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle.vpk",
         "content_type": "application/octet-stream"
       },
@@ -139,13 +235,13 @@
       },
       {
         "name": "org.legoisland.Isle.aarch64.flatpak",
-        "size": 2460096,
+        "size": 2459440,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/org.legoisland.Isle.aarch64.flatpak",
         "content_type": "application/octet-stream"
       },
       {
         "name": "org.legoisland.Isle.x86_64.flatpak",
-        "size": 2675384,
+        "size": 2683168,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/org.legoisland.Isle.x86_64.flatpak",
         "content_type": "application/octet-stream"
       }
@@ -204,6 +300,154 @@
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "originalflava/vitaflux",
+    "release_id": "470012966",
+    "tag": "v0.0.3",
+    "name": "v0.0.3",
+    "url": "https://github.com/originalflava/vitaflux/releases/tag/v0.0.3",
+    "published": "2026-12-05T04:17:28Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "Test build for the Settings crash on firmware 3.60. Only vitaflux_settings.suprx changed. If you're not on 3.60, stay on 0.0.2.\r\n\r\n**Full Changelog**: https://github.com/originalflava/vitaflux/compare/v0.0.2...v0.0.3",
+    "assets": [
+      {
+        "name": "vitaflux-0.0.3.zip",
+        "size": 34834,
+        "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.3/vitaflux-0.0.3.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "vitaflux.skprx",
+        "size": 7308,
+        "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.3/vitaflux.skprx",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "vitaflux.suprx",
+        "size": 17097,
+        "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.3/vitaflux.suprx",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "vitaflux_settings.suprx",
+        "size": 18892,
+        "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.3/vitaflux_settings.suprx",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "originalflava",
+    "stable_release": {
+      "platform": "github",
+      "repo": "originalflava/vitaflux",
+      "tag": "v0.0.2",
+      "release_id": "468793287",
+      "published": "2026-12-04T06:56:26Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "vitaflux-0.0.2.zip",
+          "size": 34650,
+          "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux-0.0.2.zip",
+          "content_type": "application/zip"
+        },
+        {
+          "name": "vitaflux.skprx",
+          "size": 7308,
+          "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux.skprx",
+          "content_type": "application/octet-stream"
+        },
+        {
+          "name": "vitaflux.suprx",
+          "size": 17097,
+          "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux.suprx",
+          "content_type": "application/octet-stream"
+        },
+        {
+          "name": "vitaflux_settings.suprx",
+          "size": 18682,
+          "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux_settings.suprx",
+          "content_type": "application/octet-stream"
+        }
+      ]
+    },
+    "homebrew_name": "vitaflux",
+    "homebrew_icon": "https://raw.githubusercontent.com/originalflava/vitaflux/main/docs/vitaflux.png",
+    "homebrew_category": "plugins",
+    "homebrew_description": "Night Light for PS Vita: warm screen tint with an on/off switch, warmth and tone sliders in the Quick Menu, 24/7 or scheduled in Settings",
+    "homebrew_long_description": "A taiHEN plugin that warms the screen like f.lux / Android Night Light. Hold PS for an on/off switch, a warmth slider (4000 K to 1900 K) and a tone slider that blends from Natural through Amber, Sunset and Ember to Red. Settings > Sound & Display > vitaflux: always on (24/7) or a custom schedule with gradual transitions, tone, Night backlight (lowers the PS Vita 2000 backlight below Sony's minimum), optional dimming, restore after reboot. It adjusts the display's own colour levels (no overlay). Tested on PS Vita 2000 (LCD); untested on PS Vita 1000 (OLED); PS TV not supported.",
+    "homebrew_id": "vitaflux",
+    "homebrew_authors": [
+      "originalflava"
+    ],
+    "homebrew_version": "0.0.2",
+    "catalog_apps": [
+      {
+        "id": "vitaflux",
+        "name": "vitaflux",
+        "icon": "https://raw.githubusercontent.com/originalflava/vitaflux/main/docs/vitaflux.png",
+        "category": "plugins",
+        "description": "Night Light for PS Vita: warm screen tint with an on/off switch, warmth and tone sliders in the Quick Menu, 24/7 or scheduled in Settings",
+        "long_description": "A taiHEN plugin that warms the screen like f.lux / Android Night Light. Hold PS for an on/off switch, a warmth slider (4000 K to 1900 K) and a tone slider that blends from Natural through Amber, Sunset and Ember to Red. Settings > Sound & Display > vitaflux: always on (24/7) or a custom schedule with gradual transitions, tone, Night backlight (lowers the PS Vita 2000 backlight below Sony's minimum), optional dimming, restore after reboot. It adjusts the display's own colour levels (no overlay). Tested on PS Vita 2000 (LCD); untested on PS Vita 1000 (OLED); PS TV not supported.",
+        "version": "0.0.2",
+        "version_date": "2026-12-04",
+        "author_ids": [
+          "originalflava"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/originalflava/vitaflux",
+            "recommended": true
+          },
+          {
+            "type": "Plugin",
+            "name": "vitaflux.skprx (kernel, required)",
+            "url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux.skprx",
+            "size": 7308,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/vitaflux.skprx",
+            "required": true
+          },
+          {
+            "type": "Plugin",
+            "name": "vitaflux_settings.suprx (Settings page)",
+            "url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux_settings.suprx",
+            "size": 18682,
+            "extract_path": "ur0:tai/",
+            "section": "*NPXS10015",
+            "line": "ur0:tai/vitaflux_settings.suprx",
+            "required": true
+          },
+          {
+            "type": "Plugin",
+            "name": "vitaflux.suprx (Quick Menu, loaded by QuickMenuReborn)",
+            "url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux.suprx",
+            "size": 17097,
+            "extract_path": "ur0:QuickMenuReborn/",
+            "section": "none",
+            "required": true
+          },
+          {
+            "type": "Download",
+            "name": "ZIP (all files + INSTALL.txt)",
+            "url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux-0.0.2.zip",
+            "size": 34650
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.0.2 → release v0.0.3 · Revisión manual: release sin VPK",
+    "catalog_version": "0.0.2",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "No se puede identificar una única descarga principal"
   },
   {
     "platform": "github",
@@ -424,85 +668,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Humpelfunftel/RetroVault-Vita",
-    "release_id": "469682664",
-    "tag": "v1.18",
-    "name": "RetroVaultBeta v1.18 User Account added and GBA Cover fix ",
-    "url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/tag/v1.18",
-    "published": "2026-12-04T20:35:25Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "RetroVaultBeta 1.17 → 1.18 — private milestone changelog\r\n\r\nScope: the native Vita app adds optional offline name/password profiles and changes only GBA cover frames from 3:2 to square 1:1. This is not a public release, publication request or physical Vita qualification. Use the complete cumulative 1.18 user guide for all retained features and the README for installation/build instructions. Historical 1.17 documentation remains unchanged.\r\n\r\nAdded: optional local profiles\r\nOpen START → Library & browsing → Profiles. This adds a row within the existing category; the seven Settings categories remain. The active local name appears to the left of Wi-Fi, safely shortened when needed. Up/Down or left stick selects, X opens/actions, and visible rows can be tapped. Circle/Back returns to the parent; START/Library returns to the library; footer arrows page the list.\r\nEvery ordinary cold boot starts as Guest, with no forced login. Guest retains all existing browsing, gameplay, save, Favorites, metadata, Settings, online and file features. Profiles are optional offline identities, not hosted accounts or separate game/save libraries. No subscription, fee, cloud or synchronization is introduced.\r\n\r\nCreate: enter a nonblank name (maximum 24 UTF-16 units), password (4–64 UTF-16 units) and repeated password. Creation logs in locally. Names cannot be all spaces or contain line breaks/tabs. Unit limits are not byte or universal visible-character counts.\r\n\r\nLog in / Log out: login requires the profile password; logout returns to Guest. A profile's name/statistics can be viewed without logging in. Only a fully validated successful game return may restore its captured profile without a fresh password prompt; ordinary cold boot never does.\r\nChange password: a cancel-first confirmation precedes entry of the current password, new password and repeated new password.\r\nDelete profile: a cancel-first confirmation precedes its password check. Only that profile and its statistics are removed; shared content is not erased. \r\n\r\nDeleting the active profile leaves Guest.\r\nPassword keyboard: the integrated keyboard masks drafts while expanded and minimized. System fallback is disabled for passwords. Close/Circle cancels; Done/START submits a draft for bounds validation, so empty input is an error rather than cancellation.\r\n\r\nThere is no password reset/recovery service. Finish or safely cancel updates, lookup, file work and Wi-Fi transfers before changing profiles.\r\nAdded: new per-profile statistics, not migrated global history\r\n\r\nA profile screen displays:\r\nValue\r\nMeaning\r\nInstalled library count\r\nGames in the shared installed library, not profile-owned games or the offline catalog size.\r\nDistinct games played\r\nDifferent game IDs with a successful recorded session for that profile; a valid zero-second session counts.\r\nTotal recorded time\r\nSum of that profile's recorded session durations, in h:mm:ss.\r\nMost-played Top 3\r\n\r\nThat profile's three highest game totals, each with its time; equal times retain stable game-ID order.\r\nNew profiles start at zero. No old global play time/history is migrated or assigned to them. Existing library Most played sorting, Recent and global history remain shared and unchanged. Removed ROMs can remain in profile history, shown by game ID if no current title is available.\r\nAttribution captures the profile before launch and credits it once, only after a valid, normal, successful completed return. \r\n\r\nEmbedded NES/GB/GBC uses its successful player result; SNES/GBA/DS/Sega requires a fully validated helper return and matching local pending session. Guest, failed launch and stale/corrupt/mismatched or unverified returns earn no named-profile credit. A safe-preparation failure stops authenticated launch for storage/error investigation instead of silently misattributing it.\r\n\r\nTiming uses the existing player/helper session report, not a new active-frame stopwatch. DS includes native pause/menu time. Common-player pause handling is not a universal helper pause-exclusion promise. Crash, force-close or power loss may lose the unfinished session's time. Use normal Return to library, or DS PS → Quit game → Yes, and wait for completed return; neither continuous crash-proof accounting nor hardware timing accuracy is claimed.\r\n\r\nShared storage, access-gate limits and backup\r\nROMs, Favorites, metadata, covers, screenshots, normal saves, states, settings, music and existing global history remain shared. Switching/deleting profiles does not isolate saves, choose private slots or erase those files. DS control/layout profiles remain separate backend configuration.\r\nThe local profile database is ux0:/data/RetroVault/profiles.json. Password verification uses salted PBKDF2 hashes, not plaintext password storage. It is a local access gate, not encryption of the profile file, ROMs or saves, and does not protect against device/file access or a modified app. \r\n\r\nNames and statistics are not private encrypted vault contents.\r\nHost/backend bounds are 16 profiles, 8,192 total game-stat records across the entire database (not per profile) and 8 MiB profile database size. These are implementation bounds, not native capacity/performance qualifications. Preserve malformed/unavailable data and investigate errors rather than deleting the database or assuming a failed action saved.\r\n\r\nLeave games normally, wait for writes, close RetroVault, then back up/restore the entire ux0:/data/RetroVault/ root, including profiles.json, as one consistent off-device copy. Do not mix partial roots, restore a profile file into an unrelated library/save backup or merge profile databases. A whole-root backup preserves local profiles alongside shared content; it is not password recovery, sync or a replacement for preserving uncertain updater transaction records.\r\nChanged: GBA square cover frames only\r\nGBA's fixed presentation frame changes from 3:2 to 1:1. \r\n\r\nSquare/portrait artwork can occupy a larger area while the entire image remains aspect-fitted, centered and neither stretched nor cropped. No artwork files are rewritten or new artwork supplied. All other systems' frame geometry, card/title alignment, controls and artwork file bytes remain unchanged. This is a cover-presentation change, not an emulation/display-aspect or save-format change.\r\n\r\nRetained cumulative features\r\nThe complete 1.18 guide carries forward the 1.17 instructions for all nine systems; ROM folders; saved grid/list views; tabs/search/exact filters/Favorites/Recent; cover viewing/search/import; the compact keyboard; all Settings, fonts/audio and offline help; common-player controls, hotkeys, state slots and normal saves; DS prerequisites, touch/layout/runtime settings, native saves/states/cheats and normal exit; screenshots/gallery; local/LAN imports; offline metadata/provenance and conservative matching; optional verified-HTTPS lookup; manual metadata editing; fast return; updater/recovery/rollback; backup, troubleshooting and legal/source limits.\r\nThe offline EN/DE/ES chapter map adds Local profiles & statistics, taking the complete manual from sixteen to seventeen chapters. Hosted accounts/cross-Vita sync remain dropped. Friends/chat, Spotify, RetroAchievements and local RetroVault achievements remain absent and not promised.\r\n\r\nPerformance and validation status\r\nProfile totals and Top 3 are cached for display. There is no per-frame crypto, profile storage or history sorting, and login/logout does not scan the library. Create/login/password changes can briefly show a working screen for bounded hashing/storage; session launch/return checkpoints can write. This design is not a promise of zero overhead or hardware-validated performance.\r\n\r\nObserved standalone backend, actual-main UI, full regression and native package results are recorded in the accompanying final build report and manifest. This changelog does not replace that evidence or claim physical Vita performance, installation, updater/recovery or gameplay qualification. Those still require separate device testing. Historical reports describe only their own milestones.\r\n\r\nNo publication or commit is requested or performed as part of this documentation update.",
-    "assets": [
-      {
-        "name": "RetroVaultBeta-1.1.zip",
-        "size": 263770872,
-        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.18/RetroVaultBeta-1.1.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "RetroVaultBeta-1.18.vpk",
-        "size": 69981345,
-        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.18/RetroVaultBeta-1.18.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "RetroVaultBeta.1.18.user.guide.md",
-        "size": 74103,
-        "download_url": "https://github.com/Humpelfunftel/RetroVault-Vita/releases/download/v1.18/RetroVaultBeta.1.18.user.guide.md",
-        "content_type": "text/markdown"
-      }
-    ],
-    "author": "Humpelfunftel",
-    "no_stable_release": true,
-    "homebrew_name": "RetroVault Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-retrovault-vita/icon0.png",
-    "homebrew_category": "emulators",
-    "homebrew_description": "Native PS Vita game library with integrated emulation, offline metadata, online cover/details lookup, screenshots and Wi-Fi imports. Bring your own lawful ROMs. Public beta.",
-    "homebrew_long_description": "A native PS Vita game library with integrated emulation, offline game information, online cover/details lookup, and manual customization. Browse your collection, open a game's details, and play from the same RetroVault installation.",
-    "homebrew_id": "retrovault-vita",
-    "homebrew_authors": [
-      "humpelfunftel"
-    ],
-    "homebrew_version": "1.10-preview",
-    "catalog_apps": [
-      {
-        "id": "retrovault-vita",
-        "name": "RetroVault Vita",
-        "icon": "https://archive.org/download/psvitaalive-retrovault-vita/icon0.png",
-        "category": "emulators",
-        "description": "Native PS Vita game library with integrated emulation, offline metadata, online cover/details lookup, screenshots and Wi-Fi imports. Bring your own lawful ROMs. Public beta.",
-        "long_description": "A native PS Vita game library with integrated emulation, offline game information, online cover/details lookup, and manual customization. Browse your collection, open a game's details, and play from the same RetroVault installation.",
-        "version": "1.10-preview",
-        "version_date": "2026-12-02",
-        "author_ids": [
-          "humpelfunftel"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Humpelfunftel/RetroVault-Vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-retrovault-vita/retrovault-vita%20v1.10-preview.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 1.10-preview → release v1.18",
-    "catalog_version": "1.10-preview",
-    "archive_current_link": "https://archive.org/download/psvitaalive-retrovault-vita/retrovault-vita%20v1.10-preview.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)"
   },
   {
     "platform": "github",
@@ -880,120 +1045,6 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "originalflava/vitaflux",
-    "release_id": "468793287",
-    "tag": "v0.0.2",
-    "name": "vitaflux 0.0.2",
-    "url": "https://github.com/originalflava/vitaflux/releases/tag/v0.0.2",
-    "published": "2026-12-04T06:56:26Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Night Light for the PS Vita, controlled from the Quick Menu.\r\n\r\n**New in 0.0.2**\r\n- Tone slider in the Quick Menu: blends smoothly from Natural through Amber, Sunset and Ember to Red. Also in Settings.\r\n- Night backlight (PS Vita 2000): lowers the backlight below Sony's minimum for softer whites in the dark.\r\n- Less yellow by default (Amber tone).\r\n- More reliable: atomic settings saves, cleaner switch-off, capped logs, Settings crash guard.\r\n\r\n**Install:** update all three files (the kernel module changed). See INSTALL.txt in the zip.\r\nTested on PS Vita 2000. Untested on PS Vita 1000. Full list in CHANGELOG.md.\r\n\r\n**Full Changelog**: https://github.com/originalflava/vitaflux/compare/v0.0.1...v0.0.2\r\n\r\n**Full Changelog**: https://github.com/originalflava/vitaflux/compare/v0.0.1...v0.0.2",
-    "assets": [
-      {
-        "name": "vitaflux-0.0.2.zip",
-        "size": 34650,
-        "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux-0.0.2.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "vitaflux.skprx",
-        "size": 7308,
-        "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux.skprx",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "vitaflux.suprx",
-        "size": 17097,
-        "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux.suprx",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "vitaflux_settings.suprx",
-        "size": 18682,
-        "download_url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux_settings.suprx",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "originalflava",
-    "homebrew_name": "vitaflux",
-    "homebrew_icon": "https://raw.githubusercontent.com/originalflava/vitaflux/main/docs/vitaflux.png",
-    "homebrew_category": "plugins",
-    "homebrew_description": "Night Light for PS Vita: warm screen tint with an on/off switch, warmth and tone sliders in the Quick Menu, 24/7 or scheduled in Settings",
-    "homebrew_long_description": "A taiHEN plugin that warms the screen like f.lux / Android Night Light. Hold PS for an on/off switch, a warmth slider (4000 K to 1900 K) and a tone slider that blends from Natural through Amber, Sunset and Ember to Red. Settings > Sound & Display > vitaflux: always on (24/7) or a custom schedule with gradual transitions, tone, Night backlight (lowers the PS Vita 2000 backlight below Sony's minimum), optional dimming, restore after reboot. It adjusts the display's own colour levels (no overlay). Tested on PS Vita 2000 (LCD); untested on PS Vita 1000 (OLED); PS TV not supported.",
-    "homebrew_id": "vitaflux",
-    "homebrew_authors": [
-      "originalflava"
-    ],
-    "homebrew_version": "0.0.2",
-    "catalog_apps": [
-      {
-        "id": "vitaflux",
-        "name": "vitaflux",
-        "icon": "https://raw.githubusercontent.com/originalflava/vitaflux/main/docs/vitaflux.png",
-        "category": "plugins",
-        "description": "Night Light for PS Vita: warm screen tint with an on/off switch, warmth and tone sliders in the Quick Menu, 24/7 or scheduled in Settings",
-        "long_description": "A taiHEN plugin that warms the screen like f.lux / Android Night Light. Hold PS for an on/off switch, a warmth slider (4000 K to 1900 K) and a tone slider that blends from Natural through Amber, Sunset and Ember to Red. Settings > Sound & Display > vitaflux: always on (24/7) or a custom schedule with gradual transitions, tone, Night backlight (lowers the PS Vita 2000 backlight below Sony's minimum), optional dimming, restore after reboot. It adjusts the display's own colour levels (no overlay). Tested on PS Vita 2000 (LCD); untested on PS Vita 1000 (OLED); PS TV not supported.",
-        "version": "0.0.2",
-        "version_date": "2026-12-04",
-        "author_ids": [
-          "originalflava"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/originalflava/vitaflux",
-            "recommended": true
-          },
-          {
-            "type": "Plugin",
-            "name": "vitaflux.skprx (kernel, required)",
-            "url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux.skprx",
-            "size": 7308,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/vitaflux.skprx",
-            "required": true
-          },
-          {
-            "type": "Plugin",
-            "name": "vitaflux_settings.suprx (Settings page)",
-            "url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux_settings.suprx",
-            "size": 18682,
-            "extract_path": "ur0:tai/",
-            "section": "*NPXS10015",
-            "line": "ur0:tai/vitaflux_settings.suprx",
-            "required": true
-          },
-          {
-            "type": "Plugin",
-            "name": "vitaflux.suprx (Quick Menu, loaded by QuickMenuReborn)",
-            "url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux.suprx",
-            "size": 17097,
-            "extract_path": "ur0:QuickMenuReborn/",
-            "section": "none",
-            "required": true
-          },
-          {
-            "type": "Download",
-            "name": "ZIP (all files + INSTALL.txt)",
-            "url": "https://github.com/originalflava/vitaflux/releases/download/v0.0.2/vitaflux-0.0.2.zip",
-            "size": 34650
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.0.2",
-    "catalog_version": "0.0.2",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "No se puede identificar una única descarga principal"
   },
   {
     "platform": "github",
@@ -50054,153 +50105,5 @@
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
     "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "RegularCharacter07/SuperMegaRunnersVita",
-    "release_id": "289147175",
-    "tag": "1.0",
-    "name": "1.0",
-    "url": "https://github.com/RegularCharacter07/SuperMegaRunnersVita/releases/tag/1.0",
-    "published": "2026-02-22T14:38:17Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- First Release.",
-    "assets": [
-      {
-        "name": "datafiles.zip",
-        "size": 29565561,
-        "download_url": "https://github.com/RegularCharacter07/SuperMegaRunnersVita/releases/download/1.0/datafiles.zip",
-        "content_type": "application/x-zip-compressed"
-      },
-      {
-        "name": "smrun.vpk",
-        "size": 14733060,
-        "download_url": "https://github.com/RegularCharacter07/SuperMegaRunnersVita/releases/download/1.0/smrun.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "RegularCharacter07",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.00",
-    "catalog_version": "v.1.00",
-    "homebrew_name": "Super Mega Runners Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-super-mega-runners-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Super Mega Runners for PSVita.",
-    "homebrew_long_description": "A port of Super Mega Runners for PS Vita. A runner game inspired by 8-bit retro games.\n\n- PsVitaAlive -",
-    "homebrew_id": "super-mega-runners-vita",
-    "homebrew_authors": [
-      "regular-character"
-    ],
-    "homebrew_version": "v.1.00",
-    "catalog_apps": [
-      {
-        "id": "super-mega-runners-vita",
-        "name": "Super Mega Runners Vita",
-        "icon": "https://archive.org/download/psvitaalive-super-mega-runners-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Super Mega Runners for PSVita.",
-        "long_description": "A port of Super Mega Runners for PS Vita. A runner game inspired by 8-bit retro games.\n\n- PsVitaAlive -",
-        "version": "v.1.00",
-        "version_date": "2026-02-22",
-        "author_ids": [
-          "regular-character"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-super-mega-runners-vita/super-mega-runners-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Repository",
-            "url": "https://github.com/RegularCharacter07/SuperMegaRunnersVita"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/RegularCharacter07/SuperMegaRunnersVita/releases/tag/1.0"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-super-mega-runners-vita/super-mega-runners-vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita",
-    "release_id": "286290400",
-    "tag": "v1.0",
-    "name": "v.1.0",
-    "url": "https://github.com/Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita/releases/tag/v1.0",
-    "published": "2026-02-14T00:10:07Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**Toziuha Night Dracula's Revenge — PSVita Patch**\r\n\r\n**Known issues:**\r\n\r\n- Small sttuters while loading some assets.\r\n- translations not working.\r\n\r\n",
-    "assets": [
-      {
-        "name": "Toziuha.Night.-.Dracula.s.Revenge.vpk",
-        "size": 15739918,
-        "download_url": "https://github.com/Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita/releases/download/v1.0/Toziuha.Night.-.Dracula.s.Revenge.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rocroverss",
-    "homebrew_name": "Toziuha Night Dracula's Revenge Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-toziuha-night-dracula-s-revenge-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Toziuha Night Dracula's Revenge for PSVita.",
-    "homebrew_long_description": "Toziuha Night Dracula's Revenge is a 2D side-scrolling action platformer with classicvania style. Travel through different linear maps set in a dark fantasy world; such as a gloomy forest and Count Dracula's castle.\nPlay as Xandria, a beautiful and skilled alchemist who, using an iron whip, fights against the most fearsome demons and other alchemists.\nIt is recommended to change the graphic quality setting to 1 on the options tab to get better performance.\n\n- PsVitaAlive -",
-    "homebrew_id": "toziuha-night-dracula-s-revenge-vita",
-    "homebrew_authors": [
-      "rocroverss"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "toziuha-night-dracula-s-revenge-vita",
-        "name": "Toziuha Night Dracula's Revenge Vita",
-        "icon": "https://archive.org/download/psvitaalive-toziuha-night-dracula-s-revenge-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Toziuha Night Dracula's Revenge for PSVita.",
-        "long_description": "Toziuha Night Dracula's Revenge is a 2D side-scrolling action platformer with classicvania style. Travel through different linear maps set in a dark fantasy world; such as a gloomy forest and Count Dracula's castle.\nPlay as Xandria, a beautiful and skilled alchemist who, using an iron whip, fights against the most fearsome demons and other alchemists.\nIt is recommended to change the graphic quality setting to 1 on the options tab to get better performance.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2026-02-14",
-        "author_ids": [
-          "rocroverss"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-toziuha-night-dracula-s-revenge-vita/toziuha-night-dracula-s-revenge-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Repository",
-            "url": "https://github.com/Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Rocroverss/Toziuha-Night-Dracula-s-Revenge-patch-psvita/releases/tag/v1.0"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive v.1.0",
-    "catalog_version": "v.1.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-toziuha-night-dracula-s-revenge-vita/toziuha-night-dracula-s-revenge-vita.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)"
   }
 ]
