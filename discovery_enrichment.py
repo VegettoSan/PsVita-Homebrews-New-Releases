@@ -82,10 +82,16 @@ def sfo_title_id(raw):
         return ""
 
 
+_CMAKE_UPDATER_SFO = re.compile(
+    r'^\s*COMMAND\s+vita-mksfoex(?:\s+-s\s+[A-Za-z0-9_]+=[^\s"()]+)+'
+    r'\s+"[^"\r\n]{0,100}\bUpdater"(?=\s|\)|$)', re.I)
+
+
 def text_evidence(text, source, kind, ref=""):
     """Explicit labelled literals only. Bare nine-character tokens never qualify."""
     out = []
-    for lineno, line in enumerate(text[:262144].splitlines(), 1):
+    lines = text[:262144].splitlines()
+    for lineno, line in enumerate(lines, 1):
         # Ignore comments in build/code files, except C preprocessor definitions.
         stripped = line.lstrip()
         if kind == "code" and (stripped.startswith(("//", "/*", "*", ";")) or
@@ -95,8 +101,16 @@ def text_evidence(text, source, kind, ref=""):
             for hit in pattern.finditer(line):
                 key, tid = hit.group(1), hit.group(2).upper()
                 confidence = "high" if kind == "build" and "updater" not in key.casefold() else "medium"
-                out.append({"title_id": tid, "source": source, "line": lineno,
-                            "ref": ref, "kind": kind, "field": key, "confidence": confidence})
+                item = {"title_id": tid, "source": source, "line": lineno,
+                        "ref": ref, "kind": kind, "field": key, "confidence": confidence}
+                # A bare TITLE_ID passed to the SFO generator belongs to the
+                # named target of that command, not necessarily the main app.
+                # Require a literal updater product label in the same command.
+                if kind == "build" and _CMAKE_UPDATER_SFO.match(
+                        line + (" " + lines[lineno].strip()
+                                if lineno < len(lines) and lines[lineno].lstrip().startswith('"') else "")):
+                    item["role"] = "updater"
+                out.append(item)
     return out
 
 
@@ -120,6 +134,32 @@ def resolve_title(evidence, official_ids=(), retired_ids=()):
         state = "medium"
     return {"state": state, "suggestion": tid if state in {"high", "medium"} else "",
             "alternatives": ids, "evidence": rows}
+
+
+# An updater can be a standalone VPK; if so its own verified root SFO
+# supplies primary evidence. Never infer a primary ID from a sibling helper.
+_UPDATER_COMPONENT = re.compile(r"updater(?:[_-]v?[0-9]+)?", re.I)
+
+
+def is_updater_title_evidence(item):
+    if item.get("kind") == "downloaded_vpk_sfo":
+        return False
+    parts = PurePosixPath(str(item.get("source", ""))).parts
+    return (item.get("role") == "updater"
+            or re.fullmatch(r"updater_?title_?id", str(item.get("field", "")), re.I) is not None
+            or (item.get("kind") in {"repository_sfo", "build", "code"}
+                and any(_UPDATER_COMPONENT.fullmatch(part) for part in parts[:-1])))
+
+
+def resolve_application_title(evidence, official_ids=(), retired_ids=()):
+    """Use primary evidence for the app, retaining updater evidence for audit."""
+    primary, helpers = [], []
+    for item in evidence:
+        (helpers if is_updater_title_evidence(item) else primary).append(item)
+    result = resolve_title(primary, official_ids, retired_ids)
+    if helpers:
+        result["updater_evidence"] = helpers
+    return result
 
 
 # These are evidence rules, not a second taxonomy. All resulting IDs are checked

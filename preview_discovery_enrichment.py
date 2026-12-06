@@ -15,7 +15,7 @@ import requests
 import discover_homebrew as discovery
 from catalog_schema_v2_compat import to_v1
 from discovery_enrichment import (
-    classify_category, classify_source_purpose, prioritized_paths, resolve_title, sfo_title_id, text_evidence,
+    classify_category, classify_source_purpose, prioritized_paths, resolve_application_title, sfo_title_id, text_evidence,
 )
 
 from discovery_purpose import root_purpose, purpose_text, similarity_advice, configured_game_launcher
@@ -222,7 +222,7 @@ def inspect(entry, taxonomy, official, retired, max_files):
         evidence.extend(text_evidence(body, path, kind, ref))
         if relevant_document(path):
             requirements.extend(extract_requirements(body, path, ref))
-    identity = resolve_title(evidence, official, retired)
+    identity = resolve_application_title(evidence, official, retired)
     if platform == "github":
         owner = repo.get("owner") or {}
         owner_info = {"url": owner.get("html_url"), "id": owner.get("id"),
@@ -251,7 +251,7 @@ def inspect(entry, taxonomy, official, retired, max_files):
     category["classifier_revision"] = queue.CATEGORY_REVISION
     category["taxonomy_sha256"] = queue.taxonomy_fingerprint(taxonomy)
     return {"key": entry["key"], "project": entry["project"], "ref": ref,
-            "title": identity, "category": category, "category_source": category_source,
+            "title": identity, "identity_revision": queue.IDENTITY_REVISION, "category": category, "category_source": category_source,
             "requirements": resolve_requirements(requirements),
             "owner_profile": owner_info, "vpk_asset": preflight["asset"] if preflight else select_vpk(entry, releases),
             "publication_preflight": preflight,
@@ -441,9 +441,9 @@ def run(limit, offset, max_files, state_path=None, media_dir=None):
                     "source": "sce_sys/param.sfo:" + result["vpk"]["display_name_field"] if native else "repository_fallback",
                     "vpk_sha256": result["vpk"]["sha256"]}
                 tid = result["vpk"]["title_id"]
-                evidence = title["evidence"] + [{"title_id": tid, "source": result["vpk"]["url"],
+                evidence = title["evidence"] + title.get("updater_evidence", []) + [{"title_id": tid, "source": result["vpk"]["url"],
                     "ref": result["vpk"]["sha256"], "kind": "downloaded_vpk_sfo", "confidence": "high"}]
-                result["title"] = resolve_title(evidence, official, retired)
+                result["title"] = resolve_application_title(evidence, official, retired)
         try:
             # Use existing, exact-account author matches; new drafts remain pending
             # until PSVitaAlive can validate both records atomically.

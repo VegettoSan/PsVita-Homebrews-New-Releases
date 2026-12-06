@@ -63,6 +63,22 @@ class QueueTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             q.taxonomy_fingerprint(cats + cats)
 
+    def test_recheck_old_identity_failures_once_within_existing_budget(self):
+        future = (self.now + timedelta(days=1)).isoformat()
+        for key, entry in self.candidates.items():
+            entry.update(platform="github", project_type="homebrew")
+            entry["app_draft"].update(size=123, version_date="2026-11-26", description="Vita homebrew",
+                links=[{"type": "Download", "url": f"https://github.com/dev/{key}/releases/download/v1/demo.vpk"}])
+            self.state["records"][key].update(state="pending", attempts=1, next_at=future,
+                result={"state": "inspected", "publication_preflight": {"state": "verified"},
+                        "vpk": {"state": "invalid", "reason": "ValueError: Invalid or mismatched internal Title ID"}})
+        self.state["publication_queue"] = {"records": {key: {"state": "PROMISING"} for key in self.candidates}}
+        with patch.object(q, "operator_priority", return_value=set()):
+            self.assertEqual([k for k, _ in q.choose(self.state, self.candidates, 2, self.now, True)], ["a"])
+            self.state["records"]["a"]["result"]["identity_revision"] = q.IDENTITY_REVISION
+            self.state["records"]["b"]["result"]["vpk"]["reason"] = "Bad ZIP"
+            self.assertEqual([k for k, _ in q.choose(self.state, self.candidates, 2, self.now, True)], ["c"])
+
     def test_resume_after_persisted_checkpoint(self):
         self.assertEqual([k for k, _ in q.choose(self.state, self.candidates, 1, self.now)], ["a"])
         q.checkpoint(self.state, "a", {"state": "inspected", "readiness": {"required_present": 14}}, self.now)

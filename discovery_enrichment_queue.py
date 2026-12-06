@@ -15,6 +15,7 @@ from discovery_package_limits import MAX_VPK_BYTES
 
 SCHEMA_VERSION = 1
 CATEGORY_REVISION = 23
+IDENTITY_REVISION = 1
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
 
@@ -466,6 +467,7 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
     requested = operator_priority(now) if prioritize_publication else set()
     category_rechecks = set()
     automatic_rechecks = set()
+    identity_rechecks = set()
     prerelease_rechecks = set()
     fresh = set()
     index = (state.get("publication_queue") or {}).get("records", {})
@@ -501,7 +503,18 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
             and (result.get("author") or {}).get("state") in ("existing", "draft")
             and (result.get("requirements") or {}).get("state") != "review")
         category_recheck = revision_due and (key in requested or automatic)
-        if automatic:
+        # Retry older identity failures once through the existing bounded
+        # revision lane. A real mismatch is still rejected on reinspection.
+        vpk = result.get("vpk") or {}
+        identity_recheck = (prioritize_publication and record.get("state") == "pending"
+            and hint.get("state") == "PROMISING" and result.get("state") == "inspected"
+            and result.get("identity_revision") != IDENTITY_REVISION
+            and proof.get("state") == "verified" and publication_priority(candidates[key], now)
+            and vpk.get("state") == "invalid"
+            and vpk.get("reason") == "ValueError: Invalid or mismatched internal Title ID")
+        if identity_recheck:
+            identity_rechecks.add(key)
+        if automatic or identity_recheck:
             automatic_rechecks.add(key)
         if prioritize_publication and not record.get("attempts") and publication_priority(candidates[key], now):
             try:
@@ -514,7 +527,7 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
                               and proof.get("reason") == "no_stable_release"
                               and proof.get("channel_policy") != 2
                               and publication_priority(candidates[key], now))
-        if not due(record, now) and not migration and not category_recheck and not prerelease_recheck:
+        if not due(record, now) and not migration and not category_recheck and not prerelease_recheck and not identity_recheck:
             continue
         if prerelease_recheck and not due(record, now):
             prerelease_rechecks.add(key)
@@ -540,7 +553,12 @@ def choose(state, candidates, limit, now=None, prioritize_publication=False):
             return bool(blockers) and all(b.startswith(("CATEGORY_", "SUBCATEGORY_")) for b in blockers)
         revision_candidates = [row for row in eligible if row[2] in automatic_rechecks]
         revision_candidates.sort(key=lambda row: (not category_only(row), row))
-        revision = revision_candidates[:min(max(1, limit*2//5), max(0, capacity-len(recent)))]
+        revision_capacity = min(max(1, limit*2//5), max(0, capacity-len(recent)))
+        # Set aside at most three of the already-reserved revision slots so
+        # older package identity errors are not starved by category retries.
+        identity_first = [row for row in revision_candidates if row[2] in identity_rechecks][:min(3, revision_capacity)]
+        revision = (identity_first + [row for row in revision_candidates
+                    if row not in identity_first])[:revision_capacity]
         early = {row[2] for row in revision}
         # Do not let early retries spill over their reserved capacity.
         rows = [row for row in rows if row[2] not in automatic_rechecks

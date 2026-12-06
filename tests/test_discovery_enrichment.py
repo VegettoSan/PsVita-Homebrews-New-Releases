@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from discovery_enrichment import (
-    classify_category, classify_source_purpose, prioritized_paths, resolve_title, sfo_title_id, text_evidence,
+    classify_category, classify_source_purpose, prioritized_paths, resolve_title, resolve_application_title, sfo_title_id, text_evidence,
 )
 from catalog_schema_v2_compat import to_v1
 import preview_discovery_enrichment as pilot
@@ -31,6 +31,42 @@ class IdentityTests(unittest.TestCase):
         ev = text_evidence('set(VITA_TITLEID "PSVAS1178")\nset(UPDATER_TITLEID "PSVAUPDT1")', "CMakeLists.txt", "build")
         self.assertEqual(resolve_title(ev)["state"], "ambiguous")
         self.assertEqual(resolve_title(ev)["suggestion"], "")
+
+    def test_updater_role_does_not_replace_main_package_identity(self):
+        updater_path = text_evidence('VITA_TITLEID := HELP00001', 'vita/updater_v2/Makefile', 'build')
+        updater_build = text_evidence(
+            '  COMMAND vita-mksfoex -s TITLE_ID=HELP00002 -s APP_VER=01.00\n'
+            '    "Example App Updater" ${OUTPUT}', 'CMakeLists.txt', 'build')
+        updater_field = text_evidence('set(UPDATER_TITLEID "HELP00003")', 'CMakeLists.txt', 'build')
+        helpers = updater_path + updater_build + updater_field + [
+            {"title_id": "HELP00004", "source": "vita/package/updater/sce_sys/param.sfo",
+             "kind": "repository_sfo", "confidence": "high"}]
+        proof = {"title_id": "MAIN00001", "source": "official.vpk",
+                 "kind": "downloaded_vpk_sfo", "confidence": "high"}
+        pending = resolve_application_title(helpers)
+        self.assertEqual(pending["state"], "missing")
+        self.assertEqual(len(pending["updater_evidence"]), 4)
+        verified = resolve_application_title(helpers + [proof], ["HELP00001"])
+        self.assertEqual(verified["suggestion"], "MAIN00001")
+        self.assertEqual(verified["evidence"], [proof])
+        self.assertEqual(resolve_application_title(helpers + [proof], ["MAIN00001"])["state"], "collision")
+        self.assertEqual(resolve_application_title(helpers + [proof], (), ["MAIN00001"])["state"], "retired")
+        self.assertEqual(resolve_application_title(helpers + [
+            text_evidence("TITLE_ID=MAIN00002", "CMakeLists.txt", "build")[0], proof])["state"], "ambiguous")
+        # A standalone updater's official VPK still determines its identity.
+        self.assertEqual(resolve_application_title(helpers + [
+            {**proof, "title_id": "HELP00001"}])["suggestion"], "HELP00001")
+
+    def test_updater_words_alone_do_not_hide_conflicting_ids(self):
+        native = text_evidence('TITLE_ID=MAIN00001', 'CMakeLists.txt', 'build')
+        for source, text in [
+            ('updater-tools/Makefile', 'TITLE_ID=MAIN00002'),
+            ('CMakeLists.txt', 'COMMAND vita-mksfoex -s TITLE_ID=MAIN00002 "Updater Settings Demo" foo'),
+            ('CMakeLists.txt', 'COMMAND vita-mksfoex -s TITLE_ID=MAIN00002 "Main Application" foo\n"Fake Updater"'),
+        ]:
+            with self.subTest(source=source, text=text):
+                self.assertEqual(resolve_application_title(native + text_evidence(text, source, 'build'))["state"],
+                                 "ambiguous")
 
     def test_retired_and_existing(self):
         ev = text_evidence("TITLE_ID=EXAM00001", "Makefile", "build")
