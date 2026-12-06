@@ -2666,6 +2666,126 @@
   },
   {
     "platform": "github",
+    "repo": "Arfatnaik0/CLN-Pokemon-HGSS-PSvita",
+    "release_id": "470114464",
+    "tag": "v0.9.2",
+    "name": "v0.9.2 — Evolution Crash Fix, Battle Move Cursor Fix & Experimental Fast-Forward (HeartGold & SoulSilver)",
+    "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/tag/v0.9.2",
+    "published": "2026-12-05T07:23:06Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "## What's Fixed in v0.9.2\n\nThis release fixes the remaining evolution crash and battle move cursor reset reported on v0.9.1, improves evolution cutscene performance, and adds an experimental fast-forward toggle & Playback pause menu across both **Pokémon HeartGold (`PKMNHG001`)** and **Pokémon SoulSilver (`PKMNSS001`)**:\n\n- **Evolution Crash Fixed (`C2-12828-1`, Closes #4 / Addresses #3):**\n  - Fixed a Newlib heap out-of-memory crash (`std::bad_alloc` inside `VitaGLWide::BuildSceneFromRaw`) that occurred right at `\"evolved into ...!\"`.\n  - Deduplicated and bounded queued `vitaGL` texture uploads (`64` older entries / `4 MB` RGBA cap) with clean CPU metadata invalidation and a GL texture cache clear fallback on eviction overflow so skipped `ws=0` frames can never exhaust Vita RAM or leak GL texture handles.\n- **Evolution Cutscene Performance & 3D Handoff Improved:**\n  - Skipped unused background `vitaGL` scene builds on Core 1/3 while DS `SoftRenderer` is active (`ws=0`, e.g., evolutions and complex 2D/3D battle blends), giving `SoftRenderer` full CPU during evolution.\n  - Cleared stale `FrontVitaGL` state during `ws=0` and kept the single `ws=0 → 1` warm-up frame on DS `SoftRenderer` until Core 1 publishes the fresh `vitaGL` scene (no 1-frame stale flash or blank 3D frame), plus pre-armed cold Bag 3D transitions.\n- **Battle Move Slot Cursor Persistence Fixed (Addresses #3):**\n  - Stopped resetting `lastMove` on transient 3-frame `OVY_12` overlay gaps during battle animations (now resets only on returning to the overworld field, `>3600` frames idle, voluntary `POKéMON` switch, or detecting a different active Pokémon's move list).\n  - Waits for 3 stable frames (~50 ms) after move names appear before hashing the move list so slide/fade-in transition frames never falsely reset the cursor back to slot 1.\n\n---\n\n## Experimental Fast-Forward & Playback Pause Menu\n\n> **⚠️ Experimental:** Fast-forward, rewind, and Playback pause menu features are experimental on PS Vita — you may experience instability or crashes when using them.\n\n- **Quick Fast-Forward Shortcut:** Press **L1 + R1** together during gameplay to toggle fast-forward directly on PS Vita *(defaults to toggle mode; L/R inputs are suppressed from the game when pressed together)*.\n- **How to Open the Playback Menu:** Press **SELECT + START → SETTINGS → PLAYBACK** *(or **START → SETTINGS → PLAYBACK** if you enable **START BUTTON: PAUSE MENU** under **SETTINGS → CONTROLS**)*.\n- **Available Playback Options on PS Vita:**\n  - **Fast Forward (`ON` / `OFF`)** — Lock fast-forward on or off (persisted across launches).\n  - **Fast Forward Button (`TOGGLE` / `HOLD`)** — Choose toggle or hold behavior for **L1 + R1**.\n  - **Fast Speed (`2X` / `3X` / `4X` / `8X`)** — Target fast-forward multiplier (auto-clamped to what the Vita can sustain).\n  - **Smart Fast (`ON` / `OFF`)** — Fast-forward only while walking and during battle animations, automatically slowing down for text and menus.\n  - **Slow Motion (`OFF` / `1/2` / `1/4`)** — Run the game at half or quarter speed.\n  - **Turbo A (`ON` / `OFF`)** — Holding `×` (A) auto-repeats to speed through dialogue and choices.\n  - **Rewind Memory (`OFF` / `64 MB` / `128 MB`) & Rewind** — Step back to recent snapshots *(recommended to leave `OFF` on Vita due to limited RAM)*.\n  - **Reset Game** — Soft-reset back to the title screen (with confirmation prompt).\n\n---\n\n## Downloads & Setup\n\n- **`Pokemon-HeartGold-v0.9.2.vpk`** (`PKMNHG001`) — place your English EU HeartGold ROM at `ux0:data/PKMNHG/heartgold.nds`\n- **`Pokemon-SoulSilver-v0.9.2.vpk`** (`PKMNSS001`) — place your English EU SoulSilver ROM at `ux0:data/PKMNSS/soulsilver.nds`\n- Requires `libshacccg.suprx` (`ur0:data/libshacccg.suprx`) and recommends **CapUnlocker** for full 4-core performance. *(Make sure your data folder is NOT nested, e.g. `ux0:data/PKMNSS/soulsilver.nds`, not `ux0:data/PKMNSS/PKMNSS/...`.)*\n\n## SHA-256 Checksums\n\n- `Pokemon-HeartGold-v0.9.2.vpk`: `aee5a3c4538aa36657e8a9a76e7624a161cdc240ebcc9d901189b4cdacd76143`\n- `Pokemon-SoulSilver-v0.9.2.vpk`: `0c351d3841b2f02cc7728014703cdf10f1a90249c8684151d23f7ac5e2026e5e`",
+    "assets": [
+      {
+        "name": "Pokemon-HeartGold-v0.9.2.vpk",
+        "size": 22907179,
+        "download_url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v0.9.2/Pokemon-HeartGold-v0.9.2.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Pokemon-SoulSilver-v0.9.2.vpk",
+        "size": 22919907,
+        "download_url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v0.9.2/Pokemon-SoulSilver-v0.9.2.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Arfatnaik0",
+    "homebrew_name": "Pokemon HeartGold",
+    "homebrew_icon": "https://raw.githubusercontent.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/main/images/Home-screen.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon HeartGold.",
+    "homebrew_long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon HeartGold (PKMNHG001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, and hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores.",
+    "homebrew_id": "pokemon-heartgold-vita",
+    "homebrew_authors": [
+      "arfatnaik0"
+    ],
+    "homebrew_version": "0.9.2",
+    "catalog_apps": [
+      {
+        "id": "pokemon-heartgold-vita",
+        "name": "Pokemon HeartGold",
+        "icon": "https://raw.githubusercontent.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/main/images/Home-screen.png",
+        "category": "ports",
+        "description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon HeartGold.",
+        "long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon HeartGold (PKMNHG001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, and hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores.",
+        "version": "0.9.2",
+        "version_date": "2026-12-05",
+        "author_ids": [
+          "arfatnaik0"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v0.9.2/Pokemon-HeartGold-v0.9.2.vpk",
+            "size": 22907179,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/pokemon-soul-silver-data/Pokemon-HeartGold-Data.zip",
+            "size": 60824519,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "PKMNHG"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Source",
+            "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita"
+          }
+        ]
+      },
+      {
+        "id": "pokemon-soulsilver-vita",
+        "name": "Pokemon SoulSilver",
+        "icon": "https://raw.githubusercontent.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/main/images/Home-screen.png",
+        "category": "ports",
+        "description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon SoulSilver.",
+        "long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon SoulSilver (PKMNSS001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, and hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores.",
+        "version": "0.9.2",
+        "version_date": "2026-12-05",
+        "author_ids": [
+          "arfatnaik0"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v0.9.2/Pokemon-SoulSilver-v0.9.2.vpk",
+            "size": 22919907,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/pokemon-soul-silver-data/Pokemon-SoulSilver-Data.zip",
+            "size": 60824927,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "PKMNSS"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Source",
+            "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.9.2",
+    "catalog_version": "0.9.2",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "arielxflores/DBZ-Infinite-World-Vita",
     "release_id": "470098941",
     "tag": "v1.1",
