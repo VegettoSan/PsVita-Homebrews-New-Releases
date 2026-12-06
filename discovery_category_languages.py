@@ -282,6 +282,21 @@ def _clean_prose(raw):
     return normalize(re.sub(r"[\x60*#]", "", raw))
 
 
+# Require concrete playable-race evidence. A title or a single reference
+# to a track, patch or menu is not enough to identify the product's genre.
+_RACE_ACTIVITY = re.compile(
+    r"\b(?:races? (?:run|start|play)|race (?:against|on)|compete (?:against|in races)|"
+    r"drive (?:against|on)|(?:solo|multiplayer|championship|time trial) races)\b"
+)
+_RACE_FEATURE = re.compile(
+    r"\b(?:in[ -]race (?:menus?|hud)|lap (?:times?|counter)|race (?:modes?|opponents)|"
+    r"(?:race|racing) (?:tracks?|circuits?)|starting grid|championship mode)\b"
+)
+_SPECULATIVE_PORT = re.compile(
+    r"\b(?:not|never|may|might|could|would|planned|planning|proposed|future|will)\b"
+)
+
+
 def strong_game_port(description, opening, project_type, taxonomy):
     if project_type != "homebrew":
         return None
@@ -300,6 +315,7 @@ def strong_game_port(description, opening, project_type, taxonomy):
         if re.match(r"^" + _PREFIX + _AUXILIARY.pattern, first):
             return None
     claims = []
+    affirmative_racing_claim = False
     for source, raw in sources:
         for clause in re.split(r"[\n.!?;]+", raw):
             clause = clause.strip()
@@ -321,13 +337,19 @@ def strong_game_port(description, opening, project_type, taxonomy):
                     continue
                 if _DIRECTION.search(hit.group()) or _VITA_PREFIX.search(hit.group()):
                     claims.append((source, hit.group(), hit.group("subject")))
+                    affirmative_racing_claim |= not bool(_SPECULATIVE_PORT.search(clause))
     if not claims:
         return None
     affirmative = "\n".join(part for part in re.split(r"[\n.!?;]+", combined)
                             if not NEGATIVE.search(part))
     context = _GAME_CONTEXT.search(affirmative)
     reviewed = _REVIEWED_ENGINE.search(combined) and _REVIEWED_GAME.search(combined)
-    if not context and not reviewed:
+    race_lines = "\n".join(part for part in re.split(r"[\n.!?;]+", combined)
+                           if not _SPECULATIVE_PORT.search(part))
+    race_activity = _RACE_ACTIVITY.search(race_lines)
+    race_feature = _RACE_FEATURE.search(race_lines)
+    racing = bool(affirmative_racing_claim and "racing" in allowed and race_activity and race_feature)
+    if not context and not reviewed and not racing:
         return None
     # An explicit separate tool/emulator declaration remains a conflict, not
     # a reason to reinterpret that product as a game.
@@ -340,11 +362,18 @@ def strong_game_port(description, opening, project_type, taxonomy):
     if reviewed:
         genres.add("rpg")
     evidence = [{"match": match, "source": source} for source, match, _ in claims[:4]]
-    evidence.append({"match": context.group() if context else "OpenYAMM + Might and Magic VI/VII/VIII",
-                     "source": "independent_game_context"})
-    return {"state": "suggested", "category_id": "ports",
-            "subcategory_ids": sorted(genres & allowed)[:5],
-            "scores": {"ports": 15}, "evidence": {"ports": evidence}}
+    if context or reviewed:
+        evidence.append({"match": context.group() if context else "OpenYAMM + Might and Magic VI/VII/VIII",
+                         "source": "independent_game_context"})
+    result = {"state": "suggested", "category_id": "ports",
+              "subcategory_ids": sorted(genres & allowed)[:5],
+              "scores": {"ports": 15}, "evidence": {"ports": evidence}}
+    if racing:
+        result["subcategory_ids"] = ["racing"] + [sid for sid in result["subcategory_ids"] if sid != "racing"][:4]
+        result["classification_source"] = "v23_directional_racing_port"
+        evidence.extend({"match": hit.group(), "source": "playable_race_evidence"}
+                        for hit in (race_activity, race_feature))
+    return result
 
 
 # Reviewed subjects from developer introductions, not repository names.

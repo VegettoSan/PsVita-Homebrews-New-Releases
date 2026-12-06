@@ -24,6 +24,39 @@ class MultilingualClassifierTest(unittest.TestCase):
     def classify(self, description, readme="", kind="homebrew", taxonomy=TAXONOMY):
         return classify_category("", description, readme, kind, taxonomy)
 
+    def test_directional_port_with_playable_race_evidence(self):
+        fixtures = [
+            ("Need for Speed III: Hot Pursuit, on the PS Vita",
+             "A port of Need for Speed III: Hot Pursuit (1998) to the PS Vita, "
+             "built on static recompilation. The release build uses the patch, "
+             "so races run natively at 960x544 with in-race menus."),
+            ("Dust Circuit", "A native port of Dust Circuit to the PlayStation Vita. "
+             "Race against AI cars. Lap times are recorded."),
+        ]
+        for description, readme in fixtures:
+            with self.subTest(description=description):
+                result = self.classify(description, readme)
+                self.assertEqual((result["category_id"], result["subcategory_ids"]), ("ports", ["racing"]))
+                self.assertEqual(result["classification_source"], "v23_directional_racing_port")
+
+    def test_race_evidence_never_identifies_a_tool_or_unreleased_plan_as_a_port(self):
+        for description, readme in [
+            ("Save editor for Dust Circuit on PS Vita",
+             "A port of Dust Circuit to the PS Vita. Race against AI. Lap times are recorded."),
+            ("Dust Circuit for Vita",
+             "Planning: a port of Dust Circuit to the PS Vita. Race against AI. Lap times are recorded."),
+            ("Dust Circuit for Vita", "A port of Dust Circuit to the PS Vita. Lap times are recorded."),
+            ("Dust Circuit for Vita",
+             "A port of Dust Circuit to PC. Race against AI. Lap times are recorded."),
+        ]:
+            with self.subTest(description=description, readme=readme):
+                self.assertNotEqual(self.classify(description, readme).get("classification_source"),
+                                    "v23_directional_racing_port")
+        result = self.classify("Dust Circuit", "A port of Dust Circuit to the PS Vita. "
+                               "Race against AI. Lap times are recorded.",
+                               taxonomy=[{"id": "ports", "subcategories": [{"id": "other"}]}])
+        self.assertNotIn("racing", result["subcategory_ids"])
+
     def test_v71_source_purpose_real_cases(self):
         taxonomy = [{"id": "ports", "subcategories": [{"id": x} for x in ("fps", "racing", "other")]},
                     {"id": "plugins", "subcategories": [{"id": x} for x in ("system", "networking", "other")]},
