@@ -3459,6 +3459,91 @@
   },
   {
     "platform": "github",
+    "repo": "DR34M1FY/deblob-vita",
+    "release_id": "470684225",
+    "tag": "v0.1.12",
+    "name": "de Blob Vita v0.1.12 (test build)",
+    "url": "https://github.com/DR34M1FY/deblob-vita/releases/tag/v0.1.12",
+    "published": "2026-12-05T22:07:12Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "# de Blob — PS Vita fan port v0.1.12 (test build)\r\n\r\nAn unofficial, non-commercial fan port of the PC version of **de Blob** to the PlayStation Vita, by **DR34M1FY**.\r\n\r\nThis build replaces **v0.0.35**. It comes after about 75 test builds, so this is a big update. The game is now much\r\nfaster and smoother, more stable and much more complete: menus and movies work, the sound is fixed, and the first\r\nthree levels can be played.\r\n\r\n> **No game files are included.** You need your **own, legally bought PC copy of de Blob** (for example from Steam).\r\n> Do not ask for, or share, game files.\r\n\r\n---\r\n\r\n## Highlights\r\n\r\n- **Much higher frame rate:** about **25–40 fps** in most areas, and around 20 fps in the busiest scenes. v0.0.35\r\n  often ran at 9–20 fps.\r\n- **Far fewer freezes when new parts of the city stream in.** The long pauses (0.3 to 1 second) while buildings\r\n  loaded are almost all gone.\r\n- **Menu backgrounds, the intro, the map screen and cutscenes now play their movies**, with sound. The attract mode\r\n  works too: leave the start screen and the Chroma City intro starts.\r\n- **More levels:** Last Resort and Uptown can be completed, and Downtown (Slums) is now playable.\r\n- **The \"pulsing\" Blob is fixed.**\r\n- **Sound no longer breaks up or stutters** when the frame rate drops.\r\n- **Simpler movie setup:** one ffmpeg command and one folder (see Installation).\r\n- **New game-file checker** (`check_deblob_data.bat`): it shows exactly which game files are missing or damaged.\r\n\r\n---\r\n\r\n## Requirements\r\n\r\n- A PS Vita (OLED or Slim) or PS TV with **homebrew enabled** (HENkaku Ensō, h-encore or HENlo, with taiHEN).\r\n- **VitaShell**, to install the VPK.\r\n- **`ur0:data/libshacccg.suprx`**, the Vita's shader compiler. Without it **nothing is drawn** (black screen).\r\n  Install it with **ShaRKBR33D**.\r\n- About **8 GB free** on `ux0:`.\r\n- **Recommended:** a CPU overclock plugin set to 500 MHz (for example PSVshell).\r\n- **Optional:** **CapUnlocker** by GrapheneCt. It unlocks the 4th CPU core, which the port uses for sound and\r\n  loading.\r\n- On your PC: your own copy of **de Blob (PC)**, and **ffmpeg** (only for the movies).\r\n\r\n## Installation\r\n\r\n1. **Install `de_blob_vita_v0.1.12.vpk`** with VitaShell.\r\n2. **Copy the game data.** Copy the whole `Data` folder from your PC install (Steam:\r\n   `steamapps\\common\\de Blob\\Data`) to:\r\n   ```\r\n   ux0:data/deblob/Data\r\n   ```\r\n   You can leave out `Data\\Movies` (1.5 GB). The Vita can't play those originals; step 3 converts them.\r\n\r\n   **Check your game files (recommended):** download `check_deblob_data.bat` from this release. Drag your `Data`\r\n   folder onto it, or double-click it and paste the folder path. It lists every game file that is **missing**, has\r\n   the **wrong size** (incomplete copy) or, with the full check, a **wrong SHA-256 checksum** (damaged file). The list\r\n   is also saved to `deblob_data_report.txt` next to the .bat. You can check the folder on your PC before copying,\r\n   and the copy on the Vita afterwards (for example with VitaShell's USB mode, where it shows up as a drive on your\r\n   PC).\r\n3. **Convert the movies (optional, but needed for menu backgrounds, the map screen, the intro and the cutscenes).**\r\n   - Get an ffmpeg build that includes **libtheora** and **libvorbis**, for example the \"full\" build from gyan.dev.\r\n   - Open a Command Prompt in your movies folder:\r\n     ```\r\n     cd /d \"C:\\Program Files (x86)\\Steam\\steamapps\\common\\de Blob\\Data\\Movies\"\r\n     ```\r\n   - Run these two commands:\r\n     ```\r\n     mkdir \"%USERPROFILE%\\Desktop\\VitaMovies\"\r\n     ```\r\n     ```\r\n     for %f in (*.ogv) do ffmpeg -n -i \"%f\" -vf \"scale=640:368,setsar=1\" -pix_fmt yuv420p -c:v libtheora -q:v 6 -g 30 -c:a libvorbis -q:a 4 -ar 48000 -ac 2 -page_duration 100000 \"%USERPROFILE%\\Desktop\\VitaMovies\\%f\"\r\n     ```\r\n   - Converting all 143 movies takes a while. Afterwards, copy the `VitaMovies` folder from your Desktop (about\r\n     200 MB) to:\r\n     ```\r\n     ux0:data/deblob/VitaMovies\r\n     ```\r\n   - Keep the file names as they are.\r\n   - Users of v0.0.35: you can delete the old MP4 files in `ux0:data/deblob/Data/Movies`. They are no longer used.\r\n4. Start **de Blob** from the LiveArea. The first start prepares shaders and is slower; later starts are faster.\r\n\r\n---\r\n\r\n## What's new since v0.0.35\r\n\r\n### Performance\r\n- Most loading work now runs on the Vita's other CPU cores, so the main core can stay with the game itself. That\r\n  work covers collision for new buildings, lighting textures, sound loading, the music and movie streams, shader\r\n  loading and the log.\r\n- New parts of the city are set up a little at a time over several frames instead of all at once.\r\n- The graphics layer does much less work per drawn object. It remembers the current graphics state and keeps\r\n  building geometry on the GPU.\r\n- The menu/GUI system was costing ~14 ms per frame and now costs ~2 ms.\r\n- Physics runs at a fixed 30 Hz with a limit on how much it catches up. Before, the game could fall into a \"death\r\n  spiral\" where low fps caused more physics work, which caused even lower fps. Objects that stand still now sleep.\r\n- Animations of characters off-screen are updated less often.\r\n- Reading from the memory card no longer blocks the game. This was the main cause of the remaining freezes.\r\n- Buildings in the far distance now adapt to the frame rate, and they reach further during cutscenes.\r\n- Debug checks are off, which makes the game faster.\r\n\r\n### Stability and crash fixes\r\n- Fixed many **out-of-memory crashes**, mostly in Last Resort (after the 2nd paint bomb and after the gates), Uptown\r\n  and Downtown. The game now manages its streaming memory much better:\r\n  - It reuses big memory blocks.\r\n  - It has extra reserve memory.\r\n  - It shrinks the large lighting textures of Downtown as they load.\r\n- Fixed a crash when entering Uptown.\r\n- Fixed a crash that happened when too many city blocks were waiting to load at the same time.\r\n- Fixed a hang at level start, and a freeze when starting some movies.\r\n- **Story cameras can no longer get stuck forever** while waiting for a city block to load. They now wait at most 3\r\n  seconds.\r\n\r\n### Graphics\r\n- Fixed **buildings flashing white** when you paint them.\r\n- Fixed the purple and light-blue edges and blocks on lighting textures.\r\n- Fixed paint showing up as black and white dashes.\r\n- The game now renders at 60 % resolution instead of 50 %, and the upscaling is sharper. Text is easier to read.\r\n- The start screen and menus are drawn at full size.\r\n- The mouse cursor no longer shows up in levels, and touching the screen no longer moves a hidden cursor.\r\n\r\n### Sound\r\n- Streamed sound and music are read ahead in the background, so the sound keeps playing smoothly when the game is\r\n  busy.\r\n- Sounds load in the background instead of freezing the game the first time they play.\r\n- Fixed sound volume and distance: some sounds were far too quiet (for example the **paint/grass bomb**) and some were\r\n  too loud.\r\n- Fixed the \"bzzzt\" spray sound between the start screen and the main menu.\r\n\r\n### Movies and menus\r\n- All movies now play through a software (Theora) player, because the Vita's hardware video player never started.\r\n- Movies that now work:\r\n  - Menu backgrounds and transitions\r\n  - The map screen\r\n  - The THQ Nordic and Bluetongue intro\r\n  - The Chroma City intro\r\n  - The story cutscenes\r\n- New in this version: all movies go in **one folder** with their original names (see Installation).\r\n\r\n### Controls\r\n- **R / R1 / R2 skips cutscenes**, story camera scenes and the level flythrough. Select still works too.\r\n\r\n---\r\n\r\n## Settings (optional switch files)\r\n\r\nCreate these text files in `ux0:data/deblob/`. For files that take a value, put only the number in them.\r\n\r\n| File | Effect |\r\n| --- | --- |\r\n| `resolution.txt` | Render resolution in % (default 60). Lower is faster. Higher can run out of video memory. |\r\n| `drawdistance.txt` | Draw distance in % (default 50). |\r\n| `drawdistancefar.txt` | Distance of far, low-detail buildings in % (default 75). |\r\n| `simdistance.txt` | Simulation distance in % (default 50). |\r\n| `particles.txt` | Particle amount in % (default 5). |\r\n| `nomovies.txt` | Turns movies off. |\r\n\r\n## Level status\r\n\r\n| Level | Can be completed? | FPS (busy areas) | Status |\r\n| --- | --- | --- | --- |\r\n| 1. Last Resort | ✅ Yes | 25–40 | ✅ Stable |\r\n| 2. Uptown | ✅ Yes | 20–30 | ✅ Stable |\r\n| 3. Downtown (Slums) | ✅ Yes | 8–15 | ⚠️ Not stable yet |\r\n| 4. Chroma Dam | ✅ Yes | 8–15 | ⚠️ Not stable yet |\r\n| 5–10. Later levels | ❓ Not tested | ❓ | ❓ |\r\n\r\nReports from the later levels are very welcome.\r\n\r\n## Known issues\r\n\r\n- **Downtown (Slums)** and **Chroma Dam** can be completed but are not stable yet. They run at 8–15 fps in busy places (for example near the heating platforms in Downtown), and their cutscenes can stutter.\r\n- Short stutters can still happen when a big new part of the city loads.\r\n- The first time a new effect shows up there can be a short pause (about 1 second), while its shader is compiled. It is cached after that.\r\n\r\n\r\nReports from the later levels are very welcome.\r\n\r\n## Known issues\r\n\r\n- **Downtown (Slums)** and **Chroma Dam** can be finished but are not stable yet. They run at 8–15 fps in busy places (for example near the heating platforms in Downtown), and their cutscenes can stutter.\r\n- Short stutters can still happen when a big new part of the city loads.\r\n- The first time a new effect shows up there can be a short pause (about 1 second), while its shader is compiled. It is cached after that.\r\n\r\n## Reporting",
+    "assets": [
+      {
+        "name": "check_deblob_data.bat",
+        "size": 471864,
+        "download_url": "https://github.com/DR34M1FY/deblob-vita/releases/download/v0.1.12/check_deblob_data.bat",
+        "content_type": "application/x-msdos-program"
+      },
+      {
+        "name": "de_blob_vita_v0.1.12.vpk",
+        "size": 3746762,
+        "download_url": "https://github.com/DR34M1FY/deblob-vita/releases/download/v0.1.12/de_blob_vita_v0.1.12.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "RELEASE_NOTES_v0.1.12.md",
+        "size": 9577,
+        "download_url": "https://github.com/DR34M1FY/deblob-vita/releases/download/v0.1.12/RELEASE_NOTES_v0.1.12.md",
+        "content_type": "text/markdown"
+      }
+    ],
+    "author": "DR34M1FY",
+    "no_stable_release": true,
+    "homebrew_name": "de Blob",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/deblob-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Paint Chroma City back to life in this PS Vita port of the PC game.",
+    "homebrew_long_description": "Roll, bounce and splash colour across Chroma City in ten story levels. The port supports saving and playback of converted movies. Vita port by DR34M1FY, based on OpenToshi by AdventureT and InfiniteC0re. Original game by Blue Tongue Entertainment and THQ (now THQ Nordic).",
+    "homebrew_id": "deblob-vita",
+    "homebrew_authors": [
+      "dr34m1fy"
+    ],
+    "homebrew_version": "0.1.13",
+    "catalog_apps": [
+      {
+        "id": "deblob-vita",
+        "name": "de Blob",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/deblob-vita/icon0.png",
+        "category": "ports",
+        "description": "Paint Chroma City back to life in this PS Vita port of the PC game.",
+        "long_description": "Roll, bounce and splash colour across Chroma City in ten story levels. The port supports saving and playback of converted movies. Vita port by DR34M1FY, based on OpenToshi by AdventureT and InfiniteC0re. Original game by Blue Tongue Entertainment and THQ (now THQ Nordic).",
+        "version": "0.1.13",
+        "version_date": "2026-12-07",
+        "author_ids": [
+          "dr34m1fy"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/DR34M1FY/deblob-vita/releases/download/v.0.1.13/de_blob_vita_v0.1.13.vpk",
+            "size": 3789660,
+            "recommended": true
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Recommended)",
+            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
+            "size": 5256,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.1.13",
+    "catalog_version": "0.1.13",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "Humpelfunftel/RetroVault-Vita",
     "release_id": "470675659",
     "tag": "v1.23",
