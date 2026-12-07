@@ -171,9 +171,9 @@ jobs:
               fi
               base=$(git rev-parse HEAD^)
               # Never retry a stale classifier, taxonomy or discovery snapshot.
-              # Only unrelated documentation/dashboard HTML may be rebased.
+              # Docs, dashboard HTML and test-only Python files do not change queue inputs.
               if ! git merge-base --is-ancestor "$base" origin/main ||
-                 ! git diff --quiet "$base" origin/main -- . ':(exclude)README.md' ':(exclude)docs/**' ':(exclude)*.html'; then
+                 ! git diff --quiet "$base" origin/main -- . ':(exclude)README.md' ':(exclude)docs/**' ':(exclude)*.html' ':(exclude,glob)tests/test_*.py'; then
                 echo "::error::Relevant main changes detected; checkpoint artifact retained for diagnosis."
                 exit 1
               fi
