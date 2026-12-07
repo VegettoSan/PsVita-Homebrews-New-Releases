@@ -392,7 +392,7 @@ class PreviewTests(unittest.TestCase):
         with patch.object(pilot.discovery, "request", return_value={"size": 3, "encoding": "base64", "content": "YWJj"}):
             self.assertEqual(pilot.read_file("https://gitlab.com/api/v4/projects/a%2Fb", "gitlab", "nested/file", "a"*40), b"abc")
         with patch.object(pilot.discovery, "request", return_value={"size": 9999999, "encoding": "base64", "content": "YWJj"}):
-            self.assertIsNone(pilot.read_file("https://api.github.com/repos/a/b", "github", "nested/file", "a"*40))
+            self.assertIsNone(pilot.read_file("https://gitlab.com/api/v4/projects/a%2Fb", "gitlab", "nested/file", "a"*40))
 
     def test_preview_never_authorizes_publication_and_screens_optional(self):
         entry = {"key": "gh:1", "project": "a/b", "platform": "github", "app_draft": {"icon": "x", "screenshots": []}}
