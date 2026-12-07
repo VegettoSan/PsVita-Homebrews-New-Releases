@@ -706,7 +706,8 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
     from discovery_purpose import purpose_text
     from discovery_category_languages import (expanded_subcategories, structured_product_purpose,
         corroborated_sparse_product, affirmative_product_v18,
-        sparse_corroborated_purpose, destructive_vita_claim, corroborated_named_vita_game_port)
+        sparse_corroborated_purpose, destructive_vita_claim, corroborated_named_vita_game_port,
+        statically_recompiled_vita_game)
     restriction = re.search(
         r"\b(?:not for (?:public )?(?:re)?distribution|do not (?:re)?distribute|"
         r"no (?:redistribution|re distribution) (?:allowed|permitted)|"
@@ -720,7 +721,9 @@ def classify_source_purpose(name, description, opening, release_intro, topics, p
         return {"state": "target_review", "category_id": "", "subcategory_ids": [],
                 "scores": {}, "evidence": {"review": [{"match": risk.group(), "source": "developer_source"}]},
                 "reason": "explicit_device_destruction_claim", "classification_source": "v21_source_review"}
-    primary = corroborated_named_vita_game_port(description, opening, project_type, categories, primary) or primary
+    primary = (statically_recompiled_vita_game(description, opening, release_intro, project_type, categories, primary)
+               or corroborated_named_vita_game_port(description, opening, project_type, categories, primary)
+               or primary)
     primary = native_game_or_network_input(description, opening, release_intro, project_type, categories, primary) or primary
     # Only supersede an incidental installer match, never another product or
     # a platform/identity conflict.

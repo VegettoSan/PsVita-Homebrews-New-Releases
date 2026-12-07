@@ -365,6 +365,91 @@ _SPECULATIVE_PORT = re.compile(
 )
 
 
+
+def statically_recompiled_vita_game(description, opening, release_intro, project_type, taxonomy, primary):
+    """Recognize a native single-game Vita port, even in a platform list.
+
+    A negated emulator is an implementation detail, never a product claim
+    on its own. Require the named port, game context, and recompilation.
+    """
+    if (project_type != "homebrew"
+            or primary["state"] not in {"missing", "ambiguous", "suggested"}
+            or primary.get("category_id") not in {"", "emulators", "games", "ports"}):
+        return None
+    allowed = next(({sub["id"] for sub in row.get("subcategories", [])}
+                    for row in taxonomy if row.get("id") == "ports"), None)
+    if allowed is None:
+        return None
+
+    sources = [("primary_metadata", _clean_prose(description)),
+               ("primary_readme", _clean_prose(opening))]
+    clauses = [(source, part.strip())
+               for source, raw in sources
+               for part in re.split(r"[\n.!?;]+", raw)
+               if part.strip()]
+    # Treat a true emulator/frontend, a tool, or a multi-game runtime as a
+    # conflicting product. Neither a README heading nor a sample game can
+    # disguise an affirmative emulator claim.
+    actual_emulator = re.compile(
+        r"\b(?:is|provides|includes) (?:an? )?(?:[\w]+ ){0,2}(?:emulator|emulation core)\b|"
+        r"\b(?:emulator|emulation core) (?:for|that|supporting)\b|"
+        r"\b(?:multi system|multi console|general purpose) (?:emulator|runtime|recompiler)\b|"
+        r"\b(?:run|runs|play|plays|load|loads) (?:any|multiple|a library of) (?:compatible |supported )?(?:games|roms|titles)\b")
+    negated_emulator = re.compile(r"\b(?:no|not|without) (?:an? )?(?:emulator|emulation)\b")
+    if any(re.match(r"^" + _PREFIX + _AUXILIARY.pattern, part)
+           or actual_emulator.search(negated_emulator.sub("", part))
+           for _, part in clauses):
+        return None
+    combined = normalize(description + "\n" + opening)[:5400]
+    technique = re.search(r"\b(?:static recompilation|static recompiler|statically recompiled)\b", combined)
+    game = re.search(r"\b(?:the game (?:program|executable)|original game (?:files|data)|"
+                     r"own (?:copy of the )?game|bring your own game|video game)\b", combined)
+    no_emulator = negated_emulator.search(combined)
+    if not (technique and game and no_emulator):
+        return None
+
+    vita = r"(?:ps\s*vita|playstation vita)"
+    other = r"(?:playstation [1-5]|ps[1-5]|windows|linux|macos|android|ios|pc|switch|dreamcast)"
+    # Match a Vita destination in the port claim itself, not in a
+    # different clause about a companion app or an upstream version.
+    direction = re.compile(rf"\b(?:for|to|on)\s+(?:the\s+)?"
+                           rf"(?:(?:{other})[\s,/&]+(?:and\s+)?){{0,4}}{vita}\b")
+    after_port = re.compile(
+        r"^(?:(?:this(?: project)?|it) is )?(?:an? )?native (?:game )?port of "
+        r"(?P<title>[^\n]{2,128}?)\s+(?=(?:with|for|to|on)\s)")
+    before_port = re.compile(
+        r"^(?P<title>[^\n]{2,128}?)\s+native (?:game )?port\s+(?=(?:for|to|on)\s)")
+    for source, part in clauses:
+        declaration = after_port.match(part) or before_port.match(part)
+        destination = direction.search(part)
+        if (not declaration or not destination or _SPECULATIVE_PORT.search(part)
+                or _AUXILIARY.search(declaration["title"])):
+            continue
+        genres = {sid for sid, pattern in PORT_GENRES.items()
+                  if any(re.search(pattern, words) for _, words in purpose_segments(description, opening))}
+        # Supplement the direct game claim only with concrete gameplay in
+        # the matching release or developer README. A title alone never
+        # determines the genre.
+        race_text = "\n".join(text for text in re.split(r"[\n.!?;]+",
+                                   _clean_prose(opening) + "\n" + _clean_prose(release_intro))
+                              if not _SPECULATIVE_PORT.search(text))
+        race = _RACE_ACTIVITY.search(race_text)
+        racing_feature = _RACE_FEATURE.search(race_text)
+        # "The race runs ..."; capture another mechanic, not just a menu.
+        race = race or re.search(r"\b(?:the race runs|(?:lan|online|local) races)\b", race_text)
+        racing_feature = racing_feature or re.search(r"\b(?:analog steering|d pad steering|steering wheels|lap records)\b", race_text)
+        if race and racing_feature:
+            genres.add("racing")
+        return {"state": "suggested", "category_id": "ports",
+                "subcategory_ids": sorted(genres & allowed)[:5],
+                "scores": {"ports": 17},
+                "evidence": {"ports": [{"match": (declaration.group() + " … " + destination.group()).strip(), "source": source},
+                                       {"match": technique.group(), "source": "native_game_implementation"},
+                                       {"match": game.group(), "source": "independent_game_context"}]},
+                "classification_source": "v25_statically_recompiled_vita_game"}
+    return None
+
+
 def strong_game_port(description, opening, project_type, taxonomy):
     if project_type != "homebrew":
         return None

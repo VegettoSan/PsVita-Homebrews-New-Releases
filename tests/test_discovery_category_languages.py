@@ -538,6 +538,45 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertNotEqual(category(product, release="Supports NES only. Play your games.")["subcategory_ids"],
                             ["multi-system"])
 
+    def test_statically_recompiled_game_listed_among_several_platforms_is_a_port(self):
+        from discovery_enrichment import classify_source_purpose
+        cases = [
+            ("Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation)",
+             "A native port of Need for Speed III: Hot Pursuit (1998) with the community Modern Patch, "
+             "for PlayStation 3, PS Vita and Windows. The game program is translated to C by the "
+             "project's own static recompiler. There is no emulator and no Windows compatibility layer."),
+            ("Street Circuit",
+             "A native port of Street Circuit for Windows, PS3 and PlayStation Vita. "
+             "The game executable was statically recompiled. This is not an emulator."),
+        ]
+        for desc, intro in cases:
+            with self.subTest(desc=desc):
+                result = classify_source_purpose("", desc, intro,
+                    "The race runs on the Vita with analog steering.", [], "homebrew", TAXONOMY)
+                self.assertEqual((result["category_id"], result["subcategory_ids"]), ("ports", ["racing"]))
+                self.assertEqual(result["classification_source"], "v25_statically_recompiled_vita_game")
+                bare = classify_source_purpose("", desc, intro, "", [], "homebrew", TAXONOMY)
+                self.assertEqual(bare["category_id"], "ports")
+                self.assertNotIn("racing", bare["subcategory_ids"])
+
+    def test_recompilation_rule_respects_emulators_tools_non_vita_targets_and_plans(self):
+        from discovery_enrichment import classify_source_purpose
+        technique = "The game program uses static recompilation. There is no emulator involved. "
+        for desc, intro, kind in [
+            ("An emulator for PS Vita that runs any compatible games.",
+             "A native port of Street Circuit for PS3, PS Vita and Windows. " + technique, "homebrew"),
+            ("Vita game library with integrated emulation", "A native port of Arcade Track for PS Vita. "
+             + technique + "This system loads multiple ROMs.", "homebrew"),
+            ("Save editor for Street Circuit", "A native port of Street Circuit for PS Vita. " + technique, "homebrew"),
+            ("A native port of Street Circuit for Windows.", technique + "The companion app runs on PS Vita.", "homebrew"),
+            ("A native port of Street Circuit for PS Vita is planned.", technique, "homebrew"),
+            ("A native port of an Atari emulator for PS Vita.", technique, "homebrew"),
+            ("Street Circuit native port for PS Vita.", technique, "patch"),
+        ]:
+            with self.subTest(desc=desc):
+                result = classify_source_purpose("", desc, intro, "", [], kind, TAXONOMY)
+                self.assertNotEqual(result.get("classification_source"), "v25_statically_recompiled_vita_game")
+
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")
         self.assertEqual(normalize("プレーヤー"), "プレーヤー")
