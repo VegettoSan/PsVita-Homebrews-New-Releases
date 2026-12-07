@@ -14,7 +14,7 @@ from pathlib import Path
 from discovery_package_limits import MAX_VPK_BYTES
 
 SCHEMA_VERSION = 1
-CATEGORY_REVISION = 23
+CATEGORY_REVISION = 24
 IDENTITY_REVISION = 1
 MAX_RECORDS = 5000
 MAX_STATE_BYTES = 32 * 1024 * 1024
@@ -357,7 +357,7 @@ def recover_cached_categories(state, candidates, taxonomy, now=None, apps=()):
             if (category.get("state") == "suggested"
                     or proposed.get("reason") == "explicit_device_destruction_claim" or
                     (proposed.get("classification_source", "").startswith(
-                        ("v71_", "v8_", "v11_", "v12_", "v15_", "v16_", "v17_", "v18_", "v20_", "v21_", "v22_", "v23_"))
+                        ("v71_", "v8_", "v11_", "v12_", "v15_", "v16_", "v17_", "v18_", "v20_", "v21_", "v22_", "v23_", "v24_"))
                      and proposed.get("state") == "suggested" and not proposed.get("distribution_note"))):
                 proposed["classifier_revision"] = CATEGORY_REVISION
                 proposed["taxonomy_sha256"] = digest

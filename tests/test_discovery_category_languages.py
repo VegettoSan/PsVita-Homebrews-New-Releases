@@ -544,5 +544,62 @@ class MultilingualClassifierTest(unittest.TestCase):
         self.assertEqual(normalize("й"), "й")
 
 
+
+
+class NamedVitaPortTests(unittest.TestCase):
+    taxonomy = [
+        {"id": cid, "subcategories": [{"id": sid} for sid in subs]}
+        for cid, subs in {**IDS, "ports": ["other", "adventure", "horror", "puzzle"]}.items()
+    ]
+
+    def classify(self, description, opening, kind="homebrew"):
+        from discovery_enrichment import classify_source_purpose
+        return classify_source_purpose("", description, opening, "", [], kind, self.taxonomy)
+
+    def test_named_ports_get_classified_without_title_overrides(self):
+        for description, opening, tags in (
+            ("Port of ICO for PSVita",
+             "Port of ICO for PSVita based off the decompilation of the PS2 build of the game.", ["other"]),
+            ("Port of The Dark Queen Of Mortholme for PSVITA.",
+             "A patch for The Dark Queen Of Mortholme to run on the PlayStation Vita.\n"
+             "The Dark Queen Of Mortholme** is a game where you play as the Dark Queen.", ["other"]),
+            ("port of apotris psvita",
+             "Apotris** is a free multiplatform open-source block stacking game!\n"
+             "This is a port of **Apotris** for the *PS Vita*.", ["puzzle"]),
+            ("Last Train Home psvita port",
+             "Last Train Home** is a short horror-adventure game about being stuck on a train.\n"
+             "The port uses vitaGL's runtime GLSL compiler for the existing shader code. "
+             "Current vitaGL builds require libshacccg.suprx to be installed correctly on the Vita.",
+             ["adventure", "horror"]),
+            ("Midnight Cargo PlayStation Vita port",
+             "Midnight Cargo is a puzzle game. Its build uses a compiler and shadermod.suprx.", ["puzzle"]),
+        ):
+            with self.subTest(description=description):
+                result = self.classify(description, opening)
+                self.assertEqual(result["category_id"], "ports")
+                self.assertEqual(result["subcategory_ids"], tags)
+                self.assertEqual(result["classification_source"], "v24_named_vita_game_port")
+
+    def test_does_not_promote_dependencies_foreign_targets_or_unrelated_games(self):
+        for description, opening, kind in (
+            ("Port of River Crossing for PS Vita", "Another Title is a puzzle game.", "homebrew"),
+            ("Port of River Crossing for PS Vita planned", "River Crossing is a puzzle game.", "homebrew"),
+            ("Port of River Crossing for PS Vita", "River Crossing is a puzzle game. "
+             "This project is an emulator for playing desktop games.", "homebrew"),
+            ("Port of River Crossing for PS Vita", "River Crossing is a puzzle game.", "plugin"),
+            ("Port of River Crossing from PS Vita to PC", "River Crossing is a puzzle game.", "homebrew"),
+            ("Port of River Crossing editor for PS Vita", "River Crossing editor is a puzzle game.", "homebrew"),
+        ):
+            with self.subTest(description=description, opening=opening, kind=kind):
+                self.assertNotEqual(self.classify(description, opening, kind).get("classification_source"),
+                                    "v24_named_vita_game_port")
+
+    def test_preserves_distribution_holds(self):
+        result = self.classify("Port of River Crossing for PS Vita",
+                               "River Crossing is a puzzle game. Do not redistribute.")
+        self.assertEqual(result["category_id"], "ports")
+        self.assertIn("distribution_note", result)
+
+
 if __name__ == "__main__":
     unittest.main()

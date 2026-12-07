@@ -182,6 +182,74 @@ def purpose_segments(description, opening):
             yield source, part
 
 
+def corroborated_named_vita_game_port(description, opening, project_type, taxonomy, primary):
+    """Prefer a named Vita game's stated purpose over build dependencies."""
+    if project_type != "homebrew" or primary["state"] not in {"missing", "ambiguous", "suggested"}:
+        return None
+    if primary["state"] == "suggested" and primary["category_id"] not in {"ports", "games"}:
+        return None
+    allowed = next(({sub["id"] for sub in item["subcategories"]}
+                    for item in taxonomy if item["id"] == "ports"), None)
+    if allowed is None:
+        return None
+
+    auxiliary = r"(?:emulators?|plugins?|loaders?|launchers?|drivers?|compilers?|editors?|tools?|utils?|utility|utilities|libraries|library|frameworks?|sdks?|engines?|patchers?|mod managers?)"
+    vita = r"(?:ps\s*vita|playstation vita)"
+    # Ignore tentative claims and links/features; the assertion must describe
+    # the release itself, not a separate patch, launcher, or host application.
+    tentative = r"\b(?:not|never|planned|planning|future|will|would|could|might|may|unofficial concept|mockup)\b"
+    identity = re.compile(rf"^(?:this(?: project| repository)? (?:is|contains) |it is )?(?:an? )?{auxiliary}\b|"
+                          rf"\b(?:is|provides) (?:an? )?(?:[a-z]+ ){{0,2}}{auxiliary} (?:for|to|that)\b")
+    clauses = [(source, re.sub(r"[\x60*_]", "", clause).strip())
+               for source, clause in purpose_segments(description, opening)]
+    if any(identity.search(clause) for _, clause in clauses):
+        return None
+    # Only resolve a conflicting category when its actual evidence is a
+    # dependency token rather than an affirmative plugin or tool purpose.
+    for cid in set(primary["scores"]) - {"ports", "games"}:
+        evidence = primary["evidence"].get(cid, [])
+        if cid not in {"plugins", "development"} or not evidence:
+            return None
+        if any(not re.fullmatch(r"suprx|skprx|compiler|sdk|toolchain",
+                               normalize(hit.get("match", "")).strip()) for hit in evidence):
+            return None
+
+    declarations = (
+        rf"^(?:this (?:is|repo contains) |it is )?(?:an? )?(?:native )?port of (?:the game )?(?P<title>[^.\n]{{2,90}}?)\s+(?:(?:for|to|on) (?:the )?)?{vita}\b",
+        rf"^(?P<title>[^.\n]{{2,90}}?)\s+(?:for (?:the )?)?{vita}\s+(?:game )?port(?:$|\s+(?:based|built|with|using)\b)",
+    )
+    for source, clause in clauses:
+        if re.search(tentative, clause):
+            continue
+        claim = next((m for pattern in declarations if (m := re.search(pattern, clause))), None)
+        if not claim:
+            continue
+        title = claim["title"].strip(" :")
+        if not title or re.search(rf"\b{auxiliary}\b|\b(?:for|using|with|other|project)\b", title):
+            continue
+        game = next(((src, part) for src, part in clauses
+                     if re.match(rf"^{re.escape(title)}\s+is (?:an? )?(?:[\w]+ ){{0,12}}game\b", part)
+                     and not re.search(tentative, part)), None)
+        # Same affirmative port clause may explicitly refer to the original
+        # game's decompilation instead of spelling out "<title> is a game".
+        if not game and re.search(r"\bdecompil\w*\b.{0,100}\b(?:original |the )?game\b", clause):
+            game = (source, clause)
+        if not game:
+            continue
+        genres = {sid for sid, pattern in PORT_GENRES.items() if re.search(pattern, game[1])}
+        if re.search(r"\bblock stacking game\b", game[1]):
+            genres.add("puzzle")
+        if re.search(r"\bhorror(?: adventure)? game\b", game[1]):
+            genres.add("horror")
+        return {"state": "suggested", "category_id": "ports",
+                "subcategory_ids": sorted(genres & allowed),
+                "scores": {"ports": 16},
+                "evidence": {"ports": [{"match": claim.group(), "source": source},
+                                       {"match": game[1][:240], "source": game[0]}]},
+                "classification_source": "v24_named_vita_game_port"}
+    return None
+
+
 def propose(description, opening, project_type, taxonomy):
     if project_type not in {"homebrew", "plugin", "patch"}:
         return {}
