@@ -6,7 +6,7 @@ from discovery_category_languages import normalize
 
 
 IDS = {
-    "games": ["platformer", "puzzle", "racing", "rpg", "board", "card", "rhythm", "strategy"],
+    "games": ["platformer", "puzzle", "racing", "rpg", "board", "card", "rhythm", "strategy", "arcade"],
     "ports": ["rpg", "racing", "other"], "emulators": ["other"],
     "utilities": ["file-manager", "terminal", "calculator", "notes", "other"],
     "system": ["diagnostics", "recovery"], "media": ["video-player", "music-player"],
@@ -576,6 +576,54 @@ class MultilingualClassifierTest(unittest.TestCase):
             with self.subTest(desc=desc):
                 result = classify_source_purpose("", desc, intro, "", [], kind, TAXONOMY)
                 self.assertNotEqual(result.get("classification_source"), "v25_statically_recompiled_vita_game")
+
+    def test_cross_platform_recompiled_vita_port_with_separate_target_clause(self):
+        from discovery_enrichment import classify_source_purpose
+        intro = ("A native, cross-platform recompiled port of SEGA's 2009 Nintendo DS action-RPG "
+                 "**Phantasy Star Zero** (NTR-C24E-USA), built from a 99.88% byte-matching "
+                 "C/C++ decompilation.\n\nPlay natively on Windows, macOS, Linux, Android, "
+                 "PlayStation Vita, and web browsers — no emulator and no DS BIOS required.")
+        release = "Clean-room, bring-your-own-ROM native builds. Supply your own legal game dump."
+        for opening, is_port in (
+            (intro, True),
+            (intro.replace("Play natively", "May play natively"), False),
+            (intro.replace("Play natively", "A companion tool runs natively"), False),
+            (intro.replace("Play natively", "We are building an emulator. Play natively"), False),
+            (intro.replace("PlayStation Vita", "Xbox"), False),
+        ):
+            with self.subTest(opening=opening):
+                r = classify_source_purpose("", "", opening, release, [], "homebrew", TAXONOMY)
+                if is_port:
+                    self.assertEqual((r["category_id"], r["subcategory_ids"]), ("ports", ["rpg"]))
+                else:
+                    self.assertNotEqual(r.get("classification_source"), "v25_statically_recompiled_vita_game")
+
+    def test_original_racing_and_arcade_game_mechanics_are_not_ports(self):
+        from discovery_enrichment import classify_source_purpose
+        cases = [
+            ("A top-down racing game inspired by the classic Amiga game Rally Cross Challenge.",
+             "Every track fits on one screen. Steer with the D-pad and brake before corners.",
+             "On the PS Vita the buttons are Cross and Circle.", "racing"),
+            ("A physics-driven bat-and-ball skill game",
+             "A physics-driven bat-and-ball skill game in the spirit of Breakout and Arkanoid. "
+             "It uses hand-coded force-based physics. There are 30 levels.",
+             "For Vita users: build requires the shader compiler.", "arcade"),
+        ]
+        for desc, opening, release, sub in cases:
+            with self.subTest(sub=sub):
+                r = classify_source_purpose("", desc, opening, release, [], "homebrew", TAXONOMY)
+                self.assertEqual((r["category_id"], r["subcategory_ids"]), ("games", [sub]))
+                self.assertEqual(r["classification_source"], "v26_original_game_mechanics")
+        for desc, opening in (
+            ("Vita save editor for racing games", cases[0][1]),
+            ("A tool inspired by arcade games", "A map tool for tracks and levels."),
+            ("A racing game inspired by Racer", "We may build this for PS Vita one day."),
+            ("An emulator for PS Vita", cases[1][1]),
+            ("A racing game", "A port of Racer to PS Vita. Steer and race on tracks."),
+        ):
+            with self.subTest(desc=desc):
+                r = classify_source_purpose("", desc, opening, "", [], "homebrew", TAXONOMY)
+                self.assertNotEqual(r.get("classification_source"), "v26_original_game_mechanics")
 
     def test_normalization_keeps_non_latin_scripts(self):
         self.assertEqual(normalize("DÉPENDÊNCIAS"), "dependencias")

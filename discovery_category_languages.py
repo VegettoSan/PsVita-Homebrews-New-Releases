@@ -385,7 +385,7 @@ def statically_recompiled_vita_game(description, opening, release_intro, project
                ("primary_readme", _clean_prose(opening))]
     clauses = [(source, part.strip())
                for source, raw in sources
-               for part in re.split(r"[\n.!?;]+", raw)
+               for part in re.split(r"[\n!?;]+|(?<!\d)\.|\.(?!\d)", raw)
                if part.strip()]
     # Treat a true emulator/frontend, a tool, or a multi-game runtime as a
     # conflicting product. Neither a README heading nor a sample game can
@@ -401,9 +401,15 @@ def statically_recompiled_vita_game(description, opening, release_intro, project
            for _, part in clauses):
         return None
     combined = normalize(description + "\n" + opening)[:5400]
-    technique = re.search(r"\b(?:static recompilation|static recompiler|statically recompiled)\b", combined)
+    technique = re.search(r"\b(?:static recompilation|static recompiler|statically recompiled|"
+                          r"recompiled (?:game )?port)\b", combined)
     game = re.search(r"\b(?:the game (?:program|executable)|original game (?:files|data)|"
                      r"own (?:copy of the )?game|bring your own game|video game)\b", combined)
+    release = _clean_prose(release_intro)
+    rom_ownership = re.search(r"\b(?:bring your own rom|supply your own (?:legal |legally obtained )?"
+                              r"[^.!?\n]{1,120}\bdump)\b", release)
+    if not game and rom_ownership and _GAME_CONTEXT.search(combined):
+        game = rom_ownership
     no_emulator = negated_emulator.search(combined)
     if not (technique and game and no_emulator):
         return None
@@ -414,14 +420,24 @@ def statically_recompiled_vita_game(description, opening, release_intro, project
     # different clause about a companion app or an upstream version.
     direction = re.compile(rf"\b(?:for|to|on)\s+(?:the\s+)?"
                            rf"(?:(?:{other})[\s,/&]+(?:and\s+)?){{0,4}}{vita}\b")
+    native_target = re.compile(r"^(?:play|plays|run|runs) natively " + direction.pattern)
     after_port = re.compile(
-        r"^(?:(?:this(?: project)?|it) is )?(?:an? )?native (?:game )?port of "
-        r"(?P<title>[^\n]{2,128}?)\s+(?=(?:with|for|to|on)\s)")
+        r"^(?:(?:this(?: project)?|it) is )?(?:an? )?native[ ,]+"
+        r"(?:(?:cross platform[ ,]+)?recompiled )?(?:game )?port of "
+        r"(?P<title>[^\n]{2,128}?)(?=\s+(?:with|for|to|on)|,|$)")
     before_port = re.compile(
         r"^(?P<title>[^\n]{2,128}?)\s+native (?:game )?port\s+(?=(?:for|to|on)\s)")
-    for source, part in clauses:
+    for index, (source, part) in enumerate(clauses):
         declaration = after_port.match(part) or before_port.match(part)
         destination = direction.search(part)
+        # Some native recompilations declare the single game, then state the
+        # supported platform list in the next sentence of the same source.
+        # A separate companion app, example or release-only Vita mention
+        # must never be enough to join those two claims.
+        if declaration and not destination and after_port.match(part) and re.search(r"\brecompiled (?:game )?port of\b", part):
+            for next_source, next_part in clauses[index + 1:index + 2]:
+                if next_source == source and not _SPECULATIVE_PORT.search(next_part):
+                    destination = native_target.match(next_part)
         if (not declaration or not destination or _SPECULATIVE_PORT.search(part)
                 or _AUXILIARY.search(declaration["title"])):
             continue
@@ -449,6 +465,62 @@ def statically_recompiled_vita_game(description, opening, release_intro, project
                 "classification_source": "v25_statically_recompiled_vita_game"}
     return None
 
+
+
+def original_vita_arcade_game(description, opening, release_intro, project_type, taxonomy, primary):
+    """Recognize racing and brick-breaker games from their own mechanics."""
+    if (project_type != "homebrew" or primary["state"] not in {"missing", "suggested"}
+            or primary.get("category_id") not in {"", "games"}
+            or any(cid != "games" and score >= 5 for cid, score in primary["scores"].items())):
+        return None
+    allowed = next(({s["id"] for s in row.get("subcategories", [])}
+                    for row in taxonomy if row["id"] == "games"), set())
+    if not allowed:
+        return None
+    prose = "\n".join(_clean_prose(v) for v in (description, opening, release_intro))
+    vita = re.search(r"\b(?:ps\s*vita|playstation vita|vita users)\b|\bbuild[ -]vita/[^\s]+\.vpk\b", prose)
+    if not vita:
+        return None
+    segments = []
+    port_or_auxiliary = re.compile(r"^" + _PREFIX + _AUXILIARY.pattern
+                                   + r"|\b(?:port(?:ed)?|remake|reimplementation) of\b")
+    for source, part in purpose_segments(description, opening):
+        # From "inspired by" onward names and comparisons do not describe
+        # the game being classified.
+        part = re.split(r",?\s+(?:inspired by|in the spirit of|similar to|based on|with support for)\b", part, 1)[0]
+        if port_or_auxiliary.search(part):
+            return None
+        if not _SPECULATIVE_PORT.search(part):
+            segments.append((source, part))
+
+    patterns = [
+        ("racing", r"\bracing game\b",
+         (r"\b(?:steer(?:ing)?|accelerat\w*|brak\w*)\b", r"\b(?:tracks?|laps?|starting grid)\b")),
+        ("arcade", r"\b(?:brick break(?:er|ing)|bat and ball|paddle and ball) (?:skill |arcade )?game\b",
+         (r"\b(?:bat|paddle|ball)\b[^.!?\n]{0,80}\b(?:move\w*|hits?|bounces?|inertia|friction|physics)\b|"
+          r"\b(?:force based physics|brick broken)\b", r"\b(?:[0-9]+ levels?|level sets?|bricks?|high score)\b")),
+    ]
+    hits = []
+    for sub, product, mechanics in patterns:
+        for src, clause in segments:
+            claim = re.match(r"^" + _PREFIX + r"(?:[a-z]+ ){0,5}?" + product, clause)
+            if not claim or sub not in allowed:
+                continue
+            gameplay = []
+            for pattern in mechanics:
+                found = re.search(pattern, prose)
+                if found:
+                    gameplay.append({"match": found.group(), "source": "gameplay_mechanic"})
+            if len(gameplay) == len(mechanics):
+                hits.append((sub, [{"match": claim.group(), "source": src}, *gameplay]))
+                break
+    if len(hits) != 1:
+        return None
+    sub, ev = hits[0]
+    return {"state": "suggested", "category_id": "games",
+            "subcategory_ids": [sub] + [x for x in primary.get("subcategory_ids", []) if x in allowed and x not in {sub, "other"}],
+            "scores": {"games": 16}, "evidence": {"games": ev},
+            "classification_source": "v26_original_game_mechanics"}
 
 def strong_game_port(description, opening, project_type, taxonomy):
     if project_type != "homebrew":
