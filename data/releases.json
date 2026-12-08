@@ -3565,7 +3565,7 @@
     "author": "DR34M1FY",
     "no_stable_release": true,
     "homebrew_name": "de Blob",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/deblob-vita/icon0.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-deblob-vita/icon0.png",
     "homebrew_category": "ports",
     "homebrew_description": "Paint Chroma City back to life in this PS Vita port of the PC game.",
     "homebrew_long_description": "Roll, bounce and splash colour across Chroma City in ten story levels. The port supports saving and playback of converted movies. Vita port by DR34M1FY, based on OpenToshi by AdventureT and InfiniteC0re. Original game by Blue Tongue Entertainment and THQ (now THQ Nordic).",
@@ -3578,7 +3578,7 @@
       {
         "id": "deblob-vita",
         "name": "de Blob",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/deblob-vita/icon0.png",
+        "icon": "https://archive.org/download/psvitaalive-deblob-vita/icon0.png",
         "category": "ports",
         "description": "Paint Chroma City back to life in this PS Vita port of the PC game.",
         "long_description": "Roll, bounce and splash colour across Chroma City in ten story levels. The port supports saving and playback of converted movies. Vita port by DR34M1FY, based on OpenToshi by AdventureT and InfiniteC0re. Original game by Blue Tongue Entertainment and THQ (now THQ Nordic).",
@@ -3591,7 +3591,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/DR34M1FY/deblob-vita/releases/download/v.0.1.13/de_blob_vita_v0.1.13.vpk",
+            "url": "https://archive.org/download/psvitaalive-deblob-vita/deblob-vita%20v0.1.13.vpk",
             "size": 3789660,
             "recommended": true
           },
@@ -3611,10 +3611,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.1.13",
     "catalog_version": "0.1.13",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-deblob-vita/deblob-vita%20v0.1.13.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -4411,7 +4411,7 @@
     ],
     "author": "Arfatnaik0",
     "homebrew_name": "Pokemon HeartGold",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/pokemon-heartgold-vita/icon0-v0.9.2.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/media_808001f784b442c5db59a71e7c793d45c0828a1223d418209451cadc306c9685.png",
     "homebrew_category": "ports",
     "homebrew_description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon HeartGold.",
     "homebrew_long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon HeartGold (PKMNHG001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, and hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores.",
@@ -4424,7 +4424,7 @@
       {
         "id": "pokemon-heartgold-vita",
         "name": "Pokemon HeartGold",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/pokemon-heartgold-vita/icon0-v0.9.2.png",
+        "icon": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/media_808001f784b442c5db59a71e7c793d45c0828a1223d418209451cadc306c9685.png",
         "category": "ports",
         "description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon HeartGold.",
         "long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon HeartGold (PKMNHG001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, and hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores.",
@@ -13524,6 +13524,70 @@
   },
   {
     "platform": "github",
+    "repo": "PoissMi/turbo-green-vita",
+    "release_id": "460145659",
+    "tag": "v0.4.3",
+    "name": "Turbo GreenVita v0.4.3",
+    "url": "https://github.com/PoissMi/turbo-green-vita/releases/tag/v0.4.3",
+    "published": "2026-11-27T03:52:36Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Turbo GreenVita 0.4.3\n\nA settings release. 0.4.2 fixed latency; this one gives you two knobs for the\nclient itself — how much it logs, and how hard the link is allowed to push —\nand fixes the touchscreen for everyone whose SDL build registered the touch\npads in the other order.\n\n## Diagnostic logging is now a setting\n\nEvery diagnostic line the app prints used to go straight to the log, with no\nway to silence it short of rebuilding. There is now one gate for all of them:\na new **Enable diagnostic logging** row in Settings, on by default, applies the\nmoment you toggle it.\n\nThe gate starts off while the app boots, so a fresh launch is silent until\nsettings load; toggling in Settings takes effect immediately, without a\nrestart. Every former `eprintln!` now routes through the same `elog!` macro,\nso one switch silences the whole client.\n\n## The streaming HUD no longer depends on the log\n\nThe green debug line on the Streaming screen (\"Show streaming debug info\")\nreads its numbers from in-memory session state, never from the log, so it\nkeeps working with logging on or off. The two options are fully independent\nand can be combined either way: HUD only, log only, both, or neither.\n\n## Half-step bitrate caps\n\nThe **Max bitrate** setting gains **2.5, 3.5, and 4.5 Mbps** alongside the\nexisting options, so the full ladder is now 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 8,\nand 10 Mbps. The value is advertised to xCloud in the client-capabilities\nmessage when a stream starts — the same field and code path as before, just\nwith the extra rungs.\n\n## The touchscreen selects games again\n\nTapping a title in the game list highlighted it fine on the builds the app was\ndeveloped against — and did nothing at all on others. The front and rear\ntouch pads were identified by hardcoded SDL device IDs, which are specific\nto the SDL/VitaSDK build doing the registration, not to the hardware. When\nthe order differed, every front-screen tap was dropped before it reached the\nUI: touch was dead, while the D-pad — polled directly from the controller —\nkept working.\n\nThe pads are now identified from SDL's device names at startup (\"Front\" /\n\"Back\"), with the historical IDs only as a fallback. The front pad remains\nthe only pointer source for both the UI and in-stream taps; unknown devices\nare ignored while SDL enumerates them.\n\n## Included from 0.4.2\n\n- The input→photon round trip is measured (`ip:last/min`) and the input path\n  tuned to 8 ms / 125 Hz — 161 → 27 ms on device\n- No more keyframe probe; the render loop runs at 8 ms and shows the\n  freshest frame\n- Late frames are repaired, not discarded; audio time is no longer\n  destroyed by the jitter buffer\n- The A/V comparison is absolute, and the bitrate governor actually reacts\n",
+    "assets": [
+      {
+        "name": "turbo-green-vita.vpk",
+        "size": 14248763,
+        "download_url": "https://github.com/PoissMi/turbo-green-vita/releases/download/v0.4.3/turbo-green-vita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "Turbo GreenVita",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/turbo-green-vita/icon0.png",
+    "homebrew_category": "networking",
+    "homebrew_description": "Low-latency Xbox Cloud Gaming client for PS Vita.",
+    "homebrew_long_description": "A fork of GreenVita by Day-OS, with hardware video decoding and settings for streaming bitrate, frame rate, and diagnostics. This version supports Xbox Cloud Gaming, not streaming from your own Xbox console.",
+    "homebrew_id": "turbo-green-vita",
+    "homebrew_authors": [
+      "poissmi",
+      "dayos"
+    ],
+    "homebrew_version": "0.4.3",
+    "catalog_apps": [
+      {
+        "id": "turbo-green-vita",
+        "name": "Turbo GreenVita",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/turbo-green-vita/icon0.png",
+        "category": "networking",
+        "description": "Low-latency Xbox Cloud Gaming client for PS Vita.",
+        "long_description": "A fork of GreenVita by Day-OS, with hardware video decoding and settings for streaming bitrate, frame rate, and diagnostics. This version supports Xbox Cloud Gaming, not streaming from your own Xbox console.",
+        "version": "0.4.3",
+        "version_date": "2026-11-27",
+        "author_ids": [
+          "poissmi",
+          "dayos"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/PoissMi/turbo-green-vita/releases/download/v0.4.3/turbo-green-vita.vpk",
+            "size": 14248763,
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.4.3",
+    "catalog_version": "0.4.3",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "Rinnegatamante/recvx_vita",
     "release_id": "460036240",
     "tag": "v.1.5",
@@ -18498,47 +18562,43 @@
       }
     ],
     "author": "sadports102",
-    "homebrew_name": "aniwatch",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/media.png",
+    "homebrew_name": "Aniwatch",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/aniwatch-vita/icon0.png",
     "homebrew_category": "media",
-    "homebrew_description": "anime/tv/movie player",
-    "homebrew_long_description": "A video player for the PS Vita, made for watching anime and movies. It has **intro/outro skip**, **auto next episode** (also across seasons),",
+    "homebrew_description": "Video player for watching anime, TV and movies on PS Vita.",
+    "homebrew_long_description": "Play your local video library with subtitles, resume, intro and outro skipping, and automatic next episode. This version adds improved H.264 playback, expanded subtitle support and online viewing through supported services.",
     "homebrew_id": "aniwatch-vita",
     "homebrew_authors": [
       "sadports102"
     ],
-    "homebrew_version": "0.1.0",
+    "homebrew_version": "0.2.0",
     "catalog_apps": [
       {
         "id": "aniwatch-vita",
-        "name": "aniwatch",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/media.png",
+        "name": "Aniwatch",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/aniwatch-vita/icon0.png",
         "category": "media",
-        "description": "anime/tv/movie player",
-        "long_description": "A video player for the PS Vita, made for watching anime and movies. It has **intro/outro skip**, **auto next episode** (also across seasons),",
-        "version": "0.1.0",
-        "version_date": "2026-11-21",
+        "description": "Video player for watching anime, TV and movies on PS Vita.",
+        "long_description": "Play your local video library with subtitles, resume, intro and outro skipping, and automatic next episode. This version adds improved H.264 playback, expanded subtitle support and online viewing through supported services.",
+        "version": "0.2.0",
+        "version_date": "2026-12-07",
         "author_ids": [
           "sadports102"
         ],
         "links": [
           {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/sadports102/aniwatch-vita"
-          },
-          {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/sadports102/aniwatch-vita/releases/download/V0.1.0/aniwatch.vpk",
+            "url": "https://github.com/sadports102/aniwatch-vita/releases/download/V0.2.0/Aniwatch-0.2.0.vpk",
+            "size": 21592148,
             "recommended": true
           }
         ]
       }
     ],
     "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.1.0",
-    "catalog_version": "0.1.0",
+    "catalog_update_detail": "PSVitaAlive 0.2.0",
+    "catalog_version": "0.2.0",
     "archive_current_link": "",
     "archive_media_item": "",
     "backup_status": "missing",
@@ -50440,72 +50500,6 @@
     "archive_current_link": "https://archive.org/download/psvitaalive-minecraft-pe/minecraftpe.vpk",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "rerulon/negavita",
-    "release_id": "328215185",
-    "tag": "#negavita",
-    "name": "Eugene Onegin: A Novel-in-Electronic Game Remastered · PSVita",
-    "url": "https://github.com/rerulon/negavita/releases/tag/%23negavita",
-    "published": "2026-05-23T03:15:59Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Initial v1.0 (+small fixes)",
-    "assets": [
-      {
-        "name": "Eugene.Onegin-01.00.vpk",
-        "size": 195885335,
-        "download_url": "https://github.com/rerulon/negavita/releases/download/%23negavita/Eugene.Onegin-01.00.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "rerulon",
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive v.1.0 → release #negavita",
-    "catalog_version": "v.1.0",
-    "homebrew_name": "Eugene Onegin Vita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-eugene-onegin-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Eugene Onegin: A Novel-in-Electronic Game Remastered for PSVita.",
-    "homebrew_long_description": "A visual novel based on the immortal novel-in-verse by Alexander Pushkin, released in September 2009. The player acts as an unseen observer, whose decisions can influence the fates of Onegin, Tatyana, and Lensky, as well as guest characters from other works of Russian classics.\n\n- PsVitaAlive -",
-    "homebrew_id": "eugene-onegin-vita",
-    "homebrew_authors": [
-      "fargusjunja"
-    ],
-    "homebrew_version": "v.1.0",
-    "catalog_apps": [
-      {
-        "id": "eugene-onegin-vita",
-        "name": "Eugene Onegin Vita",
-        "icon": "https://archive.org/download/psvitaalive-eugene-onegin-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Eugene Onegin: A Novel-in-Electronic Game Remastered for PSVita.",
-        "long_description": "A visual novel based on the immortal novel-in-verse by Alexander Pushkin, released in September 2009. The player acts as an unseen observer, whose decisions can influence the fates of Onegin, Tatyana, and Lensky, as well as guest characters from other works of Russian classics.\n\n- PsVitaAlive -",
-        "version": "v.1.0",
-        "version_date": "2026-06-25",
-        "author_ids": [
-          "fargusjunja"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-eugene-onegin-vita/eugene-onegin-vita.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Repository",
-            "url": "https://github.com/rerulon/negavita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/psvitaalive-eugene-onegin-vita/eugene-onegin-vita.vpk",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
     "archive_media_item": ""
   }
 ]
