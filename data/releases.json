@@ -1,25 +1,534 @@
 [
   {
     "platform": "github",
-    "repo": "Botarguirix/ShotgunK2Vita",
-    "release_id": "483561544",
-    "tag": "v00.91-alpha",
-    "name": "ShotgunKing2Vita 00.91 alpha",
-    "url": "https://github.com/Botarguirix/ShotgunK2Vita/releases/tag/v00.91-alpha",
-    "published": "2026-12-15T16:46:43Z",
+    "repo": "Swisha33/NFSCVita",
+    "release_id": "484323404",
+    "tag": "v0.8.0",
+    "name": "v0.8.0 — Full Grid",
+    "url": "https://github.com/Swisha33/NFSCVita/releases/tag/v0.8.0",
+    "published": "2026-12-16T05:46:30Z",
     "prerelease": true,
     "draft": false,
-    "body": "# ShotgunKing2Vita 00.91 alpha\n\n## Español\n**Aviso legal:** proyecto no oficial, sin relación con los autores del juego. No incluye archivos del juego. Requiere tu copia legal de The Final Checkmate 1.623b (Steam).\n\nInstalación: instala el VPK (SGKV00002) y copia solo tu `data.sgr` a `ux0:data/shotgunk2vita_steam/`. Actualizar sobre una versión anterior conserva datos, partidas y mods.\n\nNovedades desde 0.78 alpha:\n- Los contornos de los cuadros de movimiento ya se ven con mods (SGK Extra pintaba el tablero del mismo color que el contorno).\n- Mods por `.zip`: copia el zip a `mods_in/` y abre el juego; se instala solo. Se rechazan mods sin `script.lua` ni `modes/` (tumbaban el juego) y rutas peligrosas.\n- Audio con hilo propio, presentación indexada, vigilante contra bloqueos, `performance.cfg` por defecto con LuaJIT.\n\nEstado: alpha, sin comprobar apuntar/disparar con todos los mods ni partidas largas. Este VPK público va unos 5 fps por debajo de las compilaciones privadas con optimizaciones.\n\nSHA-256: a557fa0af846c89452a37278b30d4cda5ff751414140a0038920389a6de2917d\n\n## English\n**Legal notice:** unofficial project, unaffiliated with the game's authors. It ships no game files. You need your own legal copy of The Final Checkmate 1.623b (Steam).\n\nInstall the VPK (SGKV00002) and copy only your `data.sgr` to `ux0:data/shotgunk2vita_steam/`. Updating keeps data, saves and mods.\n\nSince 0.78 alpha: move-square outlines now show under mods; drop-in mod `.zip` install via `mods_in/`; contentless mods rejected; threaded audio, indexed presentation, watchdog, LuaJIT defaults.\n\nStatus: alpha; aiming/shooting with every mod and long sessions are untested. This public VPK runs about 5 fps below private optimized builds.\n",
+    "body": "**Races with AI cars are faster and the sound no longer crackles.** Install the new `NFSCVita.vpk` over the old\none with VitaShell; your game files, saves and settings stay.\n\n**Required plugins:** [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker) and\n[PSVshell](https://github.com/Electry/PSVshell) with the CPU at 500 MHz, as before, and **new:\n[DMR](https://github.com/GrapheneCt/DMR)** (firmware 3.65), which gives the game 16 MB more memory. Without DMR the\ngame still starts, but with less memory for the city.\n\n### Faster\n- **Quick Races with a full field of AI cars: about 27 fps on Low** (v0.7.1: about 19-20). The drawing now runs on\n  its own CPU core alongside the next game frame, and many of the game's busiest routines run as native code.\n- High in races with AI cars: about 24 fps.\n\n### Fixed\n- **Sound crackle with many cars.** The sound mixer ran out of time in busy races; the mixer's routines are native\n  code now, the sound runs at 22050 Hz and its thread gets the priority it needs.\n- **High no longer crashes in races with AI cars.** The world detail ran the graphics memory out; High now uses the\n  world detail of Medium (the other High settings stay).\n- **Crash after restarting a race** many times.\n- **Car highlights on Medium/High** were in the wrong place.\n- The game's own on-screen keyboard is used for names and text.\n\nIcon and LiveArea artwork by u/Either-Version-9577.\n",
+    "assets": [
+      {
+        "name": "LICENSE",
+        "size": 1240,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/LICENSE",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFSCVita-button-icons.zip",
+        "size": 2448,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/NFSCVita-button-icons.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "NFSCVita-movie-converter.zip",
+        "size": 5384,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/NFSCVita-movie-converter.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "NFSCVita.vpk",
+        "size": 16083071,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/NFSCVita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 421,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "THIRD_PARTY.md",
+        "size": 4998,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/THIRD_PARTY.md",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Swisha33",
+    "no_stable_release": true,
+    "homebrew_name": "NFS Carbon",
+    "homebrew_icon": "https://archive.org/download/NFSCVita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Need for Speed Carbon, on the PS Vita",
+    "homebrew_long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
+    "homebrew_id": "nfs-carbon",
+    "homebrew_authors": [
+      "swisha33"
+    ],
+    "homebrew_version": "0.7.1",
+    "catalog_apps": [
+      {
+        "id": "nfs-carbon",
+        "name": "NFS Carbon",
+        "icon": "https://archive.org/download/NFSCVita/icon0.png",
+        "category": "ports",
+        "description": "Need for Speed Carbon, on the PS Vita",
+        "long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
+        "version": "0.7.1",
+        "version_date": "2026-12-11",
+        "author_ids": [
+          "swisha33"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.7.1/NFSCVita.vpk",
+            "size": 16300488,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/NFSCVita/Game%20Files%20for%20PSVA.zip",
+            "size": 4187593114,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "NFSCVITA"
+            ]
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Recommended)",
+            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
+            "size": 5222,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": false
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/Swisha33/NFSCVita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.7.1 → release v0.8.0",
+    "catalog_version": "0.7.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "MetalSyntax/Asphalt-5-Vita",
+    "release_id": "484169170",
+    "tag": "v1.3.0",
+    "name": "Asphalt 5 Vita v1.3.0 — Native menu navigation with physical controls",
+    "url": "https://github.com/MetalSyntax/Asphalt-5-Vita/releases/tag/v1.3.0",
+    "published": "2026-12-16T02:24:01Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# What's new\n\nThe game's menus can now be driven with the D-pad and left stick instead of the touch screen.\n\n- **gxMenu menus**: focus is fed straight into the engine through `GamePad::KeyboardKeyPressed/Released` (bits 8/4/1/2, with `0x100` as confirm), so the engine's own focus index (`+0x78`) and highlight do the navigation. This had to be done at the edge level because Android keycodes never carry the confirmation bit and the touch scheme discards key events.\n- **Main menu (GS_MainMenu)**: its own 2-column spatial navigation (right -> Carrera Ráp. -> Salir/Info/GameLoft and back) by writing `SetSelectedItem`/`+0x7c`; `+0x7c` is cleared on the CROSS frame so `DoBarAction` does not stall.\n- **All other GS_\\*Menu screens** (vehicle select, place/map select, History/Career, events, garage, the girl + gallery, statistics, options): a generic layer enumerates the menu's own rects at runtime, moves focus to the nearest rect in the pressed direction and confirms through the engine's `DoAction(id,0)`. Volume and sensitivity sliders adjust with Left/Right; the gallery advances with a synthetic drag.\n- **Yes/No dialogs (CPanel)**: Left/Right marks Yes/No by painting the engine hover without activating it, CROSS confirms. A `-1` focus index left behind after cancelling a dialog is now sanitized (previously the second attempt to leave the pause menu did not respond).\n- The free virtual cursor (stick pointer) and its overlay are gone.\n- Circle is still BACK in every menu.\n\nCoverage: ~95% of menu screens now have a path with physical controls. Verified end to end on hardware: main menu, pause, the full Options screen (Controls/Video/Sound/Language tabs, sliders included), History -> career, title/loading. Pending hardware verification: garage, map/events, girl/gallery, statistics.\n\nThe VPK went from 5.4 MB to 2.6 MB by quantizing the manual pages at build time (pngquant, copies only; originals untouched, nothing removed).\n\n## Controls\n\n| Input | Action |\n| --- | --- |\n| D-pad / left stick | Move focus, steer |\n| CROSS | Confirm, nitro |\n| SQUARE | Brake |\n| START | Pause |\n| SELECT | Show/hide touch icons in race |\n| Circle | Back in menus |\n\n## Known issues\n\n- The D-pad does not reach the Events entry in the events/History selection yet.\n- In Options, moving down from the last entry wraps to the first (Controls) instead of staying on the last one.\n\n## Install\n\n- Version: v1.3.0 (`VITA_VERSION 01.30`)\n- Asset: `asphalt5.vpk`\n- The game + data still go in `ux0:data/asphalt5/` as usual — the VPK does not include the game data.\n",
+    "assets": [
+      {
+        "name": "asphalt5.vpk",
+        "size": 2757096,
+        "download_url": "https://github.com/MetalSyntax/Asphalt-5-Vita/releases/download/v1.3.0/asphalt5.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MetalSyntax",
+    "homebrew_name": "Asphalt 5",
+    "homebrew_icon": "https://archive.org/download/asphalt-5-ps-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Native PS Vita wrapper/port of Asphalt 5, originally published by Gameloft for Android, built on soloader-boilerplate.",
+    "homebrew_long_description": "Asphalt 5 is Gameloft's arcade racing game, originally released for Android as Asphalt-5-HD-v3.4.1.apk. This port runs the compiled native library (libasphalt5.so) from the Android release directly on the PS Vita's ARM Cortex-A9 processor, using a dynamic loader (soloader) and an Android environment emulation layer (FalsoJNI), with vitaGL providing the GLES 1.1 fixed-function rendering backend.\n\n- PsVitaAlive -",
+    "homebrew_id": "asphalt-5",
+    "homebrew_authors": [
+      "metalsyntax"
+    ],
+    "homebrew_version": "1.2.0",
+    "catalog_apps": [
+      {
+        "id": "asphalt-5",
+        "name": "Asphalt 5",
+        "icon": "https://archive.org/download/asphalt-5-ps-vita/icon0.png",
+        "category": "ports",
+        "description": "Native PS Vita wrapper/port of Asphalt 5, originally published by Gameloft for Android, built on soloader-boilerplate.",
+        "long_description": "Asphalt 5 is Gameloft's arcade racing game, originally released for Android as Asphalt-5-HD-v3.4.1.apk. This port runs the compiled native library (libasphalt5.so) from the Android release directly on the PS Vita's ARM Cortex-A9 processor, using a dynamic loader (soloader) and an Android environment emulation layer (FalsoJNI), with vitaGL providing the GLES 1.1 fixed-function rendering backend.\n\n- PsVitaAlive -",
+        "version": "1.2.0",
+        "version_date": "2026-09-28",
+        "author_ids": [
+          "metalsyntax"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/asphalt-5-ps-vita/asphalt5%20v1.2.0.vpk",
+            "size": 1992294,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/asphalt-5-ps-vita/Game%20Files.zip",
+            "size": 166199296,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "asphalt5"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/MetalSyntax/Asphalt-5-Vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.2.0 → release v1.3.0",
+    "catalog_version": "1.2.0",
+    "archive_current_link": "https://archive.org/download/asphalt-5-ps-vita/asphalt5%20v1.2.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "FWGS/xash3d-fwgs",
+    "release_id": "484104110",
+    "tag": "continuous",
+    "name": "Xash3D FWGS Continuous master Build",
+    "url": "https://github.com/FWGS/xash3d-fwgs/releases/tag/continuous",
+    "published": "2026-12-16T00:59:28Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "buildnum 4276\n",
+    "assets": [
+      {
+        "name": "su.xash.Engine.Compat.i386.flatpak",
+        "size": 16188,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/su.xash.Engine.Compat.i386.flatpak",
+        "content_type": "application/vnd.flatpak"
+      },
+      {
+        "name": "harbour-xash3d-fwgs.aarch64.rpm",
+        "size": 18334328,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/harbour-xash3d-fwgs.aarch64.rpm",
+        "content_type": "application/x-rpm"
+      },
+      {
+        "name": "harbour-xash3d-fwgs.armv7hl.rpm",
+        "size": 18136297,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/harbour-xash3d-fwgs.armv7hl.rpm",
+        "content_type": "application/x-rpm"
+      },
+      {
+        "name": "xash3d-fwgs-amd64.AppImage",
+        "size": 26696184,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-amd64.AppImage",
+        "content_type": "application/vnd.appimage"
+      },
+      {
+        "name": "xash3d-fwgs-android-mappings.tar.zst",
+        "size": 2497852,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-android-mappings.tar.zst",
+        "content_type": "application/zstd"
+      },
+      {
+        "name": "xash3d-fwgs-android.apk",
+        "size": 47535233,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-android.apk",
+        "content_type": "application/vnd.android.package-archive"
+      },
+      {
+        "name": "xash3d-fwgs-apple-amd64.tar.xz",
+        "size": 5529712,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-apple-amd64.tar.xz",
+        "content_type": "application/x-xz"
+      },
+      {
+        "name": "xash3d-fwgs-apple-arm64.tar.xz",
+        "size": 5292392,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-apple-arm64.tar.xz",
+        "content_type": "application/x-xz"
+      },
+      {
+        "name": "xash3d-fwgs-arm64.AppImage",
+        "size": 22731272,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-arm64.AppImage",
+        "content_type": "application/vnd.appimage"
+      },
+      {
+        "name": "xash3d-fwgs-armhf.AppImage",
+        "size": 22068612,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-armhf.AppImage",
+        "content_type": "application/vnd.appimage"
+      },
+      {
+        "name": "xash3d-fwgs-i386.AppImage",
+        "size": 26656120,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-i386.AppImage",
+        "content_type": "application/vnd.appimage"
+      },
+      {
+        "name": "xash3d-fwgs-ios-arm64.ipa",
+        "size": 8242187,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-ios-arm64.ipa",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "xash3d-fwgs-linux-amd64.tar.gz",
+        "size": 28592189,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-amd64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xash3d-fwgs-linux-arm64.tar.gz",
+        "size": 24413741,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-arm64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xash3d-fwgs-linux-armhf.tar.gz",
+        "size": 23656050,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-armhf.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xash3d-fwgs-linux-i386.tar.gz",
+        "size": 28585712,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-i386.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xash3d-fwgs-linux-ppc64el.tar.gz",
+        "size": 22095277,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-ppc64el.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xash3d-fwgs-linux-riscv64.tar.gz",
+        "size": 20563911,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-riscv64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xash3d-fwgs-nswitch.7z",
+        "size": 16809654,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-nswitch.7z",
+        "content_type": "application/x-7z-compressed"
+      },
+      {
+        "name": "xash3d-fwgs-ps4.pkg",
+        "size": 18481152,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-ps4.pkg",
+        "content_type": "application/x-xar"
+      },
+      {
+        "name": "xash3d-fwgs-psvita.7z",
+        "size": 27962839,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-psvita.7z",
+        "content_type": "application/x-7z-compressed"
+      },
+      {
+        "name": "xash3d-fwgs-win32-amd64.7z",
+        "size": 16609529,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-win32-amd64.7z",
+        "content_type": "application/x-7z-compressed"
+      },
+      {
+        "name": "xash3d-fwgs-win32-i386.7z",
+        "size": 18959781,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-win32-i386.7z",
+        "content_type": "application/x-7z-compressed"
+      },
+      {
+        "name": "xashds-linux-amd64.tar.gz",
+        "size": 3561424,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-amd64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xashds-linux-arm64.tar.gz",
+        "size": 3504460,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-arm64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xashds-linux-armhf.tar.gz",
+        "size": 3405326,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-armhf.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xashds-linux-i386.tar.gz",
+        "size": 3492793,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-i386.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xashds-linux-ppc64el.tar.gz",
+        "size": 3674384,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-ppc64el.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "xashds-linux-riscv64.tar.gz",
+        "size": 3230891,
+        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-riscv64.tar.gz",
+        "content_type": "application/x-gtar"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "release_channel": "rolling",
+    "review_required": false,
+    "no_stable_release": true,
+    "homebrew_name": "Xash3D-FWGS",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-xash3d-fwgs/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Port of Xash3D-FWGS for PSVITA.",
+    "homebrew_long_description": "Port of Xash3D-FWGS for PSVITA.\nXash3D-FWGS is an open source re-creation of the GoldSrc engine, a modified Quake Engine running Half-Life, Counter Strike and Team Fortress.\n\nNOTE: Data files are slightly different from vitaXash3D. This means both versions can't be installed at the same time.\n\nNote: this download is hosted on an external server, not GitHub, and may stop working if that server goes down or changes without the catalog knowing.\n\n- PsVitaAlive -",
+    "homebrew_id": "xash3d-fwgs",
+    "homebrew_authors": [
+      "fgsfds",
+      "xash3d-fwgs-team"
+    ],
+    "homebrew_version": "v.continuous",
+    "catalog_apps": [
+      {
+        "id": "xash3d-fwgs",
+        "name": "Xash3D-FWGS",
+        "icon": "https://archive.org/download/psvitaalive-xash3d-fwgs/icon0.png",
+        "category": "ports",
+        "description": "Port of Xash3D-FWGS for PSVITA.",
+        "long_description": "Port of Xash3D-FWGS for PSVITA.\nXash3D-FWGS is an open source re-creation of the GoldSrc engine, a modified Quake Engine running Half-Life, Counter Strike and Team Fortress.\n\nNOTE: Data files are slightly different from vitaXash3D. This means both versions can't be installed at the same time.\n\nNote: this download is hosted on an external server, not GitHub, and may stop working if that server goes down or changes without the catalog knowing.\n\n- PsVitaAlive -",
+        "version": "v.continuous",
+        "version_date": "2023-10-07",
+        "author_ids": [
+          "fgsfds",
+          "xash3d-fwgs-team"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-xash3d-fwgs/xash3d-fwgs.vpk",
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/psvitaalive-xash3d-fwgs/Game%20Files.zip",
+            "size": 1610612736,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "xash3d"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Repositorio",
+            "url": "https://github.com/FWGS/xash3d-fwgs"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive v.continuous → release continuous · Revisión manual: release sin VPK",
+    "catalog_version": "v.continuous",
+    "archive_current_link": "https://archive.org/download/psvitaalive-xash3d-fwgs/xash3d-fwgs.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "DIGP1/VitaTube",
+    "release_id": "484022670",
+    "tag": "v2.2.0",
+    "name": "VitaTube v2.2.0 - Streaming 100% directo (DASH hasta 720p 60fps), scroll infinito y mejoras de UI",
+    "url": "https://github.com/DIGP1/VitaTube/releases/tag/v2.2.0",
+    "published": "2026-12-15T23:19:03Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Nueva actualización de **VitaTube** que elimina la dependencia de servidores externos para la reproducción, añade soporte **Adaptive DASH** con más opciones de calidad y FPS, incorpora **scroll infinito** y mejora la interfaz y estabilidad del reproductor.\r\n\r\n### Novedades principales\r\n- **Reproducción 100% directa desde YouTube (sin servidor externo):** videos, Shorts y directos ahora se extraen y reproducen directamente desde la PS Vita mediante InnerTube (MP4 progresivo, Adaptive DASH y HLS `.m3u8`).\r\n- **Soporte Adaptive DASH (Video + Audio separados):** permite reproducir pistas separadas de video H.264 y audio AAC original, desbloqueando el rango completo de calidades: **`144p`**, **`240p`**, **`360p`**, **`480p`**, **`720p`** y **`720p 60fps`**.\r\n- **Scroll infinito en Inicio y Shorts:** carga automática de nuevos lotes de videos y Shorts sin duplicados mediante tokens de continuación (y reinicio limpio del feed al iniciar o cerrar sesión).\r\n- **Íconos nativos de botones de PS Vita:** nueva iconografía gráfica en la interfaz (`×`, `○`, `□`, `△`, D-pad, `Select` y `Start`).\r\n- **Indicador visual de carga y rebuffering:** nuevo spinner en pantalla al iniciar la reproducción o cuando el reproductor está recargando el buffer.\r\n\r\n### Mejoras de rendimiento y estabilidad\r\n- **Red y streaming optimizados:** memoria de `sceNet` ampliada a `4 MB` y `sceSsl` a `512 KB` para descargas más fluidas, cambios rápidos de calidad y menos interrupciones.\r\n- **Mejor manejo de buffering y descarga:** optimización del hilo de descarga, detección precisa de estados de rebuffering y actualización de `libmpv.a` + compilación con `-O2`.\r\n- **Seguimiento de reproducción más preciso:** reporte mejorado de progreso (*watchtime*) a YouTube y prevención de reportes duplicados al reproducir Shorts en bucle.\r\n\r\n### Instalación\r\n1. Descarga `VitaTube.vpk` en los archivos adjuntos (*Assets*) de este release.\r\n2. Instálalo en tu PS Vita usando **VitaShell** (puedes actualizar directamente sobre `v2.1.0` sin perder tu sesión ni historial).",
+    "assets": [
+      {
+        "name": "VitaTube.vpk",
+        "size": 7649796,
+        "download_url": "https://github.com/DIGP1/VitaTube/releases/download/v2.2.0/VitaTube.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "DIGP1",
+    "homebrew_name": "VitaTube",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-vitatube/icon0.png",
+    "homebrew_category": "media",
+    "homebrew_description": "Unofficial YouTube homebrew client for PS Vita written in C, featuring video & live stream playback via libmpv/FFmpeg, search, and touch controls.",
+    "homebrew_long_description": "Un cliente homebrew de YouTube para PlayStation Vita escrito en C. Permite explorar tendencias, realizar búsquedas con sugerencias en vivo y reproducir tanto videos bajo demanda como transmisiones en directo directamente en la consola mediante `libmpv` y `FFmpeg` acelerados por GXM sobre `vita2d`.",
+    "homebrew_id": "vitatube",
+    "homebrew_authors": [
+      "digp1"
+    ],
+    "homebrew_version": "2.1.0",
+    "catalog_apps": [
+      {
+        "id": "vitatube",
+        "name": "VitaTube",
+        "icon": "https://archive.org/download/psvitaalive-vitatube/icon0.png",
+        "category": "media",
+        "description": "Unofficial YouTube homebrew client for PS Vita written in C, featuring video & live stream playback via libmpv/FFmpeg, search, and touch controls.",
+        "long_description": "Un cliente homebrew de YouTube para PlayStation Vita escrito en C. Permite explorar tendencias, realizar búsquedas con sugerencias en vivo y reproducir tanto videos bajo demanda como transmisiones en directo directamente en la consola mediante `libmpv` y `FFmpeg` acelerados por GXM sobre `vita2d`.",
+        "version": "2.1.0",
+        "version_date": "2026-12-06",
+        "author_ids": [
+          "digp1"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/DIGP1/VitaTube"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-vitatube/vitatube%20v2.1.0.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2.1.0 → release v2.2.0",
+    "catalog_version": "2.1.0",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vitatube/vitatube%20v2.1.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Botarguirix/ShotgunK2Vita",
+    "release_id": "483938200",
+    "tag": "v1.0.1",
+    "name": "ShotgunKing2Vita 1.0.1",
+    "url": "https://github.com/Botarguirix/ShotgunK2Vita/releases/tag/v1.0.1",
+    "published": "2026-12-15T21:52:10Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# ShotgunKing2Vita 1.0.1\n\n## Español\n**Aviso legal:** proyecto no oficial, sin relación con los autores del juego. No incluye archivos del juego. Requiere tu copia legal de The Final Checkmate 1.623b (Steam).\n\nInstalación: instala el VPK (SGKV00002) y copia solo tu `data.sgr` a `ux0:data/shotgunk2vita_steam/`. Actualizar conserva datos, partidas y mods. Los mods se instalan copiando su `.zip` a `mods_in/`.\n\nNovedades desde 1.0: el registro `runtime.log` ya no se escribe de forma síncrona en el hilo principal y la capa HD de texto usa una textura indexada en la GPU con detección de filas cambiadas (menos coste fijo por fotograma). Opciones nuevas de `performance.cfg`: `indexed_present=1` y `overlay_p8=1` (por defecto activas; si el texto HD falla, `overlay_p8=0`).\n\nRendimiento medido en una PS Vita (repetición grabada de 12 719 fotogramas, 500 MHz, una pasada): este VPK público midió **47,9 FPS medios**. No llega a 60 FPS y es unos 10 FPS más lento que una compilación privada con optimizaciones Lua (57,8 FPS), que no se distribuye.\n\nLímites conocidos: sin comprobar apuntar/disparar con todos los mods a la vez ni sesiones muy largas. Si un mod falla, envía el `runtime.log` de `logs/`.\n\nSHA-256: dea48057e381c1c4f5d2704b3185a3ace703e1dfe5b3360e5ace38009165502f\n\n## English\n**Legal notice:** unofficial project, unaffiliated with the game's authors. It ships no game files. You need your own legal copy of The Final Checkmate 1.623b (Steam).\n\nInstall the VPK (SGKV00002) and copy only your `data.sgr` to `ux0:data/shotgunk2vita_steam/`. Updating keeps data, saves and mods. Install mods by copying their `.zip` to `mods_in/`.\n\nSince 1.0: `runtime.log` is no longer written synchronously on the main thread and the HD text layer uses a GPU indexed texture with changed-row detection (lower fixed per-frame cost). New `performance.cfg` options: `indexed_present=1` and `overlay_p8=1` (on by default; if HD text misbehaves, set `overlay_p8=0`).\n\nMeasured on a PS Vita (recorded replay of 12,719 frames, 500 MHz, one pass): this public VPK measured **47.9 mean FPS**. It does not reach 60 FPS and is about 10 FPS slower than a private build with Lua optimizations (57.8 FPS), which is not distributed.\n\nKnown limits: aiming/shooting with every mod enabled at once and very long sessions are untested. If a mod fails, send the `runtime.log` from `logs/`.\n",
     "assets": [
       {
         "name": "ShotgunKing2Vita-steam.vpk",
-        "size": 947823,
-        "download_url": "https://github.com/Botarguirix/ShotgunK2Vita/releases/download/v00.91-alpha/ShotgunKing2Vita-steam.vpk",
+        "size": 948661,
+        "download_url": "https://github.com/Botarguirix/ShotgunK2Vita/releases/download/v1.0.1/ShotgunKing2Vita-steam.vpk",
         "content_type": "application/octet-stream"
       }
     ],
     "author": "Botarguirix",
-    "no_stable_release": true,
     "homebrew_name": "ShotgunK2Vita",
     "homebrew_icon": "https://archive.org/download/ShotgunKing2Vita/icon0.png",
     "homebrew_category": "ports",
@@ -69,13 +578,241 @@
         ]
       }
     ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 00.91-alpha",
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 00.91-alpha → release v1.0.1",
     "catalog_version": "00.91-alpha",
     "archive_current_link": "https://archive.org/download/ShotgunKing2Vita/shotgunk2vita%20v00.91-alpha.vpk",
     "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "danos-x5/NFSUG2_VITA",
+    "release_id": "483769456",
+    "tag": "v0.9.8",
+    "name": "v0.9.8",
+    "url": "https://github.com/danos-x5/NFSUG2_VITA/releases/tag/v0.9.8",
+    "published": "2026-12-15T19:29:11Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Three more car packs, faster car pack installs, Bayview Forever built in, and specific SPEED2.EXE requirements removed. \n\n- New car packs on the Mods tab: the Acura Integra Type-R (DC2) 1.1.5, Honda S2000 (AP1) 2.0.1 and Nissan Silvia (S15) 1.0, downloaded from nfsmods.xyz when you switch them on. \n- Car pack installs are much faster: switching a pack on or off only changes what differs from what is already installed.\n- Car lists are in unlock order: each added car sits next to the stock car it unlocks with.\n- Bayview Forever 0.2.9 (by Broski280) is rebuilt for the Vita as one switch on the Mods tab, off by default. After you beat Caleb it adds endless Stage 6 races, a garage with no slot limit and Rachel's cars, more magazine and DVD covers, unique parts and fairer racer AI.\n- SPEED2.EXE is no longer needed on the Vita: what the game reads from it is built in. A copy in the game folder is ignored.\n",
+    "assets": [
+      {
+        "name": "LICENSE",
+        "size": 1092,
+        "download_url": "https://github.com/danos-x5/NFSUG2_VITA/releases/download/v0.9.8/LICENSE",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFSU2VITA.vpk",
+        "size": 13731019,
+        "download_url": "https://github.com/danos-x5/NFSUG2_VITA/releases/download/v0.9.8/NFSU2VITA.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "THIRD_PARTY.md",
+        "size": 12874,
+        "download_url": "https://github.com/danos-x5/NFSUG2_VITA/releases/download/v0.9.8/THIRD_PARTY.md",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "danos-x5",
+    "homebrew_name": "NFS Underground 2",
+    "homebrew_icon": "https://archive.org/download/NFSUG2_VITA/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Need for Speed Underground 2 port for the PS VITA",
+    "homebrew_long_description": "A fan project that enables you to play your own PC copy of Need For Speed Underground 2 (Version 1.2) on your PS VITA.",
+    "homebrew_id": "nfs-underground-2",
+    "homebrew_authors": [
+      "danos-x5"
+    ],
+    "homebrew_version": "0.9.7",
+    "catalog_apps": [
+      {
+        "id": "nfs-underground-2",
+        "name": "NFS Underground 2",
+        "icon": "https://archive.org/download/NFSUG2_VITA/icon0.png",
+        "category": "ports",
+        "description": "Need for Speed Underground 2 port for the PS VITA",
+        "long_description": "A fan project that enables you to play your own PC copy of Need For Speed Underground 2 (Version 1.2) on your PS VITA.",
+        "version": "0.9.7",
+        "version_date": "2026-12-09",
+        "author_ids": [
+          "danos-x5"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/NFSUG2_VITA/nfs-underground-2%20v0.9.7.vpk",
+            "size": 13057169,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/NFSUG2_VITA/Game%20Files%20for%20PSVA.zip",
+            "size": 2899102925,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "NeedForSpeedUnderground2"
+            ]
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Recommended)",
+            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
+            "size": 5837,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": false
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/danos-x5/NFSUG2_VITA"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.9.7 → release v0.9.8",
+    "catalog_version": "0.9.7",
+    "archive_current_link": "https://archive.org/download/NFSUG2_VITA/nfs-underground-2%20v0.9.7.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "disp06/ps-vita-recomp-demonstar",
+    "release_id": "483653903",
+    "tag": "v1.05",
+    "name": "DemonStar + Secret Missions 1 v1.05 — Standalone VPK with two-Vita ad hoc co-op",
+    "url": "https://github.com/disp06/ps-vita-recomp-demonstar/releases/tag/v1.05",
+    "published": "2026-12-15T17:55:48Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**DemonStar and DemonStar Secret Missions 1 in one standalone VPK. Play solo or team up on two PS Vitas over ad hoc wireless without a router.**\r\n\r\n### Changes in 1.05\r\n- Both games load directly from the installed VPK. No separate data folder or PC file transfer is needed.\r\n- Updated launcher and multiplayer instructions. Existing saves, high scores and settings stay in ux0:data/DemonStar/save/.\r\n- The title ID remains DMST00001. Install DemonStar-1.05.vpk over the previous version using VitaShell.\r\n\r\n### Two-Vita co-op\r\n1. Install 1.05 on both Vitas and enable Wi-Fi. In the launcher, set Play to **Two Vitas, ad-hoc: HOST** on one and **JOIN** on the other.\r\n2. The host chooses the game. Player 2 selects **JOIN player 1's game**. Connect in the system ad hoc dialog.\r\n3. In DemonStar, player 2 presses START to join. In Secret Missions 1, the host selects Start Game → 2 Player Game.\r\n\r\nThe same Wi-Fi mode also supports two Vitas on one router. Both games passed short desktop multiplayer tests. Physical two-Vita ad hoc testing remains unverified.\r\n\r\nOriginal games by Mountain King Studios. PS Vita port by disp06.",
+    "assets": [
+      {
+        "name": "DemonStar-1.05.vpk",
+        "size": 39787920,
+        "download_url": "https://github.com/disp06/ps-vita-recomp-demonstar/releases/download/v1.05/DemonStar-1.05.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "disp06",
+    "homebrew_name": "DemonStar + Secret Missions 1",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-demonstar-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Two vertical shooters in one VPK with two-player ad hoc co-op on two PS Vitas.",
+    "homebrew_long_description": "Play DemonStar and DemonStar Secret Missions 1 by Mountain King Studios from one launcher. Fly solo or team up on two PS Vitas over direct ad hoc wireless without a router. Select HOST on one Vita and JOIN on the other. Shared Wi-Fi is also supported. Both games are included.",
+    "homebrew_id": "demonstar-vita",
+    "homebrew_authors": [
+      "disp06"
+    ],
+    "homebrew_version": "1.05",
+    "catalog_apps": [
+      {
+        "id": "demonstar-vita",
+        "name": "DemonStar + Secret Missions 1",
+        "icon": "https://archive.org/download/psvitaalive-demonstar-vita/icon0.png",
+        "category": "ports",
+        "description": "Two vertical shooters in one VPK with two-player ad hoc co-op on two PS Vitas.",
+        "long_description": "Play DemonStar and DemonStar Secret Missions 1 by Mountain King Studios from one launcher. Fly solo or team up on two PS Vitas over direct ad hoc wireless without a router. Select HOST on one Vita and JOIN on the other. Shared Wi-Fi is also supported. Both games are included.",
+        "version": "1.05",
+        "version_date": "2026-12-15",
+        "author_ids": [
+          "disp06"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-demonstar-vita/demonstar-vita%20v1.05.vpk",
+            "size": 39787920,
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.05",
+    "catalog_version": "1.05",
+    "archive_current_link": "https://archive.org/download/psvitaalive-demonstar-vita/demonstar-vita%20v1.05.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "disp06/Soccer_Physics_ps_vita",
+    "release_id": "483639634",
+    "tag": "v1.02",
+    "name": "Soccer Physics 1.02 for PS Vita — Nightmare CPU and springier rebounds",
+    "url": "https://github.com/disp06/Soccer_Physics_ps_vita/releases/tag/v1.02",
+    "published": "2026-12-15T17:44:27Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Play one-button soccer against the CPU or share a Vita with a friend. Race to five goals or play endless rounds with changing pitches, balls and goals.\r\n\r\n### What's new\r\n- The ball carries more speed in flight. Player touches no longer cancel the next ground bounce, and the beach ball rebounds higher.\r\n- Press **Square** twice from Normal to select **Nightmare**, then choose **1 Player**. The striker anticipates the ball's path and the keeper recovers toward goal. Both have stronger kicks and assisted balance.\r\n- Nightmare tracks which of three interception timings works best after each goal. It saves progress offline across matches. To reset it, close the game and delete only `ux0:data/SOCP00001-ai.bin`.\r\n\r\n### Installation and controls\r\nInstall **SoccerPhysics-1.02.vpk** over v1.01 using VitaShell. All 32 data files are included. Title ID SOCP00001.\r\n\r\nPress Up for red and Triangle for blue in two-player mode, or tap your side of the screen. Start pauses and Select returns to the menu.\r\n\r\nOriginal game by Otto-Ville Ojala. PS Vita port by disp06.",
+    "assets": [
+      {
+        "name": "SoccerPhysics-1.02.vpk",
+        "size": 4831297,
+        "download_url": "https://github.com/disp06/Soccer_Physics_ps_vita/releases/download/v1.02/SoccerPhysics-1.02.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "disp06",
+    "homebrew_name": "Soccer Physics",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-soccer-physics/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "One-button soccer for two players or solo against an adaptive Nightmare CPU.",
+    "homebrew_long_description": "Jump and kick with one button in this PS Vita port of Otto-Ville Ojala’s Soccer Physics. Share a Vita with a friend or face the CPU in first-to-five or endless matches. Pitches, balls and goals change between rounds. Press Square in the menu to cycle through Normal, Godlike and Nightmare. Nightmare anticipates the ball’s path and saves which interception timings work best across offline matches.",
+    "homebrew_id": "soccer-physics",
+    "homebrew_authors": [
+      "disp06"
+    ],
+    "homebrew_version": "1.02",
+    "catalog_apps": [
+      {
+        "id": "soccer-physics",
+        "name": "Soccer Physics",
+        "icon": "https://archive.org/download/psvitaalive-soccer-physics/icon0.png",
+        "category": "ports",
+        "description": "One-button soccer for two players or solo against an adaptive Nightmare CPU.",
+        "long_description": "Jump and kick with one button in this PS Vita port of Otto-Ville Ojala’s Soccer Physics. Share a Vita with a friend or face the CPU in first-to-five or endless matches. Pitches, balls and goals change between rounds. Press Square in the menu to cycle through Normal, Godlike and Nightmare. Nightmare anticipates the ball’s path and saves which interception timings work best across offline matches.",
+        "version": "1.02",
+        "version_date": "2026-12-15",
+        "author_ids": [
+          "disp06"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-soccer-physics/soccer-physics%20v1.02.vpk",
+            "size": 4831297,
+            "recommended": true
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/disp06/Soccer_Physics_ps_vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.02",
+    "catalog_version": "1.02",
+    "archive_current_link": "https://archive.org/download/psvitaalive-soccer-physics/soccer-physics%20v1.02.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -2082,85 +2819,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "disp06/Soccer_Physics_ps_vita",
-    "release_id": "482144257",
-    "tag": "v1.01",
-    "name": "Soccer Physics 1.01 for PS Vita — Single-file installation",
-    "url": "https://github.com/disp06/Soccer_Physics_ps_vita/releases/tag/v1.01",
-    "published": "2026-12-14T18:57:59Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Install **SoccerPhysics-1.01.vpk** with VitaShell. All 32 game data files are included. No extra folder, download or network connection is required to play.\r\n\r\n### Changes since 1.00\r\n- Load graphics, scenes, physics data, music and sound effects directly from the installed application.\r\n- Keep title ID `SOCP00001` for in-place upgrades. Old external files are ignored.\r\n- Include VitaSDK build instructions, pinned Box2D and stb dependencies and a desktop smoke test in the source archive.\r\n\r\n### Play\r\nSelect one player against the CPU or two players on one Vita. Use Up for the left team and Triangle for the right team, or tap the corresponding half of the touch screen. Square changes CPU difficulty in the menu. Start pauses and Select returns to the menu.\r\n\r\nOriginal game by Otto-Ville Ojala. Port maintained by disp06. Package integrity and scripted desktop gameplay checked. Physical PS Vita testing is pending.",
-    "assets": [
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 185,
-        "download_url": "https://github.com/disp06/Soccer_Physics_ps_vita/releases/download/v1.01/SHA256SUMS.txt",
-        "content_type": "text/plain"
-      },
-      {
-        "name": "SoccerPhysics-1.01-source.zip",
-        "size": 4834837,
-        "download_url": "https://github.com/disp06/Soccer_Physics_ps_vita/releases/download/v1.01/SoccerPhysics-1.01-source.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "SoccerPhysics-1.01.vpk",
-        "size": 4829620,
-        "download_url": "https://github.com/disp06/Soccer_Physics_ps_vita/releases/download/v1.01/SoccerPhysics-1.01.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "disp06",
-    "homebrew_name": "Soccer Physics",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-soccer-physics/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "One-button soccer for two players or solo against an adaptive Nightmare CPU.",
-    "homebrew_long_description": "Jump and kick with one button in this PS Vita port of Otto-Ville Ojala’s Soccer Physics. Share a Vita with a friend or face the CPU in first-to-five or endless matches. Pitches, balls and goals change between rounds. Press Square in the menu to cycle through Normal, Godlike and Nightmare. Nightmare anticipates the ball’s path and saves which interception timings work best across offline matches.",
-    "homebrew_id": "soccer-physics",
-    "homebrew_authors": [
-      "disp06"
-    ],
-    "homebrew_version": "1.02",
-    "catalog_apps": [
-      {
-        "id": "soccer-physics",
-        "name": "Soccer Physics",
-        "icon": "https://archive.org/download/psvitaalive-soccer-physics/icon0.png",
-        "category": "ports",
-        "description": "One-button soccer for two players or solo against an adaptive Nightmare CPU.",
-        "long_description": "Jump and kick with one button in this PS Vita port of Otto-Ville Ojala’s Soccer Physics. Share a Vita with a friend or face the CPU in first-to-five or endless matches. Pitches, balls and goals change between rounds. Press Square in the menu to cycle through Normal, Godlike and Nightmare. Nightmare anticipates the ball’s path and saves which interception timings work best across offline matches.",
-        "version": "1.02",
-        "version_date": "2026-12-15",
-        "author_ids": [
-          "disp06"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/disp06/Soccer_Physics_ps_vita/releases/download/v1.02/SoccerPhysics-1.02.vpk",
-            "size": 4831297,
-            "recommended": true
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/disp06/Soccer_Physics_ps_vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.02",
-    "catalog_version": "1.02",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -6626,124 +7284,6 @@
   },
   {
     "platform": "github",
-    "repo": "Swisha33/NFSCVita",
-    "release_id": "478975259",
-    "tag": "v0.7.1",
-    "name": "v0.7.1 — Clear Road",
-    "url": "https://github.com/Swisha33/NFSCVita/releases/tag/v0.7.1",
-    "published": "2026-12-11T23:20:42Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "A small fix-up for v0.7.0. Install the new `NFSCVita.vpk` over the old one with VitaShell; your game files, saves\nand settings stay. Required plugins as before: [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker) and\n[PSVshell](https://github.com/Electry/PSVshell) with the CPU at 500 MHz.\n\n### Fixed\n- **The road on Low is no longer too dark.** The road shader got the wrong brightness values from the port, which\n  left it almost black without console lighting. It now uses the same fixed values as the PC shaders: compared at\n  the same spot, the road is as bright as in the original PC game.\n- **Tyres on Low** used the car body's highlight formula; they now get the tyres' own, as on PC.\n- **Brightness slider:** the picture no longer jumps brighter at exactly 50 % and darker again on either side.\n- **LiveArea:** the Start button shows the Need for Speed Carbon logo from v0.1.2-v0.1.9 again instead of the\n  black box, with the Settings button below it.\n\n### Coming next\n- Performance in races with AI cars is being worked on, but I'm busy right now, so the next bigger update will take\n  a while.\n\nIcon and LiveArea artwork by u/Either-Version-9577.\n",
-    "assets": [
-      {
-        "name": "LICENSE",
-        "size": 1240,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.7.1/LICENSE",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFSCVita-button-icons.zip",
-        "size": 2448,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.7.1/NFSCVita-button-icons.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "NFSCVita-movie-converter.zip",
-        "size": 5384,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.7.1/NFSCVita-movie-converter.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "NFSCVita.vpk",
-        "size": 16300488,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.7.1/NFSCVita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 421,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.7.1/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "THIRD_PARTY.md",
-        "size": 4998,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.7.1/THIRD_PARTY.md",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Swisha33",
-    "no_stable_release": true,
-    "homebrew_name": "NFS Carbon",
-    "homebrew_icon": "https://archive.org/download/NFSCVita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Need for Speed Carbon, on the PS Vita",
-    "homebrew_long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
-    "homebrew_id": "nfs-carbon",
-    "homebrew_authors": [
-      "swisha33"
-    ],
-    "homebrew_version": "0.7.1",
-    "catalog_apps": [
-      {
-        "id": "nfs-carbon",
-        "name": "NFS Carbon",
-        "icon": "https://archive.org/download/NFSCVita/icon0.png",
-        "category": "ports",
-        "description": "Need for Speed Carbon, on the PS Vita",
-        "long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
-        "version": "0.7.1",
-        "version_date": "2026-12-11",
-        "author_ids": [
-          "swisha33"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.7.1/NFSCVita.vpk",
-            "size": 16300488,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/NFSCVita/Game%20Files%20for%20PSVA.zip",
-            "size": 4187593114,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "NFSCVITA"
-            ]
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Recommended)",
-            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
-            "size": 5222,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": false
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/Swisha33/NFSCVita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.7.1",
-    "catalog_version": "0.7.1",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "Rinnegatamante/recvx_vita",
     "release_id": "478827907",
     "tag": "v.1.5.1",
@@ -9432,7 +9972,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/joyrider3774/waternet_embedded/releases/download/v1.1/Vita_Waternet.vpk",
+            "url": "https://archive.org/download/psvitaalive-waternet-embedded/waternet-embedded%20v1.1.vpk",
             "recommended": true
           }
         ]
@@ -9441,10 +9981,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 1.1",
     "catalog_version": "1.1",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-waternet-embedded/waternet-embedded%20v1.1.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -10737,255 +11277,6 @@
   },
   {
     "platform": "github",
-    "repo": "FWGS/xash3d-fwgs",
-    "release_id": "476169041",
-    "tag": "continuous",
-    "name": "Xash3D FWGS Continuous master Build",
-    "url": "https://github.com/FWGS/xash3d-fwgs/releases/tag/continuous",
-    "published": "2026-12-10T04:23:17Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "buildnum 4270\n",
-    "assets": [
-      {
-        "name": "harbour-xash3d-fwgs.aarch64.rpm",
-        "size": 18334328,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/harbour-xash3d-fwgs.aarch64.rpm",
-        "content_type": "application/x-rpm"
-      },
-      {
-        "name": "harbour-xash3d-fwgs.armv7hl.rpm",
-        "size": 18136297,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/harbour-xash3d-fwgs.armv7hl.rpm",
-        "content_type": "application/x-rpm"
-      },
-      {
-        "name": "su.xash.Engine.Compat.i386.flatpak",
-        "size": 11486048,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/su.xash.Engine.Compat.i386.flatpak",
-        "content_type": "application/vnd.flatpak"
-      },
-      {
-        "name": "xash3d-fwgs-amd64.AppImage",
-        "size": 26696184,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-amd64.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "xash3d-fwgs-android-mappings.tar.zst",
-        "size": 2497852,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-android-mappings.tar.zst",
-        "content_type": "application/zstd"
-      },
-      {
-        "name": "xash3d-fwgs-android.apk",
-        "size": 47535233,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-android.apk",
-        "content_type": "application/vnd.android.package-archive"
-      },
-      {
-        "name": "xash3d-fwgs-apple-amd64.tar.xz",
-        "size": 5529712,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-apple-amd64.tar.xz",
-        "content_type": "application/x-xz"
-      },
-      {
-        "name": "xash3d-fwgs-apple-arm64.tar.xz",
-        "size": 5292392,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-apple-arm64.tar.xz",
-        "content_type": "application/x-xz"
-      },
-      {
-        "name": "xash3d-fwgs-arm64.AppImage",
-        "size": 22731272,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-arm64.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "xash3d-fwgs-armhf.AppImage",
-        "size": 22068612,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-armhf.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "xash3d-fwgs-i386.AppImage",
-        "size": 26656120,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-i386.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "xash3d-fwgs-ios-arm64.ipa",
-        "size": 8242187,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-ios-arm64.ipa",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "xash3d-fwgs-linux-amd64.tar.gz",
-        "size": 28592189,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-amd64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-arm64.tar.gz",
-        "size": 24413741,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-arm64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-armhf.tar.gz",
-        "size": 23656050,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-armhf.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-i386.tar.gz",
-        "size": 28585712,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-i386.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-ppc64el.tar.gz",
-        "size": 22095277,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-ppc64el.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-riscv64.tar.gz",
-        "size": 20563911,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-riscv64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-nswitch.7z",
-        "size": 16809654,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-nswitch.7z",
-        "content_type": "application/x-7z-compressed"
-      },
-      {
-        "name": "xash3d-fwgs-ps4.pkg",
-        "size": 18481152,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-ps4.pkg",
-        "content_type": "application/x-xar"
-      },
-      {
-        "name": "xash3d-fwgs-psvita.7z",
-        "size": 27962839,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-psvita.7z",
-        "content_type": "application/x-7z-compressed"
-      },
-      {
-        "name": "xash3d-fwgs-win32-amd64.7z",
-        "size": 16609529,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-win32-amd64.7z",
-        "content_type": "application/x-7z-compressed"
-      },
-      {
-        "name": "xash3d-fwgs-win32-i386.7z",
-        "size": 18959781,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-win32-i386.7z",
-        "content_type": "application/x-7z-compressed"
-      },
-      {
-        "name": "xashds-linux-amd64.tar.gz",
-        "size": 3561424,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-amd64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-arm64.tar.gz",
-        "size": 3504460,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-arm64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-armhf.tar.gz",
-        "size": 3405326,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-armhf.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-i386.tar.gz",
-        "size": 3492793,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-i386.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-ppc64el.tar.gz",
-        "size": 3674384,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-ppc64el.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-riscv64.tar.gz",
-        "size": 3230891,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-riscv64.tar.gz",
-        "content_type": "application/x-gtar"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "release_channel": "rolling",
-    "review_required": false,
-    "no_stable_release": true,
-    "homebrew_name": "Xash3D-FWGS",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-xash3d-fwgs/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Xash3D-FWGS for PSVITA.",
-    "homebrew_long_description": "Port of Xash3D-FWGS for PSVITA.\nXash3D-FWGS is an open source re-creation of the GoldSrc engine, a modified Quake Engine running Half-Life, Counter Strike and Team Fortress.\n\nNOTE: Data files are slightly different from vitaXash3D. This means both versions can't be installed at the same time.\n\nNote: this download is hosted on an external server, not GitHub, and may stop working if that server goes down or changes without the catalog knowing.\n\n- PsVitaAlive -",
-    "homebrew_id": "xash3d-fwgs",
-    "homebrew_authors": [
-      "fgsfds",
-      "xash3d-fwgs-team"
-    ],
-    "homebrew_version": "v.continuous",
-    "catalog_apps": [
-      {
-        "id": "xash3d-fwgs",
-        "name": "Xash3D-FWGS",
-        "icon": "https://archive.org/download/psvitaalive-xash3d-fwgs/icon0.png",
-        "category": "ports",
-        "description": "Port of Xash3D-FWGS for PSVITA.",
-        "long_description": "Port of Xash3D-FWGS for PSVITA.\nXash3D-FWGS is an open source re-creation of the GoldSrc engine, a modified Quake Engine running Half-Life, Counter Strike and Team Fortress.\n\nNOTE: Data files are slightly different from vitaXash3D. This means both versions can't be installed at the same time.\n\nNote: this download is hosted on an external server, not GitHub, and may stop working if that server goes down or changes without the catalog knowing.\n\n- PsVitaAlive -",
-        "version": "v.continuous",
-        "version_date": "2023-10-07",
-        "author_ids": [
-          "fgsfds",
-          "xash3d-fwgs-team"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-xash3d-fwgs/xash3d-fwgs.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/psvitaalive-xash3d-fwgs/Game%20Files.zip",
-            "size": 1610612736,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "xash3d"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/FWGS/xash3d-fwgs"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive v.continuous → release continuous · Revisión manual: release sin VPK",
-    "catalog_version": "v.continuous",
-    "archive_current_link": "https://archive.org/download/psvitaalive-xash3d-fwgs/xash3d-fwgs.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "HenryKun55/black-vita",
     "release_id": "476102943",
     "tag": "v0.9.0",
@@ -11189,105 +11480,6 @@
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "danos-x5/NFSUG2_VITA",
-    "release_id": "475915184",
-    "tag": "v0.9.7",
-    "name": "v0.9.7",
-    "url": "https://github.com/danos-x5/NFSUG2_VITA/releases/tag/v0.9.7",
-    "published": "2026-12-09T22:36:12Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "A hotfix for a crash in career mode's Graphics Shop when a car pack is on.\n\n- Fixed: opening Decals in a career Graphics Shop crashed the game with Bayview's Best on, with any car (issues #46 and #47). Customize from the main menu was not affected.\n",
-    "assets": [
-      {
-        "name": "LICENSE",
-        "size": 1092,
-        "download_url": "https://github.com/danos-x5/NFSUG2_VITA/releases/download/v0.9.7/LICENSE",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFSU2VITA.vpk",
-        "size": 13057169,
-        "download_url": "https://github.com/danos-x5/NFSUG2_VITA/releases/download/v0.9.7/NFSU2VITA.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "THIRD_PARTY.md",
-        "size": 11150,
-        "download_url": "https://github.com/danos-x5/NFSUG2_VITA/releases/download/v0.9.7/THIRD_PARTY.md",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "danos-x5",
-    "homebrew_name": "NFS Underground 2",
-    "homebrew_icon": "https://archive.org/download/NFSUG2_VITA/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Need for Speed Underground 2 port for the PS VITA",
-    "homebrew_long_description": "A fan project that enables you to play your own PC copy of Need For Speed Underground 2 (Version 1.2) on your PS VITA.",
-    "homebrew_id": "nfs-underground-2",
-    "homebrew_authors": [
-      "danos-x5"
-    ],
-    "homebrew_version": "0.9.7",
-    "catalog_apps": [
-      {
-        "id": "nfs-underground-2",
-        "name": "NFS Underground 2",
-        "icon": "https://archive.org/download/NFSUG2_VITA/icon0.png",
-        "category": "ports",
-        "description": "Need for Speed Underground 2 port for the PS VITA",
-        "long_description": "A fan project that enables you to play your own PC copy of Need For Speed Underground 2 (Version 1.2) on your PS VITA.",
-        "version": "0.9.7",
-        "version_date": "2026-12-09",
-        "author_ids": [
-          "danos-x5"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/NFSUG2_VITA/nfs-underground-2%20v0.9.7.vpk",
-            "size": 13057169,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/NFSUG2_VITA/Game%20Files%20for%20PSVA.zip",
-            "size": 2899102925,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "NeedForSpeedUnderground2"
-            ]
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Recommended)",
-            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
-            "size": 5837,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": false
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/danos-x5/NFSUG2_VITA"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.9.7",
-    "catalog_version": "0.9.7",
-    "archive_current_link": "https://archive.org/download/NFSUG2_VITA/nfs-underground-2%20v0.9.7.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -12772,7 +12964,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/WolffsRoom/VitaTuner/releases/download/v0.46.2-alpha.2/VitaTuner-Installer-v0.46.2.vpk",
+            "url": "https://archive.org/download/psvitaalive-vitatuner-installer/vitatuner-installer%20v0.46.2.vpk",
             "size": 297504,
             "recommended": true
           },
@@ -12787,10 +12979,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.46.2",
     "catalog_version": "0.46.2",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vitatuner-installer/vitatuner-installer%20v0.46.2.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -15439,72 +15631,6 @@
   },
   {
     "platform": "github",
-    "repo": "DIGP1/VitaTube",
-    "release_id": "471426383",
-    "tag": "v2.1.0",
-    "name": "VitaTube v2.1.0 - Sistema híbrido con extracción directa de videos y directos (HLS)",
-    "url": "https://github.com/DIGP1/VitaTube/releases/tag/v2.1.0",
-    "published": "2026-12-06T18:21:37Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Actualización enfocada en el rendimiento, la velocidad de arranque y la escalabilidad de VitaTube, introduciendo una arquitectura híbrida de streaming capaz de extraer y reproducir tanto videos como transmisiones en directo directamente desde YouTube en la PS Vita, manteniendo un respaldo automático en caso de fallo.\r\n\r\n**Novedad principal: Carga híbrida para videos y directos**\r\n- Videos bajo demanda directos desde YouTube: VitaTube obtiene primero el flujo MP4 directamente desde InnerTube (ANDROID, ANDROID_VR, IOS y TVHTML5) usando la conexión Wi-Fi de la propia consola, logrando menor latencia y permitiendo escalar a muchos usuarios sin saturar servidores externos.\r\n- Directos en vivo (HLS) directos desde YouTube: ahora los directos (isLive) también se extraen directamente desde el manifiesto HLS (.m3u8) de YouTube. La app incluye un cliente HLS nativo que selecciona la mejor variante compatible, sincroniza los últimos segmentos en tiempo real para mantenerse pegado al vivo y descarga continuamente los segmentos MPEG-TS sin cortes.\r\n- Respaldo híbrido bidireccional automático: si algún video o directo falla por descarga directa (error HTTP/403, restricción o flujo no disponible), el reproductor cambia automáticamente al extractor de respaldo; y si el extractor falla, reintenta por extracción directa.\r\n\r\n**Mejoras en el reproductor y red**\r\n\r\n- Arranque ultrarrápido:\r\n   -  Videos MP4: buffer inicial reducido de 1.5 MB a 768 KB.\r\n   - Directos HLS: buffer inicial ajustado a 256 KB para empezar a reproducir en ~2–3 segundos.\r\n- Lectura progresiva optimizada: manejo secuencial durante la descarga para que libmpv empiece a reproducir en cuanto lee la cabecera del MP4 (moov), evitando bloqueos o saltos prematuros al final del archivo (mdat), y habilitando seek completo al terminar la descarga.\r\n- Descargas más confiables con libcurl: selección automática de User-Agent y cabeceras según el cliente de YouTube usado, reutilización de conexión para segmentos HLS, mejor sincronización de escritura/lectura en disco (fflush) y detección estricta de errores HTTP (>= 400).\r\n- Versión y documentación: VITA_VERSION actualizada a 02.10 y README.md actualizado.\r\n\r\n**Instalación**\r\n\r\n- Descarga VitaTube.vpk.\r\n- Instálalo en tu PS Vita usando VitaShell (puedes actualizar directamente sobre v2.0.0 sin perder tu sesión ni historial).",
-    "assets": [
-      {
-        "name": "VitaTube.vpk",
-        "size": 7620389,
-        "download_url": "https://github.com/DIGP1/VitaTube/releases/download/v2.1.0/VitaTube.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "DIGP1",
-    "homebrew_name": "VitaTube",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-vitatube/icon0.png",
-    "homebrew_category": "media",
-    "homebrew_description": "Unofficial YouTube homebrew client for PS Vita written in C, featuring video & live stream playback via libmpv/FFmpeg, search, and touch controls.",
-    "homebrew_long_description": "Un cliente homebrew de YouTube para PlayStation Vita escrito en C. Permite explorar tendencias, realizar búsquedas con sugerencias en vivo y reproducir tanto videos bajo demanda como transmisiones en directo directamente en la consola mediante `libmpv` y `FFmpeg` acelerados por GXM sobre `vita2d`.",
-    "homebrew_id": "vitatube",
-    "homebrew_authors": [
-      "digp1"
-    ],
-    "homebrew_version": "2.1.0",
-    "catalog_apps": [
-      {
-        "id": "vitatube",
-        "name": "VitaTube",
-        "icon": "https://archive.org/download/psvitaalive-vitatube/icon0.png",
-        "category": "media",
-        "description": "Unofficial YouTube homebrew client for PS Vita written in C, featuring video & live stream playback via libmpv/FFmpeg, search, and touch controls.",
-        "long_description": "Un cliente homebrew de YouTube para PlayStation Vita escrito en C. Permite explorar tendencias, realizar búsquedas con sugerencias en vivo y reproducir tanto videos bajo demanda como transmisiones en directo directamente en la consola mediante `libmpv` y `FFmpeg` acelerados por GXM sobre `vita2d`.",
-        "version": "2.1.0",
-        "version_date": "2026-12-06",
-        "author_ids": [
-          "digp1"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/DIGP1/VitaTube"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-vitatube/vitatube%20v2.1.0.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 2.1.0",
-    "catalog_version": "2.1.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-vitatube/vitatube%20v2.1.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "originalflava/vitaflux",
     "release_id": "471413755",
     "tag": "v0.0.5",
@@ -16728,7 +16854,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/Kristyncredible/VitaBrowser/releases/download/v0.15-beta.1/VitaBrowser-0.15.vpk",
+            "url": "https://archive.org/download/psvitaalive-vitabrowser/vitabrowser%20v0.15.vpk",
             "size": 2712750,
             "recommended": true
           },
@@ -16743,10 +16869,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.15",
     "catalog_version": "0.15",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vitabrowser/vitabrowser%20v0.15.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -23107,68 +23233,6 @@
   },
   {
     "platform": "github",
-    "repo": "disp06/ps-vita-recomp-demonstar",
-    "release_id": "456624967",
-    "tag": "v1.0.4",
-    "name": "DemonStar 1.0.4",
-    "url": "https://github.com/disp06/ps-vita-recomp-demonstar/releases/tag/v1.0.4",
-    "published": "2026-11-24T10:46:59Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "added ad-hoc mode multiplayer",
-    "assets": [
-      {
-        "name": "DemonStar-v1.04.vpk",
-        "size": 30480032,
-        "download_url": "https://github.com/disp06/ps-vita-recomp-demonstar/releases/download/v1.0.4/DemonStar-v1.04.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "disp06",
-    "homebrew_name": "DemonStar + Secret Missions 1",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-demonstar-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Two vertical shooters in one VPK with two-player ad hoc co-op on two PS Vitas.",
-    "homebrew_long_description": "Play DemonStar and DemonStar Secret Missions 1 by Mountain King Studios from one launcher. Fly solo or team up on two PS Vitas over direct ad hoc wireless without a router. Select HOST on one Vita and JOIN on the other. Shared Wi-Fi is also supported. Both games are included.",
-    "homebrew_id": "demonstar-vita",
-    "homebrew_authors": [
-      "disp06"
-    ],
-    "homebrew_version": "1.05",
-    "catalog_apps": [
-      {
-        "id": "demonstar-vita",
-        "name": "DemonStar + Secret Missions 1",
-        "icon": "https://archive.org/download/psvitaalive-demonstar-vita/icon0.png",
-        "category": "ports",
-        "description": "Two vertical shooters in one VPK with two-player ad hoc co-op on two PS Vitas.",
-        "long_description": "Play DemonStar and DemonStar Secret Missions 1 by Mountain King Studios from one launcher. Fly solo or team up on two PS Vitas over direct ad hoc wireless without a router. Select HOST on one Vita and JOIN on the other. Shared Wi-Fi is also supported. Both games are included.",
-        "version": "1.05",
-        "version_date": "2026-12-15",
-        "author_ids": [
-          "disp06"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/disp06/ps-vita-recomp-demonstar/releases/download/v1.05/DemonStar-1.05.vpk",
-            "size": 39787920,
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.05",
-    "catalog_version": "1.05",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "LinuxMint-User/PSVSend",
     "release_id": "456329146",
     "tag": "v2.9.0",
@@ -24509,7 +24573,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/sadports102/anirread-vita/releases/download/V0.1.0/aniread.vpk",
+            "url": "https://archive.org/download/psvitaalive-anirread-vita/anirread-vita%20v0.1.0.vpk",
             "recommended": true
           }
         ]
@@ -24518,10 +24582,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.1.0",
     "catalog_version": "0.1.0",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-anirread-vita/anirread-vita%20v0.1.0.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -39196,7 +39260,7 @@
     ],
     "author": "s1zzle5486",
     "homebrew_name": "VitaDay",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitaday/b0d50ce61015689e959154871efe39587bb2bfd3706ec967529a3dd6f92edf34.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-vitaday/icon0.png",
     "homebrew_category": "utilities",
     "homebrew_description": "A native clock, weather and calendar dashboard for Vita.",
     "homebrew_long_description": "A native clock, weather and calendar dashboard for Vita.",
@@ -39209,7 +39273,7 @@
       {
         "id": "vitaday",
         "name": "VitaDay",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitaday/b0d50ce61015689e959154871efe39587bb2bfd3706ec967529a3dd6f92edf34.png",
+        "icon": "https://archive.org/download/psvitaalive-vitaday/icon0.png",
         "category": "utilities",
         "description": "A native clock, weather and calendar dashboard for Vita.",
         "long_description": "A native clock, weather and calendar dashboard for Vita.",
@@ -39222,7 +39286,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/s1zzle5486/VitaDay/releases/download/v0.10.34/VitaDay-0.10.34.vpk",
+            "url": "https://archive.org/download/psvitaalive-vitaday/vitaday%20v0.10.34.vpk",
             "size": 35409698,
             "recommended": true
           }
@@ -39232,10 +39296,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.10.34",
     "catalog_version": "0.10.34",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vitaday/vitaday%20v0.10.34.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -42491,83 +42555,6 @@
   },
   {
     "platform": "github",
-    "repo": "MetalSyntax/Asphalt-5-Vita",
-    "release_id": "397898053",
-    "tag": "v1.2.0",
-    "name": "Asphalt 5 HD - PS Vita Port v1.2.0",
-    "url": "https://github.com/MetalSyntax/Asphalt-5-Vita/releases/tag/v1.2.0",
-    "published": "2026-09-28T01:59:21Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Asphalt 5 HD - PS Vita Port (v1.2.0) 🏎️💨\r\n\r\n**Asphalt 5** for PS Vita is fully playable from start to finish with physical controls, full\r\naudio and cutscene video.\r\n\r\n### 🆕 What's new in v1.2.0\r\nFixes for the issues reported on GitHub after v1.0 — thanks for the reports!\r\n* **The left analog stick now steers** (and moves Up/Down in menus), exactly like the D-Pad. The\r\n  stick was never switched to analog mode, so it always read as centered.\r\n* **No more crackling in the main menu and results screen.** The mixer no longer jumps the music\r\n  volume every time a UI sound starts or stops. Music volume fades are smooth, stopped sounds fade\r\n  out in ~5 ms instead of being cut mid-wave, and the limiter no longer flattens music peaks.\r\n  Mixing now runs at 44.1 kHz, an exact 2x of the game's 22 kHz sounds, for a cleaner sound. The\r\n  Sound Options menu no longer restarts the song on every frame.\r\n* **The \"You Win / You Lose\" banner can be skipped** with a tap, ❌, Start or ⭕. You no longer\r\n  have to wait for it to go away on its own.\r\n* **Post-race reporter video no longer freezes** for a couple of seconds at the start. Audio and\r\n  video packets are now read in time order.\r\n* **Smoother frame rate in races.** Diagnostic logging written to the memory card on every sound\r\n  start and stick movement caused frame hitches. It's gone from the hot paths.\r\n\r\nThis port uses a custom Android wrapper (soLoader/FalsoJNI) to run the original ARMv6 Android\r\nexecutable natively on the Vita, fully hardware-accelerated via `vitaGL`.\r\n\r\n### ✨ Features\r\n* **Full physical controls.** A custom input router bridges the Vita's buttons with the game's\r\n  native touch engine. It only works with the **Touch Buttons** control scheme, which is set\r\n  automatically on a fresh install.\r\n  * **Menus:** **D-Pad** or **Left Analog Stick** (Up/Down). **❌ (Cross)** selects, **⭕ (Circle)**\r\n    goes back.\r\n  * **\"You Win / You Lose\" banner:** tap, **❌**, **Start** or **⭕** to skip it.\r\n  * **Title screens:** any face button skips.\r\n  * **Racing:**\r\n    * **D-Pad Left/Right, L/R Triggers, or Left Analog Stick** to steer.\r\n    * **❌ (Cross)** for nitro.\r\n    * **🟥 (Square)** to brake / drift.\r\n    * **Start** to pause.\r\n    * **Select** to show / hide the on-screen brake & nitro icons.\r\n* **Custom audio engine.** A 32-bit fixed-point mixer with linear interpolation at 44.1 kHz. It\r\n  follows the engine's routing: looped engine and skid sounds track RPM live, music has a\r\n  dedicated voice that SFX can't steal, and a soft limiter keeps busy scenes clean.\r\n* **Hardware-accelerated graphics** via `vitaGL`.\r\n* **Post-race flow.** The win/lose banner and the results screens advance with a tap or ❌. Held race inputs are released\r\n  cleanly at the state change.\r\n\r\n### ⚠️ Known Issues\r\n* Only the **Touch Buttons** control scheme works with physical controls. Don't switch to Tilt or\r\n  the drag schemes in Options.\r\n* Manual standby (power button sleep/resume mid-game) is untested. Idling is safe.\r\n* Heavy tracks may drop a few frames at busy moments.\r\n* The intro trailer needs its `.mp4` in `ux0:data/asphalt5/data/`. Otherwise it's skipped.\r\n\r\n### 🛠️ Installation Instructions\r\n1. Install `libshacccg.suprx` if you don't have it already (required for vitaGL).\r\n2. Install the provided `asphalt5.vpk`.\r\n3. Extract the game data files (assets) into `ux0:data/asphalt5/`. *(Data files are not\r\n   provided with this release. You must extract them from your own legally obtained copy of the\r\n   Android game.)*\r\n4. Launch the game and enjoy!\r\n\r\n---\r\n*A huge thanks to the PS Vita homebrew community and the vitaGL contributors for making this possible! Let us know your feedback and bug reports.*",
-    "assets": [
-      {
-        "name": "asphalt5.vpk",
-        "size": 2006983,
-        "download_url": "https://github.com/MetalSyntax/Asphalt-5-Vita/releases/download/v1.2.0/asphalt5.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "MetalSyntax",
-    "homebrew_name": "Asphalt 5",
-    "homebrew_icon": "https://archive.org/download/asphalt-5-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Native PS Vita wrapper/port of Asphalt 5, originally published by Gameloft for Android, built on soloader-boilerplate.",
-    "homebrew_long_description": "Asphalt 5 is Gameloft's arcade racing game, originally released for Android as Asphalt-5-HD-v3.4.1.apk. This port runs the compiled native library (libasphalt5.so) from the Android release directly on the PS Vita's ARM Cortex-A9 processor, using a dynamic loader (soloader) and an Android environment emulation layer (FalsoJNI), with vitaGL providing the GLES 1.1 fixed-function rendering backend.\n\n- PsVitaAlive -",
-    "homebrew_id": "asphalt-5",
-    "homebrew_authors": [
-      "metalsyntax"
-    ],
-    "homebrew_version": "1.2.0",
-    "catalog_apps": [
-      {
-        "id": "asphalt-5",
-        "name": "Asphalt 5",
-        "icon": "https://archive.org/download/asphalt-5-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "Native PS Vita wrapper/port of Asphalt 5, originally published by Gameloft for Android, built on soloader-boilerplate.",
-        "long_description": "Asphalt 5 is Gameloft's arcade racing game, originally released for Android as Asphalt-5-HD-v3.4.1.apk. This port runs the compiled native library (libasphalt5.so) from the Android release directly on the PS Vita's ARM Cortex-A9 processor, using a dynamic loader (soloader) and an Android environment emulation layer (FalsoJNI), with vitaGL providing the GLES 1.1 fixed-function rendering backend.\n\n- PsVitaAlive -",
-        "version": "1.2.0",
-        "version_date": "2026-09-28",
-        "author_ids": [
-          "metalsyntax"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/asphalt-5-ps-vita/asphalt5%20v1.2.0.vpk",
-            "size": 1992294,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/asphalt-5-ps-vita/Game%20Files.zip",
-            "size": 166199296,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "asphalt5"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/MetalSyntax/Asphalt-5-Vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.2.0",
-    "catalog_version": "1.2.0",
-    "archive_current_link": "https://archive.org/download/asphalt-5-ps-vita/asphalt5%20v1.2.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "TheGh0stShip/VitaCybiko",
     "release_id": "397525976",
     "tag": "v0.1.19-preview",
@@ -42778,161 +42765,6 @@
     "catalog_update_detail": "PSVitaAlive 1.1",
     "catalog_version": "1.1",
     "archive_current_link": "https://archive.org/download/psvitaalive-bikerace-vita/bikerace-vita%20v1.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "ONElua/AdrenalineBubbleManager",
-    "release_id": "396268347",
-    "tag": "6.24",
-    "name": "Adrenaline Bubble Manager v6.24",
-    "url": "https://github.com/ONElua/AdrenalineBubbleManager/releases/tag/6.24",
-    "published": "2026-09-25T03:26:49Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## Changelog\r\n\r\n### 6.24\r\n\r\n### Online resources\r\n- Fixed download of the VitaBubbles catalog and resource packs (No longer uses http.get / http.getfile for these requests).\r\n- JSON uses http.down (RAM); large ZIP packs use http.download to disk.",
-    "assets": [
-      {
-        "name": "AdrenalineBubbleManager.vpk",
-        "size": 10528394,
-        "download_url": "https://github.com/ONElua/AdrenalineBubbleManager/releases/download/6.24/AdrenalineBubbleManager.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "ONElua",
-    "homebrew_name": "Adrenaline Bubbles Manager",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-adrenaline-bubbles-manager/icon0.png",
-    "homebrew_category": "games",
-    "homebrew_description": "",
-    "homebrew_long_description": "This useful application allows you to make personalized bubbles with 'icon' and 'title' of your PSP content (HBS/PSX/ISO/CSO) quick and easy.(It doesn't work on Adrenaline 8).",
-    "homebrew_id": "adrenaline-bubbles-manager",
-    "homebrew_authors": [
-      "onelua"
-    ],
-    "homebrew_version": "6.24",
-    "catalog_apps": [
-      {
-        "id": "adrenaline-bubbles-manager",
-        "name": "Adrenaline Bubbles Manager",
-        "icon": "https://archive.org/download/psvitaalive-adrenaline-bubbles-manager/icon0.png",
-        "category": "games",
-        "description": "",
-        "long_description": "This useful application allows you to make personalized bubbles with 'icon' and 'title' of your PSP content (HBS/PSX/ISO/CSO) quick and easy.(It doesn't work on Adrenaline 8).",
-        "version": "6.24",
-        "version_date": "2026-09-25",
-        "author_ids": [
-          "onelua"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-adrenaline-bubbles-manager/adrenaline-bubbles-manager%20v6.24.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/ONElua/AdrenalineBubbleManager/releases/tag/6.20"
-          },
-          {
-            "type": "Repository",
-            "name": "Repositorio",
-            "url": "https://github.com/ONElua/AdrenalineBubbleManager"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 6.24",
-    "catalog_version": "6.24",
-    "archive_current_link": "https://archive.org/download/psvitaalive-adrenaline-bubbles-manager/adrenaline-bubbles-manager%20v6.24.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "memory-hunter/arcaea-vita",
-    "release_id": "395894480",
-    "tag": "1.0",
-    "name": "First release",
-    "url": "https://github.com/memory-hunter/arcaea-vita/releases/tag/1.0",
-    "published": "2026-09-24T17:02:48Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "This is the first release.\r\nHas been tested moderately. It shouldn't crash in any menus and is able to go into gameplay just fine.",
-    "assets": [
-      {
-        "name": "arcaea.vpk",
-        "size": 2723249,
-        "download_url": "https://github.com/memory-hunter/arcaea-vita/releases/download/1.0/arcaea.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "memory-hunter",
-    "homebrew_name": "Arcaea",
-    "homebrew_icon": "https://archive.org/download/arcaea-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "PS Vita .so loader port of Arcaea",
-    "homebrew_long_description": "Arcaea is a mobile rhythm game developed by lowiro, released on March 9, 2017. The game known for its deep storyline and unique gameplay mechanics; players tap, hold, and slide on a musical arc as they follow notes that appear in time with music. It also features both \"sky\" and \"ground\" notes that players must interact with.\n\n- PsVitaAlive -",
-    "homebrew_id": "arcaea",
-    "homebrew_authors": [
-      "memoryhunter"
-    ],
-    "homebrew_version": "1.0",
-    "catalog_apps": [
-      {
-        "id": "arcaea",
-        "name": "Arcaea",
-        "icon": "https://archive.org/download/arcaea-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "PS Vita .so loader port of Arcaea",
-        "long_description": "Arcaea is a mobile rhythm game developed by lowiro, released on March 9, 2017. The game known for its deep storyline and unique gameplay mechanics; players tap, hold, and slide on a musical arc as they follow notes that appear in time with music. It also features both \"sky\" and \"ground\" notes that players must interact with.\n\n- PsVitaAlive -",
-        "version": "1.0",
-        "version_date": "2026-09-24",
-        "author_ids": [
-          "memoryhunter"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/arcaea-ps-vita/arcaea%20v1.0.vpk",
-            "size": 2726298,
-            "recommended": true
-          },
-          {
-            "type": "Data Files",
-            "name": "FMOD Libs",
-            "url": "https://archive.org/download/psvitaalive-geometry-dash-vita/Data%20Files.zip",
-            "size": 1468006,
-            "extract_path": "ur0:data/"
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/arcaea-ps-vita/Game%20Files.zip",
-            "size": 505833062,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "arcaea"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/memory-hunter/arcaea-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0",
-    "catalog_version": "1.0",
-    "archive_current_link": "https://archive.org/download/arcaea-ps-vita/arcaea%20v1.0.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
