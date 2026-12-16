@@ -1,50 +1,558 @@
 [
   {
     "platform": "github",
-    "repo": "Swisha33/NFSCVita",
-    "release_id": "484323404",
-    "tag": "v0.8.0",
-    "name": "v0.8.0 — Full Grid",
-    "url": "https://github.com/Swisha33/NFSCVita/releases/tag/v0.8.0",
-    "published": "2026-12-16T05:46:30Z",
+    "repo": "SaNch0sE/azahar-vita-mh4u",
+    "release_id": "485169047",
+    "tag": "0.4.14-beta",
+    "name": "Azahar MH4U 0.4.14-beta",
+    "url": "https://github.com/SaNch0sE/azahar-vita-mh4u/releases/tag/0.4.14-beta",
+    "published": "2026-12-16T17:10:43Z",
     "prerelease": true,
     "draft": false,
-    "body": "**Races with AI cars are faster and the sound no longer crackles.** Install the new `NFSCVita.vpk` over the old\none with VitaShell; your game files, saves and settings stay.\n\n**Required plugins:** [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker) and\n[PSVshell](https://github.com/Electry/PSVshell) with the CPU at 500 MHz, as before, and **new:\n[DMR](https://github.com/GrapheneCt/DMR)** (firmware 3.65), which gives the game 16 MB more memory. Without DMR the\ngame still starts, but with less memory for the city.\n\n### Faster\n- **Quick Races with a full field of AI cars: about 27 fps on Low** (v0.7.1: about 19-20). The drawing now runs on\n  its own CPU core alongside the next game frame, and many of the game's busiest routines run as native code.\n- High in races with AI cars: about 24 fps.\n\n### Fixed\n- **Sound crackle with many cars.** The sound mixer ran out of time in busy races; the mixer's routines are native\n  code now, the sound runs at 22050 Hz and its thread gets the priority it needs.\n- **High no longer crashes in races with AI cars.** The world detail ran the graphics memory out; High now uses the\n  world detail of Medium (the other High settings stay).\n- **Crash after restarting a race** many times.\n- **Car highlights on Medium/High** were in the wrong place.\n- The game's own on-screen keyboard is used for names and text.\n\nIcon and LiveArea artwork by u/Either-Version-9577.\n",
+    "body": "Azahar for the PS Vita, built on [Grarak's beta-1](https://github.com/Grarak/azahar/releases/tag/beta-1), with optimisations for **Monster Hunter 4 Ultimate** (USA and Europe) and **Monster Hunter XX**. Other games run as in beta-1. Beta: back up your saves.\n\nBeta-1's new CPU and GPU emulation fixes the lighting and dark ground of our 0.3 builds, and our changes bring MH4U to 30 fps in the places we test (beta-1 alone ran them at 67–84% speed).\n\n> [!IMPORTANT]\n> The MH4U optimisations are tested with the **USA** game (`0004000000126300`) and its **1.3 (v1.1) update**, and since 0.4.13-beta with the **European** game (`0004000000126100`) and its **1.1 update**, both with the **Heavenfall mod**. Other regions or versions may run slower or show problems.\n\nNo game files are included: you need your own decrypted copy of the game and its update.\n\n## New in 0.4.14-beta\n\n> [!IMPORTANT]\n> **Restart your console after installing.** The kernel plugin changed, and the console keeps the old one loaded until a restart (the app tells you so if you forget).\n\n- **Exiting the app: two changes against the console freeze some of you still see** ([#2](https://github.com/SaNch0sE/azahar-vita-mh4u/issues/2)). We couldn't reproduce that freeze, so please tell us in the issue whether it's gone for you.\n  - On exit, the app no longer makes a display call that can crash some plugins (VitaGrafix, while its overlay is showing). One report's exit log stops just before that call.\n  - If the app dies while it still holds the GPU, the kernel plugin now gives the GPU back in more cases instead of leaving the console frozen. This is **[greencalxtal](https://github.com/greencalxtal)'s fix** ([Grarak/azahar#8](https://github.com/Grarak/azahar/pull/8)), thank you! We added a guard so that it leaves crash reports and standby alone.\n- **Finer exit steps** in `ux0:data/azahar/exit_steps.txt`, so a report shows more exactly where an exit stopped.\n\n## In 0.4.13-beta\n\n- **MH4U Europe now gets the same optimisations as the USA game** ([#4](https://github.com/SaNch0sE/azahar-vita-mh4u/issues/4)). Until now the European game ran without any of them, which is why it was slower. In town, at internal resolution 1.25x with the speed limit off, the European game with Heavenfall went from **104% to 129% speed** (about 31 to 38 fps), level with the USA game (127% in the same spot); without the mod, from 108% to 142%. The game's settings start as the USA game's (see *What's in it for MH4U*).\n- **Monster Hunter XX: the game tells the emulator about its GPU buffers**, as MH4U has since 0.4.11-beta, so the emulator no longer checks that memory page by page before every draw. At 1.25x with the speed limit off: a fight went from 113–122% to **134–137% speed**, the hub from 126% to **134%**. Tested with the Japanese game and the English patch's update, with a single-screen mod.\n- Both games rewrite some buffers while the GPU is still drawing from them; such a buffer now goes back to the emulator's own checks instead of making the game wait for the GPU each time.\n\n> [!WARNING]\n> **Savestates made with 0.4.13-beta or newer** of MHXX or of MH4U (Europe) don't load in older versions (they crash there).\n\n## Which download?\n\n| File | Installs as | Settings |\n|---|---|---|\n| **`Azahar-MH4U-0.4.14-beta.vpk`** (recommended) | **Azahar MH4U**, a separate app next to Azahar | its own (`settings-AZAHMH4UB.txt`) |\n| `Azahar-0.4.14-beta-replaces-Azahar.vpk` | **Azahar**, over upstream Azahar | Azahar's (`settings.txt`) |\n\nWe recommend **Azahar MH4U**: you keep upstream Azahar installed and can update it whenever a new version comes out, while Azahar MH4U stays your MH4U app. Both apps use `ux0:data/azahar`, so games, installed updates, saves, savestates, mods and cheats are shared: install the game update once and play it in either app. Only settings are separate (Azahar MH4U copies Azahar's on its first start), so changing a setting in one doesn't reset the other's. Run one app at a time.\n\n## Install\n\n1. **A PS Vita** on firmware 3.60, 3.65, 3.68 or 3.73.\n2. **The app.** Copy the vpk to the Vita and install it with VitaShell. The kernel plugin ships inside the vpk: nothing to add to taiHEN's `config.txt` (if you added `azaharnative.skprx` there for Azahar 0.1, remove that line and reboot).\n3. **The game.** Put your decrypted Monster Hunter 4 Ultimate (USA or Europe) `.3ds` / `.cci` / `.cxi` in `ux0:data/azahar/roms/`.\n4. **The update** (USA: 1.3, v1.1; Europe: 1.1). Put your decrypted update `.cia` in `ux0:data/azahar/roms/` too. Start the app, select the update in the game list and press **Install**. You can delete the `.cia` afterwards.\n5. **The Heavenfall mod** (menus on one screen; the port is tuned for it):\n   1. Open the web installer, https://popzol.github.io/4u-heavenfall-mod-beta/, on a PC or phone. Your game is never uploaded.\n   2. Choose your **base game** file (the same decrypted `.3ds`), not the update `.cia`.\n   3. Options: **Single Screen mode** on; **HUD size** **80%** (with the HUD drawn at 1.5x it's sharp and readable; the default 70% is small on the Vita); **Aspect ratio**: tick *Allow other aspect ratios (EXPERIMENTAL)* and choose **16:9**; keep the quality-of-life (\"other\") module on. Layered Gear and the mod's cheats are your choice.\n   4. Press **Make the mod**, download the zip and extract it. You get a folder named `0004000000126300` (USA) or `0004000000126100` (Europe).\n   5. Copy that folder to `ux0:data/azahar/load/mods/`, so that you have `ux0:data/azahar/load/mods/0004000000126300/romfs` (or `.../0004000000126100/romfs`). To change the mod later, delete that folder first and copy the new one in.\n6. **CPU at 500 MHz** (recommended). Set it with a clock plugin before starting a game. Higher clocks make the console warmer. 444 MHz may be enough since 0.4.7-beta (still being tested): try it to save a little battery.\n7. **Start the game.** In the game's START menu, third page, **Mod Settings → Display**: aspect ratio **16:9** if you made the mod with it, **FPS: 30**, 3D mode off.\n\n## What's in it for MH4U\n\nAlways on for MH4U (USA and Europe), listed under **Patches → SaNch0sE optimizations**:\n\n- **Geometry batches:** grass, sprites and particles go to the GPU in fewer, larger batches.\n- **Hidden screen not drawn:** with the single-screen layout, the bottom screen's draws are skipped.\n- **GPU buffers reported:** the game tells the emulator where its models and textures are and when it rewrites them.\n- **Full speed from a cold start:** the intro and Val Habar no longer run slowly until a savestate is taken or loaded.\n- **Performance profile:** the app is compiled with upstream's profile merged with recordings of MH4U and MHXX on this code.\n\nMH4U starts with these settings (pause menu → **Game settings**, all yours to change):\n\n- Layout **single** screen, Widescreen **stretch**\n- Internal resolution **1.25x**, HUD resolution **1.5x**\n- Even frame pacing **on**, Vsync **on**\n- Touch a hidden bottom screen **off**\n\nIf MH4U already has settings of its own (for example copied from Azahar's file), those are kept: set the values above by hand.\n\nThe options behind them:\n\n- **Patches → HUD resolution:** draws the HUD and text at a higher resolution than the 3D scene, e.g. the scene at 1.25x with the HUD at 1.5x. It applies only above the internal resolution. (Whole-screen 1.5x is too heavy: about 17 fps.)\n- **Patches → Per-vertex effect lighting:** see-through lit effects lit per corner instead of per pixel, and without shadows (off by default; recommended on for MHXX).\n- **Patches → Fast shadows:** one shadow-map read per lit pixel instead of four (on by default; off gives soft shadow edges).\n- **Patches → Parallel geometry:** effect particles built side by side on the GPU (off by default in MH4U; on in MHXX).\n- **Patches → Even frame pacing (experimental):** with vsync on, holds an early frame so frames are shown two refreshes apart. Costs about one refresh (17 ms) of delay. If it looks worse to you, turn it off.\n- **Display → Smooth picture at Native:** at 1x, smooth scaling instead of pixel for pixel (off by default).\n- **Controls → Touch a hidden bottom screen:** off so stray touches don't open bottom-screen menus.\n\n## Known issues\n\n- Exiting the app or quitting a game can still hang. In most cases the app recovers by itself after 20 seconds and starts again on the game list: wait about half a minute before holding the power button, and send us the crash zip, or the exit steps if the console stayed frozen (see *Reporting a problem*).\n- Closing the app from outside while a game runs (for example from a PC with a developer tool) freezes the console. Use the app's own **Quit game** and **Exit**.\n- After many hours or a Wi-Fi drop, the console's kernel memory can run out: the app closes with an error (C1-2569-2) or the console restarts when the app starts. A console restart clears it.\n- Tested in the intro, the character select, Val Habar, the quest counter, fields and hunt savestates. The European game is tested so far from the start into town only. Not yet tested: long sessions, every menu, other versions.\n- MH4U Europe with Heavenfall: the two Heavenfall search speed-ups of 0.4.11-beta are USA-only for now (the European mod's code is laid out differently); they are skipped, with no effect on the game.\n\n- **USB video** can leave a game on its loading screen forever when another USB plugin (such as `udcd_uvc`) is installed: keep **System → USB video** off. If it happened, hold the power button to restart, then turn the option off before starting a game.\n- MHXX with Per-vertex effect lighting on: some ground patches show light lines inside a monster's shadow (the price of the effect speed-up; turn the option off to avoid it).\n- MHXX at internal resolution 1.25x for the whole picture still dips (to 23–25 fps) for a moment when a wyvern takes off, and slows down when many effects are on screen (for example Glavenus's fire): use 1x with HUD 1.25x if it bothers you.\n- Savestates are not meant for older versions: MH4U ones made with 0.4.11-beta or newer, and MHXX or MH4U (Europe) ones made with 0.4.13-beta or newer, may fail or crash there.\n\n## Reporting a problem\n\nOpen an issue with the app (Azahar MH4U or Azahar), where in the game it happens and what you did just before (for example: quit the game from its menu, saved, then exited Azahar).\n\nAfter a crash or a stuck exit, the app shows \"Azahar crashed and started again\" and names a zip in `ux0:data/azahar/crashes/`: attach that zip (the newest one). It holds the crash report, the exit steps and a memory dump of the app. If the console froze and you had to hold the power button, there is no zip: attach `ux0:data/azahar/exit_steps.txt` instead, copied **before** you start the app again (starting it moves the file to `exit_steps-last.txt`, which works too).\n\nIt also helps to list your taiHEN plugins (`ur0:tai/config.txt`, or `ux0:tai/config.txt`).\n",
+    "assets": [
+      {
+        "name": "Azahar-0.4.14-beta-replaces-Azahar.vpk",
+        "size": 8511216,
+        "download_url": "https://github.com/SaNch0sE/azahar-vita-mh4u/releases/download/0.4.14-beta/Azahar-0.4.14-beta-replaces-Azahar.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Azahar-MH4U-0.4.14-beta.vpk",
+        "size": 8511997,
+        "download_url": "https://github.com/SaNch0sE/azahar-vita-mh4u/releases/download/0.4.14-beta/Azahar-MH4U-0.4.14-beta.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "no_stable_release": true,
+    "homebrew_name": "Monster Hunter 4 Ultimate",
+    "homebrew_icon": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "A port of the Azahar 3DS emulator, built on Grarak's PS Vita port and tuned for one game: Monster Hunter 4 Ultimate.",
+    "homebrew_long_description": "A port of the Azahar 3DS emulator, built on Grarak's PS Vita port and tuned for one game: Monster Hunter 4 Ultimate.",
+    "homebrew_id": "monster-hunter-4-ultimate",
+    "homebrew_authors": [
+      "sanch0se"
+    ],
+    "homebrew_version": "0.3.2",
+    "catalog_apps": [
+      {
+        "id": "monster-hunter-4-ultimate",
+        "name": "Monster Hunter 4 Ultimate",
+        "icon": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/icon0.png",
+        "category": "ports",
+        "description": "A port of the Azahar 3DS emulator, built on Grarak's PS Vita port and tuned for one game: Monster Hunter 4 Ultimate.",
+        "long_description": "A port of the Azahar 3DS emulator, built on Grarak's PS Vita port and tuned for one game: Monster Hunter 4 Ultimate.",
+        "version": "0.3.2",
+        "version_date": "2026-11-18",
+        "author_ids": [
+          "sanch0se"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/MH4U%20v0.3.2a.vpk",
+            "size": 8704357,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 2791728742,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "mh4u"
+            ]
+          },
+          {
+            "type": "Plugin",
+            "name": "mh4unative.skprx",
+            "url": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/mh4unative.skprx",
+            "size": 24678,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/mh4unative.skprx",
+            "required": true
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Recommended)",
+            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
+            "size": 5222,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": true
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/SaNch0sE/azahar-vita-mh4u"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.3.2 → release 0.4.14-beta · Revisión manual: 2 VPK diferentes",
+    "catalog_version": "0.3.2",
+    "archive_current_link": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/MH4U%20v0.3.2a.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "devwithzachary/LinuxOnVita",
+    "release_id": "485053915",
+    "tag": "v2.0.0-BETA-6",
+    "name": "2.0.0-BETA-6",
+    "url": "https://github.com/devwithzachary/LinuxOnVita/releases/tag/v2.0.0-BETA-6",
+    "published": "2026-12-16T15:49:05Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "LinuxOnVita 2.0.0-BETA-6 is the final beta release before 2.0.0 stable, adding full PlayStation TV support alongside desktop and installer fixes.\r\n\r\n### What's New\r\n- Added PlayStation TV HDMI digital audio output so sound plays cleanly through your television or monitor speakers.\r\n- Added PlayStation TV USB Host support for wired keyboards, mice, touchscreens, gamepads, and USB storage devices.\r\n- Added PlayStation TV wired Ethernet support with automatic network startup and status reporting in the first-launch installer.\r\n- Added physical USB keyboard typing, USB mouse cursor control, and USB touchscreen support inside the first-launch setup wizard.\r\n- Added a dedicated Power and Session dialog for the bottom-right taskbar power icon with Log Out, Restart to VitaOS, and Power Off buttons.\r\n\r\n### What's Changed\r\n- Expanded the boot splash screen to fill 1280x720 HDMI displays edge-to-edge on PlayStation TV consoles.\r\n- Updated the Wi-Fi setup step in the first-launch installer to highlight active wired Ethernet connections and allow continuing directly with Cross or Enter.\r\n- Updated repository documentation, hardware compatibility tables, and contributor guidelines for v2.0.0.\r\n- Updated the Vita launcher app and package metadata to v2.0.0-BETA-6.\r\n\r\n### What's Fixed\r\n- Fixed PlayStation TV 1280x720 HDMI video output alignment so the screen renders cleanly without horizontal shearing or offset.\r\n- Fixed console boot messages bleeding over the first-launch installer screen on startup.\r\n- Fixed the bottom-right desktop taskbar power button failing to respond to clicks on its session action buttons.\r\n\r\n### Not Yet Done\r\n- Final cross-hardware verification across PS Vita 1000, PS Vita 2000, and PlayStation TV before cutting the stable v2.0.0 release.\r\n\r\n### Installation\r\n1. Download `LinuxOnVita.vpk` (or `LinuxOnVita-release-v2.0.0-BETA-6.zip` for standalone boot files).\r\n2. Transfer `LinuxOnVita.vpk` to your PS Vita or PlayStation TV and install it via VitaShell.\r\n3. Launch **LinuxOnVita** and press **CROSS (X)** on **Launch Linux** (or **TRIANGLE** to update existing boot files on your storage partition).",
+    "assets": [
+      {
+        "name": "LinuxOnVita-release-v2.0.0-BETA-6.zip",
+        "size": 64719939,
+        "download_url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v2.0.0-BETA-6/LinuxOnVita-release-v2.0.0-BETA-6.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "LinuxOnVita.vpk",
+        "size": 22197541,
+        "download_url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v2.0.0-BETA-6/LinuxOnVita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "devwithzachary",
+    "stable_release": {
+      "platform": "github",
+      "repo": "devwithzachary/LinuxOnVita",
+      "tag": "v1.8.0",
+      "release_id": "473426046",
+      "published": "2026-12-08T08:25:31Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "LinuxOnVita-release-v1.8.0.zip",
+          "size": 75740595,
+          "download_url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v1.8.0/LinuxOnVita-release-v1.8.0.zip",
+          "content_type": "application/zip"
+        },
+        {
+          "name": "LinuxOnVita.vpk",
+          "size": 25857312,
+          "download_url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v1.8.0/LinuxOnVita.vpk",
+          "content_type": "application/octet-stream"
+        }
+      ]
+    },
+    "homebrew_name": "LinuxOnVita",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-linuxonvita/icon0.png",
+    "homebrew_category": "demos",
+    "homebrew_description": "Linux... on the PS Vita!",
+    "homebrew_long_description": "A complete distribution, automated build environment, and handheld userland for running **Linux 6.12** on hacked PlayStation Vita consoles (HENlo / HENkaku / Ensō 3.60 & 3.65).",
+    "homebrew_id": "linuxonvita",
+    "homebrew_authors": [
+      "devwithzachary"
+    ],
+    "homebrew_version": "2.0.0-BETA-4",
+    "catalog_apps": [
+      {
+        "id": "linuxonvita",
+        "name": "LinuxOnVita",
+        "icon": "https://archive.org/download/psvitaalive-linuxonvita/icon0.png",
+        "category": "demos",
+        "description": "Linux... on the PS Vita!",
+        "long_description": "A complete distribution, automated build environment, and handheld userland for running **Linux 6.12** on hacked PlayStation Vita consoles (HENlo / HENkaku / Ensō 3.60 & 3.65).",
+        "version": "2.0.0-BETA-4",
+        "version_date": "2026-12-15",
+        "author_ids": [
+          "devwithzachary"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/devwithzachary/LinuxOnVita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-linuxonvita/linuxonvita%20v2.0.0-BETA-4.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2.0.0-BETA-4 → release v2.0.0-BETA-6",
+    "catalog_version": "2.0.0-BETA-4",
+    "archive_current_link": "https://archive.org/download/psvitaalive-linuxonvita/linuxonvita%20v2.0.0-BETA-4.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "maxxieheart/towers-rebuilt-vita",
+    "release_id": "484909894",
+    "tag": "v1.8",
+    "name": "The Towers Rebuilt 1.8",
+    "url": "https://github.com/maxxieheart/towers-rebuilt-vita/releases/tag/v1.8",
+    "published": "2026-12-16T14:13:52Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**The Towers Rebuilt 1.8 - the installer, European discs and sixteen missing pieces**\r\n\r\nAn unofficial PS Vita port of *The Lord of the Rings: The Two Towers* (2002), rewritten as readable C.\r\n\r\n**This download contains no game data.** You need your own copy of the game: the Xbox disc (USA or European), and optionally the PS2 disc (USA or European) for the DualShock's button pictures.\r\n\r\n### The easy way: the installer (new)\r\n1. Download `TowersRebuiltInstaller.exe` (Windows 10 or 11) and start it.\r\n2. Choose your **Xbox disc image** and, if you have it, your **PS2 disc image**. Then choose where to make the folder.\r\n3. Leave the boxes ticked and press **Install**. If they're needed, it fetches FFmpeg (to convert the films), the community's translations, and the latest `LOTR.vpk`.\r\n4. Follow `READ ME - how to copy.txt` in the folder it made: copy `LOTR.vpk` and the `lotr` folder to the Vita, then install `LOTR.vpk` with VitaShell.\r\n\r\nThe installer checks that your discs are the right versions and reads the images directly, so there's nothing to extract first. It keeps everything on your PC. The folder it makes holds your own game data: please don't share it.\r\n\r\n**Sharper textures (optional, added to the installer on 16 December):** if you have your own copy of the GameCube HD Texture Remaster pack, choose its folder under **GameCube HD pack** and the **Sharper textures** box ticks itself. The installer matches the pack's pictures to the game's textures and makes the 2x and 4x sets for the options' *Textures* row (about 25 minutes, about 220 MB more). Textures the pack has no picture for keep the disc's.\r\n\r\nYou can still do it **by hand**: see the [README](https://github.com/maxxieheart/towers-rebuilt-vita#download).\r\n\r\n**Updating from 1.5 or 1.0:** install `LOTR.vpk` over the old version in VitaShell. Your saves and settings stay.\r\n\r\n### What's new\r\n- **The installer**: it makes the Vita's whole folder from your disc images, with nothing to install or build.\r\n- **European discs**:\r\n  - The European Xbox disc works through the installer. Its levels are put together the way the USA disc has them, and its WMA music is converted to the format the game plays. Tested on all 14 levels.\r\n  - The European PS2 disc works too. Its loading screens, languages and films match the USA disc's.\r\n- **The PS2 disc's Stormfront Studios logo and title card** now play after the opening film. Neither console version showed them.\r\n\r\n### What's fixed\r\nSixteen things the original game does that the port had left unconnected. Each was checked against the original's code:\r\n- The bow's target glow stayed at the hero's feet.\r\n- Arrows and weapons didn't set off triggers.\r\n- Burst arrows didn't set enemies on fire.\r\n- Heads didn't turn toward their target.\r\n- In the death view, the Eye didn't fade in.\r\n- Particles had no wind.\r\n- Explosions and weapon clashes always made the same sound.\r\n- The films' timed sounds were missing.\r\n- The stick acted wrongly after a camera cut, and a timed camera didn't end properly.\r\n- Bird flocks cast shadows.\r\n- The camera shook regardless of distance.\r\n- The fight camera ignored its limits.\r\n- The perfect-rating glow didn't keep up.\r\n- A projectile slot wasn't reset.\r\n- **Enemies walked straight through crates and props** instead of going round what stands in a room.\r\n\r\n### What's in this release\r\n- `LOTR.vpk`: the game (title ID `LOTR00002`, version 01.80), its own bubble, LiveArea and start-button pictures, 91 trophies with their own icons (needs NoTrpDrm), and the 46-page manual. There are no pictures from the game.\r\n- `TowersRebuiltInstaller.exe`: the installer. It holds only the port's own tools and two open fonts.\r\n\r\n### You will need on the Vita\r\n- HENkaku / Enso and VitaShell\r\n- `ur0:data/libshacccg.suprx` (ShaRKF00D)\r\n- **Strongly recommended:** CapUnlocker, for the fourth CPU core\r\n- Optional: NoTrpDrm, for the trophies\r\n\r\n### Known problems\r\n- Co-op and Versus are still being worked on.\r\n- Extra controllers have not been tried with real ones yet.\r\n- The rest are listed under *Status* in the README.\r\n\r\nVersions 1.5 and 1.0 are still available below.\r\n\r\nSHA-256:\r\n- `LOTR.vpk`: `cf3e9d639fb94f0be902b3683a6532ae43e533f89983f7ab57a0a59f9ffbfb84`\r\n- `TowersRebuiltInstaller.exe`: `5173a79d313670d66842f3dae25ee53140fc09ff53dec36ffdc1407178d2c368`\r\n\r\n*Not affiliated with or endorsed by Electronic Arts, Stormfront Studios, Middle-earth Enterprises, New Line Cinema, Warner Bros., Microsoft or Sony.*\r\n",
+    "assets": [
+      {
+        "name": "LOTR.vpk",
+        "size": 9343484,
+        "download_url": "https://github.com/maxxieheart/towers-rebuilt-vita/releases/download/v1.8/LOTR.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "TowersRebuiltInstaller.exe",
+        "size": 31132428,
+        "download_url": "https://github.com/maxxieheart/towers-rebuilt-vita/releases/download/v1.8/TowersRebuiltInstaller.exe",
+        "content_type": "application/x-msdownload"
+      }
+    ],
+    "author": "maxxieheart",
+    "homebrew_name": "The Towers Rebuilt",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-towers-rebuilt-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial readable C rewrite of LOTR: The Two Towers, ported to the PS Vita from XBOX",
+    "homebrew_long_description": "An unofficial, non-commercial port of *The Lord of the Rings: The Two Towers* (2002) to the PS Vita**. The game's code has been rewritten by hand as readable C, function by function, using the PS2 and Xbox releases as references. The Vita runs the rewritten game natively, with its own renderer, sound mixer and controls. It is not an emulator, and it is not a recompilation.",
+    "homebrew_id": "towers-rebuilt-vita",
+    "homebrew_authors": [
+      "maxxieheart"
+    ],
+    "homebrew_version": "1.5",
+    "catalog_apps": [
+      {
+        "id": "towers-rebuilt-vita",
+        "name": "The Towers Rebuilt",
+        "icon": "https://archive.org/download/psvitaalive-towers-rebuilt-vita/icon0.png",
+        "category": "ports",
+        "description": "Unofficial readable C rewrite of LOTR: The Two Towers, ported to the PS Vita from XBOX",
+        "long_description": "An unofficial, non-commercial port of *The Lord of the Rings: The Two Towers* (2002) to the PS Vita**. The game's code has been rewritten by hand as readable C, function by function, using the PS2 and Xbox releases as references. The Vita runs the rewritten game natively, with its own renderer, sound mixer and controls. It is not an emulator, and it is not a recompilation.",
+        "version": "1.5",
+        "version_date": "2026-12-13",
+        "author_ids": [
+          "maxxieheart"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/maxxieheart/towers-rebuilt-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/maxxieheart/towers-rebuilt-vita/releases/download/v1.5/LOTR.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.5 → release v1.8",
+    "catalog_version": "1.5",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "krappaU/pokerogue-vita",
+    "release_id": "484700879",
+    "tag": "dev-build",
+    "name": "Dev build 1.2.5",
+    "url": "https://github.com/krappaU/pokerogue-vita/releases/tag/dev-build",
+    "published": "2026-12-16T11:36:03Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "Test build for the developer's console, not for players: install a release instead.\nInstall it once with VitaShell; from 0.58 on, a dev build installs new test builds by itself.\n1.2.5 main dbcab6f - Phaser 4: delete the texture each new DynamicTexture leaves behind (1.2.5)\nFrom CI run https://github.com/krappaU/pokerogue-vita/actions/runs/49785869204",
+    "assets": [
+      {
+        "name": "build.json",
+        "size": 290,
+        "download_url": "https://github.com/krappaU/pokerogue-vita/releases/download/dev-build/build.json",
+        "content_type": "application/json"
+      },
+      {
+        "name": "pokerogue-1.2.5-dev-run49785869204.vpk",
+        "size": 3682174,
+        "download_url": "https://github.com/krappaU/pokerogue-vita/releases/download/dev-build/pokerogue-1.2.5-dev-run49785869204.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "stable_release": {
+      "platform": "github",
+      "repo": "krappaU/pokerogue-vita",
+      "tag": "v1.2",
+      "release_id": "481227860",
+      "published": "2026-12-14T07:06:42Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "pokerogue-1.2.vpk",
+          "size": 3591853,
+          "download_url": "https://github.com/krappaU/pokerogue-vita/releases/download/v1.2/pokerogue-1.2.vpk",
+          "content_type": "application/octet-stream"
+        }
+      ]
+    },
+    "homebrew_name": "PokeRogue",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-pokerogue-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial PS Vita homebrew client for PokeRogue (beta): plays the live game online with cloud saves, or offline, in an embedded QuickJS runtime with native rendering",
+    "homebrew_long_description": "An unofficial PlayStation Vita homebrew client for PokeRogue. It runs the **live pokerogue.net game**, which means automatic updates, online accounts and cloud saves, much like the online mode of Admiral-Billy's PokeRogue App on desktop and Android. It can also play an offline build of the game from the memory card.",
+    "homebrew_id": "pokerogue-vita",
+    "homebrew_authors": [
+      "krappau"
+    ],
+    "homebrew_version": "1.2",
+    "catalog_apps": [
+      {
+        "id": "pokerogue-vita",
+        "name": "PokeRogue",
+        "icon": "https://archive.org/download/psvitaalive-pokerogue-vita/icon0.png",
+        "category": "ports",
+        "description": "Unofficial PS Vita homebrew client for PokeRogue (beta): plays the live game online with cloud saves, or offline, in an embedded QuickJS runtime with native rendering",
+        "long_description": "An unofficial PlayStation Vita homebrew client for PokeRogue. It runs the **live pokerogue.net game**, which means automatic updates, online accounts and cloud saves, much like the online mode of Admiral-Billy's PokeRogue App on desktop and Android. It can also play an offline build of the game from the memory card.",
+        "version": "1.2",
+        "version_date": "2026-12-14",
+        "author_ids": [
+          "krappau"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/krappaU/pokerogue-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-pokerogue-vita/pokerogue-vita%20v1.2.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.2 → release dev-build",
+    "catalog_version": "1.2",
+    "archive_current_link": "https://archive.org/download/psvitaalive-pokerogue-vita/pokerogue-vita%20v1.2.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "theheroGAC/BrewStoreVita",
+    "release_id": "484693354",
+    "tag": "1.08",
+    "name": "1.08",
+    "url": "https://github.com/theheroGAC/BrewStoreVita/releases/tag/1.08",
+    "published": "2026-12-16T11:33:05Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "### Added\r\n- **Persistent startup version cache (`ux0:data/BrewStore/vercache.txt`)**: Caches `eboot.bin`/version probe results per `(dir_name, param.sfo APP_VER, param.sfo mtime, eboot.bin size, eboot.bin mtime)` (`bs_scan_games_ex()` in `scan.c`), eliminating repeated deep binary scans on subsequent launches.\r\n- **Live startup scan progress & deep-scan skip**\r\n### Changed\r\n- Faster catalog & eboot scanning\r\n### Fixed\r\n- Startup hang at `2%` (\"Scanning installed apps...\")",
+    "assets": [
+      {
+        "name": "BrewStoreVita.vpk",
+        "size": 5727429,
+        "download_url": "https://github.com/theheroGAC/BrewStoreVita/releases/download/1.08/BrewStoreVita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "theheroGAC",
+    "homebrew_name": "BrewStore",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-brewstorevita/icon0.png",
+    "homebrew_category": "utilities",
+    "homebrew_description": "A homebrew store front-end for the PlayStation Vita that browses the Brewology catalog directly on the console.",
+    "homebrew_long_description": "A homebrew store front-end for the PlayStation Vita that browses the Brewology catalog directly on the console.",
+    "homebrew_id": "brewstorevita",
+    "homebrew_authors": [
+      "theherogac"
+    ],
+    "homebrew_version": "1.07",
+    "catalog_apps": [
+      {
+        "id": "brewstorevita",
+        "name": "BrewStore",
+        "icon": "https://archive.org/download/psvitaalive-brewstorevita/icon0.png",
+        "category": "utilities",
+        "description": "A homebrew store front-end for the PlayStation Vita that browses the Brewology catalog directly on the console.",
+        "long_description": "A homebrew store front-end for the PlayStation Vita that browses the Brewology catalog directly on the console.",
+        "version": "1.07",
+        "version_date": "2026-12-15",
+        "author_ids": [
+          "theherogac"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/theheroGAC/BrewStoreVita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-brewstorevita/brewstorevita%20v1.07.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.07 → release 1.08",
+    "catalog_version": "1.07",
+    "archive_current_link": "https://archive.org/download/psvitaalive-brewstorevita/brewstorevita%20v1.07.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Reyanon/VitaSim",
+    "release_id": "484691329",
+    "tag": "v1.1.0",
+    "name": "v1.1.0",
+    "url": "https://github.com/Reyanon/VitaSim/releases/tag/v1.1.0",
+    "published": "2026-12-16T11:28:56Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "## What's new\n\n**New**\n- Superstar celebrities and fans added: Studio Town lots get their famous visitors and fans.\n- Hot Date and Vacation townies added: their families are made when you enter the neighbourhood.\n- Family bar members off the lot added: click a portrait to bring them home.\n- Ghost and zombie tint added: ghosts, zombies and pale Sims look as in the original.\n- Eyedropper item names added: the name of the item under the cursor is shown while picking.\n\n**Improved**\n- Studio Town runs faster on the Vita.\n- PIP windows cause fewer hitches.\n- In touch mode, moving the cursor with the stick previews floors and wallpaper.\n- Touching a panel no longer moves the cursor.\n- Townie creation progress is shown as a simple line, without a window.\n\n**Fixed**\n- Animations could slow down for a long time after travelling (e.g. a karaoke singer stuck on stage).\n- Sims could fail to walk away from an object right beside them.\n- Placing, moving or selling an object did not update the floor under it at once.\n- Creepy Hollow houses did not cost MagiCoins.\n- Inventory group buttons all showed the same group.\n- A newborn's name box was not empty.\n- The pet skills page was laid out wrong.\n- Makin' Magic trip payments (Spook Show, duels) did not follow the original's rules.\n- Faces of Sims born or made during play were missing until the lot was reloaded.\n- A family left without members kept its house.\n- A Sim saved while leaving on a trip could stay off the lot for good when the trip's custom content was missing.\n- Removing custom content that replaced game objects could make stairs, phones and windows disappear.\n- Curtains hung over some windows were drawn behind the window frame.\n- Custom floors and wallpapers could not be placed in older houses (\"Location out of bounds\").\n- The Vita could go to sleep while the game was running.\n\nBug reports: please use the [issue tracker](https://github.com/Reyanon/VitaSim/issues).\n",
+    "assets": [
+      {
+        "name": "VitaSim-v1.1.0-lgpl-sources.zip",
+        "size": 10313208,
+        "download_url": "https://github.com/Reyanon/VitaSim/releases/download/v1.1.0/VitaSim-v1.1.0-lgpl-sources.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "VitaSim-v1.1.0-relink-kit.zip",
+        "size": 4167348,
+        "download_url": "https://github.com/Reyanon/VitaSim/releases/download/v1.1.0/VitaSim-v1.1.0-relink-kit.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "VitaSim-v1.1.0-translations.zip",
+        "size": 197565,
+        "download_url": "https://github.com/Reyanon/VitaSim/releases/download/v1.1.0/VitaSim-v1.1.0-translations.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "VitaSim_v1.1.0.vpk",
+        "size": 3673680,
+        "download_url": "https://github.com/Reyanon/VitaSim/releases/download/v1.1.0/VitaSim_v1.1.0.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Reyanon",
+    "homebrew_name": "VitaSim",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-vitasim/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "The Sims Legacy Collection for PS Vita",
+    "homebrew_long_description": "VitaSim is a new engine, written from scratch for the PS Vita, that plays The Sims (2000) from the files of your own copy of The Sims Legacy Collection. It aims to look and behave as closely as possible to the original PC game.",
+    "homebrew_id": "vitasim",
+    "homebrew_authors": [
+      "reyanon"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "vitasim",
+        "name": "VitaSim",
+        "icon": "https://archive.org/download/psvitaalive-vitasim/icon0.png",
+        "category": "ports",
+        "description": "The Sims Legacy Collection for PS Vita",
+        "long_description": "VitaSim is a new engine, written from scratch for the PS Vita, that plays The Sims (2000) from the files of your own copy of The Sims Legacy Collection. It aims to look and behave as closely as possible to the original PC game.",
+        "version": "1.0.0",
+        "version_date": "2026-12-13",
+        "author_ids": [
+          "reyanon"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Reyanon/VitaSim"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-vitasim/vitasim%20v1.0.0.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.0 → release v1.1.0",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vitasim/vitasim%20v1.0.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Swisha33/NFSCVita",
+    "release_id": "484571168",
+    "tag": "v0.8.1",
+    "name": "v0.8.1 — Plugin Check",
+    "url": "https://github.com/Swisha33/NFSCVita/releases/tag/v0.8.1",
+    "published": "2026-12-16T09:52:54Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "**A language setting and a check for the required plugins.** Install the new `NFSCVita.vpk` over the old one with\nVitaShell; your game files, saves and settings stay. The game itself runs as in v0.8.0.\n\n### New\n- **`language` setting** (LiveArea Settings screen or `nfscvita.cfg`). `auto` (default) uses English text when\n  `LANGUAGES/English_*.bin` is in your game folder, otherwise the language your copy has; `german`, `french`,\n  `spanish` and the others pick a language whose files are in `LANGUAGES`. A copy installed in another language\n  plays in that language. The **voices** are part of `SOUND/SPEECH` and stay those of your copy: for English voices,\n  copy `SOUND/SPEECH` and `LANGUAGES` from an English install (README, \"Languages\").\n- **Plugin check.** Before the game starts, a message names any required plugin (CapUnlocker, PSVshell, DMR) that is\n  missing from the `*KERNEL` section of your tai `config.txt`, with a pointer to the README. Cross starts the game\n  anyway, Circle closes. `plugin_check=off` turns it off.\n",
     "assets": [
       {
         "name": "LICENSE",
         "size": 1240,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/LICENSE",
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.1/LICENSE",
         "content_type": "application/octet-stream"
       },
       {
         "name": "NFSCVita-button-icons.zip",
         "size": 2448,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/NFSCVita-button-icons.zip",
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.1/NFSCVita-button-icons.zip",
         "content_type": "application/zip"
       },
       {
         "name": "NFSCVita-movie-converter.zip",
         "size": 5384,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/NFSCVita-movie-converter.zip",
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.1/NFSCVita-movie-converter.zip",
         "content_type": "application/zip"
       },
       {
         "name": "NFSCVita.vpk",
-        "size": 16083071,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/NFSCVita.vpk",
+        "size": 16047381,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.1/NFSCVita.vpk",
         "content_type": "application/octet-stream"
       },
       {
         "name": "SHA256SUMS.txt",
         "size": 421,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/SHA256SUMS.txt",
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.1/SHA256SUMS.txt",
         "content_type": "text/plain; charset=utf-8"
       },
       {
         "name": "THIRD_PARTY.md",
         "size": 4998,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.0/THIRD_PARTY.md",
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.1/THIRD_PARTY.md",
         "content_type": "application/octet-stream"
       }
     ],
@@ -109,13 +617,90 @@
         ]
       }
     ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.8.0",
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.8.0 → release v0.8.1",
     "catalog_version": "0.8.0",
     "archive_current_link": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.8.0.vpk",
     "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Asukate/mkxp-z-vita",
+    "release_id": "484425706",
+    "tag": "v0.7.5-alpha",
+    "name": "HardRPG 0.7.5 Alpha: faster MV and MZ games, 15 game fixes",
+    "url": "https://github.com/Asukate/mkxp-z-vita/releases/tag/v0.7.5-alpha",
+    "published": "2026-12-16T07:43:23Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "**Faster MV and MZ games, and fixes for 15 reported games.** MV and MZ games now draw on their own CPU core, start faster and use less memory. More RPG Maker games start, and the in-game menu follows your Vita's Circle/Cross setting.\n\n## RPG Maker MV and MZ\n\n- **Save anywhere:** the in-game menu (L+R+Start) has six save-state slots. Square saves where you stand on a map, even where the game does not let you save, and the confirm button loads the slot, even in the middle of a battle. They are kept apart from the game's own saves.\n- **Faster:** drawing runs on its own CPU core, and many common plugins (YEP, VisuStella, Olivia, Terrax lights, PrettySleekGauges) do less work each frame. Fear & Hunger 1 and 2 battles and menus are faster, screen fades run at full speed, and the Fear & Hunger 2 item menu no longer crashes (#46, #59). In Fear & Hunger 2, climbing a ladder no longer shows another character for a moment, and battles stay smooth in long sessions.\n- **Faster start and lower memory use:** boot, the database load and music start sooner, and big games keep more memory free.\n- **Resume from crash** saves smaller snapshots less often, so games with huge event data no longer pause for it.\n- **Idol of Fear** (#44): no longer stops after the title screen.\n- **Your Turn To Die** (#47): the touchscreen works as a mouse. A tap clicks where you touch, a two-finger tap is a right-click, and a pointer arrow shows where the game sees the mouse.\n- **Noelle Does Her Best!** (#50): the menu opens, and games with thousands of files in one folder open them fast. Games run at full speed after loading a save.\n- **Older MV games** (before MV 1.5), such as Nymphomania Paradox (#49), get past the loading screen.\n- **Harem in Another World** (#63): no longer runs out of memory while loading its translation.\n- **Escaped Chasm** (#64): its WebM videos play, and waiting for a button press no longer slows the game to a crawl.\n- **WebP pictures, autoplay videos** and more browser features that plugins use.\n- **Encrypted games:** when a game needs a decryption key, a guide explains where to put it.\n\n## RPG Maker XP, VX and VX Ace\n\n- **Vitamin Quest 2ND Attract** (#51): starts. Games with very big data files use less memory.\n- **Princess of Zeven** (#52): a standing picture no longer stays on screen after its scene ends.\n- **Kodachi** (#53) and **Bible Violet** (#55): the title screen, maps, characters and darkness draw. HardRPG stands in for the Windows picture DLLs these games use.\n- **Demoness Litty** (#54): its translation's broken event scripts and text codes no longer stop the game.\n- **Didnapper** (#57): the video scenes play and pictures wider or taller than 4096 pixels draw.\n- **Pokémon Iberia** (#61), **Pokémon Reborn** and **Pokémon Nova**: start.\n- **To the Moon** repacks (#45) with a version picker start straight into the game.\n- **N.P.C. Dreams:** QuickSkill no longer starts another turn after a battle ends.\n- **LonaRPG and other big VX Ace games:** no longer freeze the Vita when graphics memory runs low on a map change. Very large map pictures load in pieces.\n- **Faster:** VX Ace games start faster, and Continue and Load screens with many saves open sooner.\n\n## Everywhere\n\n- **Circle or Cross** (#56): the launcher and HardRPG's own menus in every engine (L+R+Start menu, cheats, keyboard) confirm with the button your Vita uses. Games keep their own controls.\n- **CPU speed setting** in Settings, and an opt-in power log.\n- **The stats overlay** in MV and MZ games shows the full stats.\n- **Background art** in the launcher changes without a flash.\n- **DLsite games** whose folder or title has the product code (RJ...) get the right artwork and details.\n- **Fewer files on your memory card:** MV and MZ games no longer write a log for every session. A log is written only when a game stops with an error, and only the newest 5 are kept.\n\n## Updating\n\n- **VitaDB Downloader, NeoVitaDB Downloader or VitaForge:** search for HardRPG on the Vita and install the update from there. The stores can take a few hours or more after the GitHub release to show the new version.\n- **GitHub:** download HardRPG-0.7.5.vpk from the release page and install it over HardRPG.\n\nEither way, it keeps the same application ID and your game folders, saves and settings stay.\n\nThis is still an alpha: compatibility and speed vary by game. See the [compatibility list](https://github.com/Asukate/mkxp-z-vita/blob/v0.7.5-alpha/docs/COMPATIBILITY.md).\n\n## Support HardRPG\n\nHardRPG is free and made by one person, and this release alone took more than a week and a half of daily work. A star helps more players find it. Sponsoring, monthly or one-time, pays for the time and tools that bring more games and engines to the Vita: Pokémon games, bigger games, and every new MV and MZ release.\n\n- **Star:** press Star at the top of github.com/Asukate/mkxp-z-vita.\n- **Sponsor:** github.com/sponsors/Asukate, monthly or one-time, any amount.\n\n<!-- --><p align=\"center\"><a href=\"https://github.com/Asukate/mkxp-z-vita\"><img src=\"https://github.com/Asukate/mkxp-z-vita/raw/v0.7.5-alpha/docs/images/how-to-star.gif\" width=\"440\" alt=\"How to star HardRPG\"></a> <a href=\"https://github.com/sponsors/Asukate\"><img src=\"https://github.com/Asukate/mkxp-z-vita/raw/v0.7.5-alpha/docs/images/how-to-sponsor.gif\" width=\"440\" alt=\"How to sponsor HardRPG\"></a></p>\n\n<!-- 7e4c8385d343f0621d446ca5b1a7711124d7ef92e9765cc1488b624ec9cfb28f -->\n",
+    "assets": [
+      {
+        "name": "HardRPG-0.7.5.vpk",
+        "size": 45653103,
+        "download_url": "https://github.com/Asukate/mkxp-z-vita/releases/download/v0.7.5-alpha/HardRPG-0.7.5.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Asukate",
+    "no_stable_release": true,
+    "homebrew_name": "HardRPG",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-mkxp-z-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "HardRPG: play RPG Maker XP, VX, VX Ace, 2000 and 2003 games on PS Vita.",
+    "homebrew_long_description": "Copy your games to the Vita and play them from a game library with covers. XP, VX and VX Ace games run natively on mkxp-z-vita, this repository's Vita port of mkxp-z. RPG Maker 2000 and 2003 games run on the EasyRPG Player that comes built in. RPG Maker Dante 98 and Dante 98 II games (the PC-98 RPG Makers) run natively on a built-in port of OpenDT. It is free, open source homebrew for any Vita with HENkaku or Ensō.",
+    "homebrew_id": "mkxp-z-vita",
+    "homebrew_authors": [
+      "asukate"
+    ],
+    "homebrew_version": "0.7.0-alpha",
+    "catalog_apps": [
+      {
+        "id": "mkxp-z-vita",
+        "name": "HardRPG",
+        "icon": "https://archive.org/download/psvitaalive-mkxp-z-vita/icon0.png",
+        "category": "ports",
+        "description": "HardRPG: play RPG Maker XP, VX, VX Ace, 2000 and 2003 games on PS Vita.",
+        "long_description": "Copy your games to the Vita and play them from a game library with covers. XP, VX and VX Ace games run natively on mkxp-z-vita, this repository's Vita port of mkxp-z. RPG Maker 2000 and 2003 games run on the EasyRPG Player that comes built in. RPG Maker Dante 98 and Dante 98 II games (the PC-98 RPG Makers) run natively on a built-in port of OpenDT. It is free, open source homebrew for any Vita with HENkaku or Ensō.",
+        "version": "0.7.0-alpha",
+        "version_date": "2026-12-07",
+        "author_ids": [
+          "asukate"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Asukate/mkxp-z-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-mkxp-z-vita/mkxp-z-vita%20v0.7.0-alpha.vpk",
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files (EasyRPG Test Demo)",
+            "url": "https://archive.org/download/psvitaalive-mkxp-z-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 36400559,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "hardrpg/games/PSVitaAlive - EasyRPG TestGame 2000"
+            ]
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.7.0-alpha → release v0.7.5-alpha",
+    "catalog_version": "0.7.0-alpha",
+    "archive_current_link": "https://archive.org/download/psvitaalive-mkxp-z-vita/mkxp-z-vita%20v0.7.0-alpha.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -211,174 +796,6 @@
         "size": 16188,
         "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/su.xash.Engine.Compat.i386.flatpak",
         "content_type": "application/vnd.flatpak"
-      },
-      {
-        "name": "harbour-xash3d-fwgs.aarch64.rpm",
-        "size": 18334328,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/harbour-xash3d-fwgs.aarch64.rpm",
-        "content_type": "application/x-rpm"
-      },
-      {
-        "name": "harbour-xash3d-fwgs.armv7hl.rpm",
-        "size": 18136297,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/harbour-xash3d-fwgs.armv7hl.rpm",
-        "content_type": "application/x-rpm"
-      },
-      {
-        "name": "xash3d-fwgs-amd64.AppImage",
-        "size": 26696184,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-amd64.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "xash3d-fwgs-android-mappings.tar.zst",
-        "size": 2497852,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-android-mappings.tar.zst",
-        "content_type": "application/zstd"
-      },
-      {
-        "name": "xash3d-fwgs-android.apk",
-        "size": 47535233,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-android.apk",
-        "content_type": "application/vnd.android.package-archive"
-      },
-      {
-        "name": "xash3d-fwgs-apple-amd64.tar.xz",
-        "size": 5529712,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-apple-amd64.tar.xz",
-        "content_type": "application/x-xz"
-      },
-      {
-        "name": "xash3d-fwgs-apple-arm64.tar.xz",
-        "size": 5292392,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-apple-arm64.tar.xz",
-        "content_type": "application/x-xz"
-      },
-      {
-        "name": "xash3d-fwgs-arm64.AppImage",
-        "size": 22731272,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-arm64.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "xash3d-fwgs-armhf.AppImage",
-        "size": 22068612,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-armhf.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "xash3d-fwgs-i386.AppImage",
-        "size": 26656120,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-i386.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "xash3d-fwgs-ios-arm64.ipa",
-        "size": 8242187,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-ios-arm64.ipa",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "xash3d-fwgs-linux-amd64.tar.gz",
-        "size": 28592189,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-amd64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-arm64.tar.gz",
-        "size": 24413741,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-arm64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-armhf.tar.gz",
-        "size": 23656050,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-armhf.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-i386.tar.gz",
-        "size": 28585712,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-i386.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-ppc64el.tar.gz",
-        "size": 22095277,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-ppc64el.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-linux-riscv64.tar.gz",
-        "size": 20563911,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-linux-riscv64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xash3d-fwgs-nswitch.7z",
-        "size": 16809654,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-nswitch.7z",
-        "content_type": "application/x-7z-compressed"
-      },
-      {
-        "name": "xash3d-fwgs-ps4.pkg",
-        "size": 18481152,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-ps4.pkg",
-        "content_type": "application/x-xar"
-      },
-      {
-        "name": "xash3d-fwgs-psvita.7z",
-        "size": 27962839,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-psvita.7z",
-        "content_type": "application/x-7z-compressed"
-      },
-      {
-        "name": "xash3d-fwgs-win32-amd64.7z",
-        "size": 16609529,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-win32-amd64.7z",
-        "content_type": "application/x-7z-compressed"
-      },
-      {
-        "name": "xash3d-fwgs-win32-i386.7z",
-        "size": 18959781,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xash3d-fwgs-win32-i386.7z",
-        "content_type": "application/x-7z-compressed"
-      },
-      {
-        "name": "xashds-linux-amd64.tar.gz",
-        "size": 3561424,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-amd64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-arm64.tar.gz",
-        "size": 3504460,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-arm64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-armhf.tar.gz",
-        "size": 3405326,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-armhf.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-i386.tar.gz",
-        "size": 3492793,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-i386.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-ppc64el.tar.gz",
-        "size": 3674384,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-ppc64el.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "xashds-linux-riscv64.tar.gz",
-        "size": 3230891,
-        "download_url": "https://github.com/FWGS/xash3d-fwgs/releases/download/continuous/xashds-linux-riscv64.tar.gz",
-        "content_type": "application/x-gtar"
       }
     ],
     "author": "github-actions[bot]",
@@ -879,100 +1296,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "devwithzachary/LinuxOnVita",
-    "release_id": "483542979",
-    "tag": "v2.0.0-BETA-4",
-    "name": "2.0.0-BETA-4",
-    "url": "https://github.com/devwithzachary/LinuxOnVita/releases/tag/v2.0.0-BETA-4",
-    "published": "2026-12-15T16:33:56Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "## What's New\r\n- Added hardware battery fuel gauge monitoring with real percentage, remaining runtime, voltage, current draw, cycle count, and charging state.\r\n- Added a desktop taskbar battery indicator with live percentage, remaining time tooltip, and charging icon updates on handheld models.\r\n- Added hardware temperature sensors for the battery pack and power management controller, accessible from standard Linux sensor tools.\r\n- Added hardware OLED and LCD panel sleep on a short Power button press, turning off the display and PS button LED while lowering CPU, GPU, and audio power draw until woken by the Power or PS button.\r\n- Added system watchdog support and automatic emergency shutdown protection for critically low battery levels or excessive battery temperatures.\r\n- Added automatic in-place upgrade support so existing Beta 3 installations receive the battery panel indicator and sensor tools on first boot.\r\n\r\n## What's Changed\r\n- Updated the power daemon to ignore accidental touchscreen and analog stick bumps while asleep and wake cleanly on a short Power or PS button press.\r\n- Updated the Vita launcher app and package metadata to v2.0.0-BETA-4.\r\n\r\n## Not Yet Done\r\n- Remaining 3D graphics compatibility items including hardware stencil support, alpha-test discard, uncommon desktop OpenGL 1.x features, and the window titlebar striping glitch after exiting 3D apps or waking from sleep.\r\n- Removing legacy bundled test apps from the boot image and moving optional extras like the Web Management Portal into selectable Alpine packages.\r\n- Dedicated PlayStation TV hardware bring-up, HDMI audio, and TV display scaling polish.\r\n\r\n## Installation\r\n1. Download `LinuxOnVita.vpk` and install it with VitaShell.\r\n2. Open the LinuxOnVita app and follow the 4-step guided installer, then launch Linux.\r\n3. Existing Beta 1, Beta 2, or Beta 3 installations will upgrade automatically on first boot when connected to Wi-Fi.",
-    "assets": [
-      {
-        "name": "LinuxOnVita-release-v2.0.0-BETA-4.zip",
-        "size": 81937139,
-        "download_url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v2.0.0-BETA-4/LinuxOnVita-release-v2.0.0-BETA-4.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "LinuxOnVita.vpk",
-        "size": 27936286,
-        "download_url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v2.0.0-BETA-4/LinuxOnVita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "devwithzachary",
-    "stable_release": {
-      "platform": "github",
-      "repo": "devwithzachary/LinuxOnVita",
-      "tag": "v1.8.0",
-      "release_id": "473426046",
-      "published": "2026-12-08T08:25:31Z",
-      "prerelease": false,
-      "assets": [
-        {
-          "name": "LinuxOnVita-release-v1.8.0.zip",
-          "size": 75740595,
-          "download_url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v1.8.0/LinuxOnVita-release-v1.8.0.zip",
-          "content_type": "application/zip"
-        },
-        {
-          "name": "LinuxOnVita.vpk",
-          "size": 25857312,
-          "download_url": "https://github.com/devwithzachary/LinuxOnVita/releases/download/v1.8.0/LinuxOnVita.vpk",
-          "content_type": "application/octet-stream"
-        }
-      ]
-    },
-    "homebrew_name": "LinuxOnVita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-linuxonvita/icon0.png",
-    "homebrew_category": "demos",
-    "homebrew_description": "Linux... on the PS Vita!",
-    "homebrew_long_description": "A complete distribution, automated build environment, and handheld userland for running **Linux 6.12** on hacked PlayStation Vita consoles (HENlo / HENkaku / Ensō 3.60 & 3.65).",
-    "homebrew_id": "linuxonvita",
-    "homebrew_authors": [
-      "devwithzachary"
-    ],
-    "homebrew_version": "2.0.0-BETA-4",
-    "catalog_apps": [
-      {
-        "id": "linuxonvita",
-        "name": "LinuxOnVita",
-        "icon": "https://archive.org/download/psvitaalive-linuxonvita/icon0.png",
-        "category": "demos",
-        "description": "Linux... on the PS Vita!",
-        "long_description": "A complete distribution, automated build environment, and handheld userland for running **Linux 6.12** on hacked PlayStation Vita consoles (HENlo / HENkaku / Ensō 3.60 & 3.65).",
-        "version": "2.0.0-BETA-4",
-        "version_date": "2026-12-15",
-        "author_ids": [
-          "devwithzachary"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/devwithzachary/LinuxOnVita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-linuxonvita/linuxonvita%20v2.0.0-BETA-4.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 2.0.0-BETA-4",
-    "catalog_version": "2.0.0-BETA-4",
-    "archive_current_link": "https://archive.org/download/psvitaalive-linuxonvita/linuxonvita%20v2.0.0-BETA-4.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -1729,72 +2052,6 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "theheroGAC/BrewStoreVita",
-    "release_id": "482754308",
-    "tag": "1.07",
-    "name": "1.07",
-    "url": "https://github.com/theheroGAC/BrewStoreVita/releases/tag/1.07",
-    "published": "2026-12-15T06:10:57Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Added Cancel background downloads\r\n- Added PSP NEW / UPD badges\r\n- Fix Offline / No-Wi-Fi stability hardening\r\n- Fix Chronological `New` category order",
-    "assets": [
-      {
-        "name": "BrewStoreVita.vpk",
-        "size": 5723965,
-        "download_url": "https://github.com/theheroGAC/BrewStoreVita/releases/download/1.07/BrewStoreVita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "theheroGAC",
-    "homebrew_name": "BrewStore",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-brewstorevita/icon0.png",
-    "homebrew_category": "utilities",
-    "homebrew_description": "A homebrew store front-end for the PlayStation Vita that browses the Brewology catalog directly on the console.",
-    "homebrew_long_description": "A homebrew store front-end for the PlayStation Vita that browses the Brewology catalog directly on the console.",
-    "homebrew_id": "brewstorevita",
-    "homebrew_authors": [
-      "theherogac"
-    ],
-    "homebrew_version": "1.07",
-    "catalog_apps": [
-      {
-        "id": "brewstorevita",
-        "name": "BrewStore",
-        "icon": "https://archive.org/download/psvitaalive-brewstorevita/icon0.png",
-        "category": "utilities",
-        "description": "A homebrew store front-end for the PlayStation Vita that browses the Brewology catalog directly on the console.",
-        "long_description": "A homebrew store front-end for the PlayStation Vita that browses the Brewology catalog directly on the console.",
-        "version": "1.07",
-        "version_date": "2026-12-15",
-        "author_ids": [
-          "theherogac"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/theheroGAC/BrewStoreVita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-brewstorevita/brewstorevita%20v1.07.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.07",
-    "catalog_version": "1.07",
-    "archive_current_link": "https://archive.org/download/psvitaalive-brewstorevita/brewstorevita%20v1.07.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -3364,110 +3621,6 @@
   },
   {
     "platform": "github",
-    "repo": "SaNch0sE/azahar-vita-mh4u",
-    "release_id": "481819273",
-    "tag": "0.4.13-beta",
-    "name": "Azahar MH4U 0.4.13-beta",
-    "url": "https://github.com/SaNch0sE/azahar-vita-mh4u/releases/tag/0.4.13-beta",
-    "published": "2026-12-14T14:59:00Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "Azahar for the PS Vita, built on [Grarak's beta-1](https://github.com/Grarak/azahar/releases/tag/beta-1), with optimisations for **Monster Hunter 4 Ultimate** (USA and Europe) and **Monster Hunter XX**. Other games run as in beta-1. Beta: back up your saves.\n\nBeta-1's new CPU and GPU emulation fixes the lighting and dark ground of our 0.3 builds, and our changes bring MH4U to 30 fps in the places we test (beta-1 alone ran them at 67–84% speed).\n\n> [!IMPORTANT]\n> The MH4U optimisations are tested with the **USA** game (`0004000000126300`) and its **1.3 (v1.1) update**, and since 0.4.13-beta with the **European** game (`0004000000126100`) and its **1.1 update**, both with the **Heavenfall mod**. Other regions or versions may run slower or show problems.\n\nNo game files are included: you need your own decrypted copy of the game and its update.\n\n## New in 0.4.13-beta\n\n- **MH4U Europe now gets the same optimisations as the USA game** ([#4](https://github.com/SaNch0sE/azahar-vita-mh4u/issues/4)). Until now the European game ran without any of them, which is why it was slower. In town, at internal resolution 1.25x with the speed limit off, the European game with Heavenfall went from **104% to 129% speed** (about 31 to 38 fps), level with the USA game (127% in the same spot); without the mod, from 108% to 142%. The game's settings start as the USA game's (see *What's in it for MH4U*).\n- **Monster Hunter XX: the game tells the emulator about its GPU buffers**, as MH4U has since 0.4.11-beta, so the emulator no longer checks that memory page by page before every draw. At 1.25x with the speed limit off: a fight went from 113–122% to **134–137% speed**, the hub from 126% to **134%**. Tested with the Japanese game and the English patch's update, with a single-screen mod.\n- Both games rewrite some buffers while the GPU is still drawing from them; such a buffer now goes back to the emulator's own checks instead of making the game wait for the GPU each time.\n\n> [!WARNING]\n> **Savestates made with 0.4.13-beta** of MHXX or of MH4U (Europe) don't load in older versions (they crash there).\n\n## In 0.4.12-beta\n\n> [!IMPORTANT]\n> Updating from **0.4.10-beta or older**? **Restart your console after installing.** The kernel plugin changed in 0.4.11-beta, and the console keeps the old one loaded until a restart. From 0.4.11-beta no restart is needed.\n\n- **A stuck exit no longer freezes the console.** If quitting a game or exiting the app hangs (a black or frozen screen, sometimes with the music still playing), the app now gives it 20 seconds, then saves a crash report and starts again on the game list. Before, the only way out was holding the power button. **If this happens to you, please send the crash zip** (see *Reporting a problem* below): it shows where the exit stopped, which is what we need to fix the cause.\n- **Exit steps are recorded.** Each step of a quit or exit is written to `ux0:data/azahar/exit_steps.txt` as it happens (the previous run's is kept as `exit_steps-last.txt`), and goes into the crash zip.\n- **Fixed: a possible freeze on a start notice.** A notice shown before the game list (such as \"Reboot your console to finish the update\") read the display hardware to time its fade, and that read could hang the console (seen in a crash dump from upstream beta-1). It now uses a fixed one-second fade.\n\n## Which download?\n\n| File | Installs as | Settings |\n|---|---|---|\n| **`Azahar-MH4U-0.4.13-beta.vpk`** (recommended) | **Azahar MH4U**, a separate app next to Azahar | its own (`settings-AZAHMH4UB.txt`) |\n| `Azahar-0.4.13-beta-replaces-Azahar.vpk` | **Azahar**, over upstream Azahar | Azahar's (`settings.txt`) |\n\nWe recommend **Azahar MH4U**: you keep upstream Azahar installed and can update it whenever a new version comes out, while Azahar MH4U stays your MH4U app. Both apps use `ux0:data/azahar`, so games, installed updates, saves, savestates, mods and cheats are shared: install the game update once and play it in either app. Only settings are separate (Azahar MH4U copies Azahar's on its first start), so changing a setting in one doesn't reset the other's. Run one app at a time.\n\n## Install\n\n1. **A PS Vita** on firmware 3.60, 3.65, 3.68 or 3.73.\n2. **The app.** Copy the vpk to the Vita and install it with VitaShell. The kernel plugin ships inside the vpk: nothing to add to taiHEN's `config.txt` (if you added `azaharnative.skprx` there for Azahar 0.1, remove that line and reboot).\n3. **The game.** Put your decrypted Monster Hunter 4 Ultimate (USA or Europe) `.3ds` / `.cci` / `.cxi` in `ux0:data/azahar/roms/`.\n4. **The update** (USA: 1.3, v1.1; Europe: 1.1). Put your decrypted update `.cia` in `ux0:data/azahar/roms/` too. Start the app, select the update in the game list and press **Install**. You can delete the `.cia` afterwards.\n5. **The Heavenfall mod** (menus on one screen; the port is tuned for it):\n   1. Open the web installer, https://popzol.github.io/4u-heavenfall-mod-beta/, on a PC or phone. Your game is never uploaded.\n   2. Choose your **base game** file (the same decrypted `.3ds`), not the update `.cia`.\n   3. Options: **Single Screen mode** on; **HUD size** **80%** (with the HUD drawn at 1.5x it's sharp and readable; the default 70% is small on the Vita); **Aspect ratio**: tick *Allow other aspect ratios (EXPERIMENTAL)* and choose **16:9**; keep the quality-of-life (\"other\") module on. Layered Gear and the mod's cheats are your choice.\n   4. Press **Make the mod**, download the zip and extract it. You get a folder named `0004000000126300` (USA) or `0004000000126100` (Europe).\n   5. Copy that folder to `ux0:data/azahar/load/mods/`, so that you have `ux0:data/azahar/load/mods/0004000000126300/romfs` (or `.../0004000000126100/romfs`). To change the mod later, delete that folder first and copy the new one in.\n6. **CPU at 500 MHz** (recommended). Set it with a clock plugin before starting a game. Higher clocks make the console warmer. 444 MHz may be enough since 0.4.7-beta (still being tested): try it to save a little battery.\n7. **Start the game.** In the game's START menu, third page, **Mod Settings → Display**: aspect ratio **16:9** if you made the mod with it, **FPS: 30**, 3D mode off.\n\n## What's in it for MH4U\n\nAlways on for MH4U (USA and Europe), listed under **Patches → SaNch0sE optimizations**:\n\n- **Geometry batches:** grass, sprites and particles go to the GPU in fewer, larger batches.\n- **Hidden screen not drawn:** with the single-screen layout, the bottom screen's draws are skipped.\n- **GPU buffers reported:** the game tells the emulator where its models and textures are and when it rewrites them.\n- **Full speed from a cold start:** the intro and Val Habar no longer run slowly until a savestate is taken or loaded.\n- **Performance profile:** the app is compiled with upstream's profile merged with recordings of MH4U and MHXX on this code.\n\nMH4U starts with these settings (pause menu → **Game settings**, all yours to change):\n\n- Layout **single** screen, Widescreen **stretch**\n- Internal resolution **1.25x**, HUD resolution **1.5x**\n- Even frame pacing **on**, Vsync **on**\n- Touch a hidden bottom screen **off**\n\nIf MH4U already has settings of its own (for example copied from Azahar's file), those are kept: set the values above by hand.\n\nThe options behind them:\n\n- **Patches → HUD resolution:** draws the HUD and text at a higher resolution than the 3D scene, e.g. the scene at 1.25x with the HUD at 1.5x. It applies only above the internal resolution. (Whole-screen 1.5x is too heavy: about 17 fps.)\n- **Patches → Per-vertex effect lighting:** see-through lit effects lit per corner instead of per pixel, and without shadows (off by default; recommended on for MHXX).\n- **Patches → Fast shadows:** one shadow-map read per lit pixel instead of four (on by default; off gives soft shadow edges).\n- **Patches → Parallel geometry:** effect particles built side by side on the GPU (off by default in MH4U; on in MHXX).\n- **Patches → Even frame pacing (experimental):** with vsync on, holds an early frame so frames are shown two refreshes apart. Costs about one refresh (17 ms) of delay. If it looks worse to you, turn it off.\n- **Display → Smooth picture at Native:** at 1x, smooth scaling instead of pixel for pixel (off by default).\n- **Controls → Touch a hidden bottom screen:** off so stray touches don't open bottom-screen menus.\n\n## Known issues\n\n- Exiting the app or quitting a game can still hang, rarely. The app now recovers by itself after 20 seconds (see above): wait about half a minute before holding the power button, and send us the crash zip.\n- After many hours or a Wi-Fi drop, the console's kernel memory can run out: the app closes with an error (C1-2569-2) or the console restarts when the app starts. A console restart clears it.\n- Tested in the intro, the character select, Val Habar, the quest counter, fields and hunt savestates. The European game is tested so far from the start into town only. Not yet tested: long sessions, every menu, other versions.\n- MH4U Europe with Heavenfall: the two Heavenfall search speed-ups of 0.4.11-beta are USA-only for now (the European mod's code is laid out differently); they are skipped, with no effect on the game.\n\n- **USB video** can leave a game on its loading screen forever when another USB plugin (such as `udcd_uvc`) is installed: keep **System → USB video** off. If it happened, hold the power button to restart, then turn the option off before starting a game.\n- MHXX with Per-vertex effect lighting on: some ground patches show light lines inside a monster's shadow (the price of the effect speed-up; turn the option off to avoid it).\n- MHXX at internal resolution 1.25x for the whole picture still dips (to 23–25 fps) for a moment when a wyvern takes off, and slows down when many effects are on screen (for example Glavenus's fire): use 1x with HUD 1.25x if it bothers you.\n- Savestates are not meant for older versions: MH4U ones made with 0.4.11-beta or newer, and MHXX or MH4U (Europe) ones made with 0.4.13-beta, may fail or crash there.\n\n## Reporting a problem\n\nOpen an issue with the app (Azahar MH4U or Azahar), where in the game it happens and what you did just before (for example: quit the game from its menu, saved, then exited Azahar).\n\nAfter a crash or a stuck exit, the app shows \"Azahar crashed and started again\" and names a zip in `ux0:data/azahar/crashes/`: attach that zip (the newest one). It holds the crash report, the exit steps and a memory dump of the app. If the console froze and you had to hold the power button, there is no zip: attach `ux0:data/azahar/exit_steps.txt` instead, copied **before** you start the app again (starting it moves the file to `exit_steps-last.txt`, which works too).\n\nIt also helps to list your taiHEN plugins (`ur0:tai/config.txt`, or `ux0:tai/config.txt`).\n",
-    "assets": [
-      {
-        "name": "Azahar-0.4.13-beta-replaces-Azahar.vpk",
-        "size": 8510648,
-        "download_url": "https://github.com/SaNch0sE/azahar-vita-mh4u/releases/download/0.4.13-beta/Azahar-0.4.13-beta-replaces-Azahar.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "Azahar-MH4U-0.4.13-beta.vpk",
-        "size": 8510900,
-        "download_url": "https://github.com/SaNch0sE/azahar-vita-mh4u/releases/download/0.4.13-beta/Azahar-MH4U-0.4.13-beta.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "no_stable_release": true,
-    "homebrew_name": "Monster Hunter 4 Ultimate",
-    "homebrew_icon": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "A port of the Azahar 3DS emulator, built on Grarak's PS Vita port and tuned for one game: Monster Hunter 4 Ultimate.",
-    "homebrew_long_description": "A port of the Azahar 3DS emulator, built on Grarak's PS Vita port and tuned for one game: Monster Hunter 4 Ultimate.",
-    "homebrew_id": "monster-hunter-4-ultimate",
-    "homebrew_authors": [
-      "sanch0se"
-    ],
-    "homebrew_version": "0.3.2",
-    "catalog_apps": [
-      {
-        "id": "monster-hunter-4-ultimate",
-        "name": "Monster Hunter 4 Ultimate",
-        "icon": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "A port of the Azahar 3DS emulator, built on Grarak's PS Vita port and tuned for one game: Monster Hunter 4 Ultimate.",
-        "long_description": "A port of the Azahar 3DS emulator, built on Grarak's PS Vita port and tuned for one game: Monster Hunter 4 Ultimate.",
-        "version": "0.3.2",
-        "version_date": "2026-11-18",
-        "author_ids": [
-          "sanch0se"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/MH4U%20v0.3.2a.vpk",
-            "size": 8704357,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 2791728742,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "mh4u"
-            ]
-          },
-          {
-            "type": "Plugin",
-            "name": "mh4unative.skprx",
-            "url": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/mh4unative.skprx",
-            "size": 24678,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/mh4unative.skprx",
-            "required": true
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Recommended)",
-            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
-            "size": 5222,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": true
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/SaNch0sE/azahar-vita-mh4u"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 0.3.2 → release 0.4.13-beta · Revisión manual: 2 VPK diferentes",
-    "catalog_version": "0.3.2",
-    "archive_current_link": "https://archive.org/download/monster-hunter-4-ultimate-ps-vita/MH4U%20v0.3.2a.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "Eurycake/Modernflow",
     "release_id": "481782860",
     "tag": "v0.5.3",
@@ -3860,72 +4013,6 @@
     "catalog_update_detail": "PSVitaAlive 1.0.0",
     "catalog_version": "1.0.0",
     "archive_current_link": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/pokemon-heartgold-vita%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "krappaU/pokerogue-vita",
-    "release_id": "481227860",
-    "tag": "v1.2",
-    "name": "PokeRogue Vita 1.2",
-    "url": "https://github.com/krappaU/pokerogue-vita/releases/tag/v1.2",
-    "published": "2026-12-14T07:06:42Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "PokeRogue for the PS Vita, 1.2. **Runs the new PokeRogue again: the game moved to a new version of its engine in December, and 1.1 stops at start-up in online mode.**\n\nOnline play with cloud saves, offline play, sound, gamepad controls, save import/export and the built-in keyboard for logging in all work. Battles run at about 22-40 fps depending on the map and how far into a run you are (late double battles are at the low end; the 30 fps lock gives an even 30 where the game reaches it).\n\nThis app runs the real PokeRogue web game on the Vita. It does not include a modified copy of the game. It is a small purpose-built \"browser\" (QuickJS-ng plus the web features the game uses, with native code for the heaviest parts of Phaser's rendering) that loads the game from pokerogue.net (or the offline build). A few small pieces of the game's code are swapped for equivalents that do less work as the game loads; `gamefix=0` in `ux0:data/pokerogue/config.txt` turns that off.\n\n## What's new since 1.1\n**The game's move to Phaser 4**\nOn 12 December 2026 pokerogue.net moved to Phaser 4, the new major version of the engine PokeRogue is built on. 1.1 stopped right after loading it. 1.2 runs it:\n- **The new engine's drawing works on the Vita:** it draws many sprites in one call and keeps all its textures in one shader, which the Vita's graphics driver needed help with. Sprites from the wrong texture, black boxes, a picture drawn at twice its size and images lost after a notice were all fixed along the way.\n- **It is fast again:** without help the new engine took about 98 ms of work per battle frame on the Vita (about 10 fps). The native fast paths for sprites, containers, nine-slice windows, item counts, shaders and draw calls were rebuilt for it, and battles are back to about 33 ms.\n- **Music:** the game's new music streaming needs a browser feature the Vita doesn't have, and its fallback never finished, so there was no music, and the screen stayed black at the end of a biome (while the healing jingle waited to play). Music now loads and plays.\n- **Text and screens:** messages type without pauses of up to 0.4 s per frame (drawn text is cached per letter, and a text changed several times in a frame is drawn once), and opening the party screen or pressing buttons in the reward shop is quicker.\n\n**Long sessions**\n- Unused Pokémon sprites are now freed together with their animations (the animations kept them in memory).\n- Pokémon cries and move sounds stay within a fixed amount of memory and are decoded again when played; move animations, sounds and pictures the game has drawn no longer pile up over hours of play.\n\n**Fixes**\n- **Damaged files:** the app's saved data (offline saves and settings) keeps a backup, the cached game code is checked before it is used, and the offline game download is checked against its checksum.\n- **The start screen** takes your button presses at once (fingers resting on the rear touchpad used to keep it waiting for up to 47 seconds), and has a **Write a log (log.txt)** switch for bug reports.\n- **Starter select and the hatch summary** show the sprite of the Pokémon under the cursor, not one whose loading finished late.\n- **Networks that need a proxy:** set `proxy=http://host:port` (or `socks5h://`) in `ux0:data/pokerogue/config.txt`, or the app uses the proxy from the Vita's Wi-Fi settings. `proxy=off` ignores the Wi-Fi setting.\n\n**The first start after installing** compiles the game's code again (more than a minute). Later starts load it from the memory card.\n\nEarlier changes are listed in the notes of 1.1, 1.0, 0.93, 0.81-beta, 0.72-beta and 0.69-beta.\n\n## Two ways to play\nEvery time the app starts, a start screen lets you pick:\n\n- **Play online:** the live game from pokerogue.net, so you always get the current version. You log in with your PokeRogue account and your saves are in the cloud, as in the browser. Needs Wi-Fi.\n- **Play offline:** an offline build of PokeRogue on the memory card. No login, and saves stay on this Vita. The first time, the start screen offers **Download offline game**. This downloads `game.zip` (about 530 MB) from the latest release of [Admiral-Billy/pokerogue](https://github.com/Admiral-Billy/pokerogue/releases), the same build Admiral-Billy's PokeRogue App uses for its offline mode, to `ux0:data/pokerogue/`. You need Wi-Fi for the download. The game runs straight from that file, with no unpacking. Press ○ to cancel the download, and it continues where it stopped next time. When a newer build is released, the start screen offers **Update offline game**.\n\nThe start screen remembers your last choice and selects it for you next time.\n\n## Requirements\n- A hacked PS Vita (HENkaku, h-encore or Ensō). Tested on firmware 3.65.\n- **Enable Unsafe Homebrew** turned on in Settings → HENkaku Settings. The app is marked unsafe so it can raise the CPU clock.\n- `libshacccg.suprx` (Sony's shader compiler) installed at `ur0:data/libshacccg.suprx`. The app compiles the game's shaders with it and does not start without it. It is normally installed with ShaRKBR33D, which extracts it from your console's own files. It cannot be included here.\n- VitaShell, to install the .vpk.\n- Wi-Fi for online mode and for downloading the offline game.\n- For offline mode, about 550 MB free on ux0: (the app checks before downloading).\n\n## Install\n1. Copy `pokerogue-1.2.vpk` to the Vita (for example with VitaShell's FTP or USB mode).\n2. In VitaShell, press ✕ on the .vpk to install it, and accept the permissions prompt. Installing over an earlier version keeps your offline game and saves.\n3. Start **PokeRogue** from the LiveArea.\n4. On the start screen, choose **Play online** or **Play offline** / **Download offline game** with the D-pad or left stick and ✕ (or START), or tap it.\n\nThe first start is the slowest: the app compiles the game's code and prepares its shaders. Both are cached, so later starts are faster. In online mode the code is compiled again once each time PokeRogue publishes an update (more than a minute on that start).\n\n## Controls\n- **Buttons and sticks** reach the game as a PlayStation-style gamepad, so the game uses its own gamepad controls and shows PlayStation button icons. L and R are L1 and R1.\n- **Rear touchpad:** touch its upper half on the left for L2 or on the right for R2 (in starter select: change gender / ability). The lower half, where your fingers rest, does nothing, and the rear touchpad is off while a text field (such as the login form) is on screen.\n- **Front touchscreen:** works as touch or mouse input. You can tap buttons and menus.\n- **L + R + □:** turn the 30 fps lock on or off.\n- **START + SELECT (held together):** quit the app.\n\n**Logging in (online mode):** selecting the username or password field opens the app's keyboard: D-pad or stick to move, ✕ type, ○ delete, △ space, □ capitals, START done, SELECT cancel. You can also tap the keys. To log in, tap the game's login button or select it and press ✕.\n\n## Known limitations\n- **Some moments still pause** for 0.3-0.9 s: the enemy choosing its moves in double battles, the reward shop opening, saving after a wave, the item bar changing, a new enemy appearing, and the first time a move's animation is used. That is the game's own work on one CPU core.\n- **The starter select screen** is slow to move around with many Pokémon caught.\n- **Very long sessions:** memory use still grows slowly over hours of play. Late in long sessions you may see the loading screen for 1-3 s now and then while memory is cleaned up; restarting the app clears it all.\n- **Online saves are refused** if PokeRogue is saved from another device during your session. Close it on the other device.\n- **Signing in with Discord or Google isn't possible**; log in with your PokeRogue username and password.\n- The game's \"submit\" button (the DualShock touchpad click) isn't mapped; tap the button on screen or select it and press ✕. Most game settings are untested.\n\n## Logs and bug reports\nTo write a log, create `ux0:data/pokerogue/config.txt` containing the line `log=1`. The app then writes `ux0:data/pokerogue/log.txt` (and keeps the previous run's as `log-prev.txt`). Bug reports are welcome in [GitHub Issues](https://github.com/krappaU/pokerogue-vita/issues). Please attach the log and say what you did and whether you were playing online or offline.\n\nOffline saves, the downloaded game and the prepared shaders are stored in `ux0:data/pokerogue/`. Deleting that folder deletes them.\n\n## License and credits\nThis app is licensed AGPL-3.0-only. The source for this build is the commit tagged `v1.2` in this repository.\n\nPokeRogue is made by Pagefault Games and is also licensed under AGPL. This project is not affiliated with or endorsed by Pagefault Games. The offline build comes from Admiral-Billy's PokeRogue App project. The LiveArea backdrop is by Vari, from PokeRogue's assets (CC BY-NC-SA 4.0).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
-    "assets": [
-      {
-        "name": "pokerogue-1.2.vpk",
-        "size": 3591853,
-        "download_url": "https://github.com/krappaU/pokerogue-vita/releases/download/v1.2/pokerogue-1.2.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "PokeRogue",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-pokerogue-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Unofficial PS Vita homebrew client for PokeRogue (beta): plays the live game online with cloud saves, or offline, in an embedded QuickJS runtime with native rendering",
-    "homebrew_long_description": "An unofficial PlayStation Vita homebrew client for PokeRogue. It runs the **live pokerogue.net game**, which means automatic updates, online accounts and cloud saves, much like the online mode of Admiral-Billy's PokeRogue App on desktop and Android. It can also play an offline build of the game from the memory card.",
-    "homebrew_id": "pokerogue-vita",
-    "homebrew_authors": [
-      "krappau"
-    ],
-    "homebrew_version": "1.2",
-    "catalog_apps": [
-      {
-        "id": "pokerogue-vita",
-        "name": "PokeRogue",
-        "icon": "https://archive.org/download/psvitaalive-pokerogue-vita/icon0.png",
-        "category": "ports",
-        "description": "Unofficial PS Vita homebrew client for PokeRogue (beta): plays the live game online with cloud saves, or offline, in an embedded QuickJS runtime with native rendering",
-        "long_description": "An unofficial PlayStation Vita homebrew client for PokeRogue. It runs the **live pokerogue.net game**, which means automatic updates, online accounts and cloud saves, much like the online mode of Admiral-Billy's PokeRogue App on desktop and Android. It can also play an offline build of the game from the memory card.",
-        "version": "1.2",
-        "version_date": "2026-12-14",
-        "author_ids": [
-          "krappau"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/krappaU/pokerogue-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-pokerogue-vita/pokerogue-vita%20v1.2.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.2",
-    "catalog_version": "1.2",
-    "archive_current_link": "https://archive.org/download/psvitaalive-pokerogue-vita/pokerogue-vita%20v1.2.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -4771,90 +4858,6 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "Reyanon/VitaSim",
-    "release_id": "480749751",
-    "tag": "v1.0.0",
-    "name": "v1.0.0",
-    "url": "https://github.com/Reyanon/VitaSim/releases/tag/v1.0.0",
-    "published": "2026-12-13T19:47:55Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## What's new\n\n**New**\n- Nintendo Switch version added: VitaSim NX, released together with this version ([Reyanon/VitaSim-NX](https://github.com/Reyanon/VitaSim-NX)).\n- PIP size option added (Settings > Game > PIP size).\n- Family panel layout option added: vertical or horizontal (Settings > Game > Family panel).\n- Cheat added: Freeze needs.\n- Translation pack is now a separate, optional download (`VitaSim-v1.0.0-translations.zip`): unzip it to `ux0:` for lines the game files have no translation for.\n\n**Improved**\n- VitaSim UI windows: windows stacked together move as one, and stay clear of the bars when the interface is hidden.\n- PIP window snaps to the screen edges and the status windows like the other windows, and never covers the bars.\n- PIP close button is larger and sharp at every size.\n- Buy mode lists exactly what the original game sells, and the item card sits beside the item list.\n- Money display is larger.\n- Build mode: walls, floors, wallpaper and the other drawing tools are ready to place as soon as you pick them.\n- Build and Buy mode: rotating, zooming and changing floors show the new view at once.\n- Saving is faster, with fewer pauses.\n- Fewer hitches when objects first appear on a lot.\n\n**Fixed**\n- A door or window could disappear when the cutaway cut a different wall next to it.\n- Walls of the other floor were cut wrong for a moment after changing floors.\n- Objects could be placed on the lot's outer edge, where the original refuses them.\n- An object held in Buy mode could show only in part.\n- Need arrows could run into the next column in the Needs window.\n- Radio stations were missing when the game folder had extra folders in it.\n- A box character showed at the end of some Buy mode descriptions.\n\nBug reports: please use the [issue tracker](https://github.com/Reyanon/VitaSim/issues).\n",
-    "assets": [
-      {
-        "name": "VitaSim-v1.0.0-lgpl-sources.zip",
-        "size": 10313209,
-        "download_url": "https://github.com/Reyanon/VitaSim/releases/download/v1.0.0/VitaSim-v1.0.0-lgpl-sources.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "VitaSim-v1.0.0-relink-kit.zip",
-        "size": 4126570,
-        "download_url": "https://github.com/Reyanon/VitaSim/releases/download/v1.0.0/VitaSim-v1.0.0-relink-kit.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "VitaSim-v1.0.0-translations.zip",
-        "size": 201933,
-        "download_url": "https://github.com/Reyanon/VitaSim/releases/download/v1.0.0/VitaSim-v1.0.0-translations.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "VitaSim_v1.0.0.vpk",
-        "size": 3627566,
-        "download_url": "https://github.com/Reyanon/VitaSim/releases/download/v1.0.0/VitaSim_v1.0.0.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Reyanon",
-    "homebrew_name": "VitaSim",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-vitasim/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "The Sims Legacy Collection for PS Vita",
-    "homebrew_long_description": "VitaSim is a new engine, written from scratch for the PS Vita, that plays The Sims (2000) from the files of your own copy of The Sims Legacy Collection. It aims to look and behave as closely as possible to the original PC game.",
-    "homebrew_id": "vitasim",
-    "homebrew_authors": [
-      "reyanon"
-    ],
-    "homebrew_version": "1.0.0",
-    "catalog_apps": [
-      {
-        "id": "vitasim",
-        "name": "VitaSim",
-        "icon": "https://archive.org/download/psvitaalive-vitasim/icon0.png",
-        "category": "ports",
-        "description": "The Sims Legacy Collection for PS Vita",
-        "long_description": "VitaSim is a new engine, written from scratch for the PS Vita, that plays The Sims (2000) from the files of your own copy of The Sims Legacy Collection. It aims to look and behave as closely as possible to the original PC game.",
-        "version": "1.0.0",
-        "version_date": "2026-12-13",
-        "author_ids": [
-          "reyanon"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Reyanon/VitaSim"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-vitasim/vitasim%20v1.0.0.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.0",
-    "catalog_version": "1.0.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-vitasim/vitasim%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -5856,72 +5859,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "maxxieheart/towers-rebuilt-vita",
-    "release_id": "480379238",
-    "tag": "v1.5",
-    "name": "The Towers Rebuilt 1.5",
-    "url": "https://github.com/maxxieheart/towers-rebuilt-vita/releases/tag/v1.5",
-    "published": "2026-12-13T12:22:44Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**The Towers Rebuilt 1.5 - Versus, co-op, extra heroes and 39 languages**\r\n\r\nAn unofficial PS Vita port of *The Lord of the Rings: The Two Towers* (2002), rewritten as readable C.\r\n\r\n**This download contains no game data.** You need your own copy of the game (USA retail; the Xbox disc, and the PS2 disc for the Vita's button pictures) and the steps in the [README](https://github.com/maxxieheart/towers-rebuilt-vita#download) to extract it and copy it to your Vita.\r\n\r\n**Updating from 1.0:** install `LOTR.vpk` over 1.0 in VitaShell. Your saves and settings stay. For the new languages, make the language files again with `tools/lang_files.py` (see the README) and copy them to `ux0:data/lotr/lang/`.\r\n\r\nMost of what is new comes from **[AJ170's fork](https://github.com/AJ170/towers-rebuilt-vita)**. Thank you, AJ170!\r\n\r\n### What's new\r\n- **Versus** (main menu): two to four players on twelve of the game's levels, as any of the four heroes or seventeen more of the game's characters. Modes:\r\n  - *Deathmatch*\r\n  - *Find the Shield*\r\n  - *Troll Battle*: two or four cave trolls.\r\n  - *Free-for-all*\r\n  - *Team Deathmatch*\r\n\r\n  Every match has rounds, a countdown, pickups, arrows and a camera that keeps everyone in view. Five arenas have their own orcs and Uruk-hai. Bots play the missing players, and a second to fourth controller can join.\r\n- **Co-op** (main menu): the story's levels for two to four players. The other heroes are a bot or another controller.\r\n- **Seven extra heroes** on the character select: Boromir, Gandalf, Frodo, Lurtz, Elrond, the Berserker and Sauron. Each has his own experience, upgrades and finished levels, and his own voice and shop pages.\r\n- **Impossible**: a fourth difficulty, right of Expert. Any enemy's second blow fells the hero.\r\n- **39 languages**: English and 38 community translations, among them Russian, Japanese, Chinese, Korean, Arabic, Hebrew, Hindi and Thai, each with its own letters. On the title screen, every language's name is written in its own script.\r\n- **91 trophies**: the story, the heroes, Impossible, the extra heroes, co-op, Versus, Find the Shield, Troll Battle, Free-for-all and Team Deathmatch, each group with its own medallion. The platinum still needs only the 21 story and hero trophies.\r\n- **A Vita manual**: 46 pages behind the LiveArea's *Manual* button.\r\n- **Smoother edges** on the Vita: `LOTR_MSAA=4` or `2` in `game.txt`.\r\n\r\n### What's fixed\r\n- **Fixed: the game stopped when the system suspended it.** The game now tells the Vita it is in use.\r\n- **Fixed: falls and explosion damage depended on the frame rate.** They now follow real time; at 60 frames a second, everything used to fall twice as hard.\r\n- **Fixed: black ground under high cameras.** Seen in 16ROHAN1's village, among other places: from 149 of 220 high camera views down to 5.\r\n- **Fixed: the rock over Gimli at the Gates of Moria was missing.**\r\n- **Fixed: a bright hole beyond the troll's room in Balin's Tomb.** The view behind a level's parts now clears to the level's fog colour.\r\n- **Fixed: the heat haze left see-through trails on the Vita.** For example, a smeared box over the burning roof in 16ROHAN2.\r\n- **Fixed: the game ended after the Saruman scene in Orthanc.** It returned to the LiveArea instead of going on.\r\n- **Fixed: menu heroes' textures were freed twice when a level started, and one leaked.**\r\n- **Faster:** the pause menu's Options and shop open and close without loading the level's HUD and the menu's 11 MB file again. That saves about a second on the Vita.\r\n- **No log in the download:** the release writes no log file, and `game.txt` takes only the players' switches.\r\n\r\n### What's in `LOTR.vpk`\r\n- The game program (title ID `LOTR00002`, version 01.50)\r\n- Its own bubble, LiveArea and start-button pictures\r\n- A trophy pack with 91 trophies and their own icons (needs the NoTrpDrm plugin)\r\n- The manual's 46 pages, made without pictures from the game\r\n\r\n### You will need on the Vita\r\n- HENkaku / Enso and VitaShell\r\n- `ur0:data/libshacccg.suprx` (ShaRKF00D)\r\n- **Strongly recommended:** CapUnlocker, for the fourth CPU core\r\n- Optional: NoTrpDrm, for the trophies\r\n\r\n### Known problems\r\n- Co-op and Versus are still being worked on.\r\n- Extra controllers have not been tried with real ones yet.\r\n- The rest are listed under *Status* in the README.\r\n\r\nVersion 1.0 is still available below.\r\n\r\nSHA-256 of `LOTR.vpk`: `0b32828723ff24c55de10a72975d12af78d82c23487a8f6e21b9b3ce682443c3`\r\n\r\n*Not affiliated with or endorsed by Electronic Arts, Stormfront Studios, Middle-earth Enterprises, New Line Cinema, Warner Bros., Microsoft or Sony.*\r\n",
-    "assets": [
-      {
-        "name": "LOTR.vpk",
-        "size": 9340986,
-        "download_url": "https://github.com/maxxieheart/towers-rebuilt-vita/releases/download/v1.5/LOTR.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "maxxieheart",
-    "homebrew_name": "The Towers Rebuilt",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-towers-rebuilt-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Unofficial readable C rewrite of LOTR: The Two Towers, ported to the PS Vita from XBOX",
-    "homebrew_long_description": "An unofficial, non-commercial port of *The Lord of the Rings: The Two Towers* (2002) to the PS Vita**. The game's code has been rewritten by hand as readable C, function by function, using the PS2 and Xbox releases as references. The Vita runs the rewritten game natively, with its own renderer, sound mixer and controls. It is not an emulator, and it is not a recompilation.",
-    "homebrew_id": "towers-rebuilt-vita",
-    "homebrew_authors": [
-      "maxxieheart"
-    ],
-    "homebrew_version": "1.5",
-    "catalog_apps": [
-      {
-        "id": "towers-rebuilt-vita",
-        "name": "The Towers Rebuilt",
-        "icon": "https://archive.org/download/psvitaalive-towers-rebuilt-vita/icon0.png",
-        "category": "ports",
-        "description": "Unofficial readable C rewrite of LOTR: The Two Towers, ported to the PS Vita from XBOX",
-        "long_description": "An unofficial, non-commercial port of *The Lord of the Rings: The Two Towers* (2002) to the PS Vita**. The game's code has been rewritten by hand as readable C, function by function, using the PS2 and Xbox releases as references. The Vita runs the rewritten game natively, with its own renderer, sound mixer and controls. It is not an emulator, and it is not a recompilation.",
-        "version": "1.5",
-        "version_date": "2026-12-13",
-        "author_ids": [
-          "maxxieheart"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/maxxieheart/towers-rebuilt-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/maxxieheart/towers-rebuilt-vita/releases/download/v1.5/LOTR.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.5",
-    "catalog_version": "1.5",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -15264,83 +15201,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Asukate/mkxp-z-vita",
-    "release_id": "471664229",
-    "tag": "v0.7.0-alpha",
-    "name": "HardRPG 0.7.0 Alpha: RPG Maker MV and MZ games",
-    "url": "https://github.com/Asukate/mkxp-z-vita/releases/tag/v0.7.0-alpha",
-    "published": "2026-12-07T00:31:40Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "<!-- picture: GitHub only --><p><img src=\"https://raw.githubusercontent.com/Asukate/mkxp-z-vita/v0.7.0-alpha/docs/images/070-mvmz-library.png\" width=\"100%\" alt=\"The HardRPG library with Fear & Hunger, Termina and Felvidek\"></p>\n\n**RPG Maker MV and MZ games now play on your Vita:** Fear & Hunger, Fear & Hunger 2: Termina, The Coffin of Andy and Leyley, Look Outside, Felvidek, Trench Face and Saihate Station have been tested so far. This is their first alpha: copy an MV or MZ game into `games/`, try it, and tell us how it runs. Every report helps get more games working, fast.\n\n## RPG Maker MV and MZ (early alpha)\n\n- **Report every game you try:** even the ones that run well. Open github.com/Asukate/mkxp-z-vita/issues, then **MV / MZ game report**. Say the game, its version and how far it got. A save helps a lot.\n- **Where games go:** copy the whole game folder into `ux0:/data/hardrpg/games/` like any other game, with no MV or MZ subfolder. For example: `ux0:/data/hardrpg/games/Fear & Hunger/www/` (MV) or `ux0:/data/hardrpg/games/Look Outside/index.html` (MZ). No RTP is needed. The games show up in the library's new MV and MZ tabs.\n- **Same in-game menu as other games:** controls, display, cheats, the keyboard, fast forward, volume boost and crash rescue. On games that fill the screen, the menu and keyboard buttons sit in a dock that hides by itself.\n- **Tested so far:** Fear & Hunger, Fear & Hunger 2: Termina, The Coffin of Andy and Leyley, Felvidek, Trench Face, Look Outside and Saihate Station start and play. None has been played to the end yet.\n- **Expect problems:** heavy maps and battles run below 60 fps, big maps and pictures can pause the game while they load, and some plugins may not work. When a game stops, HardRPG shows the error back in the library. Settings, Game error history, then Square exports it as a file to attach to your report.\n- **Open source:** the runtime is built on V8, and its source is in this repository under `backends/mvmz/`, like the other engines.\n\n<!-- picture: GitHub only --><p><img src=\"https://raw.githubusercontent.com/Asukate/mkxp-z-vita/v0.7.0-alpha/docs/images/070-mvmz-covers.png\" width=\"100%\" alt=\"Fear & Hunger, Termina, The Coffin of Andy and Leyley, Look Outside, Saihate Station, Trench Face and Felvidek\"></p>\n\n## Fixes\n\n- **Japanese text** (#41): fonts with built-in bitmap sizes, such as MS Gothic, draw smooth text instead of stripes. A game's own `.ttc` and `.otc` fonts in its `Fonts` folder load under all their names. Japanese text in a font that has no Japanese draws from the bundled Japanese font instead of disappearing.\n- **King Exit 3.0.0j** (#42) and other games with an older Langscore translation: no longer stop with an ArgumentError at the start.\n\n## Faster\n\n- **Battles:** BLACK SOULS II, N.P.C. Dreams and other VX Ace games with ATB or many battle phases pause much less and run faster. Item and skill lists open faster.\n- **After loading a save,** VX Ace games run steadier from the first steps. Loading takes about a second longer in big games.\n\n## Launcher\n\n- **Resume from crash** shows a picture of the moment it returns to.\n- **Game details and menus** open at once after returning from a game, without waiting for the library to be checked again.\n- **WOLF RPG game folders** no longer show up as folders of games.\n- **Faster in-game keyboard** drawing.\n- **New welcome guide** for first-time players: which engines are supported, the in-game buttons, crash rescue and save backups, and the MV/MZ alpha.\n\n## Compatibility\n\n- **Exit Fate** (#40) has been played start to finish on the Vita, postgame included.\n\n## Updating\n\n- **VitaDB Downloader, NeoVitaDB Downloader or VitaForge:** search for HardRPG on the Vita and install the update from there. The stores can take a few hours or more after the GitHub release to show the new version.\n- **GitHub:** download HardRPG-0.7.0.vpk from the release page and install it over HardRPG.\n\nEither way, it keeps the same application ID and your game folders, saves and settings stay.\n\nThis is still an alpha: compatibility and speed vary by game. See the [compatibility list](https://github.com/Asukate/mkxp-z-vita/blob/v0.7.0-alpha/docs/COMPATIBILITY.md).\n\n## Enjoying HardRPG?\n\n- **Star it on GitHub:** a star at github.com/Asukate/mkxp-z-vita helps other PS Vita players find HardRPG.\n\n<!-- 2f422d7fa5b3ae799ad079425470af096c699d8c73baff035802e75c1024c2ff -->\n",
-    "assets": [
-      {
-        "name": "HardRPG-0.7.0.vpk",
-        "size": 43101054,
-        "download_url": "https://github.com/Asukate/mkxp-z-vita/releases/download/v0.7.0-alpha/HardRPG-0.7.0.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Asukate",
-    "no_stable_release": true,
-    "homebrew_name": "HardRPG",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-mkxp-z-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "HardRPG: play RPG Maker XP, VX, VX Ace, 2000 and 2003 games on PS Vita.",
-    "homebrew_long_description": "Copy your games to the Vita and play them from a game library with covers. XP, VX and VX Ace games run natively on mkxp-z-vita, this repository's Vita port of mkxp-z. RPG Maker 2000 and 2003 games run on the EasyRPG Player that comes built in. RPG Maker Dante 98 and Dante 98 II games (the PC-98 RPG Makers) run natively on a built-in port of OpenDT. It is free, open source homebrew for any Vita with HENkaku or Ensō.",
-    "homebrew_id": "mkxp-z-vita",
-    "homebrew_authors": [
-      "asukate"
-    ],
-    "homebrew_version": "0.7.0-alpha",
-    "catalog_apps": [
-      {
-        "id": "mkxp-z-vita",
-        "name": "HardRPG",
-        "icon": "https://archive.org/download/psvitaalive-mkxp-z-vita/icon0.png",
-        "category": "ports",
-        "description": "HardRPG: play RPG Maker XP, VX, VX Ace, 2000 and 2003 games on PS Vita.",
-        "long_description": "Copy your games to the Vita and play them from a game library with covers. XP, VX and VX Ace games run natively on mkxp-z-vita, this repository's Vita port of mkxp-z. RPG Maker 2000 and 2003 games run on the EasyRPG Player that comes built in. RPG Maker Dante 98 and Dante 98 II games (the PC-98 RPG Makers) run natively on a built-in port of OpenDT. It is free, open source homebrew for any Vita with HENkaku or Ensō.",
-        "version": "0.7.0-alpha",
-        "version_date": "2026-12-07",
-        "author_ids": [
-          "asukate"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Asukate/mkxp-z-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-mkxp-z-vita/mkxp-z-vita%20v0.7.0-alpha.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files (EasyRPG Test Demo)",
-            "url": "https://archive.org/download/psvitaalive-mkxp-z-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 36400559,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "hardrpg/games/PSVitaAlive - EasyRPG TestGame 2000"
-            ]
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.7.0-alpha",
-    "catalog_version": "0.7.0-alpha",
-    "archive_current_link": "https://archive.org/download/psvitaalive-mkxp-z-vita/mkxp-z-vita%20v0.7.0-alpha.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -42747,221 +42607,5 @@
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
     "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "TheGh0stShip/VitaCybiko",
-    "release_id": "397525976",
-    "tag": "v0.1.19-preview",
-    "name": "VitaCybiko 01.19 preview — Classic checkpoint integrity",
-    "url": "https://github.com/TheGh0stShip/VitaCybiko/releases/tag/v0.1.19-preview",
-    "published": "2026-09-27T05:46:38Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "# VitaCybiko 01.19 preview\n\nClassic checkpoint-integrity preview for PlayStation Vita/PSTV.\n\n- Package metadata, runtime UI, LiveArea revision and startup artwork now agree\n  on `01.19`.\n- Validates Classic serial-flash page checksums, allocation chains, file headers,\n  duplicate names, orphaned/duplicate parts and declared sizes before loading a\n  save. The known legacy V1 factory page is accepted only while byte-identical\n  to the recognized factory image.\n- Writes `session.dat` last to bind the exact Classic `save.flash`, `ram.dat`\n  and `clock.dat` files. Mixed or interrupted checkpoints are rejected without\n  overwriting the original files.\n- Makes the host smoke/replay tools consume complete Vita `ram.dat` and\n  `clock.dat` sidecars directly, with model, size, CRC and flash-binding checks.\n- Adds unit coverage for valid sidecars and corruption/model/flash mismatch\n  rejection.\n- Deterministic physical-checkpoint replay reaches both Classic desktops,\n  Pinball Pro gameplay and a playable Reversi 3 board.\n- Retains the 01.18 H8S branch correction, defined-arithmetic fixes, bounded\n  audio queue, background saves and performance telemetry. Xtreme continues to\n  pass its existing boot/smoke gates; its performance work remains deferred.\n- First-party code and package notices remain GPL-3.0-or-later; vendored\n  dependencies retain their upstream licenses.\n\nInstall `VitaCybiko.vpk`, then follow model setup. No firmware, commercial\napplications or user saves are distributed. Back up the complete model folders\nunder `ux0:data/VitaCybiko` before upgrading.\n\nRelease asset SHA-256:\n\n```text\na0ac44f78f1e3bdce768ccbb4230c7f68f7a408aa2f01d0330f36858afb26e93  VitaCybiko.vpk\n```\n\nThe release also includes `SHA256SUMS`; after downloading both assets into the\nsame directory, run `sha256sum -c SHA256SUMS`.\n\n**Not a completed 1:1 emulator.** Physical 01.19 input/audio/suspend testing,\nsubjective performance qualification, broader Classic V1 app coverage,\nwireless/accessory support and exact hardware equivalence remain open. Consult\nthe [verification record](https://github.com/TheGh0stShip/VitaCybiko/blob/main/docs/VERIFICATION.md)\nbefore treating a profile or app as supported.\n\nVita title ID: `VCYB00001`. Package metadata version: `01.19`.\n",
-    "assets": [
-      {
-        "name": "SHA256SUMS",
-        "size": 81,
-        "download_url": "https://github.com/TheGh0stShip/VitaCybiko/releases/download/v0.1.19-preview/SHA256SUMS",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "VitaCybiko.vpk",
-        "size": 1024204,
-        "download_url": "https://github.com/TheGh0stShip/VitaCybiko/releases/download/v0.1.19-preview/VitaCybiko.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "TheGh0stShip",
-    "no_stable_release": true,
-    "homebrew_name": "VitaCybiko 01.17",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitacybiko/3657ff9d47249bc3db3f07a1608a84799781de703df31667bca50af7dcadc182.png",
-    "homebrew_category": "emulators",
-    "homebrew_description": "Cybiko Classic and Xtreme emulator for PS Vita. Classic V2 preview verified in Vita3K; other profiles remain experimental.",
-    "homebrew_long_description": "Cybiko handheld emulation for PlayStation Vita/PSTV, with selectable **Classic V1, Classic V2 and Xtreme** profiles.",
-    "homebrew_id": "vitacybiko",
-    "homebrew_authors": [
-      "thegh0stship"
-    ],
-    "homebrew_version": "0.1.19-preview",
-    "catalog_apps": [
-      {
-        "id": "vitacybiko",
-        "name": "VitaCybiko 01.17",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitacybiko/3657ff9d47249bc3db3f07a1608a84799781de703df31667bca50af7dcadc182.png",
-        "category": "emulators",
-        "description": "Cybiko Classic and Xtreme emulator for PS Vita. Classic V2 preview verified in Vita3K; other profiles remain experimental.",
-        "long_description": "Cybiko handheld emulation for PlayStation Vita/PSTV, with selectable **Classic V1, Classic V2 and Xtreme** profiles.",
-        "version": "0.1.19-preview",
-        "version_date": "2026-09-27",
-        "author_ids": [
-          "thegh0stship"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/TheGh0stShip/VitaCybiko"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/TheGh0stShip/VitaCybiko/releases/download/v0.1.19-preview/VitaCybiko.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.1.19-preview",
-    "catalog_version": "0.1.19-preview",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "MetalSyntax/Shadow-Guardian-vita",
-    "release_id": "397513105",
-    "tag": "v1.4",
-    "name": "Shadow Guardian Vita v1.4",
-    "url": "https://github.com/MetalSyntax/Shadow-Guardian-vita/releases/tag/v1.4",
-    "published": "2026-09-27T04:49:00Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Shadow Guardian Vita v1.4\r\n\r\nThis is a wrapper/port of **Shadow Guardian HD** for the PS Vita.\r\n\r\n## Changelog\r\n\r\n- v1.4: Ultra-fluid camera overhaul, in-game sensitivity OSD, and HUD polish:\r\n  - **Eliminated camera micro-pauses during 360° turns.** The previous camera implementation relied on an artificial 110px bounding box that triggered synthetic `ACTION_UP` and `ACTION_DOWN` cycles. Decompilation revealed that `StartFreeCamera` reset camera inertia (`0.25f`) and produced 0-delta frames on every wrap, creating noticeable stutters during rotations. Drag is now 100% continuous while the stick is deflected, resulting in completely uninterrupted 60 FPS camera rotation.\r\n  - **In-game camera sensitivity adjustment (1–10) with OSD bar.** Sensitivity can now be adjusted in real time during gameplay using **SELECT + D-Pad Up / Down**. The setting is saved persistently to `ux0:data/shadowguardian/camera_sens.txt` and displays a clean 10-block on-screen indicator bar.\r\n  - **HUD virtual weapon selector & aim button polish.** The virtual weapon icon (top-right) is kept at 100% opacity without forcing visibility on every sub-element, allowing the engine's internal `UpdateWeaponGUI` to cleanly display only the currently active weapon without graphical overlap. The redundant touch aim button (bottom-right) and virtual joystick are cleanly hidden.\r\n  - **Select button dual-mode.** Tapping SELECT toggles virtual on-screen touch controls on release, without conflicting with SELECT + D-Pad sensitivity combos.\r\n\r\n## Setup Instructions\r\n\r\nIn order to properly install the game, you'll need to extract the data from the original Android game.\r\n\r\n1. Install the `kubridge` and `fd_fix` plugins on your PS Vita.\r\n2. Install `libshacccg.suprx`, if you don't have it already, by following [this guide](https://samilops2.gitbook.io/vita-troubleshooting-guide/shader-compiler/extract-libshacccg.suprx).\r\n3. Obtain the original APK of Shadow Guardian (`Shadow-Guardian-HD-v1-0-1-UK-RU.apk`) and the required data files.\r\n4. Extract the `.apk` using any zip extractor.\r\n5. Place the executable `libshadowguardian.so` (from `lib/armeabi-v7a/` inside the APK) in `ux0:data/shadowguardian/`. (If the APK also contains `libStormGLOFT.so`, you can copy it too — it does no harm.)\r\n6. Place all game asset folders (`res`, `shaders`, `textures`, `models`, `music`, `sounds`, etc.) in `ux0:data/shadowguardian/`.\r\n7. Make sure the 16:9 assets `sprites_1_7` and `gui_1_7` are present. If the APK only ships the `sprites_1_6` / `gui_1_6` variants, duplicate them with VitaShell (Copy + Paste + Rename) so the `_1_7` names exist — missing 16:9 GUI assets can crash the game on the LOADING screen. Also confirm the `res/` folder was copied.\r\n8. Double-check that `gui_1_6` and `sprites_1_6` themselves are also present in `ux0:data/shadowguardian/` (not just the `_1_7` copies) — some assets are only ever requested by their `_1_6` name at runtime, and a copy missing just these two files can pass every other check and still crash later during gameplay.\r\n9. Download and install `shadowguardian.vpk` on your PS Vita.\r\n\r\n## Controls\r\n\r\n- **Left Analog** - Movement (in-game only)\r\n- **Right Analog** - Camera (free-look, continuous drag — smooth quadratic curve, sub-pixel precision, no stutter)\r\n- **Select + D-Pad Up / Down** - Adjust camera sensitivity (1–10, saved to `camera_sens.txt` with OSD bar)\r\n- **D-Pad** - Menu Navigation / Movement\r\n- **R / R1** - Fire\r\n- **L / L1** - Aim (hold)\r\n- **Cross** - Contextual action (jump / run / climb)\r\n- **Circle** - Grab / interact\r\n- **Square** - Switch weapon (synthetic swipe)\r\n- **Start** - Pause / Back\r\n- **Select (tap)** - Toggle Virtual Buttons (Hide/Show touch controls)\r\n- **Touch Screen** - Original Touch Controls\r\n\r\n## Known Issues\r\n\r\n- A blue highlight/glow effect shown specifically when switching weapons may still appear even with the touch controls hidden — the generic `HighlightButton` hook covers the button-prompt glow, but the weapon-change flash may come from a separate effect. Please report it with a log/screenshot of the exact moment it happens.\r\n\r\n## Troubleshooting\r\n\r\n**Crash on the LOADING screen (`C2-12828-1` error):** this is usually a data setup problem, not a game bug. Check the following with VitaShell:\r\n\r\n1. You installed the **latest** `shadowguardian.vpk` (older builds have known crashes that are already fixed).\r\n2. `kubridge` and `fd_fix` plugins plus `libshacccg.suprx` are installed (see Setup above).\r\n3. In `ux0:data/shadowguardian/`: `libshadowguardian.so`, the `res/` folder, and all asset folders are present, and **both** the `_1_6` and `_1_7` variants of `sprites` and `gui` exist (`sprites_1_6`, `sprites_1_7`, `gui_1_6`, `gui_1_7`) — copy whichever ones are missing from the variant you do have. As of v1.2.3, a missing `gui_1_6`/`gui_1_7` or `sprites_1_6`/`sprites_1_7` shows a clear \"missing game data files\" dialog on boot instead of crashing later — if you see that dialog, it's telling you exactly which one to fix.\r\n\r\n**If it still crashes**, please report it with:\r\n\r\n1. The newest `ux0:data/shadowguardian/logs/game_log_*.txt` (from the time of the crash — do not delete it).\r\n2. The newest `ux0:data/psp2core-*-eboot.bin.psp2dmp` core dump.\r\n3. A note on exactly when it happens (on boot, which level loading, do you ever reach the menu?).\r\n\r\n## Credits\r\n\r\n- TheFloW for the `so_loader` wrapper and Android porting boilerplate.\r\n- Rinnegatamante for `vitaGL` and porting tools.\r\n- Gameloft for the original game.",
-    "assets": [
-      {
-        "name": "shadowguardian.vpk",
-        "size": 1166610,
-        "download_url": "https://github.com/MetalSyntax/Shadow-Guardian-vita/releases/download/v1.4/shadowguardian.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "MetalSyntax",
-    "homebrew_name": "Shadow Guardian",
-    "homebrew_icon": "https://archive.org/download/shadow-guardian-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "This is a wrapper/port of Shadow Guardian HD for the PS Vita.",
-    "homebrew_long_description": "The port works by loading the official Android ARMv7 libshadowguardian.so executable in memory, resolving its imports with custom stubs, and patching it to properly run on the PS Vita using a fake JNI environment and translating OpenGL ES 2.0 calls to vitaGL.\n\n- PsVitaAlive -",
-    "homebrew_id": "shadow-guardian",
-    "homebrew_authors": [
-      "metalsyntax"
-    ],
-    "homebrew_version": "1.4.0",
-    "catalog_apps": [
-      {
-        "id": "shadow-guardian",
-        "name": "Shadow Guardian",
-        "icon": "https://archive.org/download/shadow-guardian-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "This is a wrapper/port of Shadow Guardian HD for the PS Vita.",
-        "long_description": "The port works by loading the official Android ARMv7 libshadowguardian.so executable in memory, resolving its imports with custom stubs, and patching it to properly run on the PS Vita using a fake JNI environment and translating OpenGL ES 2.0 calls to vitaGL.\n\n- PsVitaAlive -",
-        "version": "1.4.0",
-        "version_date": "2026-09-27",
-        "author_ids": [
-          "metalsyntax"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/shadow-guardian-ps-vita/shadowguardian%20v1.4.0.vpk",
-            "size": 1153434,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/shadow-guardian-ps-vita/Game%20Files.zip",
-            "size": 598946611,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "shadowguardian"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/MetalSyntax/Shadow-Guardian-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.4.0",
-    "catalog_version": "1.4.0",
-    "archive_current_link": "https://archive.org/download/shadow-guardian-ps-vita/shadowguardian%20v1.4.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "franciscoclou/bikerace-vita",
-    "release_id": "397454689",
-    "tag": "v1.1",
-    "name": "Bike Race for PS Vita - v1.1",
-    "url": "https://github.com/franciscoclou/bikerace-vita/releases/tag/v1.1",
-    "published": "2026-09-27T01:06:02Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Second release of the PS Vita / PlayStation TV port of *Bike Race Pro 4.3*.\n\n### New since v1.0\n\n- **Tilt, touchscreen and rear-pad steering**, all switchable under Settings → Controls, on top of the buttons, which always work. Tilt to lean has Low/Normal/High sensitivity (Normal matches the Android original's full lean at 0.5 g, i.e. 30°). The rear touchpad does either job you pick — lean, or brake and throttle — since its two halves are the whole pad. A PlayStation TV has neither panel nor motion sensor, so it doesn't offer these.\n- **Times now show three decimals** (`10.934s`) in the race clock, the level list and the end-of-run panel.\n\n### Installing\n\n1. Copy `BikeRace.vpk` to your Vita and install it with VitaShell. No kernel plugins needed: this is a native vitaGL build, not an `.so` loader port, so `kubridge` and `fd_fix` don't apply.\n2. Supply the game's assets yourself. This package contains none of them; see [the README](https://github.com/franciscoclou/bikerace-vita#installing) for the APK and the one-command conversion step.\n\nWithout the assets in place, the game still starts, but it won't look or sound like much: menus fall back to plain colored panels instead of artwork, and there's no sound. Nothing on screen says anything is missing (that only goes to the debug log); it just runs, undressed.\n\n### Notes\n\n- Runs on both the PS Vita and the PlayStation TV. Touch works everywhere but isn't required anywhere.\n\n### Verifying\n\n```\nsha256  d05474c9db1552f01519e15fdc9cef5919aff4ba59427c0cc964aa021ae89c6d\n```\n",
-    "assets": [
-      {
-        "name": "BikeRace.vpk",
-        "size": 1161978,
-        "download_url": "https://github.com/franciscoclou/bikerace-vita/releases/download/v1.1/BikeRace.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "franciscoclou",
-    "homebrew_name": "Bike Race",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-bikerace-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "A from-scratch C port of Bike Race Pro (Android, 2014) to the PS Vita and PlayStation TV. Contains no game assets.",
-    "homebrew_long_description": "A from-scratch port of *Bike Race Pro 4.3* (Top Free Games, 2014) to the PlayStation Vita and PlayStation TV.",
-    "homebrew_id": "bikerace-vita",
-    "homebrew_authors": [
-      "franciscoclou"
-    ],
-    "homebrew_version": "1.1",
-    "catalog_apps": [
-      {
-        "id": "bikerace-vita",
-        "name": "Bike Race",
-        "icon": "https://archive.org/download/psvitaalive-bikerace-vita/icon0.png",
-        "category": "ports",
-        "description": "A from-scratch C port of Bike Race Pro (Android, 2014) to the PS Vita and PlayStation TV. Contains no game assets.",
-        "long_description": "A from-scratch port of *Bike Race Pro 4.3* (Top Free Games, 2014) to the PlayStation Vita and PlayStation TV.",
-        "version": "1.1",
-        "version_date": "2026-09-27",
-        "author_ids": [
-          "franciscoclou"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/franciscoclou/bikerace-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-bikerace-vita/bikerace-vita%20v1.1.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.1",
-    "catalog_version": "1.1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-bikerace-vita/bikerace-vita%20v1.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   }
 ]
