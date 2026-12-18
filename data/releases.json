@@ -1,6 +1,204 @@
 [
   {
     "platform": "github",
+    "repo": "CBOC-Vita-Lab/galaxy-vita",
+    "release_id": "488520343",
+    "tag": "v3.2.1",
+    "name": "Super Mario Galaxy 3.2.1",
+    "url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/tag/v3.2.1",
+    "published": "2026-12-18T21:55:25Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Super Mario Galaxy for PS Vita — Version 3.2.1\n\n**The start-up fix for 3.2, and the fix for the Star Ball blue screen.** If 3.2 closed by itself while starting on your PS Vita, or the screen turned blue at the end of a rolling-ball course, this is the update.\n\n### Fixes\n- **3.2 no longer closes at start-up on Vitas with an older `kubridge` plug-in (GitHub #53).** 3.2 asked `kubridge` for a function that only exists from version 0.3.1. On a console with an older `kubridge` loaded (for example one installed by another installer or an older plug-in pack), that request had nowhere to go and the game closed during start-up. 3.2.1 checks first. When `kubridge` can't answer, the game carries on the way 3.0.4 did, without the optional cached-streaming speed-up. A Vita with a current `kubridge` or with none at all behaves as in 3.2.\n- **Fixed the blue screen at the end of the Star Ball courses (#54, #55).** When the goal hole pulled the Star Ball to its centre, the ball could end up with an invalid position. Mario rides the ball and the camera follows them, so the camera went invalid too, and only the game's empty blue background was left on screen while the game itself kept running. We reproduced it on a PS Vita at the end of Melty Molten's Through the Meteor Storm. 3.2.1 throws away an invalid hole result and keeps the ball where it was, puts the ball back at its last good position if anything else ever breaks it, and keeps the camera's last good view if it ever comes out invalid. With the fix the ride ends normally and the Power Star appears, in Performance and in Quality mode. If you still see a blue screen, please attach `ux0:data/smg/log.txt` copied before you start the game again (or `log.txt.prev` if you already restarted): 3.2.1 writes `hole:`, `goal:` and `[camguard]` lines at that moment.\n- **The log says which version wrote it.** The first line of `ux0:data/smg/log.txt` now reads \"release 3.2.1\", so a report shows its version at a glance.\n- **A failed start keeps its log.** If the game closed during its last start, the next start saves that run's log as `log.crash.txt` before starting a new one. Attach it to your issue.\n- **A start-up memory line.** The log notes the free memory at start-up, to help with any future start-up report.\n- **PSVshell profiles.** The automatic 500 MHz profile is written only for PSVshellPlus, and never into the original PSVshell's folder.\n\n### Unchanged\n- The picture, the speed, the 5,651-shader package, saves, settings, `hdtex.pack` and multiplayer (build id `3.0.0`, protocol 5) are the same as 3.2. The new checks cost a few comparisons per picture.\n- Checked on a PS Vita (500 MHz, four cores): the end of Melty Molten's Through the Meteor Storm, with the blue screen reproduced when every new check was turned off and fixed with 3.2.1 as shipped, in Performance and in Quality mode (the ride ends and the Power Star appears); and a normal tour of the five test stages in which no check was ever needed. Earlier 3.2.1 checks: normal start-up, start-up as on a Vita with an older `kubridge`, all five test stages in Performance and Quality on both paths, with no crash and at least 16 MB of memory free on the heaviest stage.\n\nStill open: the Rosalina and lamp light reports (#56). See [Known Issues](https://github.com/CBOC-Vita-Lab/galaxy-vita/blob/v3.2.1/KNOWN-ISSUES.md).\n\nFull release notes: [docs/RELEASE-NOTES-3.2.1.md](https://github.com/CBOC-Vita-Lab/galaxy-vita/blob/v3.2.1/docs/RELEASE-NOTES-3.2.1.md) · Engineering notes: [docs/TECHNICAL.md](https://github.com/CBOC-Vita-Lab/galaxy-vita/blob/v3.2.1/docs/TECHNICAL.md#version-321-changes).\n",
+    "assets": [
+      {
+        "name": "cboc-release.json",
+        "size": 2294,
+        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.1/cboc-release.json",
+        "content_type": "application/json"
+      },
+      {
+        "name": "Galaxy-Vita-install.zip",
+        "size": 49261354,
+        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.1/Galaxy-Vita-install.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "Galaxy-Vita.vpk",
+        "size": 13908613,
+        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.1/Galaxy-Vita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 853559,
+        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.1/SHA256SUMS",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "CBOC-Vita",
+    "homebrew_name": "Super Mario Galaxy",
+    "homebrew_icon": "https://archive.org/download/smg-vita/New%20icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Super Mario Galaxy, running natively on PS Vita. Rear touch Star Bit aiming, touch and tilt controls.",
+    "homebrew_long_description": "This is Super Mario Galaxy running natively on a PS Vita. There's no emulator and no streaming involved: the game itself was rebuilt to run on the Vita's own processor and graphics chip.",
+    "homebrew_id": "super-mario-galaxy",
+    "homebrew_authors": [
+      "cboc-vita-lab"
+    ],
+    "homebrew_version": "3.2",
+    "catalog_apps": [
+      {
+        "id": "super-mario-galaxy",
+        "name": "Super Mario Galaxy",
+        "icon": "https://archive.org/download/smg-vita/New%20icon0.png",
+        "category": "ports",
+        "description": "Super Mario Galaxy, running natively on PS Vita. Rear touch Star Bit aiming, touch and tilt controls.",
+        "long_description": "This is Super Mario Galaxy running natively on a PS Vita. There's no emulator and no streaming involved: the game itself was rebuilt to run on the Vita's own processor and graphics chip.",
+        "version": "3.2",
+        "version_date": "2026-12-17",
+        "author_ids": [
+          "cboc-vita-lab"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/smg-vita/super-mario-galaxy%20v3.2.vpk",
+            "size": 13977364,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files USA",
+            "url": "https://archive.org/download/smg-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 2469606195,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "smg"
+            ]
+          },
+          {
+            "type": "Mod",
+            "name": "HD Textures",
+            "url": "https://archive.org/download/smg-vita/hdtex.pack",
+            "size": 4718592,
+            "extract_path": "ux0:data/smg/"
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/CBOC-Vita-Lab/galaxy-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 3.2 → release v3.2.1",
+    "catalog_version": "3.2",
+    "archive_current_link": "https://archive.org/download/smg-vita/super-mario-galaxy%20v3.2.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Buyukcaglar/NFS3",
+    "release_id": "488516313",
+    "tag": "v1.3.6",
+    "name": "NFS3 v1.3.6: wheel steering, wheel names, IP addresses",
+    "url": "https://github.com/Buyukcaglar/NFS3/releases/tag/v1.3.6",
+    "published": "2026-12-18T21:51:05Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# NFS3 v1.3.6: wheel steering, wheel names, IP addresses\n\nv1.3.6 of the native port of **Need for Speed III: Hot Pursuit**, with the Modern Patch v1.6.1, for\n**Windows, PlayStation 3 and PS Vita**. It installs over earlier versions and keeps the game files and saves.\n\n**The downloads contain no game data. You need your own copy of the game** (a PC disc) and the free\n[Modern Patch v1.6.1 by VEG](https://veg.by/en/projects/nfs3/). Each release file comes with a guide\nto making the game folder.\n\n## Fixed\n\n- **Steering wheel lock** ([#17](https://github.com/Buyukcaglar/NFS3/issues/17), Windows): the port\n  took every wheel to turn 900 degrees and put the game's full lock at 270, so a wheel set to turn\n  less, or one that only turns 240 degrees such as the MOMO, reached full lock at 20 to 40 degrees. As\n  in the original, the wheel's whole turn is now the game's full lock: set how far it turns in its\n  driver (Logitech G HUB: operating range). To keep a wide range such as 900 degrees, set\n  `wheel_rotation` in `USER\\port.txt` to it; the game's full lock is then at `wheel_lock` (default\n  270). A `port.txt` that still has the old default (900) gets the new one by itself; one you changed\n  is kept.\n- **Wheel names** (#17, Windows): the Controllers and Dead Zone screens show the wheel or controller\n  by its own name (for example \"Logitech G923 Racing Wheel\") instead of \"Controller\", as the original\n  does.\n- **Typing a '.'** ([#18](https://github.com/Buyukcaglar/NFS3/issues/18)): the '.' key typed nothing\n  in the game's text fields, so the IP address of a TCP/IP game could not be entered. The punctuation\n  keys and the number pad's digits and '.' now type too.\n\nThe changes are for Windows; the PS3 and PS Vita versions are released to keep the versions\ntogether.\n\n## Known issue\n\n- **Online play through nfs3.xyz:** since 2026-12-04 the nfs3.xyz lobby admits only its own web page,\n  so this port can't join its rooms. LAN play between all ports works.\n\n## Files\n\n| File | What it is |\n|---|---|\n| `NFS3-v1.3.6-Windows-x64.zip` | `NFS3/`: `nfs3.exe` with its DLLs, `README.txt`, `LICENSE.txt`, `THIRD_PARTY_NOTICES.md`, `LICENSES/`, `recomplauncher.json`, `import_disc.py` |\n| `NFS3-v1.3.6-PS3-NFS300001-nodata.pkg` | the PS3 package (title ID NFS300001) without the game files; installs over earlier versions. Guide: `README-PS3.txt` |\n| `NFS3-v1.3.6-PSVita-nodata.vpk` | the PS Vita package (title ID NFS300001) without the game files; installs over earlier versions. Guide: `README-PSVita.txt` |\n| `SHA256SUMS.txt` | SHA-256 of every file |\n\nFull feature list: [FEATURES.md](https://github.com/Buyukcaglar/NFS3/blob/main/docs/FEATURES.md). Changes: [CHANGELOG.md](https://github.com/Buyukcaglar/NFS3/blob/main/CHANGELOG.md).\n\nBy Onur BUYUKCAGLAR, with Anthropic Claude AI assistance.\n",
+    "assets": [
+      {
+        "name": "NFS3-v1.3.6-PS3-NFS300001-nodata.pkg",
+        "size": 3919104,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.6/NFS3-v1.3.6-PS3-NFS300001-nodata.pkg",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFS3-v1.3.6-PSVita-nodata.vpk",
+        "size": 5078040,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.6/NFS3-v1.3.6-PSVita-nodata.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFS3-v1.3.6-Windows-x64.zip",
+        "size": 7255560,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.6/NFS3-v1.3.6-Windows-x64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "README-PS3.txt",
+        "size": 3259,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.6/README-PS3.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "README-PSVita.txt",
+        "size": 2768,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.6/README-PSVita.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 458,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.6/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "Buyukcaglar",
+    "homebrew_name": "Need for Speed III: Hot Pursuit",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-nfs3/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
+    "homebrew_long_description": "A native port of **Need for Speed III: Hot Pursuit** (1998) with the community **Modern Patch v1.6.1**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
+    "homebrew_id": "nfs3",
+    "homebrew_authors": [
+      "buyukcaglar"
+    ],
+    "homebrew_version": "1.3.5",
+    "catalog_apps": [
+      {
+        "id": "nfs3",
+        "name": "Need for Speed III: Hot Pursuit",
+        "icon": "https://archive.org/download/psvitaalive-nfs3/icon0.png",
+        "category": "ports",
+        "description": "Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
+        "long_description": "A native port of **Need for Speed III: Hot Pursuit** (1998) with the community **Modern Patch v1.6.1**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
+        "version": "1.3.5",
+        "version_date": "2026-12-18",
+        "author_ids": [
+          "buyukcaglar"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Buyukcaglar/NFS3"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-nfs3/nfs3%20v1.3.5.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.3.5 → release v1.3.6",
+    "catalog_version": "1.3.5",
+    "archive_current_link": "https://archive.org/download/psvitaalive-nfs3/nfs3%20v1.3.5.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
     "repo": "podlezlpetzr/Kinghts-and-Merchants-PSVita",
     "release_id": "488388503",
     "tag": "v0.16",
@@ -94,6 +292,495 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "Anezium/MikuPan-PSVita",
+    "release_id": "488377139",
+    "tag": "v1.2.0-beta",
+    "name": "Project Zero (Fatal Frame) for PS Vita — v1.2.0 Beta (EU)",
+    "url": "https://github.com/Anezium/MikuPan-PSVita/releases/tag/v1.2.0-beta",
+    "published": "2026-12-18T19:27:51Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "## Highlights\n\n- **Runtime 3D Resolution** (`Options → Display → 3D Resolution`: Native 960×544 / Balanced 768×448 / Performance 672×384 / Compact 576×320, instant hot-switch, crisp 960×544 HUD)\n- **Opt-in Dynamic Shadows** (`Options → Display → Dynamic Shadows`: Off / 128px / 256px, single-pass zero-split pre-scene silhouette)\n- **Night 1 mirror & lighting boost** (~55.5 FPS in 60 FPS Experimental right against the glass via 480×288 mirror + 3-spot shaders)\n- **GPU YUV420p FMVs** (-3.42 MiB VRAM, 59–60 FPS) + **fast float32 Gamma/Brightness/Contrast shader**\n- **Direct in-game auto-update from v1.1.0 / v1.1.1** (exact 102-file VPK with 10 new shaders embedded in `eboot.bin`) + future-proof updater\n\n[Download the VPK](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/Project-Zero-EU-25th.vpk) · [PC data kit](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/VitaDataKit-EU-25th.zip) · [Installation guide / Guide en français](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/INSTALL.md) · [Full changelog](https://github.com/Anezium/MikuPan-PSVita/blob/v1.2.0-beta/CHANGELOG.md)\n\n### Upgrading\n\n- **From v1.1.1 Beta (or v1.1.0 Beta):** Update directly from the title screen using the native PlayStation auto-updater! *(Players on `v1.1.0 Beta` who also want the borderless `ad0` LiveArea should install once via VitaShell.)*\n- **From v1.00 Beta:** Install `Project-Zero-EU-25th.vpk` once with **VitaShell** over your existing `PZEROEU01` bubble to activate both the borderless `ad0` LiveArea and the in-game updater.\n- **No data changes required:** Keep your existing `ux0:data/MikuPan/` folder (`IMG_HD.BIN`, `IMG_BD.BIN`, `IMG_TEX_EU.BIN`, saves, album photos, settings, and optional Japanese audio pack).\n\n### Details\n\n- **Runtime 3D Resolution (`Options → Display → 3D Resolution`):** Hot-switch 3D scene targets at runtime (**960×544**, **768×448**, **672×384**, **576×320**) while preserving full 960×544 UI/HUD sharpness and saving up to **6.4 MiB** CDRAM (`47.0 → 40.6 MiB`).\n- **Opt-in Dynamic Shadows (`Options → Display → Dynamic Shadows`):** Renders Miku's projected silhouette shadow (**Off** / **Low 128px** / **High 256px**) in a pre-scene pass before the main scene opens, keeping **3 GXM scenes/frame** with zero mid-frame tile split (`30.0 FPS` locked in default mode, `59.9 FPS` in 60 FPS Experimental in the Night 1 Entrance Hall).\n- **Night 1 mirror & 3-spotlight optimization:** Half-resolution tile-aligned mirror surface (`480×288` at native, saving ~2.93 MiB CDRAM) plus specialized 3-spotlight fragment shaders (`spot3du/su`) raise the Night 1 hallway mirror to **55.3–55.6 FPS** in 60 FPS Experimental mode right against the glass.\n- **Hardware GPU YUV420p FMVs (`movie_yuv_f`):** Decodes `.pss` MPEG-2 cutscenes directly from three R8 Y/U/V planes on GPU, reducing the FMV ring from **5.47 MiB to 2.05 MiB (-3.42 MiB VRAM)** at **59–60 FPS** with EU subtitles.\n- **Float32 display grading (`postprocess_grade_f`) & parallel monochrome prepass:** Fast dedicated Gamma/Brightness/Contrast grading pass plus multi-threaded monochrome lighting prepass and NEON culling hotpaths.\n- **Updater compatibility & hardening:** Embeds all 10 new GXM shaders in `eboot.bin` (`alignas(16)`) so the VPK preserves the exact 102-file inventory required by `v1.1.0`/`v1.1.1` clients, while upgrading `v1.2.0+` to safe dynamic inventory validation with full path/mode/symlink checks and atomic rollback.\n\n### First-time installation\n\nYou need your own European PS2 copy of **Project Zero** (`SLES-50821`). The downloads contain no game data. Allow **5 GB** of free Vita storage, or **7 GB** with the optional Japanese audio pack (`SLPS-25074`).\n\n1. Extract `VitaDataKit-EU-25th.zip` on your computer and follow [INSTALL.md](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/INSTALL.md) to prepare your disc files.\n2. Copy the resulting `MikuPan` folder into `ux0:data/` (check that `ux0:data/MikuPan/IMG_HD.BIN` exists).\n3. Install `Project-Zero-EU-25th.vpk` with VitaShell, launch **Project Zero**, and choose your language.\n\n[Updater documentation](https://github.com/Anezium/MikuPan-PSVita/blob/v1.2.0-beta/docs/VITA-UPDATER.md) · [Hardware test notes](https://github.com/Anezium/MikuPan-PSVita/blob/v1.2.0-beta/docs/V30-PERFORMANCE.md) · [Matching source](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/Project-Zero-EU-25th-Source.zip) · [SHA-256 checksums](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/SHA256SUMS.txt)\n\nPS Vita port by [Anezium](https://github.com/Anezium). Thanks to the Mikompilation team for [MikuPan](https://github.com/Mikompilation/MikuPan) and [Himuro](https://github.com/Mikompilation/Himuro). Original game by Tecmo.\n",
+    "assets": [
+      {
+        "name": "INSTALL.md",
+        "size": 8073,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/INSTALL.md",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Project-Zero-EU-25th-Source.zip",
+        "size": 14863777,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/Project-Zero-EU-25th-Source.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "Project-Zero-EU-25th.vpk",
+        "size": 11488536,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/Project-Zero-EU-25th.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 356,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "VitaDataKit-EU-25th.zip",
+        "size": 705438,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.2.0-beta/VitaDataKit-EU-25th.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "Anezium",
+    "no_stable_release": true,
+    "homebrew_name": "Project Zero (Fatal Frame)",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this PS Vita port of the European PS2 game.",
+    "homebrew_long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis 25th anniversary beta runs at the Vita’s native 960 × 544 resolution. Aim with the sticks or enable gyro aiming in Settings. The game targets 30 FPS by default and offers an experimental 60 FPS mode.\n\nChoose English, French, German, Italian or Spanish at startup. With the Japanese pack, you can switch to Japanese voices and cutscenes while keeping menus and subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
+    "homebrew_id": "project-zero",
+    "homebrew_authors": [
+      "anezium"
+    ],
+    "homebrew_version": "1.1.1-beta",
+    "catalog_apps": [
+      {
+        "id": "project-zero",
+        "name": "Project Zero (Fatal Frame)",
+        "icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
+        "category": "ports",
+        "description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this PS Vita port of the European PS2 game.",
+        "long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis 25th anniversary beta runs at the Vita’s native 960 × 544 resolution. Aim with the sticks or enable gyro aiming in Settings. The game targets 30 FPS by default and offers an experimental 60 FPS mode.\n\nChoose English, French, German, Italian or Spanish at startup. With the Japanese pack, you can switch to Japanese voices and cutscenes while keeping menus and subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
+        "version": "1.1.1-beta",
+        "version_date": "2026-12-14",
+        "author_ids": [
+          "anezium"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v1.1.1-beta.vpk",
+            "size": 11464573,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files EU + JP",
+            "url": "https://archive.org/download/psvitaalive-project-zero/Game%20Files%20for%20PSVA%20Fatal%20Frame.zip",
+            "size": 5583457485,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "MikuPan"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Anezium/MikuPan-PSVita"
+          },
+          {
+            "type": "Documentation",
+            "name": "Installation guide",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/blob/v1.00-beta/README.md#installation"
+          },
+          {
+            "type": "Other",
+            "name": "VitaDataKit for PC and Mac",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.00-beta/VitaDataKit-EU-25th.zip"
+          },
+          {
+            "type": "Issues",
+            "name": "Report a bug",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.1.1-beta → release v1.2.0-beta",
+    "catalog_version": "1.1.1-beta",
+    "archive_current_link": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v1.1.1-beta.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "faqro/glimmerdeep-psvita",
+    "release_id": "488373102",
+    "tag": "v1.11.0r1",
+    "name": "v1.11.0r1",
+    "url": "https://github.com/faqro/glimmerdeep-psvita/releases/tag/v1.11.0r1",
+    "published": "2026-12-18T19:23:59Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**Full Changelog**: https://github.com/faqro/glimmerdeep-psvita/compare/v1.10.3r1...v1.11.0r1",
+    "assets": [
+      {
+        "name": "glimmerdeep-psvita.vpk",
+        "size": 8175197,
+        "download_url": "https://github.com/faqro/glimmerdeep-psvita/releases/download/v1.11.0r1/glimmerdeep-psvita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "faqro",
+    "homebrew_name": "Glimmerdeep",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
+    "homebrew_long_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
+    "homebrew_id": "glimmerdeep-psvita",
+    "homebrew_authors": [
+      "faqro"
+    ],
+    "homebrew_version": "1.10.3r1",
+    "catalog_apps": [
+      {
+        "id": "glimmerdeep-psvita",
+        "name": "Glimmerdeep",
+        "icon": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/icon0.png",
+        "category": "ports",
+        "description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
+        "long_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
+        "version": "1.10.3r1",
+        "version_date": "2026-12-15",
+        "author_ids": [
+          "faqro"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/faqro/glimmerdeep-psvita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.10.3r1 → release v1.11.0r1",
+    "catalog_version": "1.10.3r1",
+    "archive_current_link": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "Anezium/American-McGees-Alice-PSVita-Port",
+    "release_id": "488367656",
+    "tag": "v2.0.3",
+    "name": "American McGee's Alice PS Vita v2.0.3 — Character & Cutscene Voice Volume Fix",
+    "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/releases/tag/v2.0.3",
+    "published": "2026-12-18T19:18:53Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Fixes quiet character and cutscene voices on PS Vita by replacing the legacy Quake III fallback spatializer with Miles-parity dialog locality, per-sound volumes, inverse-distance rolloff, balanced stereo panning, and cutscene ambient ducking.\n\n### Changes in v2.0.3 (`ALICE1001`, `APP_VER=02.03`)\n- **Fixed quiet character & cutscene dialog (`vita/audio.c`, `vita/audio_mix.h`):** Honored `CHAN_DIALOG` / `CHAN_DIALOG_SECONDARY`, `LEVEL_WIDE_MIN_DIST` (`>= 30000`, including `Actor::PlayDialog`'s `30101`), and `sound0.txt` `localsound` flags as centered non-attenuated 2D voices instead of 3D-attenuating NPCs and `$fakeplayer` from the cutscene camera.\n- **Fixed `-10.5 dB` center-channel loss (`vita/audio_mix.h`, `vita/audio.c`):** Replaced Quake's `s_separation = 0.3` attenuation law (which dropped centered 3D voices to 30% volume even at zero distance) with a balanced stereo panning law (`1.0 / 1.0` dead center, far ear attenuated toward `s_separation`) and Miles inverse-distance rolloff (`1.0` up to `min_dist`, `min_dist / dist` up to `64 * min_dist`).\n- **Loaded per-sound metadata & channel protections (`vita/audio.c`):** Called `load_sfx_info()` on audio init, applied per-sound `volume` and `min_dist`, implemented `StopSound`, enforced `maxnumber` on non-voice SFX, and protected active dialog channels from being stolen by footsteps/effects.\n- **Restored cutscene ambient ducking & FMV volume scaling (`vita/audio.c`, `vita/music/player.c`):** Ducked looping ambient audio to `0.5x` while `STAT_CINEMATIC` is active (matching PC Miles `S_SetGlobalAmbientVolumeLevel(0.5f)`) and scaled FMV MP3 audio (`video/*.mp3`) by the master `s_volume` setting.\n- **Hardware verified (`ALICE1001`):** Direct PS Vita A/B audio captures on the `gvillage` opening cutscene confirmed `+6` to `+12 dB` louder centered dialog (White Rabbit, Alice, Cheshire Cat) over steady, ducked cutscene music/ambience with zero clipping.\n- **Seamless update:** Existing `v2.0` / `v2.0.1` / `v2.0.2` (`ALICE1001`) installs can update directly through the built-in PlayStation Vita Auto-Updater (or by installing `AmericanMcGeesAlice.vpk` in VitaShell — your data in `ux0:data/Alice1/` and existing saves are untouched).\n\n### SHA-256\n```text\n210e47d422c0142f2dd926ff3d81854f3515daa9c5cbb3fbd4e682656ff2feaf  AmericanMcGeesAlice.vpk\n```\n",
+    "assets": [
+      {
+        "name": "AmericanMcGeesAlice.vpk",
+        "size": 4722581,
+        "download_url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/releases/download/v2.0.3/AmericanMcGeesAlice.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 90,
+        "download_url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/releases/download/v2.0.3/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "Anezium",
+    "homebrew_name": "American McGee's Alice",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-american-mcgees-alice-alice1001/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Return to a twisted Wonderland in this native 960 × 544 SCE GXM PS Vita port of American McGee's Alice (2000), running up to 60 FPS with 7 languages and no libshacccg requirement.",
+    "homebrew_long_description": "Return to a dark, corrupted Wonderland in this unofficial native PlayStation Vita port of American McGee's Alice (2000). Version 2.0 (Title ID ALICE1001) is a ground-up C/C++ rewrite built directly on Wemino's Alice1-decomp source reconstruction, replacing the earlier Looking Glass Rust port (ALICELG01).\n\nEngineered around a custom Sony SCE GXM renderer and 3-core SMP pipeline, the port runs at the Vita's native 960 × 544 resolution at up to 60 FPS with a live 60 / 30 FPS toggle in Options and automatic 444/222/222/166 MHz clocks. All 18 vertex and fragment shaders are precompiled and embedded in eboot.bin, so neither vitaGL, vitaShaRK, nor libshacccg.suprx is required. Level loads take ~3–4 seconds (down from 20–40 seconds in v1.x), with real-time mirrors and portals, hardware fragment gamma, and preloaded burst audio.\n\nIncludes native PlayStation Vita button prompts, right-stick camera with aim-assist / L-target, cutscene skip, reliable ledge pull-up, scissored 2D dialog subtitles, a built-in GitHub auto-updater (TLS 1.2 + SHA-256 verification, toggleable in Options), and a Select-triggered 36-map Level & Difficulty Selector on the Main Menu with authentic per-chapter weapon loadouts.\n\nSupports 7 verified languages and dubs in ux0:data/Alice1/base/loc/: English, French, German, Spanish, Dutch, official Japanese (full EA Square dub, Japanese menus, and native j00font–j16font subtitles), and Russian SoftClub Cheshire28 (full dub, Cyrillic menus, font & subtitles), plus community UTF-8 / Windows-1250 / Windows-1251 / Windows-1252 fansubs and automatic PS Vita system language detection.\n\nUnofficial PS Vita port by Anezium, built on Wemino/Alice1-decomp (GNU GPL v2.0).",
+    "homebrew_id": "american-mcgees-alice",
+    "homebrew_authors": [
+      "anezium"
+    ],
+    "homebrew_version": "2.0.2",
+    "catalog_apps": [
+      {
+        "id": "american-mcgees-alice",
+        "name": "American McGee's Alice",
+        "icon": "https://archive.org/download/psvitaalive-american-mcgees-alice-alice1001/icon0.png",
+        "category": "ports",
+        "description": "Return to a twisted Wonderland in this native 960 × 544 SCE GXM PS Vita port of American McGee's Alice (2000), running up to 60 FPS with 7 languages and no libshacccg requirement.",
+        "long_description": "Return to a dark, corrupted Wonderland in this unofficial native PlayStation Vita port of American McGee's Alice (2000). Version 2.0 (Title ID ALICE1001) is a ground-up C/C++ rewrite built directly on Wemino's Alice1-decomp source reconstruction, replacing the earlier Looking Glass Rust port (ALICELG01).\n\nEngineered around a custom Sony SCE GXM renderer and 3-core SMP pipeline, the port runs at the Vita's native 960 × 544 resolution at up to 60 FPS with a live 60 / 30 FPS toggle in Options and automatic 444/222/222/166 MHz clocks. All 18 vertex and fragment shaders are precompiled and embedded in eboot.bin, so neither vitaGL, vitaShaRK, nor libshacccg.suprx is required. Level loads take ~3–4 seconds (down from 20–40 seconds in v1.x), with real-time mirrors and portals, hardware fragment gamma, and preloaded burst audio.\n\nIncludes native PlayStation Vita button prompts, right-stick camera with aim-assist / L-target, cutscene skip, reliable ledge pull-up, scissored 2D dialog subtitles, a built-in GitHub auto-updater (TLS 1.2 + SHA-256 verification, toggleable in Options), and a Select-triggered 36-map Level & Difficulty Selector on the Main Menu with authentic per-chapter weapon loadouts.\n\nSupports 7 verified languages and dubs in ux0:data/Alice1/base/loc/: English, French, German, Spanish, Dutch, official Japanese (full EA Square dub, Japanese menus, and native j00font–j16font subtitles), and Russian SoftClub Cheshire28 (full dub, Cyrillic menus, font & subtitles), plus community UTF-8 / Windows-1250 / Windows-1251 / Windows-1252 fansubs and automatic PS Vita system language detection.\n\nUnofficial PS Vita port by Anezium, built on Wemino/Alice1-decomp (GNU GPL v2.0).",
+        "version": "2.0.2",
+        "version_date": "2026-12-17",
+        "author_ids": [
+          "anezium"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-american-mcgees-alice-alice1001/american-mcgees-alice%20v2.0.2.vpk",
+            "size": 4719446,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Multi-7 (ATM.rip)",
+            "url": "https://atm.rip/4fdccdd011e0c9fb07e6707abbc484e3.zip",
+            "size": 1195065959,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "Alice1"
+            ]
+          },
+          {
+            "type": "Game Files",
+            "name": "Multi-7 (Linx)",
+            "url": "https://linx.sny.sh/selif/psv-alice1-data.zip",
+            "size": 1195065959,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "Alice1"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port"
+          },
+          {
+            "type": "Documentation",
+            "name": "Installation & file checksums",
+            "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/blob/v2.0/INSTALL-CHECK.md"
+          },
+          {
+            "type": "Other",
+            "name": "PC Data Staging Script (stage_data.py)",
+            "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/blob/v2.0/vita/stage_data.py"
+          },
+          {
+            "type": "Issues",
+            "name": "Report a bug",
+            "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2.0.2 → release v2.0.3",
+    "catalog_version": "2.0.2",
+    "archive_current_link": "https://archive.org/download/psvitaalive-american-mcgees-alice-alice1001/american-mcgees-alice%20v2.0.2.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Swisha33/NFSCVita",
+    "release_id": "488355046",
+    "tag": "v0.8.4",
+    "name": "v0.8.4 — Full Reel",
+    "url": "https://github.com/Swisha33/NFSCVita/releases/tag/v0.8.4",
+    "published": "2026-12-18T19:06:46Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "\n**Converted movies play smoothly.** Update from the launcher, or install the new `NFSCVita.vpk` over the old one\nwith VitaShell; your game files, saves and settings stay. Required plugins as before: CapUnlocker, PSVshell (CPU at\n500 MHz) and DMR.\n\n### Fixed\n- **Movies jumped between about 10 and 20 fps** even with the `.mp4` copies from the movie converter. Each movie\n  picture was turned into colours and copied to the graphics memory while the rest of the game had to wait. Both\n  steps now run beside it: the intro movies show about 26-28 fps (about every frame the movie has; before: about\n  20, with many frames skipped). Still left: each movie starts with about half a second of choppy picture, and\n  the looping movie behind the start screen is choppy the first time it plays.\n\n",
+    "assets": [
+      {
+        "name": "LICENSE",
+        "size": 1240,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.4/LICENSE",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFSCVita-button-icons.zip",
+        "size": 2448,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.4/NFSCVita-button-icons.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "NFSCVita-movie-converter.zip",
+        "size": 5384,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.4/NFSCVita-movie-converter.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "NFSCVita.vpk",
+        "size": 16187572,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.4/NFSCVita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 421,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.4/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "THIRD_PARTY.md",
+        "size": 5677,
+        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.4/THIRD_PARTY.md",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Swisha33",
+    "no_stable_release": true,
+    "homebrew_name": "NFS Carbon",
+    "homebrew_icon": "https://archive.org/download/NFSCVita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Need for Speed Carbon, on the PS Vita",
+    "homebrew_long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
+    "homebrew_id": "nfs-carbon",
+    "homebrew_authors": [
+      "swisha33"
+    ],
+    "homebrew_version": "0.8.3",
+    "catalog_apps": [
+      {
+        "id": "nfs-carbon",
+        "name": "NFS Carbon",
+        "icon": "https://archive.org/download/NFSCVita/icon0.png",
+        "category": "ports",
+        "description": "Need for Speed Carbon, on the PS Vita",
+        "long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
+        "version": "0.8.3",
+        "version_date": "2026-12-18",
+        "author_ids": [
+          "swisha33"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.8.3.vpk",
+            "size": 16180948,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/NFSCVita/Game%20Files%20for%20PSVA.zip",
+            "size": 4187593114,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "NFSCVITA"
+            ]
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Recommended)",
+            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
+            "size": 5222,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": false
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/Swisha33/NFSCVita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.8.3 → release v0.8.4",
+    "catalog_version": "0.8.3",
+    "archive_current_link": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.8.3.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "ShayVD/kh1-vita",
+    "release_id": "488347483",
+    "tag": "v0.4.5",
+    "name": "kh1-vita-remix v0.4.5",
+    "url": "https://github.com/ShayVD/kh1-vita/releases/tag/v0.4.5",
+    "published": "2026-12-18T19:00:33Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "# kh1-vita v0.4.5\r\n\r\nA performance update over v0.4.0, built from the development builds 0.4.1 to 0.4.44. The game itself is unchanged:\r\nevery change below draws the same pictures, checked frame by frame on the host's Destiny Islands replay.\r\n\r\n## Four cores\r\n\r\n- **The recording above the sound, the sound off the fourth core.** With the CapUnlocker kernel plugin, the\r\n  recording thread runs on the fourth core at a higher priority, and the sound's mixer moves to cores 1-2. The GS\r\n  worker no longer waits for the recording, and the sound plays without gaps (1 short buffer in a whole test run).\r\n- **First launch notice.** The first launch shows a system message: the port is optimized for the Vita's four cores\r\n  and needs CapUnlocker for the fourth. Without it the game still runs, on three cores, slower.\r\n\r\n## Lighter frames\r\n\r\n- **Map renderer (Render A).** The map grid's P3 and P0 lists go to the native renderer in one pass a list (P3 tasks\r\n  -31%, P0 tasks -30%), the map's draw rows are built once, and short map payloads replace the long ones.\r\n- **The grid's cells read ahead.** The P0 builder fetches each cell's corners before it tests them: the builders went\r\n  from ~122 to ~78 ms per two seconds at the Destiny Islands horizon (~0.7 ms a frame on the game thread).\r\n- **Object renderer (Render B).** Matrix folding is prefetched (-34% per op).\r\n- **Palettes.** The palette cache finds a palette by hashes kept together instead of walking its 256 slots.\r\n\r\n## On the console\r\n\r\nAt the Destiny Islands horizon, the scene that used to drop frames, the game now holds 30 fps with about 10% of the\r\nGPU to spare, and battles stay at 30 fps. Frame time p95 there is ~39.5 ms (development build 0.4.42: ~40.7 ms).\r\n\r\n## Settings\r\n\r\nEverything above is on by default; each has an off switch in `ux0:data/kh1/config.txt` (`ncpld=0`, `palidx=0`,\r\n`rbfold=0`, `natp3list=0`, `natp0fast=0`, `recprio=0`, `sndcore=3`). Delete `ux0:data/kh1/notice_4cores.txt` to see\r\nthe first launch notice again.\r\n",
+    "assets": [
+      {
+        "name": "KH_VITA_REMIX_v0.4.5.vpk",
+        "size": 4491084,
+        "download_url": "https://github.com/ShayVD/kh1-vita/releases/download/v0.4.5/KH_VITA_REMIX_v0.4.5.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "ggdrn",
+    "no_stable_release": true,
+    "homebrew_name": "Kingdom Hearts - VITA REMIX",
+    "homebrew_icon": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2)",
+    "homebrew_long_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2), built from the kh1-decomp matching decompilation.",
+    "homebrew_id": "kingdom-hearts-vita-remix",
+    "homebrew_authors": [
+      "ggdrn",
+      "shayvd"
+    ],
+    "homebrew_version": "0.4.0",
+    "catalog_apps": [
+      {
+        "id": "kingdom-hearts-vita-remix",
+        "name": "Kingdom Hearts - VITA REMIX",
+        "icon": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/icon0.png",
+        "category": "ports",
+        "description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2)",
+        "long_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2), built from the kh1-decomp matching decompilation.",
+        "version": "0.4.0",
+        "version_date": "2026-12-11",
+        "author_ids": [
+          "ggdrn",
+          "shayvd"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/kingdom-hearts-vita-remix%20v0.4.0.vpk",
+            "size": 4251241,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 3543348019,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "kh1"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/ShayVD/kh1-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.4.0 → release v0.4.5",
+    "catalog_version": "0.4.0",
+    "archive_current_link": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/kingdom-hearts-vita-remix%20v0.4.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
   },
   {
     "platform": "github",
@@ -574,102 +1261,6 @@
   },
   {
     "platform": "github",
-    "repo": "Buyukcaglar/NFS3",
-    "release_id": "487513253",
-    "tag": "v1.3.5",
-    "name": "NFS3 v1.3.5: steering wheel pedals",
-    "url": "https://github.com/Buyukcaglar/NFS3/releases/tag/v1.3.5",
-    "published": "2026-12-18T07:06:27Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# NFS3 v1.3.5: steering wheel pedals\n\nv1.3.5 of the native port of **Need for Speed III: Hot Pursuit**, with the Modern Patch v1.6.1, for\n**Windows, PlayStation 3 and PS Vita**. It installs over earlier versions and keeps the game files and saves.\n\n**The downloads contain no game data. You need your own copy of the game** (a PC disc) and the free\n[Modern Patch v1.6.1 by VEG](https://veg.by/en/projects/nfs3/). Each release file comes with a guide\nto making the game folder.\n\n## Fixed\n\n- **Steering wheel pedals** ([#11](https://github.com/Buyukcaglar/NFS3/issues/11), Windows): when\n  Windows reported every axis of a wheel as 0 at first, the port took the pedals for a single gas /\n  brake lever. The accelerator then braked at rest, the brake pedal did nothing, the Dead Zone screen\n  showed Y, Z and Z rotation moving together, and in the Controllers screen any button or pedal bound\n  \"Axis Y\". An axis that has read nothing but 0 now waits for its first real value, and the pedals\n  are found from that. Combined pedals (one axis) still work as gas and brake on that axis. Tested\n  with a simulated wheel that reports 0 at first, as the logs showed: reports from real wheels welcome.\n\nThe PS3 and PS Vita versions have no changes of their own; they are released to keep the versions\ntogether.\n\n## Known issue\n\n- **Online play through nfs3.xyz:** since 2026-12-04 the nfs3.xyz lobby admits only its own web page,\n  so this port can't join its rooms. LAN play between all ports works.\n\n## Files\n\n| File | What it is |\n|---|---|\n| `NFS3-v1.3.5-Windows-x64.zip` | `NFS3/`: `nfs3.exe` with its DLLs, `README.txt`, `LICENSE.txt`, `THIRD_PARTY_NOTICES.md`, `LICENSES/`, `recomplauncher.json`, `import_disc.py` |\n| `NFS3-v1.3.5-PS3-NFS300001-nodata.pkg` | the PS3 package (title ID NFS300001) without the game files; installs over earlier versions. Guide: `README-PS3.txt` |\n| `NFS3-v1.3.5-PSVita-nodata.vpk` | the PS Vita package (title ID NFS300001) without the game files; installs over earlier versions. Guide: `README-PSVita.txt` |\n| `SHA256SUMS.txt` | SHA-256 of every file |\n\nFull feature list: [FEATURES.md](https://github.com/Buyukcaglar/NFS3/blob/main/docs/FEATURES.md). Changes: [CHANGELOG.md](https://github.com/Buyukcaglar/NFS3/blob/main/CHANGELOG.md).\n\nBy Onur BUYUKCAGLAR, with Anthropic Claude AI assistance.\n",
-    "assets": [
-      {
-        "name": "NFS3-v1.3.5-PS3-NFS300001-nodata.pkg",
-        "size": 3918784,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.5/NFS3-v1.3.5-PS3-NFS300001-nodata.pkg",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFS3-v1.3.5-PSVita-nodata.vpk",
-        "size": 5078104,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.5/NFS3-v1.3.5-PSVita-nodata.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFS3-v1.3.5-Windows-x64.zip",
-        "size": 7253573,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.5/NFS3-v1.3.5-Windows-x64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "README-PS3.txt",
-        "size": 3259,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.5/README-PS3.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "README-PSVita.txt",
-        "size": 2768,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.5/README-PSVita.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 458,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.5/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ],
-    "author": "Buyukcaglar",
-    "homebrew_name": "Need for Speed III: Hot Pursuit",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-nfs3/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
-    "homebrew_long_description": "A native port of **Need for Speed III: Hot Pursuit** (1998) with the community **Modern Patch v1.6.1**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
-    "homebrew_id": "nfs3",
-    "homebrew_authors": [
-      "buyukcaglar"
-    ],
-    "homebrew_version": "1.3.5",
-    "catalog_apps": [
-      {
-        "id": "nfs3",
-        "name": "Need for Speed III: Hot Pursuit",
-        "icon": "https://archive.org/download/psvitaalive-nfs3/icon0.png",
-        "category": "ports",
-        "description": "Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
-        "long_description": "A native port of **Need for Speed III: Hot Pursuit** (1998) with the community **Modern Patch v1.6.1**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
-        "version": "1.3.5",
-        "version_date": "2026-12-18",
-        "author_ids": [
-          "buyukcaglar"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Buyukcaglar/NFS3"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-nfs3/nfs3%20v1.3.5.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.3.5",
-    "catalog_version": "1.3.5",
-    "archive_current_link": "https://archive.org/download/psvitaalive-nfs3/nfs3%20v1.3.5.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "dustinbeckford/bully-vitamodmenu",
     "release_id": "487488357",
     "tag": "v1.5",
@@ -1131,124 +1722,6 @@
     "catalog_update_detail": "PSVitaAlive 1.0.0",
     "catalog_version": "1.0.0",
     "archive_current_link": "https://archive.org/download/kingdom-hearts-recoded-khrc00001/kingdom-hearts-re-coded%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Swisha33/NFSCVita",
-    "release_id": "487221483",
-    "tag": "v0.8.3",
-    "name": "v0.8.3 — Clean Sweep",
-    "url": "https://github.com/Swisha33/NFSCVita/releases/tag/v0.8.3",
-    "published": "2026-12-18T00:33:39Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "**Two more causes of freezes in races with many AI cars are fixed.** Update from the launcher, or install the new\n`NFSCVita.vpk` over the old one with VitaShell; your game files, saves and settings stay. Required plugins as\nbefore: CapUnlocker, PSVshell (CPU at 500 MHz) and DMR.\n\n### Fixed\n- **Freezes in races with many AI cars (two more places).** After the fix in v0.8.2, a check of everything the\n  drawing thread and the game thread share found two more spots where both could change the same data at once: a\n  second list of nearby track areas, and the list of car models that the drawing thread walks when a car appears.\n  Both are now used by one thread at a time. 6 races with 7 AI cars: none froze; no fps cost.\n- **Launcher:** when an update stops (download, check or install), `launcher.log` now says why.\n\n### For testers\n- `timeline=on` (with `timing_log=on`) records what every thread does during 30 s of a race into\n  `ux0:data/NFSCVITA/timeline.bin`; `tools/timeline.py` in the repository turns it into a trace.\n",
-    "assets": [
-      {
-        "name": "LICENSE",
-        "size": 1240,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.3/LICENSE",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFSCVita-button-icons.zip",
-        "size": 2448,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.3/NFSCVita-button-icons.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "NFSCVita-movie-converter.zip",
-        "size": 5384,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.3/NFSCVita-movie-converter.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "NFSCVita.vpk",
-        "size": 16180948,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.3/NFSCVita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 421,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.3/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "THIRD_PARTY.md",
-        "size": 5677,
-        "download_url": "https://github.com/Swisha33/NFSCVita/releases/download/v0.8.3/THIRD_PARTY.md",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Swisha33",
-    "no_stable_release": true,
-    "homebrew_name": "NFS Carbon",
-    "homebrew_icon": "https://archive.org/download/NFSCVita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Need for Speed Carbon, on the PS Vita",
-    "homebrew_long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
-    "homebrew_id": "nfs-carbon",
-    "homebrew_authors": [
-      "swisha33"
-    ],
-    "homebrew_version": "0.8.3",
-    "catalog_apps": [
-      {
-        "id": "nfs-carbon",
-        "name": "NFS Carbon",
-        "icon": "https://archive.org/download/NFSCVita/icon0.png",
-        "category": "ports",
-        "description": "Need for Speed Carbon, on the PS Vita",
-        "long_description": "Need for Speed Carbon (PC v1.4) on the PS Vita: static recompilation of your own NFSC.exe with a sceGxm renderer. Unofficial fan port.",
-        "version": "0.8.3",
-        "version_date": "2026-12-18",
-        "author_ids": [
-          "swisha33"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.8.3.vpk",
-            "size": 16180948,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/NFSCVita/Game%20Files%20for%20PSVA.zip",
-            "size": 4187593114,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "NFSCVITA"
-            ]
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Recommended)",
-            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
-            "size": 5222,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": false
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/Swisha33/NFSCVita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.8.3",
-    "catalog_version": "0.8.3",
-    "archive_current_link": "https://archive.org/download/NFSCVita/nfs-carbon%20v0.8.3.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -2594,114 +3067,6 @@
   },
   {
     "platform": "github",
-    "repo": "Anezium/American-McGees-Alice-PSVita-Port",
-    "release_id": "486301851",
-    "tag": "v2.0.2",
-    "name": "American McGee's Alice PS Vita v2.0.2 — Save/Load Menu & Thumbnail Fix",
-    "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/releases/tag/v2.0.2",
-    "published": "2026-12-17T12:00:30Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Fixes Save/Load menu freezes, wrong save slot placement, broken loading, disappearing PlayStation button icons, and manual-save GXM thumbnails on PS Vita hardware.\n\n### Changes in v2.0.2 (`ALICE1001`, `APP_VER=02.02`)\n- **Fixed Save/Load menu freezes (`uifakkloadgameclass.cpp`, `loadsave2.urc`):** Preserved list focus on hover, removed the 350 ms slot-selection delay, and deferred save-list rescanning until reopening the menu so saving never stalls on the background writer.\n- **Fixed wrong save slot placement (`vita/save_slots.h`, `uifakkloadgameclass.cpp`):** Replaced unnamed timestamp-resorted saves with persistent numbered slots (`vita_slot_NNNN`) and true in-place overwrites (existing legacy saves remain accessible in stable slot positions).\n- **Fixed Load / Delete / Touchscreen-to-Controller transition (`uifakkloadgameclass.cpp`, `vita/runtime.c`, `loadsave2.urc`):** Wired all Save/Load/Delete actions properly and restored controller input cleanly after touchscreen release so pressing Cross loads instead of re-clicking a previous tap.\n- **Fixed disappearing PlayStation button icons (`loadsave2.urc`):** Made button icon overlays non-interactive labels and prevented action buttons from changing stacking order on activation.\n- **Fixed manual-save 3D thumbnails on native GXM (`src/qcommon/cl_main.c`, `src/qcommon/cl_scrn.c`):** Submitted the clean 3D screenshot frame before readback in `CL_SaveShot_f` so manual saves and in-place overwrites capture real 3D gameplay thumbnails instead of the Load/Save menu.\n- **Seamless update:** Existing `v2.0` / `v2.0.1` (`ALICE1001`) installs can update directly through the built-in PlayStation Vita Auto-Updater (or by installing `AmericanMcGeesAlice.vpk` in VitaShell — your data in `ux0:data/Alice1/` and existing saves are untouched).\n\n### SHA-256\n```text\nfadc4a7017b805d18c5b397ea57ec72aeec2f98c5085617c59b1c7a4ea4bc4a7  AmericanMcGeesAlice.vpk\n```\n",
-    "assets": [
-      {
-        "name": "AmericanMcGeesAlice.vpk",
-        "size": 4719446,
-        "download_url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/releases/download/v2.0.2/AmericanMcGeesAlice.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 90,
-        "download_url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/releases/download/v2.0.2/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ],
-    "author": "Anezium",
-    "homebrew_name": "American McGee's Alice",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-american-mcgees-alice-alice1001/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Return to a twisted Wonderland in this native 960 × 544 SCE GXM PS Vita port of American McGee's Alice (2000), running up to 60 FPS with 7 languages and no libshacccg requirement.",
-    "homebrew_long_description": "Return to a dark, corrupted Wonderland in this unofficial native PlayStation Vita port of American McGee's Alice (2000). Version 2.0 (Title ID ALICE1001) is a ground-up C/C++ rewrite built directly on Wemino's Alice1-decomp source reconstruction, replacing the earlier Looking Glass Rust port (ALICELG01).\n\nEngineered around a custom Sony SCE GXM renderer and 3-core SMP pipeline, the port runs at the Vita's native 960 × 544 resolution at up to 60 FPS with a live 60 / 30 FPS toggle in Options and automatic 444/222/222/166 MHz clocks. All 18 vertex and fragment shaders are precompiled and embedded in eboot.bin, so neither vitaGL, vitaShaRK, nor libshacccg.suprx is required. Level loads take ~3–4 seconds (down from 20–40 seconds in v1.x), with real-time mirrors and portals, hardware fragment gamma, and preloaded burst audio.\n\nIncludes native PlayStation Vita button prompts, right-stick camera with aim-assist / L-target, cutscene skip, reliable ledge pull-up, scissored 2D dialog subtitles, a built-in GitHub auto-updater (TLS 1.2 + SHA-256 verification, toggleable in Options), and a Select-triggered 36-map Level & Difficulty Selector on the Main Menu with authentic per-chapter weapon loadouts.\n\nSupports 7 verified languages and dubs in ux0:data/Alice1/base/loc/: English, French, German, Spanish, Dutch, official Japanese (full EA Square dub, Japanese menus, and native j00font–j16font subtitles), and Russian SoftClub Cheshire28 (full dub, Cyrillic menus, font & subtitles), plus community UTF-8 / Windows-1250 / Windows-1251 / Windows-1252 fansubs and automatic PS Vita system language detection.\n\nUnofficial PS Vita port by Anezium, built on Wemino/Alice1-decomp (GNU GPL v2.0).",
-    "homebrew_id": "american-mcgees-alice",
-    "homebrew_authors": [
-      "anezium"
-    ],
-    "homebrew_version": "2.0.2",
-    "catalog_apps": [
-      {
-        "id": "american-mcgees-alice",
-        "name": "American McGee's Alice",
-        "icon": "https://archive.org/download/psvitaalive-american-mcgees-alice-alice1001/icon0.png",
-        "category": "ports",
-        "description": "Return to a twisted Wonderland in this native 960 × 544 SCE GXM PS Vita port of American McGee's Alice (2000), running up to 60 FPS with 7 languages and no libshacccg requirement.",
-        "long_description": "Return to a dark, corrupted Wonderland in this unofficial native PlayStation Vita port of American McGee's Alice (2000). Version 2.0 (Title ID ALICE1001) is a ground-up C/C++ rewrite built directly on Wemino's Alice1-decomp source reconstruction, replacing the earlier Looking Glass Rust port (ALICELG01).\n\nEngineered around a custom Sony SCE GXM renderer and 3-core SMP pipeline, the port runs at the Vita's native 960 × 544 resolution at up to 60 FPS with a live 60 / 30 FPS toggle in Options and automatic 444/222/222/166 MHz clocks. All 18 vertex and fragment shaders are precompiled and embedded in eboot.bin, so neither vitaGL, vitaShaRK, nor libshacccg.suprx is required. Level loads take ~3–4 seconds (down from 20–40 seconds in v1.x), with real-time mirrors and portals, hardware fragment gamma, and preloaded burst audio.\n\nIncludes native PlayStation Vita button prompts, right-stick camera with aim-assist / L-target, cutscene skip, reliable ledge pull-up, scissored 2D dialog subtitles, a built-in GitHub auto-updater (TLS 1.2 + SHA-256 verification, toggleable in Options), and a Select-triggered 36-map Level & Difficulty Selector on the Main Menu with authentic per-chapter weapon loadouts.\n\nSupports 7 verified languages and dubs in ux0:data/Alice1/base/loc/: English, French, German, Spanish, Dutch, official Japanese (full EA Square dub, Japanese menus, and native j00font–j16font subtitles), and Russian SoftClub Cheshire28 (full dub, Cyrillic menus, font & subtitles), plus community UTF-8 / Windows-1250 / Windows-1251 / Windows-1252 fansubs and automatic PS Vita system language detection.\n\nUnofficial PS Vita port by Anezium, built on Wemino/Alice1-decomp (GNU GPL v2.0).",
-        "version": "2.0.2",
-        "version_date": "2026-12-17",
-        "author_ids": [
-          "anezium"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-american-mcgees-alice-alice1001/american-mcgees-alice%20v2.0.2.vpk",
-            "size": 4719446,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Multi-7 (ATM.rip)",
-            "url": "https://atm.rip/4fdccdd011e0c9fb07e6707abbc484e3.zip",
-            "size": 1195065959,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "Alice1"
-            ]
-          },
-          {
-            "type": "Game Files",
-            "name": "Multi-7 (Linx)",
-            "url": "https://linx.sny.sh/selif/psv-alice1-data.zip",
-            "size": 1195065959,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "Alice1"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port"
-          },
-          {
-            "type": "Documentation",
-            "name": "Installation & file checksums",
-            "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/blob/v2.0/INSTALL-CHECK.md"
-          },
-          {
-            "type": "Other",
-            "name": "PC Data Staging Script (stage_data.py)",
-            "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/blob/v2.0/vita/stage_data.py"
-          },
-          {
-            "type": "Issues",
-            "name": "Report a bug",
-            "url": "https://github.com/Anezium/American-McGees-Alice-PSVita-Port/issues"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 2.0.2",
-    "catalog_version": "2.0.2",
-    "archive_current_link": "https://archive.org/download/psvitaalive-american-mcgees-alice-alice1001/american-mcgees-alice%20v2.0.2.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "deadbeef7/ElectroBench",
     "release_id": "486272888",
     "tag": "v0.8",
@@ -3156,108 +3521,6 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "CBOC-Vita-Lab/galaxy-vita",
-    "release_id": "485723078",
-    "tag": "v3.2",
-    "name": "Super Mario Galaxy 3.2",
-    "url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/tag/v3.2",
-    "published": "2026-12-17T02:04:08Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Super Mario Galaxy for PS Vita — Version 3.2\n\n> **A faster engine, a big lift for stock PS Vitas, and a long list of reliability fixes.**\n\nVersion 3.2 rebuilds the layer between the game and the PS Vita's graphics chip. It ships an upgraded graphics library, a leaner renderer, and a compiler profile recorded on the 3.2 code. It looks the same as 3.1.4: no shader was changed, and all 5,651 precompiled shaders are still in the package. Your saves, settings and `hdtex.pack` carry over, and multiplayer still uses build id `3.0.0` (protocol 5), the same as 3.0–3.1.4.\n\n---\n\n## What's new for players\n\n### Stock PS Vitas: Comet Observatory no longer drops to 30\nOn a PS Vita with no overclock plug-in (444 MHz, 3 cores), 3.2 is clearly faster in the Comet Observatory and Good Egg:\n- **Comet Observatory: 45.2 → 52.0 FPS (+6.8).** 3.1.4 fell back to the steady 30 FPS mode in every run; 3.2 never did. Missed frames were cut almost in half.\n- **Good Egg Galaxy: 56.5 → 58.1 FPS (+1.5)**, with 45% fewer missed frames.\n- Honeyhive (53.3 FPS) and Freezeflame (57.6 FPS) run about the same as 3.1.4.\n\n### Overclocked PS Vitas: smoother where it was already fast\nAt 500 MHz with the 4th core unlocked, 3.2 trims missed frames in every stage we tested:\n- **Beach Bowl: 44.1 → 48.5 FPS on average.** This stage varies a lot from run to run (3.2: 45–52 FPS, 3.1.4: 40–49 FPS), depending on when the game steps down to its steady 30 FPS mode.\n- **Comet Observatory: 57.6 → 58.0 FPS**, with 16% fewer missed frames.\n- **Good Egg: 59.3 → 59.5 FPS**, with 31% fewer missed frames.\n- **Freezeflame: 58.6 → 58.7 FPS**, with 10% fewer missed frames.\n- **Honeyhive: 54.4 → 54.7 FPS**, with 5% fewer missed frames.\n\n### Quality mode (30 FPS with 2× anti-aliasing)\nHeld 29.5–30.1 FPS in all five test stages, starting with no saved quality settings. Comet Observatory ran its whole 55-second visit at 30.0 FPS without missing a frame.\n\n### Fixes\n- **Settings restart no longer puts the next boot in Safe Mode.** Choosing Play or Restart in Settings right after launch used to leave the crash guard armed, so the next start ran with optimisations off.\n- **Possible crash in the display-list cache fixed.** A rare sequence after a cache clean-up could read a null pointer. It is reproduced and fixed in a 1,500-frame host test.\n- **Clock fix after long sleeps.** After about an hour asleep, the game's internal timer could jump backwards. It is now re-synchronised when the Vita wakes.\n- **Online keep-alive stall fixed.** A 10-second stall when the server sent a TLS 1.3 session ticket is gone.\n- **Stencil state is reset before full-screen copies**, so a copy can no longer be masked out by a leftover shadow setting.\n- **Safe Mode checked on a console.** If the game fails to start twice, the next boot turns off 49 optional speed-ups. This was tested on a real PS Vita and booted cleanly.\n\n---\n\n## How we measured\n\nAll numbers come from one PS Vita on the same day, playing the same scripted route through five stages, alternating between 3.2 and 3.1.4:\n- **Performance (500 MHz, 4 cores):** 3 runs of each version.\n- **Stock (442 MHz measured, 3 cores, 4th core not used):** 2 runs of each version. The overclock profile was set to stock for these runs, and every log was checked for the clock speed and for no 4th-core use.\n- **Quality:** 1 run of 3.2, starting from an empty quality file.\n- **Every run:** the frame rate is the average over every 5-second window in the stage, none dropped. No run had a crash, a new crash dump, or a shader compiled during Performance play.\n\n| Galaxy | 3.1.4 Performance | **3.2 Performance** | 3.1.4 Stock | **3.2 Stock** | **3.2 Quality** |\n|---|---|---|---|---|---|\n| Comet Observatory | 57.6 | **58.0** | 45.2 | **52.0** | **30.0** |\n| Good Egg | 59.3 | **59.5** | 56.5 | **58.1** | **30.1** |\n| Honeyhive | 54.4 | **54.7** | 52.9 | **53.3** | **29.9** |\n| Beach Bowl | 44.1 | **48.5** | 43.8 ¹ | **37.6** | **29.5** |\n| Freezeflame | 58.6 | **58.7** | 57.8 | **57.6** | **29.9** |\n\n¹ The two stock 3.1.4 Beach Bowl runs measured 37.0 and 50.6 FPS. The 50.6 run never stepped down to 30. Comparing runs that both stepped down, 3.1.4 and 3.2 are the same (37–38 FPS).\n\n---\n\n## Known issues\n- **Quality mode, Comet Observatory:** 2 rarely used shaders are still missing from the package, which causes one short pause (about 60 ms) the first time they are drawn. They will be added in 3.2.1.\n- **60 Assist** is on by default in Performance, as in 3.1.4. Thin moving edges can shimmer when it fills in frames; turn it off in Settings > Picture if you prefer.\n- Older reports (#8, #12, #17, #18, #21, #43) have not been re-checked on 3.2. See [KNOWN-ISSUES.md](https://github.com/CBOC-Vita-Lab/galaxy-vita/blob/main/KNOWN-ISSUES.md).\n\n---\n\n## How to update or install\n- **From any 2.x or 3.x version:** install `Galaxy-Vita.vpk` over your existing install with VitaShell, or update through the CBOC Vita Installer. Your saves, settings, `env.txt` and `hdtex.pack` are kept.\n- **First-time install:** you need your own USA Wii copy of *Super Mario Galaxy* (`RMGE01`) and `libshacccg.suprx`. `kubridge` is optional. See the [Install Guide](https://github.com/CBOC-Vita-Lab/galaxy-vita/blob/main/MANUAL-INSTALL.md).\n\n---\n\n<details>\n<summary><strong>Under the hood</strong></summary>\n\n- **Graphics library (vitaGL `vdeps-32`):**\n  - GXM state cache, lazy clears, a direct-draw fast stream path and precompiled static direct draws (6-frame in-flight tracking, full 16-stream invalidation, bounds check, D-cache flush).\n  - `vglUseProgramClean`, sampler-switch skip, a 4-entry constant-attribute program MRU, and a uniform history capped at 256 B.\n  - OOM, memory-pool and mipmap guards.\n  - The full source is published as patches `0053`–`0060` in `tools/vitagl/patches-post/`. They rebuild a library whose code is instruction-identical to the shipped one (LGPL-3.0-or-later).\n- **Renderer:**\n  - Render state split into independent tracks, a TEV uniform cache, an MRU program, and packed texture-bind tracking.\n  - Stencil and alpha-to-coverage state caching, opaque draw sorting, and a deferred display clear.\n  - The texture memo grew from 256 to 1,024 entries and now checks live remaps.\n- **Front end:**\n  - Little-endian XF writes, a thread-safe fog memo, and texture-matrix bake and matrix-delta checks.\n  - A Quality-mode lock-free hand-off ring.\n  - The command publish step is configurable (`GXV_PUBLISH_STEP_KIB`, default 32), so Beach Bowl's ocean is sent as one grid again.\n- **Build:**\n  - ThinLTO across the renderer and GX layers.\n  - A compiler profile recorded on the 3.2 code under an emulator (21 routes, 19,028 functions), with hot-function link ordering.\n- **Runtime:**\n  - Flush-to-zero floating point off the game thread only, so multiplayer lockstep is unchanged.\n  - A lock-free 64-bit fast clock, condition-variable waiter coalescing, and safer file seeks, stdio locks and thread-local storage.\n  - Non-blocking HTTPS polling.\n- **Diagnostics:**\n  - New `vitagl32:` start-up log line showing which graphics-library options are on.\n  - `GXV_STOCK_SIM=1` now really turns the 4th core off.\n\n</details>\n\n---\n\n## Checksums (SHA-256)\n\n| File | SHA-256 |\n|---|---|\n| `Galaxy-Vita.vpk` (`SMGV00001` / `03.20`) | `0a09394b44bc86e6c64ee2db089203607299d6e892b74fbbcdeaffcaf85ecd11` |\n| `eboot.bin` (inside the VPK) | `f7e06d247c3c2589440e1ba1e78725f9c0d888d24f94bb472d540b71a38ddf7f` |\n",
-    "assets": [
-      {
-        "name": "cboc-release.json",
-        "size": 2218,
-        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2/cboc-release.json",
-        "content_type": "application/json"
-      },
-      {
-        "name": "Galaxy-Vita-install.zip",
-        "size": 49292620,
-        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2/Galaxy-Vita-install.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "Galaxy-Vita.vpk",
-        "size": 13977364,
-        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2/Galaxy-Vita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS",
-        "size": 852866,
-        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2/SHA256SUMS",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "CBOC-Vita",
-    "homebrew_name": "Super Mario Galaxy",
-    "homebrew_icon": "https://archive.org/download/smg-vita/New%20icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Super Mario Galaxy, running natively on PS Vita. Rear touch Star Bit aiming, touch and tilt controls.",
-    "homebrew_long_description": "This is Super Mario Galaxy running natively on a PS Vita. There's no emulator and no streaming involved: the game itself was rebuilt to run on the Vita's own processor and graphics chip.",
-    "homebrew_id": "super-mario-galaxy",
-    "homebrew_authors": [
-      "cboc-vita-lab"
-    ],
-    "homebrew_version": "3.2",
-    "catalog_apps": [
-      {
-        "id": "super-mario-galaxy",
-        "name": "Super Mario Galaxy",
-        "icon": "https://archive.org/download/smg-vita/New%20icon0.png",
-        "category": "ports",
-        "description": "Super Mario Galaxy, running natively on PS Vita. Rear touch Star Bit aiming, touch and tilt controls.",
-        "long_description": "This is Super Mario Galaxy running natively on a PS Vita. There's no emulator and no streaming involved: the game itself was rebuilt to run on the Vita's own processor and graphics chip.",
-        "version": "3.2",
-        "version_date": "2026-12-17",
-        "author_ids": [
-          "cboc-vita-lab"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/smg-vita/super-mario-galaxy%20v3.2.vpk",
-            "size": 13977364,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files USA",
-            "url": "https://archive.org/download/smg-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 2469606195,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "smg"
-            ]
-          },
-          {
-            "type": "Mod",
-            "name": "HD Textures",
-            "url": "https://archive.org/download/smg-vita/hdtex.pack",
-            "size": 4718592,
-            "extract_path": "ux0:data/smg/"
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/CBOC-Vita-Lab/galaxy-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 3.2",
-    "catalog_version": "3.2",
-    "archive_current_link": "https://archive.org/download/smg-vita/super-mario-galaxy%20v3.2.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -4168,72 +4431,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "faqro/glimmerdeep-psvita",
-    "release_id": "483842405",
-    "tag": "v1.10.3r1",
-    "name": "v1.10.3r1",
-    "url": "https://github.com/faqro/glimmerdeep-psvita/releases/tag/v1.10.3r1",
-    "published": "2026-12-15T20:30:08Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**Full Changelog**: https://github.com/faqro/glimmerdeep-psvita/commits/v1.10.3r1",
-    "assets": [
-      {
-        "name": "glimmerdeep-psvita.vpk",
-        "size": 8151854,
-        "download_url": "https://github.com/faqro/glimmerdeep-psvita/releases/download/v1.10.3r1/glimmerdeep-psvita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "faqro",
-    "homebrew_name": "Glimmerdeep",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
-    "homebrew_long_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
-    "homebrew_id": "glimmerdeep-psvita",
-    "homebrew_authors": [
-      "faqro"
-    ],
-    "homebrew_version": "1.10.3r1",
-    "catalog_apps": [
-      {
-        "id": "glimmerdeep-psvita",
-        "name": "Glimmerdeep",
-        "icon": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/icon0.png",
-        "category": "ports",
-        "description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
-        "long_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
-        "version": "1.10.3r1",
-        "version_date": "2026-12-15",
-        "author_ids": [
-          "faqro"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/faqro/glimmerdeep-psvita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 1.10.3r1 → release v1.10.3r1",
-    "catalog_version": "1.10.3r1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -5525,123 +5722,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Anezium/MikuPan-PSVita",
-    "release_id": "482417336",
-    "tag": "v1.1.1-beta",
-    "name": "Project Zero (Fatal Frame) for PS Vita — v1.1.1 Beta (EU)",
-    "url": "https://github.com/Anezium/MikuPan-PSVita/releases/tag/v1.1.1-beta",
-    "published": "2026-12-14T22:56:49Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "## Highlights\n\n- **New borderless LiveArea (`ad0`)** with clickable Project ZERO logo\n- **Fixed 1–5 FPS slowdown** after ~20 min / cutscenes (3D/2D LRU VRAM eviction)\n- **Fixed Night 1 mirror slowdown** (locked 30 FPS at native 960 × 544)\n- **Native PlayStation auto-updater** with SHA-256 verification and rollback\n\n[Download the VPK](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/Project-Zero-EU-25th.vpk) · [PC data kit](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/VitaDataKit-EU-25th.zip) · [Installation guide / Guide en français](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/INSTALL.md) · [Full changelog](https://github.com/Anezium/MikuPan-PSVita/blob/v1.1.1-beta/CHANGELOG.md)\n\n### Upgrading from v1.00 Beta (or v1.1.0 Beta)\n\n- Install `Project-Zero-EU-25th.vpk` with **VitaShell** over your existing `PZEROEU01` bubble.\n- **Why VitaShell for this update (`a1` → `ad0`):** Switching the LiveArea layout from the old silver Sony frame (`a1`) to the new borderless poster style (`ad0`) updates `ur0:shell/db/app.db`, which requires a VPK install (`ScePromoterUtil`). If you already installed `v1.1.0-beta`, installing the VPK once via VitaShell activates the borderless LiveArea cleanly.\n- **No data changes required:** Keep your existing `ux0:data/MikuPan/` folder (`data.zip`, `IMG_TEX_EU.BIN`, saves, album photos, settings, and optional Japanese audio pack).\n- Future code, shader, and resource updates (`v1.1.2+`) will install directly from the title screen via the PlayStation auto-updater.\n\n### Details\n\n- **Borderless LiveArea (\"Affiche pure\" `ad0`):** Clean 840×500 cinema background without the Sony silver border, paired with a centered 360×130 clickable **Project ZERO** logo that launches the game directly (`psla:eboot`). Validated on PS Vita firmware 3.74.\n- **Unified 3D + 2D LRU texture eviction:** Proactively evicts cold textures in `BeginFrame` via deferred GPU frees (zero `sceGxmFinish` stalls) and prioritizes CDRAM for render/depth targets (including mirrors). Validated across 28-stop Night 1 room + FMV loops on PS Vita hardware in both 30 FPS and 60 FPS (Experimental) modes.\n- **Night 1 mirror fix:** Optimized lighting bounds and mirror batching to hold a locked 30 FPS at native 960 × 544 (~45 FPS in 60 FPS Experimental) while preserving the reflection and lighting.\n- **In-game PlayStation auto-updater:** Checks public GitHub releases at launch and opens a native Vita dialog (`sceMsgDialog`) showing version, download size, and highlights before downloading, verifying SHA-256, installing with automatic rollback on failure, and restarting. Toggleable in **Settings → Special → Check for Updates**.\n\n### First-time installation\n\nYou need your own European PS2 copy of **Project Zero** (`SLES-50821`). The downloads contain no game data. Allow **5 GB** of free Vita storage, or **7 GB** with the optional Japanese audio pack (`SLPS-25074`).\n\n1. Extract `VitaDataKit-EU-25th.zip` on your computer and follow [INSTALL.md](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/INSTALL.md) to prepare your disc files.\n2. Copy the resulting `MikuPan` folder into `ux0:data/` (check that `ux0:data/MikuPan/IMG_HD.BIN` exists).\n3. Install `Project-Zero-EU-25th.vpk` with VitaShell, launch **Project Zero**, and choose your language.\n\n[Updater documentation](https://github.com/Anezium/MikuPan-PSVita/blob/v1.1.1-beta/docs/VITA-UPDATER.md) · [Hardware test notes](https://github.com/Anezium/MikuPan-PSVita/blob/v1.1.1-beta/docs/V30-PERFORMANCE.md) · [Matching source](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/Project-Zero-EU-25th-Source.zip) · [SHA-256 checksums](https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/SHA256SUMS.txt)\n\nPS Vita port by [Anezium](https://github.com/Anezium). Thanks to the Mikompilation team for [MikuPan](https://github.com/Mikompilation/MikuPan) and [Himuro](https://github.com/Mikompilation/Himuro). Original game by Tecmo.\n",
-    "assets": [
-      {
-        "name": "INSTALL.md",
-        "size": 7978,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/INSTALL.md",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "Project-Zero-EU-25th-Source.zip",
-        "size": 14676990,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/Project-Zero-EU-25th-Source.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "Project-Zero-EU-25th.vpk",
-        "size": 11464573,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/Project-Zero-EU-25th.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 356,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "VitaDataKit-EU-25th.zip",
-        "size": 705438,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.1.1-beta/VitaDataKit-EU-25th.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "Anezium",
-    "no_stable_release": true,
-    "homebrew_name": "Project Zero (Fatal Frame)",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this PS Vita port of the European PS2 game.",
-    "homebrew_long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis 25th anniversary beta runs at the Vita’s native 960 × 544 resolution. Aim with the sticks or enable gyro aiming in Settings. The game targets 30 FPS by default and offers an experimental 60 FPS mode.\n\nChoose English, French, German, Italian or Spanish at startup. With the Japanese pack, you can switch to Japanese voices and cutscenes while keeping menus and subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
-    "homebrew_id": "project-zero",
-    "homebrew_authors": [
-      "anezium"
-    ],
-    "homebrew_version": "1.1.1-beta",
-    "catalog_apps": [
-      {
-        "id": "project-zero",
-        "name": "Project Zero (Fatal Frame)",
-        "icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
-        "category": "ports",
-        "description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this PS Vita port of the European PS2 game.",
-        "long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis 25th anniversary beta runs at the Vita’s native 960 × 544 resolution. Aim with the sticks or enable gyro aiming in Settings. The game targets 30 FPS by default and offers an experimental 60 FPS mode.\n\nChoose English, French, German, Italian or Spanish at startup. With the Japanese pack, you can switch to Japanese voices and cutscenes while keeping menus and subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
-        "version": "1.1.1-beta",
-        "version_date": "2026-12-14",
-        "author_ids": [
-          "anezium"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v1.1.1-beta.vpk",
-            "size": 11464573,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files EU + JP",
-            "url": "https://archive.org/download/psvitaalive-project-zero/Game%20Files%20for%20PSVA%20Fatal%20Frame.zip",
-            "size": 5583457485,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "MikuPan"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Anezium/MikuPan-PSVita"
-          },
-          {
-            "type": "Documentation",
-            "name": "Installation guide",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/blob/v1.00-beta/README.md#installation"
-          },
-          {
-            "type": "Other",
-            "name": "VitaDataKit for PC and Mac",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v1.00-beta/VitaDataKit-EU-25th.zip"
-          },
-          {
-            "type": "Issues",
-            "name": "Report a bug",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/issues"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.1.1-beta",
-    "catalog_version": "1.1.1-beta",
-    "archive_current_link": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v1.1.1-beta.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -10561,86 +10641,6 @@
     "catalog_update_detail": "PSVitaAlive 1.1",
     "catalog_version": "1.1",
     "archive_current_link": "https://archive.org/download/psvitaalive-blockdude-embedded/blockdude-embedded%20v1.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "ShayVD/kh1-vita",
-    "release_id": "478634842",
-    "tag": "v0.4.0",
-    "name": "kh1-vita-remix v0.4.0",
-    "url": "https://github.com/ShayVD/kh1-vita/releases/tag/v0.4.0",
-    "published": "2026-12-11T18:02:08Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "Native PS Vita port of Kingdom Hearts Final Mix. Build the VPK from source with your own disc image; no VPK is attached.\r\n\r\n## What's new\r\n\r\n- **One VPK for every disc.** No more separate English and PT-BR builds. The VPK reads your ISO at boot, recognises the disc (Japanese Final Mix, English fan patch, PT-BR translation, and any another translantion) and takes its language from it. It contains no game data.\r\n- **Crash fixes.** Fixes the Olympus Coliseum crash after the second barrel trial on English-patched discs with an unaligned room table.\r\n- **Memory card.** On the first launch, the game creates `ux0:data/kh1/mc0` as an empty, formatted memory card when the folder is missing, so it can save right away. Existing saves are never touched.\r\n- **Small performance improvements.** The GPU reads less from its per-frame copy of the GS memory, for a few frames per second more in heavy scenes such as Traverse Town's districts.\r\n\r\nFull notes: [docs/releases/v0.4.md](https://github.com/ShayVD/kh1-vita/blob/feat/0.4.0/docs/releases/v0.4.md)\r\n\r\n## Known issues\r\n\r\n- Tested on hardware with the PT-BR disc only; the English and Japanese discs pass the build-time checks.\r\n",
-    "assets": [
-      {
-        "name": "KH-Vita-0.4.0.vpk",
-        "size": 4251241,
-        "download_url": "https://github.com/ShayVD/kh1-vita/releases/download/v0.4.0/KH-Vita-0.4.0.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "ggdrn",
-    "no_stable_release": true,
-    "homebrew_name": "Kingdom Hearts - VITA REMIX",
-    "homebrew_icon": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2)",
-    "homebrew_long_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2), built from the kh1-decomp matching decompilation.",
-    "homebrew_id": "kingdom-hearts-vita-remix",
-    "homebrew_authors": [
-      "ggdrn",
-      "shayvd"
-    ],
-    "homebrew_version": "0.4.0",
-    "catalog_apps": [
-      {
-        "id": "kingdom-hearts-vita-remix",
-        "name": "Kingdom Hearts - VITA REMIX",
-        "icon": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2)",
-        "long_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2), built from the kh1-decomp matching decompilation.",
-        "version": "0.4.0",
-        "version_date": "2026-12-11",
-        "author_ids": [
-          "ggdrn",
-          "shayvd"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/kingdom-hearts-vita-remix%20v0.4.0.vpk",
-            "size": 4251241,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 3543348019,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "kh1"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/ShayVD/kh1-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.4.0",
-    "catalog_version": "0.4.0",
-    "archive_current_link": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/kingdom-hearts-vita-remix%20v0.4.0.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -42922,585 +42922,5 @@
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)",
     "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "P1R4N351/army-of-darkness-defense-vita",
-    "release_id": "405794869",
-    "tag": "v1.1.1",
-    "name": "Army of Darkness Defense 1.1.1 — experimental input settings (hardware untested)",
-    "url": "https://github.com/P1R4N351/army-of-darkness-defense-vita/releases/tag/v1.1.1",
-    "published": "2026-10-07T13:29:29Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Army of Darkness Defense 1.1.1 adds a standalone Input Settings screen beside Launch on the Vita LiveArea game page.\n\nChoose **Rear touch (left/right)**, **Shoulder buttons (L/R)**, or **Both**. Shoulder buttons are the default. Front touch remains available in every mode. D-pad Up/Down selects a row; Cross saves and Circle cancels. The screen also provides touch selection and Save/Cancel buttons. Save persists the choice for the next game launch; Cancel preserves the previous choice. Rear input uses intentional left/right zones to exclude outer grip contacts, and opposite directions are neutral.\n\nThe reviewed source passed production-linked host checks, ASan/UBSan, settings/storage fault checks, all eight input fixtures and seven meaningful behavioral mutation checks, plus a Vita softfp build. An actual household Anthropic Claude Sonnet 4.6 focused source review passed; an independent coordinator separately verified the complete retained test evidence. The exact standalone settings executable loaded in Vita3K: all three choices appeared, Cancel preserved the missing configuration, Save wrote Rear, and a fresh relaunch showed the saved choice.\n\n**Validation limits:** actual native LiveArea placement, front/rear/button gameplay, touch ergonomics, native trophies and real Vita hardware remain unverified. The emulator showed vertical color stripes and two post-exit faults after Save/relaunch. This release does not claim clean emulator rendering or shutdown.\n\nInstall `aod_vita.vpk` with VitaShell and back up/preserve `ux0:data/aodd/files/` and your saves. The exact reviewed VPK is preserved byte-for-byte, including its existing application version `01.10`; the GitHub release tag is `v1.1.1`. Use VitaShell for the update rather than relying on a higher internal version number. The title and trophy communication identity remain `AODD00001`.\n\nThe unchanged `aodd-prepare-kit-1.1.zip` remains the matching own-APK data preparation kit. If upgrading from 1.1.0, prepared game data does not need to change; if upgrading from 1.0, regenerate it from your own supported Android 1.1.1 APK and preserve saves. Settings creates only its own `ux0:data/aodd/input-controls.cfg` when Save succeeds. The settings screen does not require the game APK, assets or trophy data, but still needs the port's normal homebrew/VitaGL runtime prerequisites.\n\nNo game data, private game libraries, APKs or saves are included. The source archive contains exact reviewed source `0a86bf8`, pinned submodule sources and this release-specific supplement; historical 1.1 documentation in the reviewed source is preserved and superseded by these current release notes. Full source, unchanged linked-library dependency sources and licenses accompany the release. The earlier releases remain available.\n",
-    "assets": [
-      {
-        "name": "aod-vita-1.1-dependency-sources.tar.gz",
-        "size": 26630111,
-        "download_url": "https://github.com/P1R4N351/army-of-darkness-defense-vita/releases/download/v1.1.1/aod-vita-1.1-dependency-sources.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "aod-vita-1.1.1-source.tar.gz",
-        "size": 1749144,
-        "download_url": "https://github.com/P1R4N351/army-of-darkness-defense-vita/releases/download/v1.1.1/aod-vita-1.1.1-source.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "aodd-prepare-kit-1.1.zip",
-        "size": 248285,
-        "download_url": "https://github.com/P1R4N351/army-of-darkness-defense-vita/releases/download/v1.1.1/aodd-prepare-kit-1.1.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "aod_vita.vpk",
-        "size": 3562952,
-        "download_url": "https://github.com/P1R4N351/army-of-darkness-defense-vita/releases/download/v1.1.1/aod_vita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "cover.png",
-        "size": 1872719,
-        "download_url": "https://github.com/P1R4N351/army-of-darkness-defense-vita/releases/download/v1.1.1/cover.png",
-        "content_type": "image/png"
-      },
-      {
-        "name": "SHA256SUMS",
-        "size": 3327,
-        "download_url": "https://github.com/P1R4N351/army-of-darkness-defense-vita/releases/download/v1.1.1/SHA256SUMS",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "P1R4N351",
-    "homebrew_name": "Army of Darkness Defense",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-army-of-darkness-defense-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Army of Darkness Defense (Android 1.1.1) for PS Vita: so-loader port; bring your own APK",
-    "homebrew_long_description": "A port of the Android game *Army of Darkness Defense* **1.1.1** to the PlayStation Vita, by **PiSCES**. It is a so-loader port: the game's own ARMv7 code from the Android APK (`libgame.so`, `libfmodex.so`) runs natively on the Vita, and this loader supplies the Android, JNI, OpenGL ES and audio interfaces it expects.",
-    "homebrew_id": "army-of-darkness-defense-vita",
-    "homebrew_authors": [
-      "p1r4n351"
-    ],
-    "homebrew_version": "1.1.1",
-    "catalog_apps": [
-      {
-        "id": "army-of-darkness-defense-vita",
-        "name": "Army of Darkness Defense",
-        "icon": "https://archive.org/download/psvitaalive-army-of-darkness-defense-vita/icon0.png",
-        "category": "ports",
-        "description": "Army of Darkness Defense (Android 1.1.1) for PS Vita: so-loader port; bring your own APK",
-        "long_description": "A port of the Android game *Army of Darkness Defense* **1.1.1** to the PlayStation Vita, by **PiSCES**. It is a so-loader port: the game's own ARMv7 code from the Android APK (`libgame.so`, `libfmodex.so`) runs natively on the Vita, and this loader supplies the Android, JNI, OpenGL ES and audio interfaces it expects.",
-        "version": "1.1.1",
-        "version_date": "2026-10-07",
-        "author_ids": [
-          "p1r4n351"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/P1R4N351/army-of-darkness-defense-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-army-of-darkness-defense-vita/army-of-darkness-defense-vita%20v1.1.1.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.1.1",
-    "catalog_version": "1.1.1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-army-of-darkness-defense-vita/army-of-darkness-defense-vita%20v1.1.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "kaziema/gevita",
-    "release_id": "405423131",
-    "tag": "1.0",
-    "name": "1.0",
-    "url": "https://github.com/kaziema/gevita/releases/tag/1.0",
-    "published": "2026-10-07T05:50:31Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# GoldenEye 007 for PS Vita 1.0\r\n\r\nA native PS Vita port of GoldenEye 007 (Rare, 1997, Nintendo 64), built from the\r\nGoldenEye 007 PC port and the GoldenEye 007 decompilation.\r\n\r\n**You must supply your own US GoldenEye 007 ROM.** This release contains no ROM\r\nand no game assets.\r\n\r\n## Features\r\n\r\n- The full single-player campaign: all 20 missions and the end credits\r\n- Runs at 60 fps. Busy scenes and big open levels can drop to around 40 fps.\r\n- Full music and sound effects\r\n- Vita controls with rebindable buttons\r\n- Vita Options menu (press Select) for graphics, HUD, crosshair, audio and control settings\r\n- In-game watch options work as on the N64\r\n- Saves to the memory card, separate from the app, so updates never touch your save\r\n- Shaders are cached after the first time they compile, so stutters only happen once\r\n\r\n## Installation\r\n\r\nYou'll need a homebrew-enabled Vita (h-encore/HENkaku) with VitaShell installed.\r\n\r\n1. In VitaShell, go to `ux0:data/` and create a folder named `GoldenEye007`.\r\n2. Copy `GE007Vita.vpk` and your ROM into `ux0:data/GoldenEye007/`.\r\n   The ROM must be the US version in `.z64` format, named `ge007.ntsc-final.z64` or `baserom.u.z64`.\r\n3. Highlight `GE007Vita.vpk` in VitaShell and press **X** twice to install.\r\n4. Launch GoldenEye 007 from the LiveArea.\r\n\r\nThe first launch takes a while. The game converts the data it needs from your\r\nROM and saves the result, so later launches are quick.\r\n\r\n## Updating\r\n\r\nInstall the new VPK over the old one the same way. Your save and settings stay put.\r\n\r\n## Controls\r\n\r\n| Action | Button |\r\n|---|---|\r\n| Move | Left stick |\r\n| Look | Right stick |\r\n| Fire | R |\r\n| Aim | L |\r\n| Action (doors, switches, tank) | Cross |\r\n| Reload | Square |\r\n| Next weapon | Triangle |\r\n| Previous weapon | Circle |\r\n| Crouch / stand up | D-pad down / up |\r\n| Strafe left / right | D-pad left / right |\r\n| Pause | Start |\r\n| Vita Options | Select |\r\n\r\nIn menus, Cross accepts and Circle goes back. Gameplay buttons can be changed\r\nin Vita Options > Input > Buttons.\r\n\r\n## Files\r\n\r\nEverything lives in `ux0:data/GoldenEye007/`:\r\n\r\n- `ge007.eep`: your save\r\n- `ge007.ini`: settings\r\n- `log.txt`: log for the last session\r\n- `ge007.crash.log`: written if the game crashes\r\n\r\nIf something goes wrong, open an issue and attach `log.txt` (and the crash log\r\nif there is one) with a note on what you were doing.\r\n\r\n## Known issues\r\n\r\n- Glass on Facility is missing its reflection.\r\n- With Native widescreen on, the picture shows black bars on the sides.\r\n- The Control Style watch option is locked to one layout.\r\n\r\n## Checksum\r\n\r\nSHA-256 for `GE007Vita.vpk` is in `GE007Vita.vpk.sha256`.\r\n\r\n## Credits\r\n\r\n- jkdansereau: the GoldenEye 007 PC port this is built from\r\n- The GoldenEye 007 decompilation team\r\n- The Perfect Dark PC port team\r\n- Rinnegatamante: vitaGL\r\n- The VitaSDK team\r\n- kaziema: PS Vita port\r\n- Testing: vizer, midnightneon (mano), mikey, saturn, ben\r\n\r\n<img width=\"960\" height=\"544\" alt=\"2026-10-07-014431\" src=\"https://github.com/user-attachments/assets/3907fbba-22ff-4be3-be4c-f2ddec840017\" />\r\n<img width=\"960\" height=\"544\" alt=\"2026-09-28-223117\" src=\"https://github.com/user-attachments/assets/002e8ed5-4b69-483f-b4d1-f7fba9393dec\" />\r\n<img width=\"960\" height=\"544\" alt=\"2026-10-07-014558\" src=\"https://github.com/user-attachments/assets/2a9aa63e-2986-4566-8c0d-a742a25fc20d\" />\r\n<img width=\"960\" height=\"544\" alt=\"2026-10-07-014611\" src=\"https://github.com/user-attachments/assets/962bf2ad-7249-4c5f-ab93-eb371442b0cb\" />\r\n\r\n",
-    "assets": [
-      {
-        "name": "GE007Vita.vpk",
-        "size": 2156199,
-        "download_url": "https://github.com/kaziema/gevita/releases/download/1.0/GE007Vita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "GE007Vita.vpk.sha256",
-        "size": 80,
-        "download_url": "https://github.com/kaziema/gevita/releases/download/1.0/GE007Vita.vpk.sha256",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "kaziema",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0",
-    "catalog_version": "1.0",
-    "homebrew_name": "GE007Vita",
-    "homebrew_icon": "https://archive.org/download/GE007Vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "A native PS Vita port of GoldenEye 007 (N64)",
-    "homebrew_long_description": "A native PS Vita port of GoldenEye 007 (Rare, 1997, Nintendo 64). This is built on top of the GoldenEye 007 PC port, which compiles the original N64 game from the GoldenEye 007 decompilation, retargeted for Vita hardware. It runs the original N64 game from its reconstructed source code.\n\n- PsVitaAlive -",
-    "homebrew_id": "ge007vita",
-    "homebrew_authors": [
-      "kaziema"
-    ],
-    "homebrew_version": "1.0",
-    "catalog_apps": [
-      {
-        "id": "ge007vita",
-        "name": "GE007Vita",
-        "icon": "https://archive.org/download/GE007Vita/icon0.png",
-        "category": "ports",
-        "description": "A native PS Vita port of GoldenEye 007 (N64)",
-        "long_description": "A native PS Vita port of GoldenEye 007 (Rare, 1997, Nintendo 64). This is built on top of the GoldenEye 007 PC port, which compiles the original N64 game from the GoldenEye 007 decompilation, retargeted for Vita hardware. It runs the original N64 game from its reconstructed source code.\n\n- PsVitaAlive -",
-        "version": "1.0",
-        "version_date": "2026-10-07",
-        "author_ids": [
-          "kaziema"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "https://archive.org/download/GE007Vita/GE007Vita.vpk",
-            "url": "https://archive.org/download/GE007Vita/GE007Vita.vpk",
-            "size": 2202010,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/GE007Vita/Game%20Files.zip",
-            "size": 12582912,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "GoldenEye007"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/kaziema/gevita"
-          }
-        ]
-      }
-    ],
-    "archive_current_link": "https://archive.org/download/GE007Vita/GE007Vita.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "noradninja/Lagi",
-    "release_id": "405252916",
-    "tag": "v0.3.0alpha",
-    "name": "Lagi 0.3.0 — Native Audio & Cinepak Presentation",
-    "url": "https://github.com/noradninja/Lagi/releases/tag/v0.3.0alpha",
-    "published": "2026-10-07T01:03:05Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "Lagi 0.3.0 is a major runtime milestone for the native Panzer Dragoon Saga runtime on PlayStation Vita.\r\nThis release brings the original game’s audio path substantially online through native Vita audio and a hardware-validated SCSP DSP translation path, while also improving Cinepak movie presentation and continuing the authentic Azel-driven boot/runtime work.\r\n\r\n**Highlights**\r\n- **Complete gameplay flow from first boot to last cinematic after Ruins area**\r\n- **Consistent 30FPS (sub 22ms) native playback in 3D areas** \r\n- Native Vita BGM and sound-effect playback\r\n- Runtime ARM translation of Sega Saturn SCSP DSP programs\r\n- Hardware-validated DSP execution on real Vita hardware\r\n- 84-step DSP program reduced from **~5.3 ms to ~2.3 ms** median\r\n- Audio processing now fits within the Vita audio quantum budget\r\n- Sega FILM / Cinepak playback with native SceAudio\r\n- SGX-assisted Cinepak reconstruction at native file framerates (15-17 FPS) \r\n- Cinepak frames now reconstruct at source resolution and use hardware bilinear filtering for final presentation\r\n- Native Azel title, name-entry and front-end flow\r\n- Native VDP2 front-end presentation including high-resolution 720×408 mode\r\n- Existing Ruins gameplay runtime, collision, animation, Lock-On and native Neptune VDP1/2 GXM rendering remain intact\r\n\r\n**Known Issues**\r\n-**VDP2 bitplanes are a work in progress.** The name entry screen has visual bugs because of this, but **it does work.** Just wait, the animations are missing for the transition but it will advance once you see the screen with random pixels.\r\n-Flight Mode is not implemented yet, so **once the post elevator FMV plays, the screen will fade to black. This is the end of the demo.**\r\n\r\n**Controls**\r\n| Button       | Action                      |\r\n|--------------|-----------------------------|\r\n| Right analog | Walk                        |\r\n| Square       | Run/Action                  |\r\n| Cross        | Lock on/Cancel              |\r\n| Select       | Cycle rendering debug views |\r\n| Start        | Start game/skip FMV         |\r\n\r\n**Requirements**\r\n- PlayStation Vita or Vita TV with homebrew support\r\n- Original Panzer Dragoon Saga game data in BIN/CUE format, stored as follows:\r\n`ux0:/data/Lagi/Disc 1/*.bin`\r\n`ux0:/data/Lagi/Disc 1/*.cue`\r\n\r\nThe .bin/.cue **must** have matching titles.\r\n\r\n**Lagi does not include or distribute copyrighted Panzer Dragoon Saga game data.**\r\n\r\n**Status**\r\n\r\nThis remains an early native-runtime project rather than a complete replacement for the original game. The significance of 0.3.0 is that rendering, movie playback, game-driven front-end flow, and now substantial portions of the original audio pipeline are all executing natively on Vita hardware.",
-    "assets": [
-      {
-        "name": "Lagi.vpk",
-        "size": 1243075,
-        "download_url": "https://github.com/noradninja/Lagi/releases/download/v0.3.0alpha/Lagi.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "noradninja",
-    "no_stable_release": true,
-    "homebrew_name": "Lagi 0.040-alpha",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-lagi/icon0.png",
-    "homebrew_category": "games",
-    "homebrew_description": "A native PlayStation Vita runtime for Panzer Dragoon Saga, adapting reconstructed Azel game logic and Saturn rendering systems to VitaSDK and native SceGxm.",
-    "homebrew_long_description": "Lagi runs reconstructed Panzer Dragoon Saga game logic directly on the Vita's ARM CPU. It translates the original game's Saturn display and platform behavior into Vita services, with **Neptune** handling native SceGxm rendering. This is not a Saturn emulator and does not use VitaGL.",
-    "homebrew_id": "lagi",
-    "homebrew_authors": [
-      "noradninja"
-    ],
-    "homebrew_version": "0.3.0alpha",
-    "catalog_apps": [
-      {
-        "id": "lagi",
-        "name": "Lagi 0.040-alpha",
-        "icon": "https://archive.org/download/psvitaalive-lagi/icon0.png",
-        "category": "games",
-        "description": "A native PlayStation Vita runtime for Panzer Dragoon Saga, adapting reconstructed Azel game logic and Saturn rendering systems to VitaSDK and native SceGxm.",
-        "long_description": "Lagi runs reconstructed Panzer Dragoon Saga game logic directly on the Vita's ARM CPU. It translates the original game's Saturn display and platform behavior into Vita services, with **Neptune** handling native SceGxm rendering. This is not a Saturn emulator and does not use VitaGL.",
-        "version": "0.3.0alpha",
-        "version_date": "2026-10-07",
-        "author_ids": [
-          "noradninja"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/noradninja/Lagi"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-lagi/lagi%20v0.3.0alpha.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.3.0alpha",
-    "catalog_version": "0.3.0alpha",
-    "archive_current_link": "https://archive.org/download/psvitaalive-lagi/lagi%20v0.3.0alpha.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "stevenjc2009-byte/verdant-vita",
-    "release_id": "405078507",
-    "tag": "v0.4.0",
-    "name": "Verdant Vita v0.4.0",
-    "url": "https://github.com/stevenjc2009-byte/verdant-vita/releases/tag/v0.4.0",
-    "published": "2026-10-06T19:38:49Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Verdant Vita 0.4.0\n\nThis release adds five-point touch calibration, a slightly taller optional keyboard, proper Notepad editing with selection and undo/redo, graphical Open/Save dialogs, and safer overwrite handling.\n\nWindow dragging defaults to a fast outline. Independent short file requests can pass queued bulk operations while respecting path dependencies. Idle Linux service polling does less work. Task Manager gains interpreter/device/idle diagnostics, native worker information and an exportable Core 2 report.\n\nGames now includes Snake, Falling Blocks, Brick Breaker, Minesweeper, Pong, 2048 and one-card Klondike Solitaire, with improved held controls and touch paddles. Updates show elapsed time, transfer rate, estimated time remaining when known, cancellation and stalled-progress feedback.\n\nBackups adds verified settings export/restore and previous document copies. Restore protects restored settings from stale writes until relaunch. Existing interrupted-update recovery remains available.\n\nUse System Updater → Check on the existing version, then Update and relaunch when prompted. `verdant.vpk` is the full one-click installer; the updater selects the smaller fast-update archive. Personal Linux disks are preserved.\n\nValidation: VitaSDK executable/package build, sanitized desktop/model/storage tests, actual package installation and old-updater archive compatibility. Physical Vita touch feel, FPS and thread metrics need on-device testing. The single Linux virtual CPU remains on Core 2; equal core utilization and a fix for the reported 81% plateau are not claimed. Doom is not bundled.\n\nSee the attached Changes and Core 2 Report for measurements, controls and limitations.\r\n",
-    "assets": [
-      {
-        "name": "Verdant-PS-Vita-v0.4.0-Changes-and-Core2-Report.md",
-        "size": 7644,
-        "download_url": "https://github.com/stevenjc2009-byte/verdant-vita/releases/download/v0.4.0/Verdant-PS-Vita-v0.4.0-Changes-and-Core2-Report.md",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "verdant-source-0.4.0.zip",
-        "size": 8440683,
-        "download_url": "https://github.com/stevenjc2009-byte/verdant-vita/releases/download/v0.4.0/verdant-source-0.4.0.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "verdant-vita-fast-update.zip",
-        "size": 2695466,
-        "download_url": "https://github.com/stevenjc2009-byte/verdant-vita/releases/download/v0.4.0/verdant-vita-fast-update.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "verdant-vita-update.zip",
-        "size": 58577840,
-        "download_url": "https://github.com/stevenjc2009-byte/verdant-vita/releases/download/v0.4.0/verdant-vita-update.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "verdant.vpk",
-        "size": 58546337,
-        "download_url": "https://github.com/stevenjc2009-byte/verdant-vita/releases/download/v0.4.0/verdant.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "stevenjc2009-byte",
-    "homebrew_name": "Verdant Desktop",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-verdant-vita/icon0.png",
-    "homebrew_category": "utilities",
-    "homebrew_description": "Experimental Verdant desktop and Linux runtime for vita with built-in GitHub updates",
-    "homebrew_long_description": "Older Linux disks mount a shared internal 9p transport under /mnt/3ds. A real bind mount gives Vita its own paths without resetting the disk. Existing scripts using the old paths continue to work, and saved bookmarks migrate to the Vita path. The filename and internal transport are compatibility details of the shared RV32 Linux runtime.",
-    "homebrew_id": "verdant-vita",
-    "homebrew_authors": [
-      "stevenjc2009-byte"
-    ],
-    "homebrew_version": "0.4.0",
-    "catalog_apps": [
-      {
-        "id": "verdant-vita",
-        "name": "Verdant Desktop",
-        "icon": "https://archive.org/download/psvitaalive-verdant-vita/icon0.png",
-        "category": "utilities",
-        "description": "Experimental Verdant desktop and Linux runtime for vita with built-in GitHub updates",
-        "long_description": "Older Linux disks mount a shared internal 9p transport under /mnt/3ds. A real bind mount gives Vita its own paths without resetting the disk. Existing scripts using the old paths continue to work, and saved bookmarks migrate to the Vita path. The filename and internal transport are compatibility details of the shared RV32 Linux runtime.",
-        "version": "0.4.0",
-        "version_date": "2026-10-06",
-        "author_ids": [
-          "stevenjc2009-byte"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/stevenjc2009-byte/verdant-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-verdant-vita/verdant-vita%20v0.4.0.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.4.0",
-    "catalog_version": "0.4.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-verdant-vita/verdant-vita%20v0.4.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "ATSPwang618/YUNYIN",
-    "release_id": "404525500",
-    "tag": "v1.10",
-    "name": "云音 1.10",
-    "url": "https://github.com/ATSPwang618/YUNYIN/releases/tag/v1.10",
-    "published": "2026-10-06T09:20:49Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "云音 1.10 —— PS Vita 上的本地 + 在线音乐播放器（PocketJS 0.13 宿主）。\r\n\r\n## 安装\r\n1. 用 VitaShell 安装 `yunyin-main.vpk`。\r\n2. 音乐放进 `ux0:/data/yunyin/music/`（mp3 / m4a / ogg / wav / flac / opus，可分子文件夹）。\r\n3. 在线歌：我的 → 账号，用网易云 App 扫码登录。\r\n4. 建议在 `ux0:/data/yunyin/` 建一个空文件 `debug`：打开运行日志（排障用，平时不写、不吃性能）。\r\n\r\n## 本版要点\r\n- 播放：在线 Range 流 + 滚动预读队列（预算按整首 1/3，夹在 2–6 MiB）+ 秒级缓冲 Gate（10/5/8/20 秒）+ 32 MB 环形磁盘缓存 cache.dat + 下一首预取（按键期间让路）。\r\n- 在线：扫码登录、我的歌单、每日推荐、四个榜单；清单 JSON 落盘到 `ux0:/data/yunyin/list/`，断网可看，事件驱动刷新。\r\n- 界面：左侧播放器卡片 + 右侧四页签 + 子页；虚拟列表；五套扁平化主题；固定动画用编译期烘好的 keyframe（JS 零参与）。\r\n- 字库：内置烘焙 + 流式字库（29,894 字，读字体 cmap 生成；预留字形容量自动退档），修复了流式字库\"整屏空白\"问题。\r\n- 按键：↑↓ 列表 / ←→ 页签与播放器 / ○ 确认 / △ 返回（歌单里返回第一首）/ L R 上一首下一首 / START 息屏续播 / PS 锁定。\r\n\r\n## 已知限制\r\n- 在线歌暂无封面与搜索。\r\n- 需要登录才能听的歌（VIP / 无版权）会在列表里标灰，切歌时自动跳过。\r\n\r\n## 校验\r\n- 文件：yunyin-main.vpk（18.9 MB）\r\n- SHA256：119431B8BD106AFC99F499B4A5686726EFD0031ADD3A4BF0E3A5AA67BDF75AD0\r\n## 配套工具\r\n**YUNYIN-TagCheck.exe**（Windows，12 MB，绿色免安装）—— PC 端曲库标签体检/修复：\r\n按 Vita 播放器同样的规则读一遍音乐标签（MP3 的 ID3v2 / FLAC·OGG·OPUS 的 Vorbis Comment、\r\n内嵌封面 ≤ 1 MB），列出缺歌名 / 缺歌手 / 缺专辑 / 无封面 / 编码乱码的文件，\r\n并能用 iTunes / MusicBrainz 联网匹配后写回（可选内嵌封面与 LRCLIB 歌词）。\r\n- 下载：https://github.com/ATSPwang618/YUNYIN/releases/download/v1.10/YUNYIN-TagCheck.exe",
-    "assets": [
-      {
-        "name": "yunyin-main.vpk",
-        "size": 20023735,
-        "download_url": "https://github.com/ATSPwang618/YUNYIN/releases/download/v1.10/yunyin-main.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "YUNYIN-TagCheck.exe",
-        "size": 12509733,
-        "download_url": "https://github.com/ATSPwang618/YUNYIN/releases/download/v1.10/YUNYIN-TagCheck.exe",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "ATSPwang618",
-    "homebrew_name": "云音",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-yunyin/icon0.png",
-    "homebrew_category": "media",
-    "homebrew_description": "一款在psvita上运行的现代风格的网易云播放器",
-    "homebrew_long_description": "1. 用 VitaShell 装 `yunyin-main.vpk`。 2. 把音乐放进 `ux0:/data/yunyin/music/`（可分子文件夹，支持 **mp3 / m4a / ogg / oga / wav / flac / opus**， 内嵌封面与歌词会被读出来）。 3. 想听在线歌：**我的 → 账号**，用网易云 App 扫码登录。 4. 〔可选但强烈建议〕在 `ux0:/data/yunyin/` 建一个**空文件** `debug` —— 打开日志， 出问题时 `yunyin.log` 就是唯一证据（不建不写，不影响性能）。",
-    "homebrew_id": "yunyin",
-    "homebrew_authors": [
-      "atspwang618"
-    ],
-    "homebrew_version": "1.10",
-    "catalog_apps": [
-      {
-        "id": "yunyin",
-        "name": "云音",
-        "icon": "https://archive.org/download/psvitaalive-yunyin/icon0.png",
-        "category": "media",
-        "description": "一款在psvita上运行的现代风格的网易云播放器",
-        "long_description": "1. 用 VitaShell 装 `yunyin-main.vpk`。 2. 把音乐放进 `ux0:/data/yunyin/music/`（可分子文件夹，支持 **mp3 / m4a / ogg / oga / wav / flac / opus**， 内嵌封面与歌词会被读出来）。 3. 想听在线歌：**我的 → 账号**，用网易云 App 扫码登录。 4. 〔可选但强烈建议〕在 `ux0:/data/yunyin/` 建一个**空文件** `debug` —— 打开日志， 出问题时 `yunyin.log` 就是唯一证据（不建不写，不影响性能）。",
-        "version": "1.10",
-        "version_date": "2026-10-06",
-        "author_ids": [
-          "atspwang618"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/ATSPwang618/YUNYIN"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-yunyin/yunyin%20v1.10.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.10",
-    "catalog_version": "1.10",
-    "archive_current_link": "https://archive.org/download/psvitaalive-yunyin/yunyin%20v1.10.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "MetalSyntax/Dungeon-Hunter-3-Vita",
-    "release_id": "404260273",
-    "tag": "v1.0.0",
-    "name": "Dungeon Hunter 3 — PS Vita · v1.0.0",
-    "url": "https://github.com/MetalSyntax/Dungeon-Hunter-3-Vita/releases/tag/v1.0.0",
-    "published": "2026-10-06T02:47:48Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Dungeon Hunter 3 — PS Vita · v1.0.0\r\n\r\n**First public release: Dungeon Hunter 3 (Android v1.5.2c) boots, plays and saves on a real PS\r\nVita at 30 FPS, with every character rendering its real textures.**\r\n\r\nEvery fix below was found the same way: a console log + crash dump, the disassembly of `libDH3.so`,\r\nand the original Java from the APK — no guessing. The full trail, phase by phase, is in\r\n`port_progress.md`.\r\n\r\n## Boot and runtime\r\n\r\n- **Crash on startup in `glf::AndroidSetPaths`** — the port called `setPaths` before the engine's\r\n  `glf::App` existed. Paths are now set by the engine itself from `getViewSettings`, as on Android.\r\n- **Every boolean Java callback returned `false`** (`isHighPhoneGroup`, `checkFirmware`,\r\n  `setCurrentContext`…): they were registered as `int`, and FalsoJNI only dispatches\r\n  `CallStaticBooleanMethod` to boolean methods.\r\n- **Missing `inet_addr` import** (fatal lazy-binding error when the game reached network code).\r\n- **Undefined instruction `SWP`** — the `.so` uses ARMv5 atomics (boost spinlock pool) that Android\r\n  emulates in the kernel and the Vita doesn't. All 178 sites are rewritten to `LDREX/STREX`\r\n  trampolines at load time.\r\n- **Crash in `_lseek_r`** — the `.so`'s libstdc++ reads Bionic's `FILE` layout (`_file` at +14).\r\n  `std::__basic_file` and glf's disk reader are routed through stdio on the same `FILE*`.\r\n- **`strcpy(NULL)` in `glot::TrackingManager`** — device UDID/MAC/model/firmware are now sent from\r\n  `onResume`'s equivalent (UDID = the console's OpenPSID).\r\n- **bionic `pthread` emulation rewritten** — the old fixed 1024-slot registry silently stopped\r\n  working past 1024 mutexes, lazy init raced, and `pthread_once` / `sem_timedwait` were wrong.\r\n  Mutex/cond pointers now live in the bionic word itself with atomic lazy init.\r\n- **SceLibc's fixed `FILE` table ran out** (the engine opens the 1 GB OBB once per asset): read-only\r\n  OBB opens are virtual handles sharing one file descriptor (`sceIoPread`).\r\n\r\n## Graphics\r\n\r\n- **Crash in `glLinkProgram`** — a shader that failed to compile left a NULL program. vitaGL is now\r\n  vendored and built from source with logs; failed shaders get a stand-in and are saved for review.\r\n- **Shader bug in the game's own GLSL** (`BlendRatio`/`Specular2` undeclared in the SP+TB variants):\r\n  the dead statements are blanked at load.\r\n- **Broken ETC1 textures** — vitaGL built with `SAFE_ETC1` (CPU decode, recompressed to DXT1),\r\n  plus a `[DH3]` vitaGL fix for mip levels > 0 in that path.\r\n- **Player character drawn as a flat \"mannequin\"** while enemies looked fine — vitaGL decided that\r\n  *all* vertex attributes were interleaved by looking at the first two only. The hero is skinned on\r\n  the CPU (`Vertex`+`Normal` in one buffer, `texcoord0` in another), so its UVs were read from the\r\n  wrong array. Patched `[DH3]` in vitaGL to check every attribute (a global `SAFE_DRAW` also fixed it\r\n  but cost FPS on every draw).\r\n- **NULL mesh-buffer guards** in `createMaterialVertexAttributeMap` / `CVertexAttributeMap::set`\r\n  for lightmap layers that don't exist in the OBB.\r\n- **IME / on-screen keyboard never appeared** (character name screen hung) — common dialogs are\r\n  now updated by `vglSwapBuffers` while the IME is open, with a safe default name on cancel.\r\n- Missing GL entry points implemented (`glTexParameterfv`, `glGetTexParameter*`, `glIsBuffer`,\r\n  `glCompressedTexSubImage2D`…).\r\n\r\n## Asset streaming (the long one)\r\n\r\n- **Crash in `COnDemandReader::read`** — streamed `.bdae` models are re-opened as `\"/name.bdae\"`;\r\n  the pak lookup never stripped the leading slash. `CCustomPakReader::findFile` is replaced with the\r\n  same algorithm plus that fix and a basename fallback.\r\n- **Stack smash in `FileSystemBase::customCreateAndOpenFile`** (512-byte path buffer).\r\n- **A chain of collada crashes** (`constructGeometry`, `constructController`, `instanciateMesh`,\r\n  `setMaterial`) all traced back to one root cause: the streamed model's name was **shader source\r\n  text**. `glf::FileStream::Open` copies `.obb`/`.sav` paths longer than 80 characters to the stack\r\n  and returns without ever writing its own path buffer, which `GetPath()` returns. That buffer comes\r\n  from an uninitialized `new`: on Android's fresh heap it was empty, on the Vita it held freed shader\r\n  text — inherited by every pak file's full path. The path buffer is now initialized on that branch.\r\n\r\n## Input\r\n\r\n- **L and R did nothing** (the potion tutorial couldn't be passed): `sceCtrlPeekBufferPositiveExt2`\r\n  reports the Vita's shoulder buttons as `L1/R1`, the keymap expected `LTRIGGER/RTRIGGER`.\r\n- **Inverted stick**: the game reads the Xperia Play touchpad with Y up. Y is flipped by default and\r\n  every axis is configurable in `config.txt`.\r\n- **Tutorial stuck on \"tap the center of the touchpad\"**: the rear touch panel maps to the full\r\n  Xperia touchpad (left/center/right zones), and L2/R2/L3/R3 press its center (swap weapon).\r\n\r\n## Performance\r\n\r\n- **15 FPS → 30 FPS**: the main loop slept a fixed 33 ms *after* every frame, on top of rendering.\r\n  It now sleeps only what's left of the frame budget (`setting_fpsCap`, default 30 = Android's cap).\r\n- Fewer streaming hitches: disk probes for `ux0:data/dungeonhunter3/data/…` (a folder that doesn't\r\n  exist, everything lives in the OBB) fail immediately; per-asset OBB opens are no longer logged.\r\n\r\n## Saves\r\n\r\n- Saves persist across reboots (verified with a save → reboot → continue cycle).\r\n- `rename()` now replaces an existing target like POSIX (Vita's `sceIoRename` refuses).\r\n- Every engine delete/rename is logged with its caller, and the loader copies existing saves to\r\n  `ux0:data/dungeonhunter3/savebackup/` at boot as a safety net.\r\n\r\n## Video\r\n\r\n- Intro video plays through SceAvPlayer: allocator falls back through CDRAM → PHYCONT → UNCACHE →\r\n  vitaGL's already-mapped heap; the APK's MPEG-4 Part 2 logo must be transcoded to H.264 baseline\r\n  (`res/raw/logo_vita.mp4`, command in `source/main.c`).\r\n\r\n## Known issues\r\n\r\n- Short FPS dips (~27) while monsters/effects stream in mid-level. The game runs on the \"high\"\r\n  device tier (faithful to the APK's PowerVR heuristic); a \"mid\" tier is the next thing to try.\r\n- Online features (Gameloft Live, store, social, tracking) are stubbed out.\r\n- Debug builds are verbose; use Release to play.\r\n\r\n## Installing\r\n\r\n1. Install `kubridge.skprx` and `ur0:data/libshacccg.suprx` if you don't have them already.\r\n2. Copy your own game data to `ux0:data/dungeonhunter3/` (layout in the README).\r\n3. Install `dungeonhunter3.vpk` with VitaShell.\r\n",
-    "assets": [
-      {
-        "name": "dungeonhunter3.vpk",
-        "size": 1121900,
-        "download_url": "https://github.com/MetalSyntax/Dungeon-Hunter-3-Vita/releases/download/v1.0.0/dungeonhunter3.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "MetalSyntax",
-    "homebrew_name": "Dungeon Hunter 3",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-dungeon-hunter-3-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Android to PS Vita port of Gameloft's Dungeon Hunter 3",
-    "homebrew_long_description": "A native port of Gameloft's **Dungeon Hunter 3** (Android, v1.5.2c) to the PlayStation Vita, built on the so-loader technique: the original Android `libDH3.so` is relocated and run directly on the Vita, with a FalsoJNI-based bridge standing in for the parts of the Android runtime the game calls into (Java callbacks, file system, OBB, input, audio, video, IME), rendering through a patched vitaGL built from source.",
-    "homebrew_id": "dungeon-hunter-3-vita",
-    "homebrew_authors": [
-      "metalsyntax"
-    ],
-    "homebrew_version": "1.0.0",
-    "catalog_apps": [
-      {
-        "id": "dungeon-hunter-3-vita",
-        "name": "Dungeon Hunter 3",
-        "icon": "https://archive.org/download/psvitaalive-dungeon-hunter-3-vita/icon0.png",
-        "category": "ports",
-        "description": "Android to PS Vita port of Gameloft's Dungeon Hunter 3",
-        "long_description": "A native port of Gameloft's **Dungeon Hunter 3** (Android, v1.5.2c) to the PlayStation Vita, built on the so-loader technique: the original Android `libDH3.so` is relocated and run directly on the Vita, with a FalsoJNI-based bridge standing in for the parts of the Android runtime the game calls into (Java callbacks, file system, OBB, input, audio, video, IME), rendering through a patched vitaGL built from source.",
-        "version": "1.0.0",
-        "version_date": "2026-10-06",
-        "author_ids": [
-          "metalsyntax"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-dungeon-hunter-3-vita/dungeon-hunter-3-vita%20v1.0.0.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/psvitaalive-dungeon-hunter-3-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 1073741824,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "dungeonhunter3"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/MetalSyntax/Dungeon-Hunter-3-Vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.0",
-    "catalog_version": "1.0.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-dungeon-hunter-3-vita/dungeon-hunter-3-vita%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "figarocool/Top-Tennis-game-Factory",
-    "release_id": "403225476",
-    "tag": "v1.4",
-    "name": "Top Tennis 1.4",
-    "url": "https://github.com/figarocool/Top-Tennis-game-Factory/releases/tag/v1.4",
-    "published": "2026-10-04T21:54:19Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Restores version 1.1 controller, shot-selection and ball-physics behaviour, with stability fixes for pointer input, court clipping, match bounds, tournament saves and scoring.\n\nPackages: PS Vita VPK, PSP EBOOT, Linux x86_64, data-preparation tools and source snapshot. The Python tool reads original EXE and DAT files supplied by the user to prepare one DAT for this engine; original game files are not included.\n\nDeterministic comparisons found no mismatches in sampled behaviour against the project C port of version 1.1. Full equivalence and physical-console testing are not claimed. See README.md and DATA_SETUP.md for setup instructions.\n",
-    "assets": [
-      {
-        "name": "SHA256SUMS",
-        "size": 464,
-        "download_url": "https://github.com/figarocool/Top-Tennis-game-Factory/releases/download/v1.4/SHA256SUMS",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "TopTennis-1.4-Source.zip",
-        "size": 182955,
-        "download_url": "https://github.com/figarocool/Top-Tennis-game-Factory/releases/download/v1.4/TopTennis-1.4-Source.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "TopTennis-Data-Tools.zip",
-        "size": 6482,
-        "download_url": "https://github.com/figarocool/Top-Tennis-game-Factory/releases/download/v1.4/TopTennis-Data-Tools.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "TopTennis-Linux-x86_64.zip",
-        "size": 361859,
-        "download_url": "https://github.com/figarocool/Top-Tennis-game-Factory/releases/download/v1.4/TopTennis-Linux-x86_64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "TopTennis-PSP.zip",
-        "size": 654512,
-        "download_url": "https://github.com/figarocool/Top-Tennis-game-Factory/releases/download/v1.4/TopTennis-PSP.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "TopTennis.vpk",
-        "size": 752984,
-        "download_url": "https://github.com/figarocool/Top-Tennis-game-Factory/releases/download/v1.4/TopTennis.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "figarocool",
-    "homebrew_name": "Top Tennis",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/top-tennis-game-factory/f6d398bf5803bf52c1ccd54eaa9363f74899a24626a4d9cccf7f934565dfbe68.png",
-    "homebrew_category": "games",
-    "homebrew_description": "Unofficial Top Tennis compatibility engine for Linux, PS Vita and PSP. Requires your own original game data; Python preparation tool included.",
-    "homebrew_long_description": "Top Tennis** is an unofficial C/SDL2 compatibility engine for Linux, **PS Vita** and **PSP**, using files supplied from your own copy of the DOS game Top Tennis (The Game Factory, 1997; John Dolph). The project was developed through reverse engineering. Original data is read locally from your own files.",
-    "homebrew_id": "top-tennis-game-factory",
-    "homebrew_authors": [
-      "figarocool"
-    ],
-    "homebrew_version": "1.4",
-    "catalog_apps": [
-      {
-        "id": "top-tennis-game-factory",
-        "name": "Top Tennis",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/top-tennis-game-factory/f6d398bf5803bf52c1ccd54eaa9363f74899a24626a4d9cccf7f934565dfbe68.png",
-        "category": "games",
-        "description": "Unofficial Top Tennis compatibility engine for Linux, PS Vita and PSP. Requires your own original game data; Python preparation tool included.",
-        "long_description": "Top Tennis** is an unofficial C/SDL2 compatibility engine for Linux, **PS Vita** and **PSP**, using files supplied from your own copy of the DOS game Top Tennis (The Game Factory, 1997; John Dolph). The project was developed through reverse engineering. Original data is read locally from your own files.",
-        "version": "1.4",
-        "version_date": "2026-10-04",
-        "author_ids": [
-          "figarocool"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/figarocool/Top-Tennis-game-Factory"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/figarocool/Top-Tennis-game-Factory/releases/download/v1.4/TopTennis.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.4",
-    "catalog_version": "1.4",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   }
 ]
