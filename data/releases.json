@@ -73,20 +73,248 @@
   },
   {
     "platform": "github",
-    "repo": "Eurycake/Modernflow",
-    "release_id": "490743258",
-    "tag": "v0.6.0",
-    "name": "ModernFlow v0.6.0",
-    "url": "https://github.com/Eurycake/Modernflow/releases/tag/v0.6.0",
-    "published": "2026-12-21T05:27:13Z",
+    "repo": "CBOC-Vita-Lab/galaxy-vita",
+    "release_id": "491187345",
+    "tag": "v3.2.3",
+    "name": "Super Mario Galaxy for PS Vita — 3.2.3",
+    "url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/tag/v3.2.3",
+    "published": "2026-12-21T12:37:33Z",
     "prerelease": false,
     "draft": false,
-    "body": "Bumped from `v0.5.7` to `v0.6.0` because this release introduces major new features and redesigns alongside stability fixes, not just a minor patch.\r\n\r\n### What's New\r\n- **ReBOX arcade & core switching:**\r\n  - Added direct arcade ROM launching into [ReBOX](https://github.com/Reyanon/ReBOX/releases) (v1.2.0+) via `ux0:data/rebox/rbx_game` for FBA, MAME 2003+, MAME 2000, and Neo Geo.\r\n  - Added a `Core:` option inside each game's Details menu under the `Category` tab across all themes, with a themed popup to apply the core to **This game only** or the **Whole category**.\r\n- **Auto-detect ROM folders:**\r\n  - Added **Auto-Detect (All Subfolders)** as the first option in **Game directories**. Pick a single root folder and ModernFlow scans up to 4 subfolders deep and categorizes ROMs automatically.\r\n- **Artwork downloads & per-theme artwork:**\r\n  - Added **per-category artwork download** — after selecting an artwork type in Settings, choose **All** or any non-empty console category, Favorites, Recently Played, or Collection.\r\n  - Added a two-field themed **Download Artwork** popup with an editable **Search Name** and fuzzy-matched **Game System** field using the theme's keyboard and palette.\r\n  - Added per-theme scoping for Portrait, Background, and Enlarged artwork with a themed **This theme only / All themes** modal.\r\n- **Recents everywhere & Last Played startup:**\r\n  - Enabled **Recently Played** across all 6 themes and in **Startup Category**.\r\n  - Added **Last Played Game** to **Startup Category** to reopen directly on the last game you played.\r\n- **Built-in debug log:**\r\n  - Added a dedicated **Debug log** page under **System Preferences** (`ux0:/data/ModernFlow/debug_log.txt`, off by default, themed for light/dark mode) to capture scans, folder browsing, frame spikes, and GPU stalls.\r\n- **Plugins page redesign:**\r\n  - Added direct ON/OFF toggles for installed plugins with `ur0:/ux0:tai/` detection, dimmed/skipped uninstalled entries, mutual exclusion across return-to-launcher plugins, and separate **Configure App** buttons.\r\n- **Languages:**\r\n  - Re-enabled **Traditional Chinese** (`CN_T`) and **Simplified Chinese** (`CN_S`), and added 42 new localized menu labels across all 22 `.mfl` language packs.\r\n\r\n### Fixes\r\n- **Stability & performance:**\r\n  - Lowered the texture cache budget (`88 MB` to `48 MB`) and capped active cover preloading (`128`) for safer memory headroom and fewer out-of-memory crashes.\r\n  - Replaced `memmove()` in `async_tex_preload()` with an `O(1)` FIFO ring queue to reduce stuttering on large libraries.\r\n  - Added live progress reporting and debug log breadcrumbs to PSP/PS1, all ROM category scanners, and Auto-Detect scanning, plus tightened CSO offset-table limits (`2,000,000` to `524,288` blocks).\r\n  - Fixed **Auto-Detect** ROM folder saving/loading (`AUTO_MIXED`), enabled subfolder scanning (up to 4 levels deep) across all ROM categories, and added content/header validation for `.md` (Genesis/Mega Drive), `.col` (ColecoVision), `.vec` (Vectrex), and `.zip` archives plus arcade database lookup so non-ROM files are skipped without hardcoded paths.\r\n  - Made **Uninstall** on non-Vita/PSM games (ROMs, PSP, PS1, etc.) remove only the launcher entry without deleting files from storage.\r\n  - Fixed the blank first-boot splash box (missing text before language loading) and added an inline **O** cancel hint during initial setup artwork downloads.\r\n- **Languages & fonts:**\r\n  - Fixed blank language names in the dropdown (such as **한국어**) with per-option font rendering.\r\n  - Kept English text and keyboard keys sharp via `FONT_MAIN` when Japanese, Chinese, or Korean is active.\r\n  - Matched **Flixish** and **Cartridge** font sizes (Settings sidebar, Cartridge rows, START menu list, Game Details) closer to **PSish** and **DECKish**.\r\n- **Themes & UI layout:**\r\n  - General UI, alignment, scrolling, and light/dark readability improvements across themes and settings menus.\r\n- **Artwork & plugins:**\r\n  - Fixed renamed games pulling wrong SteamGridDB artwork (no fallback to Title ID DB or `param.sfo`).\r\n  - Fixed LaunchBox disc/cartridge platform matching with expanded card parsing and platform verification.\r\n  - Restored full asset preloading when switching themes.\r\n  - Fixed **Vita Auto Launcher** detection (`VALC00001`).\r\n\r\n- Version bumped to `v0.6.0` (`00.60` in `param.sfo`).",
+    "body": "# Super Mario Galaxy for PS Vita — 3.2.3 Release Notes\n\n> **Faster on stock Vitas, smoother stage starts, sharper Quality bloom, and graphics & stability fixes.** 3.2.3 fixes Rosalina's white eyes and missing eyelids (#56), fixes Gateway Galaxy's skybox clouds, eliminates display-list stutter spikes on stage entry, turns on direct EFB colour-load reuse by default (giving stock 444 MHz / 3-core Vitas a large boost in Beach Bowl), and upgrades `libvitaGL` (`vdeps-323`) with six rendering and safety fixes.\n\nInstall `Galaxy-Vita.vpk` over any 2.x or 3.x install. Your saves, settings and `hdtex.pack` stay untouched, and multiplayer remains cross-compatible with 3.0–3.2.2 (build id `3.0.0`, protocol 5).\n\n## Picture fixes (#56 and Quality mode)\n\n- **Rosalina's white eyes and missing eyelids fixed (#56):** automatic mipmap coverage preservation previously scaled opaque alpha texels downward when a texture's alpha coverage exceeded 50%, crushing `Rosetta_eye_Lid` and `Rosetta_eyeball` mips below the game's alpha-test threshold. Opaque mip texels are now preserved intact while thin foliage/weave cutouts still keep their coverage.\n- **Gateway Galaxy skybox clouds fixed (#56):** extended the linear base-level cloud sampler fix (`C183`) to `VROrbit.bdl` (`Cloud01k`), matching the Comet Observatory's skybox fix.\n- **Full-resolution Quality bloom (`GXV_PASSHALF=0` in Quality):** Quality mode now keeps full-resolution bloom passes while staying locked at 30 fps (`29.65–30.11 fps` across all five test stages, `0` shader compiles).\n- **Per-build Quality fallback tracking (`q30lock`):** `ux0:data/smg/q30lock.txt` is now stamped with the release version so upgrades start clean instead of carrying over cuts remembered from older builds.\n\n## Performance and stutter reduction\n\nMeasured on a real PS Vita (`0` crashes, `0` core dumps, `0` shader compiles across all five test stages):\n\n- **Stock PS Vita (442 MHz, 3 cores, no overclock or 4th core):**\n  - **Beach Bowl:** `37.57 → 46.04 fps` (`+8.47 fps`, `36%` fewer missed frames)\n  - **Comet Observatory:** `51.96 → 52.56 fps` (`0` hitches)\n  - **Good Egg:** `58.06 → 58.63 fps` (`-29%` missed frames, `0` hitches, worst frame `83–117 → 50.1 ms`)\n  - **Freezeflame:** `57.61 → 57.86 fps` (`-9%` missed frames)\n  - **Honeyhive:** `53.02 fps` (vs `53.29`)\n- **Overclocked PS Vita (500 MHz, 4 cores):**\n  - **Freezeflame:** `58.44 → 58.90 fps` (`-29%` missed frames vs 3.2.2)\n  - **Good Egg:** `59.65–59.69 fps` (`0` hitches, worst frame `33.4 ms`)\n  - **Comet Observatory:** `57.70–57.77 fps` (`0` hitches, worst frame `33.4 ms`)\n  - **Honeyhive:** `54.46 fps`; **Beach Bowl:** `43.0–48.2 fps` (`0` hitches, worst `50.1 ms`; varies with when the 30 fps floor engages)\n- **Quality mode (30 fps, 2× MSAA, full-size bloom):** Observatory `30.04 fps` (`0` missed, `100%` best quality), Good Egg `30.11 fps` (`100%` best quality, `GPU p95 17.6 ms`), Honeyhive `30.00 fps`, Beach Bowl `29.65 fps`, Freezeflame `29.94 fps`, `0` shader compiles.\n- **Under the hood:**\n  - Pre-builds stage display lists behind loading wipes (`GXV_PREWARM312=1`) with `3 MiB` disc prefetch (`GXV_IO_PREFETCH_MB=3`).\n  - Loads swapped EFB colour buffers directly on the next GXM scene instead of drawing full-screen quads (`GXV_VGL_LOADFROM=1`: ~12,000 scene loads per tour, `0` fallbacks).\n  - ARM NEON 16-bit indexed vertex attribute decoding, 3-stage back-end software prefetch (`GXV_BE_UPF`), zero-allocation opaque/atlas sorts, native-LE `0x5D` particle XF encoding, `MTXDELTA` dirty bitmasks, and tuned GPU timer watcher priority (`0xA1`).\n\n## Graphics library (`vdeps-323`) and stability hardening\n\n- **Upgraded `libvitaGL` ([patch 0061](../tools/vitagl/patches-post/0061-vp49-direct-tex-stale-mip-sync-dd-vram-dcache-oom.patch)):**\n  - Persistent stale-unit mask for direct-draw shaders with sampler-unit gaps (`vgl_direct_tex_stale`).\n  - Synchronised GXM transfer downscaling and CPU fallback D-cache flush in `gpu_alloc_mipmaps_ex`.\n  - VRAM validation for direct-display textures and lock-free display-flip failure counting (`vglGetDisplayFlipFailures`).\n  - `STRICT_DRAW_COMPLIANCE` packed/attribute-0 fix, 64-byte aligned `vgl_dcache_flush`, `vglSetAllowKubridgeFlush`, compiler-init failure latch, and `glNamedBufferSubData` bounds checks.\n- **Star Ball and camera audit fixes:** fixed a potential stale-pointer access in `BallGoalDbg` (debug log now defaults off), fixed `BallOpener` / `JumpHole` velocity ordering, hardened `Tamakoro` quaternion/vector checks, and guarded `CameraDirector` `farZ` / target-matrix and `FreeCamera` `baseUp` finiteness.\n- **VitaOS, audio, sleep/resume, and Safe Mode:**\n  - Preserves a 444 MHz floor after resume when a 500 MHz profile is active.\n  - Audio port reopen drains DMA cleanly with a 1 s cooldown, 8 ms fade-in, and watchdog guard; `SfpLock` uses a single bounded 3 s deadline; `crash.txt` rotates to `crash.prev.txt`; `fd_guard` self-tests `lseek` layout once at boot.\n  - Play by Address uses UDP port `24120` on PS Vita (avoiding VitaOS rejecting `41100`) while staying protocol-compatible with `41100` bare-IP peers.\n  - All 10 new `3.2.3` performance/vitaGL switches are wired into Launch Guard Safe Mode (`59` suppressed keys total, verified to boot and clear cleanly on hardware).\n\n## Unchanged\n\n- The 5,651-shader `8ab5b3ee` package (ABI `36a1ddf20df1d2e6`), saves, settings, `hdtex.pack`, and multiplayer (build id `3.0.0`, protocol 5) are unchanged from 3.2–3.2.2.\n- Engineering details: [TECHNICAL.md](TECHNICAL.md#version-323-changes).\n",
     "assets": [
       {
-        "name": "modernflow_v0.6.0.vpk",
-        "size": 14624189,
-        "download_url": "https://github.com/Eurycake/Modernflow/releases/download/v0.6.0/modernflow_v0.6.0.vpk",
+        "name": "Galaxy-Vita.vpk",
+        "size": 14022717,
+        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.3/Galaxy-Vita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 854295,
+        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.3/SHA256SUMS",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "CBOC-Vita",
+    "homebrew_name": "Super Mario Galaxy",
+    "homebrew_icon": "https://archive.org/download/smg-vita/New%20icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Super Mario Galaxy, running natively on PS Vita. Rear touch Star Bit aiming, touch and tilt controls.",
+    "homebrew_long_description": "This is Super Mario Galaxy running natively on a PS Vita. There's no emulator and no streaming involved: the game itself was rebuilt to run on the Vita's own processor and graphics chip.",
+    "homebrew_id": "super-mario-galaxy",
+    "homebrew_authors": [
+      "cboc-vita-lab"
+    ],
+    "homebrew_version": "3.2.2",
+    "catalog_apps": [
+      {
+        "id": "super-mario-galaxy",
+        "name": "Super Mario Galaxy",
+        "icon": "https://archive.org/download/smg-vita/New%20icon0.png",
+        "category": "ports",
+        "description": "Super Mario Galaxy, running natively on PS Vita. Rear touch Star Bit aiming, touch and tilt controls.",
+        "long_description": "This is Super Mario Galaxy running natively on a PS Vita. There's no emulator and no streaming involved: the game itself was rebuilt to run on the Vita's own processor and graphics chip.",
+        "version": "3.2.2",
+        "version_date": "2026-12-19",
+        "author_ids": [
+          "cboc-vita-lab"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/smg-vita/super-mario-galaxy%20v3.2.2.vpk",
+            "size": 13917692,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files USA",
+            "url": "https://archive.org/download/smg-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 2469606195,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "smg"
+            ]
+          },
+          {
+            "type": "Mod",
+            "name": "HD Textures",
+            "url": "https://archive.org/download/smg-vita/hdtex.pack",
+            "size": 4718592,
+            "extract_path": "ux0:data/smg/"
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/CBOC-Vita-Lab/galaxy-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 3.2.2 → release v3.2.3",
+    "catalog_version": "3.2.2",
+    "archive_current_link": "https://archive.org/download/smg-vita/super-mario-galaxy%20v3.2.2.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "krappaU/pokerogue-vita",
+    "release_id": "491144803",
+    "tag": "v1.4",
+    "name": "PokeRogue Vita 1.4",
+    "url": "https://github.com/krappaU/pokerogue-vita/releases/tag/v1.4",
+    "published": "2026-12-21T12:02:27Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "PokeRogue for the PS Vita, 1.4. **Fewer hitches in battle: the shaders the game's engine builds the first time it draws something new are now remembered and prepared while the game loads.**\n\nOnline play with cloud saves, offline play, sound, gamepad controls, save import/export and the built-in keyboard for logging in all work. Battles run at about 25-40 fps depending on the map and how far into a run you are (late double battles are at the low end; the 30 fps lock gives an even 30 where the game reaches it).\n\nThis app runs the real PokeRogue web game on the Vita. It does not include a modified copy of the game. It is a small purpose-built \"browser\" (QuickJS-ng plus the web features the game uses, with native code for the heaviest parts of Phaser's rendering) that loads the game from pokerogue.net (or the offline build). A few small pieces of the game's code are swapped for equivalents that do less work as the game loads; `gamefix=0` in `ux0:data/pokerogue/config.txt` turns that off.\n\n## What's new since 1.3\n**Shaders prepared ahead**\nPhaser builds a shader the first time it draws something new (a shape, a mask, a tiled sprite, a different number of textures in one draw). On the Vita that stalls that frame: from 0.1 s up to several seconds when the shader isn't in the cache on the memory card yet. Once, in battle, it took 3.4 s. Every shader Phaser builds is now remembered in `ux0:data/pokerogue/shader-programs.json`, and from the next start they are all prepared while the game loads, so a battle finds them ready. After a game or engine update the new versions are prepared instead.\n\n**Fixes**\n- **A shader that the Vita's shader compiler can't compile no longer crashes the app.** The graphics library's shader cache tried to save the missing result and crashed. Now that shader just fails, and the log names it. An empty cache file left by such a crash is ignored, and the shader is compiled again.\n\n**The first start after installing** saves the list of shaders as the game builds them, so a few small hitches can still happen that time. Later starts prepare them during loading.\n\nEarlier changes are listed in the notes of 1.3, 1.2, 1.1, 1.0, 0.93, 0.81-beta, 0.72-beta and 0.69-beta.\n\n## Two ways to play\nEvery time the app starts, a start screen lets you pick:\n\n- **Play online:** the live game from pokerogue.net, so you always get the current version. You log in with your PokeRogue account and your saves are in the cloud, as in the browser. Needs Wi-Fi.\n- **Play offline:** an offline build of PokeRogue on the memory card. No login, and saves stay on this Vita. The first time, the start screen offers **Download offline game**. This downloads `game.zip` (about 530 MB) from the latest release of [Admiral-Billy/pokerogue](https://github.com/Admiral-Billy/pokerogue/releases), the same build Admiral-Billy's PokeRogue App uses for its offline mode, to `ux0:data/pokerogue/`. You need Wi-Fi for the download. The game runs straight from that file, with no unpacking. Press ○ to cancel the download, and it continues where it stopped next time. When a newer build is released, the start screen offers **Update offline game**.\n\nThe start screen remembers your last choice and selects it for you next time.\n\n## Requirements\n- A hacked PS Vita (HENkaku, h-encore or Ensō). Tested on firmware 3.65.\n- **Enable Unsafe Homebrew** turned on in Settings → HENkaku Settings. The app is marked unsafe so it can raise the CPU clock.\n- `libshacccg.suprx` (Sony's shader compiler) installed at `ur0:data/libshacccg.suprx`. The app compiles the game's shaders with it and does not start without it. It is normally installed with ShaRKBR33D, which extracts it from your console's own files. It cannot be included here.\n- VitaShell, to install the .vpk.\n- Wi-Fi for online mode and for downloading the offline game.\n- For offline mode, about 550 MB free on ux0: (the app checks before downloading).\n\n## Install\n1. Copy `pokerogue-1.4.vpk` to the Vita (for example with VitaShell's FTP or USB mode).\n2. In VitaShell, press ✕ on the .vpk to install it, and accept the permissions prompt. Installing over an earlier version keeps your offline game and saves.\n3. Start **PokeRogue** from the LiveArea.\n4. On the start screen, choose **Play online** or **Play offline** / **Download offline game** with the D-pad or left stick and ✕ (or START), or tap it.\n\nThe first start is the slowest: the app compiles the game's code and prepares its shaders. Both are cached, so later starts are faster. In online mode the code is compiled again once each time PokeRogue publishes an update (more than a minute on that start).\n\n## Controls\n- **Buttons and sticks** reach the game as a PlayStation-style gamepad, so the game uses its own gamepad controls and shows PlayStation button icons. L and R are L1 and R1.\n- **Rear touchpad:** touch its upper half on the left for L2 or on the right for R2 (in starter select: change gender / ability). The lower half, where your fingers rest, does nothing, and the rear touchpad is off while a text field (such as the login form) is on screen.\n- **Front touchscreen:** works as touch or mouse input. You can tap buttons and menus.\n- **L + R + □:** turn the 30 fps lock on or off.\n- **START + SELECT (held together):** quit the app.\n\n**Logging in (online mode):** selecting the username or password field opens the app's keyboard: D-pad or stick to move, ✕ type, ○ delete, △ space, □ capitals, START done, SELECT cancel. You can also tap the keys. To log in, tap the game's login button or select it and press ✕.\n\n## Known limitations\n- **Some moments still pause** for 0.3-0.9 s: the enemy choosing its moves in double battles, the reward shop opening, saving after a wave, the item bar changing, a new enemy appearing, and the first time a move's animation is used. That is the game's own work on one CPU core.\n- **The starter select screen** is slow to move around with many Pokémon caught.\n- **Very long sessions:** memory use still grows slowly over hours of play. Late in long sessions you may see the loading screen for 1-3 s now and then while memory is cleaned up; restarting the app clears it all.\n- **Online saves are refused** if PokeRogue is saved from another device during your session. Close it on the other device.\n- **Signing in with Discord or Google isn't possible**; log in with your PokeRogue username and password.\n- The game's \"submit\" button (the DualShock touchpad click) isn't mapped; tap the button on screen or select it and press ✕. Most game settings are untested.\n\n## Logs and bug reports\nTo write a log, create `ux0:data/pokerogue/config.txt` containing the line `log=1`. The app then writes `ux0:data/pokerogue/log.txt` (and keeps the previous run's as `log-prev.txt`). Bug reports are welcome in [GitHub Issues](https://github.com/krappaU/pokerogue-vita/issues). Please attach the log and say what you did and whether you were playing online or offline.\n\nOffline saves, the downloaded game and the prepared shaders are stored in `ux0:data/pokerogue/`. Deleting that folder deletes them.\n\n## License and credits\nThis app is licensed AGPL-3.0-only. The source for this build is the commit tagged `v1.4` in this repository.\n\nPokeRogue is made by Pagefault Games and is also licensed under AGPL. This project is not affiliated with or endorsed by Pagefault Games. The offline build comes from Admiral-Billy's PokeRogue App project. The LiveArea backdrop is by Vari, from PokeRogue's assets (CC BY-NC-SA 4.0).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "assets": [
+      {
+        "name": "pokerogue-1.4.vpk",
+        "size": 3607889,
+        "download_url": "https://github.com/krappaU/pokerogue-vita/releases/download/v1.4/pokerogue-1.4.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "PokeRogue",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-pokerogue-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial PS Vita homebrew client for PokeRogue (beta): plays the live game online with cloud saves, or offline, in an embedded QuickJS runtime with native rendering",
+    "homebrew_long_description": "An unofficial PlayStation Vita homebrew client for PokeRogue. It runs the **live pokerogue.net game**, which means automatic updates, online accounts and cloud saves, much like the online mode of Admiral-Billy's PokeRogue App on desktop and Android. It can also play an offline build of the game from the memory card.",
+    "homebrew_id": "pokerogue-vita",
+    "homebrew_authors": [
+      "krappau"
+    ],
+    "homebrew_version": "1.3",
+    "catalog_apps": [
+      {
+        "id": "pokerogue-vita",
+        "name": "PokeRogue",
+        "icon": "https://archive.org/download/psvitaalive-pokerogue-vita/icon0.png",
+        "category": "ports",
+        "description": "Unofficial PS Vita homebrew client for PokeRogue (beta): plays the live game online with cloud saves, or offline, in an embedded QuickJS runtime with native rendering",
+        "long_description": "An unofficial PlayStation Vita homebrew client for PokeRogue. It runs the **live pokerogue.net game**, which means automatic updates, online accounts and cloud saves, much like the online mode of Admiral-Billy's PokeRogue App on desktop and Android. It can also play an offline build of the game from the memory card.",
+        "version": "1.3",
+        "version_date": "2026-12-19",
+        "author_ids": [
+          "krappau"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/krappaU/pokerogue-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-pokerogue-vita/pokerogue-vita%20v1.3.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.3 → release v1.4",
+    "catalog_version": "1.3",
+    "archive_current_link": "https://archive.org/download/psvitaalive-pokerogue-vita/pokerogue-vita%20v1.3.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "zilla416/SMT3-port-releases",
+    "release_id": "491049318",
+    "tag": "rp51",
+    "name": "rp51",
+    "url": "https://github.com/zilla416/SMT3-port-releases/releases/tag/rp51",
+    "published": "2026-12-21T10:41:07Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "smt3 test build rp51. The tenth test build of the Nocturne port.\n\nNew since rp50:\n- Motion blur, a new row in the SCREEN tab. The game leaves a ghosting trail behind moving things in some scenes; OFF turns that trail off for a sharper picture. ON, the game's own look, is the default.\n- The settings menu tabs scroll: one GAMEPLAY, one SCREEN and one DEBUG tab, each showing four rows at a time with a scroll bar, instead of the numbered SCREEN 2 and DEBUG 2 tabs. 2D layout moved into SCREEN.\n- With 2D layout EDGES, the camp menu's party stripes, the Magatama page, the Config page and the full map now show right.\n- More video memory stays free in long battles: the texture cache now keeps 30 MB of the Vita's video memory free.\n- The build uses a newer vitaGL, the same one the DDS port uses. It draws the same pictures and was never slower in our checks.\n\nSetting up: see the README. In short, ux0:data/smt3 needs:\n- disc.iso (your own Shin Megami Tensei III: Nocturne (USA) disc image, a plain .iso),\n- the movies folder, made from the same disc with tools/player_data.py.\nThe game makes the rest by itself (cards holds your save). Keep only these, plus:\n- port.cfg, once you have used the settings menu (it keeps your choices),\n- render.fps only if you want the FPS counter on at every start (you can also switch it in the settings menu).\nNo other file is needed.\n\nPort extras:\n- A settings menu: hold L + R and press Select. L and R switch tabs, Up and Down choose (the list scrolls), X changes, O closes. GAMEPLAY: Random encounters, Music, Soft reset (Controls comes later). SCREEN: FPS counter, Widescreen, Upscaling, Screenshot 4x, 2D layout, Motion blur. DEBUG: Battle soon, Reinforcements, Invincible party, Enemies at 1 HP, End battle (WIN or ESCAPE), Fixed battle luck, Skip title intro and Skip movies, all OFF at the start. Widescreen and Upscaling start off.\n- Widescreen shows more of the scene to the left and right and fills the whole screen. ON stretches menus and text with it; ON 2D 4:3 keeps menus and text in their 4:3 shape. Widescreen costs no speed.\n- 2D layout, with Widescreen ON 2D 4:3: MIDDLE keeps the 4:3 menus and text in the middle of the screen; EDGES puts the side parts (the moon, the press turn icons, the command menu, the area name, the compass) at the screen edges.\n- Upscaling draws the game at 1.5x or 2x its size for sharper edges and text, but it is slower, most of all in busy scenes.\n- Screenshot 4x saves the next picture at four times the game's size as a BMP file in ux0:data/smt3/screenshots (2048 x 1152 with Widescreen on).\n- Optional files in ux0:data/smt3 turn the speed and memory changes off, for comparison or if something looks wrong: an empty file named power.gpu111 keeps the GPU at the Vita's default clock, an empty file named render.nofieldgpu draws the field models the old way, and an empty file named render.notexfree lets the texture cache use video memory as in rp50.\n\nKnown in this build:\n- A black square in the scene where the player wakes up.\n- The busy story scene after the hospital basement is still below full speed.\n- The glowing Souls that turn invisible after cutscenes and battles, and some demons that turn see-through in battle (Will o' Wisps, a Brute Shikigami).\n- Battery use and heat at the higher GPU clock have not been measured.\n- Only the start of the game has been played; everything after that is untested.\n\nNeeded once on every Vita: the shader compiler, libshacccg.suprx, in ur0:data/ (or ur0:data/external/), extracted as for other vitaGL ports. Guide: https://samilops2.gitbook.io/vita-troubleshooting-guide/shader-compiler/extract-libshacccg.suprx\nIf the start screen says \"The game cannot look inside ur0: on this Vita\", turn on Settings > HENkaku Settings > Enable Unsafe Homebrew and start the game again.\n\nIf the game hangs at start: an empty file named log.sync in ux0:data/smt3 makes the next start write ux0:data/smt3/log.txt as it goes, so the log shows where it stopped.\n\nLicences: this build includes vitaGL (https://github.com/Rinnegatamante/vitaGL, commit bc2d814, unchanged), under the GNU LGPL version 3; its source is at that address.\n",
+    "assets": [
+      {
+        "name": "smt3_rp51.vpk",
+        "size": 8596513,
+        "download_url": "https://github.com/zilla416/SMT3-port-releases/releases/download/rp51/smt3_rp51.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "zilla416",
+    "homebrew_name": "Shin Megami Tensei III: Nocturne",
+    "homebrew_icon": "https://archive.org/download/nocturne_icon/nocturne_icon.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Native PS Vita port of Shin Megami Tensei III: Nocturne (USA), built from the game's decompiled code.",
+    "homebrew_long_description": "A native PS Vita port of Shin Megami Tensei III: Nocturne (USA). It does not run an emulator. The game's own code, rebuilt from the community decompilation, is compiled for the Vita and draws with the Vita's GPU.\n\nYou need your own disc image of Shin Megami Tensei III: Nocturne (USA), a plain .iso. Nothing from the game is included. Put it in ux0:data/smt3 as disc.iso, together with the movies folder made from the same disc with tools/player_data.py (see the README on the releases page). The game makes its other folders, including the memory card, by itself.\n\nPort extras (hold L + R and press Select):\n- Widescreen: shows more of the scene; ON 2D 4:3 keeps menus and text in their 4:3 shape.\n- Upscaling at 1.5x or 2x for sharper edges and text (slower).\n- FPS counter, 4x screenshots, Random encounters on or off, Music on or off, Soft reset.\n- Debug switches for testing: Invincible party, Enemies at 1 HP, Skip movies and more.\n\nThis is a test build. Only the start of the game has been played; known problems are listed with each release.\n\nNeeds libshacccg.suprx extracted once (as for other vitaGL ports).",
+    "homebrew_id": "shin-megami-tensei-iii-nocturne",
+    "homebrew_authors": [
+      "zilla416"
+    ],
+    "homebrew_version": "rp50",
+    "catalog_apps": [
+      {
+        "id": "shin-megami-tensei-iii-nocturne",
+        "name": "Shin Megami Tensei III: Nocturne",
+        "icon": "https://archive.org/download/nocturne_icon/nocturne_icon.png",
+        "category": "ports",
+        "description": "Native PS Vita port of Shin Megami Tensei III: Nocturne (USA), built from the game's decompiled code.",
+        "long_description": "A native PS Vita port of Shin Megami Tensei III: Nocturne (USA). It does not run an emulator. The game's own code, rebuilt from the community decompilation, is compiled for the Vita and draws with the Vita's GPU.\n\nYou need your own disc image of Shin Megami Tensei III: Nocturne (USA), a plain .iso. Nothing from the game is included. Put it in ux0:data/smt3 as disc.iso, together with the movies folder made from the same disc with tools/player_data.py (see the README on the releases page). The game makes its other folders, including the memory card, by itself.\n\nPort extras (hold L + R and press Select):\n- Widescreen: shows more of the scene; ON 2D 4:3 keeps menus and text in their 4:3 shape.\n- Upscaling at 1.5x or 2x for sharper edges and text (slower).\n- FPS counter, 4x screenshots, Random encounters on or off, Music on or off, Soft reset.\n- Debug switches for testing: Invincible party, Enemies at 1 HP, Skip movies and more.\n\nThis is a test build. Only the start of the game has been played; known problems are listed with each release.\n\nNeeds libshacccg.suprx extracted once (as for other vitaGL ports).",
+        "version": "rp50",
+        "version_date": "2026-12-18",
+        "author_ids": [
+          "zilla416"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/zilla416/SMT3-port-releases/releases/download/rp50/smt3_rp50.vpk",
+            "size": 7025459,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/smt3psvita/smt3.zip",
+            "size": 2469606195,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "smt3"
+            ]
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive rp50 → release rp51",
+    "catalog_version": "rp50",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "Eurycake/Modernflow",
+    "release_id": "491000342",
+    "tag": "v0.6.1",
+    "name": "ModernFlow v0.6.1",
+    "url": "https://github.com/Eurycake/Modernflow/releases/tag/v0.6.1",
+    "published": "2026-12-21T09:59:43Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Hotfix release for `v0.6.0`.\r\n\r\n### Fixes in v0.6.1\r\n- **Startup Category:** Fixed **Startup Category** (such as **Recently Played**) resetting back to **All** on launch when unplayed games remained in `new_games.dat`. Newly added games now only trigger startup focus on the scan they are added, and non-`All` startup categories are never overridden.\r\n\r\n- Version bumped to `v0.6.1` (`00.61` in `param.sfo`).\r\n\r\n---\r\n\r\n## Included from v0.6.0\r\n\r\nBumped from `v0.5.7` to `v0.6.0` because this release introduces major new features and redesigns alongside stability fixes, not just a minor patch.\r\n\r\n### What's New\r\n- **ReBOX arcade & core switching:**\r\n  - Added direct arcade ROM launching into [ReBOX](https://github.com/Reyanon/ReBOX/releases) (v1.2.0+) via `ux0:data/rebox/rbx_game` for FBA, MAME 2003+, MAME 2000, and Neo Geo.\r\n  - Added a `Core:` option inside each game's Details menu under the `Category` tab across all themes, with a themed popup to apply the core to **This game only** or the **Whole category**.\r\n- **Auto-detect ROM folders:**\r\n  - Added **Auto-Detect (All Subfolders)** as the first option in **Game directories**. Pick a single root folder and ModernFlow scans up to 4 subfolders deep and categorizes ROMs automatically.\r\n- **Artwork downloads & per-theme artwork:**\r\n  - Added **per-category artwork download** — after selecting an artwork type in Settings, choose **All** or any non-empty console category, Favorites, Recently Played, or Collection.\r\n  - Added a two-field themed **Download Artwork** popup with an editable **Search Name** and fuzzy-matched **Game System** field using the theme's keyboard and palette.\r\n  - Added per-theme scoping for Portrait, Background, and Enlarged artwork with a themed **This theme only / All themes** modal.\r\n- **Recents everywhere & Last Played startup:**\r\n  - Enabled **Recently Played** across all 6 themes and in **Startup Category**.\r\n  - Added **Last Played Game** to **Startup Category** to reopen directly on the last game you played.\r\n- **Built-in debug log:**\r\n  - Added a dedicated **Debug log** page under **System Preferences** (`ux0:/data/ModernFlow/debug_log.txt`, off by default, themed for light/dark mode) to capture scans, folder browsing, frame spikes, and GPU stalls.\r\n- **Plugins page redesign:**\r\n  - Added direct ON/OFF toggles for installed plugins with `ur0:/ux0:tai/` detection, dimmed/skipped uninstalled entries, mutual exclusion across return-to-launcher plugins, and separate **Configure App** buttons.\r\n- **Languages:**\r\n  - Re-enabled **Traditional Chinese** (`CN_T`) and **Simplified Chinese** (`CN_S`), and added 42 new localized menu labels across all 22 `.mfl` language packs.\r\n\r\n### Fixes\r\n- **Stability & performance:**\r\n  - Lowered the texture cache budget (`88 MB` to `48 MB`) and capped active cover preloading (`128`) for safer memory headroom and fewer out-of-memory crashes.\r\n  - Replaced `memmove()` in `async_tex_preload()` with an `O(1)` FIFO ring queue to reduce stuttering on large libraries.\r\n  - Added live progress reporting and debug log breadcrumbs to PSP/PS1, all ROM category scanners, and Auto-Detect scanning, plus tightened CSO offset-table limits (`2,000,000` to `524,288` blocks).\r\n  - Fixed **Auto-Detect** ROM folder saving/loading (`AUTO_MIXED`), enabled subfolder scanning (up to 4 levels deep) across all ROM categories, and added content/header validation for `.md` (Genesis/Mega Drive), `.col` (ColecoVision), `.vec` (Vectrex), and `.zip` archives plus arcade database lookup so non-ROM files are skipped without hardcoded paths.\r\n  - Made **Uninstall** on non-Vita/PSM games (ROMs, PSP, PS1, etc.) remove only the launcher entry without deleting files from storage.\r\n  - Fixed the blank first-boot splash box (missing text before language loading) and added an inline **O** cancel hint during initial setup artwork downloads.\r\n- **Languages & fonts:**\r\n  - Fixed blank language names in the dropdown (such as **한국어**) with per-option font rendering.\r\n  - Kept English text and keyboard keys sharp via `FONT_MAIN` when Japanese, Chinese, or Korean is active.\r\n  - Matched **Flixish** and **Cartridge** font sizes (Settings sidebar, Cartridge rows, START menu list, Game Details) closer to **PSish** and **DECKish**.\r\n- **Themes & UI layout:**\r\n  - General UI, alignment, scrolling, and light/dark readability improvements across themes and settings menus.\r\n- **Artwork & plugins:**\r\n  - Fixed renamed games pulling wrong SteamGridDB artwork (no fallback to Title ID DB or `param.sfo`).\r\n  - Fixed LaunchBox disc/cartridge platform matching with expanded card parsing and platform verification.\r\n  - Restored full asset preloading when switching themes.\r\n  - Fixed **Vita Auto Launcher** detection (`VALC00001`).",
+    "assets": [
+      {
+        "name": "modernflow_v0.6.1.vpk",
+        "size": 14624341,
+        "download_url": "https://github.com/Eurycake/Modernflow/releases/download/v0.6.1/modernflow_v0.6.1.vpk",
         "content_type": "application/octet-stream"
       }
     ],
@@ -141,6 +369,442 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "Israel-SQlr/vitanuvio",
+    "release_id": "490974843",
+    "tag": "v1.0.5",
+    "name": "VitaNuvio 1.0.5",
+    "url": "https://github.com/iSQlr/vitanuvio/releases/tag/v1.0.5",
+    "published": "2026-12-21T09:36:43Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**VitaNuvio 1.0.5** is a small clean-up release on top of 1.0.4, the biggest update yet. The 1.0.4 changes are listed below too.\n\n### Improved\n- **Smaller and simpler:** unused Live TV and CricFy code has been removed from the app, and the player's Tools menu no longer shows the unused \"Favourite channel\" option.\n\n### Also included: everything from 1.0.4\nIf you're updating from 1.0.2 or earlier, here's what 1.0.4 brought:\n\n#### New\n- **New video engine for HLS, MPEG-DASH and MPEG-TS:**\n  - H.264 video with AAC, MP3 or AC-3 audio, live and on demand, including AES-128 encrypted HLS.\n  - Auto quality up to 720p follows your Wi-Fi. You can also pick a fixed quality up to 1080p from **Quality** in the player (the 1080p HD decoder is new and not yet confirmed on every Vita).\n  - Switch between audio languages when a stream has more than one.\n- **Profiles:**\n  - Your Nuvio profiles and their avatars appear in VitaNuvio. Each profile has its own Continue Watching, Library, collections and add-ons.\n  - Add profiles, rename them, change their pictures and set PINs. Changes sync with Nuvio, and a protected profile asks for its PIN.\n  - Press **Start** on Home to switch profile. Settings › Account can open the last profile straight away or show **\"Who's watching?\"** at launch.\n- **Watch Hub:** a new tab for browsing and searching **Anime** and **Cartoons**, then playing an episode in the built-in player.\n- **New stream providers** in Settings › Add-ons:\n  - **StreamPlay · AniZone** finds HLS streams for anime episodes.\n  - **StreamPlay · MovieBox** finds H.264 MP4 streams up to 720p for movies and TV episodes.\n- **Tonight's queue:** use **Watch options** to add a movie or episode, then play your picks in order from Settings.\n- **Skip intro / Skip outro** buttons, using IntroDB timings (you can turn this off in Settings › Player).\n- **Player Tools menu:**\n  - **Stop after this**, **Catch me up**, named bookmarks and **Download next episode**.\n  - **Cinema mode** hides the controls sooner. **Data saver** asks for up to 360p.\n  - Press **Select** for playback diagnostics.\n- **Downloads:** save direct video files that their add-on marks as downloadable, then watch them without Wi-Fi. Settings › Downloads shows progress and lets you retry a failed download.\n- **Home:**\n  - **Quick resume:** press **Select** to resume your latest movie or episode.\n  - New **Recently Watched** row.\n  - New **What fits?** row shows what you can finish in 15, 30 or 60 minutes.\n  - **Pin a Nuvio collection** to use it as a Home row.\n  - **Follow Nuvio TV catalogs** brings your Nuvio TV catalog rows to Home.\n- **Continue Watching:**\n  - Press **Square** on a card for **Start over** or **Remove from Continue Watching**. Removing a card syncs to Nuvio and doesn't clear the watched mark.\n  - Continue Watching is now the first row on Home.\n- **Watched marks:** mark a movie, series, season or episode watched, mark earlier episodes watched, or clear a mark. Press Triangle on Details.\n- **Trailers** on the Details page.\n- **Folder tabs:** collection folders that mix types get All, Movies and Series tabs.\n- **Add-ons can be switched on or off,** and each shows how many resources and catalogs it offers.\n- **Self-hosted Nuvio:** enter your server's HTTPS address in **Account › Nuvio server** and sign in by email.\n- **Optional PC transcoding server:** a small Python + FFmpeg helper (tools/vitanuvio_transcode_server.py) converts streams the Vita can't decode into H.264/AAC. Set it up in Settings › Player › Transcoding server, choosing **When needed** or **Always**.\n\n#### Improved\n- **Smoother playback:**\n  - A buffering notice during stalls.\n  - Quality steps down automatically if live video falls behind.\n  - Smoother 1080p and high-frame-rate video.\n- **Faster sync:** watch progress and history sync only what changed after the first download.\n- **Secure connections:** VitaNuvio now brings its own up-to-date list of trusted certificates.\n- **Playback log:** ux0:data/NuvioVita/playback.log records why a stream failed (stream type, codecs, decoder error codes) with links shortened to the server name. Please attach it when you report a problem.\n- **Clearer stream badges:** HEVC, AV1, 10-bit, HDR, 4K, MKV and DRM streams are flagged as unplayable.\n- The **Poster wall** Home layout is now called **Grid**.\n\n### Install or update\n- **On the Vita:** open Settings › Updates › Download update › Install update.\n- **Or:** download **VitaNuvio.vpk** below and install it with VitaShell.\n\nYour add-ons, sign-in, Library and history are kept.\n\n### Support\nVitaNuvio is free. If you'd like to support my family and future development, you can donate at **[ko-fi.com/isqlr](https://ko-fi.com/isqlr)**. Thank you!\n\n*Unofficial project. Not affiliated with Nuvio, Stremio or Sony. VitaNuvio doesn't host or provide any content.*\n",
+    "assets": [
+      {
+        "name": "VitaNuvio.vpk",
+        "size": 4565465,
+        "download_url": "https://github.com/iSQlr/vitanuvio/releases/download/v1.0.5/VitaNuvio.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "iSQlr",
+    "canonical_repo": "iSQlr/vitanuvio",
+    "repo_id": 1484851753,
+    "homebrew_name": "VitaNuvio",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitanuvio/icon0.png",
+    "homebrew_category": "networking",
+    "homebrew_description": "Native PS Vita video streaming client.",
+    "homebrew_long_description": "Browse and play streams from configured Stremio-compatible add-ons, with optional Nuvio account sync.",
+    "homebrew_id": "vitanuvio",
+    "homebrew_authors": [
+      "israel-sqlr"
+    ],
+    "homebrew_version": "1.0.2",
+    "catalog_apps": [
+      {
+        "id": "vitanuvio",
+        "name": "VitaNuvio",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitanuvio/icon0.png",
+        "category": "networking",
+        "description": "Native PS Vita video streaming client.",
+        "long_description": "Browse and play streams from configured Stremio-compatible add-ons, with optional Nuvio account sync.",
+        "version": "1.0.2",
+        "version_date": "2026-12-05",
+        "author_ids": [
+          "israel-sqlr"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/Israel-SQlr/vitanuvio/releases/download/v1.0.2/VitaNuvio.vpk",
+            "size": 3134959,
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.2 → release v1.0.5",
+    "catalog_version": "1.0.2",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "TomorrowX6/AliceHub",
+    "release_id": "490958120",
+    "tag": "ed4bf1d",
+    "name": "AliceHub ed4bf1d",
+    "url": "https://github.com/TomorrowX6/AliceHub/releases/tag/ed4bf1d",
+    "published": "2026-12-21T09:22:19Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "### 更新内容\n\n- 新增：统一可搜索物品/卡牌自选器（`modItems` / `modItemEdit`），扩展至多娜多娜（道具与徽章）、夏娃年代记1、兰斯03、兰斯10（已拥有卡牌）及 Web、iOS、macOS 界面（#403）\n- 优化：Web / WASM 全三引擎流畅度升级（共享让出时钟、WebGL2 不透明缓冲、避免重复 VSync 后 sleep、纯 ASCII 路径加速、预解码缓存扩容与零拷贝、移除无条件 `emscripten_sleep(0)`、Release `-O3` 链接优化与样式优化）（#403）\n- 修复：兰斯03 `Parts@setOrigin` 非法接收者导致的 `double free` 闪退，补全多槽位返回值栈平衡并新增原生回归测试（#403）\n- 修复：全平台与 CI/发版脚本整体审查问题（鸿蒙早退标记与弹窗防穿透、iOS/macOS 格式符与重复翻译键及乐观更新竞态、Android 回调与校验、Windows 下拉刷新、Linux KDE SpinBox 0 值解析、掌机确认键步进及 512 物品上限、apt/release 重试加固）（#403）\n- 新增：战国兰斯实时修改器自选物品功能（支持搜索、分类筛选、增减/清0与批量获得）（#402）\n\n### 附件\n\n- `AliceHub-ed4bf1d-arm64-v8a.apk`：Android\n- `AliceHub-ed4bf1d-ios-unsigned.ipa`：iOS（未签名）\n- `AliceHub-ed4bf1d-ohos-unsigned.hap`：HarmonyOS NEXT（未签名，需开发者模式或自签名安装）\n- `AliceHub-ed4bf1d-macos-arm64.zip`：macOS（Apple Silicon，macOS 13+）\n- `AliceHub-ed4bf1d-macos-x86_64.zip`：macOS（Intel，macOS 13+）\n- `AliceHub-ed4bf1d-switch.zip`：Switch\n- `AliceHub-ed4bf1d-psvita.vpk`：PlayStation Vita（单包多 SELF .vpk；System 4 需安装 libshacccg.suprx）\n- `AliceHub-ed4bf1d-steamdeck-x86_64.AppImage`：Steam Deck（SDL / 手柄版 AppImage）\n- `AliceHub-ed4bf1d-linux-x86_64.flatpak`：Linux 桌面版（KDE，Flatpak）\n- `AliceHub-ed4bf1d-windows-x86_64-setup.exe`：Windows 安装版（Windows 10 19041+ / 11，x64）\n- `AliceHub-ed4bf1d-web-wasm.zip`：Web / 浏览器版（WASM 离线包，支持 System 1–4）\n- `SHA256SUMS.txt`：SHA-256 校验和（sha256sum -c SHA256SUMS.txt）\n",
+    "assets": [
+      {
+        "name": "AliceHub-ed4bf1d-arm64-v8a.apk",
+        "size": 28583033,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-arm64-v8a.apk",
+        "content_type": "application/vnd.android.package-archive"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-ios-unsigned.ipa",
+        "size": 32998826,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-ios-unsigned.ipa",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-linux-x86_64.flatpak",
+        "size": 25383328,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-linux-x86_64.flatpak",
+        "content_type": "application/vnd.flatpak"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-macos-arm64.zip",
+        "size": 35677487,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-macos-arm64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-macos-x86_64.zip",
+        "size": 36608230,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-macos-x86_64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-ohos-unsigned.hap",
+        "size": 38397691,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-ohos-unsigned.hap",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-psvita.vpk",
+        "size": 39523536,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-psvita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-steamdeck-x86_64.AppImage",
+        "size": 30992888,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-steamdeck-x86_64.AppImage",
+        "content_type": "application/vnd.appimage"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-switch.zip",
+        "size": 43951951,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-switch.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-web-wasm.zip",
+        "size": 25260402,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-web-wasm.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "AliceHub-ed4bf1d-windows-x86_64-setup.exe",
+        "size": 81766927,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-windows-x86_64-setup.exe",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 1102,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "AliceHub",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-alicehub-alhb00001/icon0.png",
+    "homebrew_category": "utilities",
+    "homebrew_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
+    "homebrew_long_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
+    "homebrew_id": "alicehub",
+    "homebrew_authors": [
+      "tomorrowx6"
+    ],
+    "homebrew_version": "2cfff7c",
+    "catalog_apps": [
+      {
+        "id": "alicehub",
+        "name": "AliceHub",
+        "icon": "https://archive.org/download/psvitaalive-alicehub-alhb00001/icon0.png",
+        "category": "utilities",
+        "description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
+        "long_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
+        "version": "2cfff7c",
+        "version_date": "2026-12-18",
+        "author_ids": [
+          "tomorrowx6"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/TomorrowX6/AliceHub"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-alicehub-alhb00001/alicehub%202cfff7c--021922fa910fb8d975d0c7df.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2cfff7c → release ed4bf1d",
+    "catalog_version": "2cfff7c",
+    "archive_current_link": "https://archive.org/download/psvitaalive-alicehub-alhb00001/alicehub%202cfff7c--021922fa910fb8d975d0c7df.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "mctery/superchix76-vita",
+    "release_id": "490928341",
+    "tag": "v0.4",
+    "name": "SuperChix '76 for PS Vita 0.4",
+    "url": "https://github.com/mctery/superchix76-vita/releases/tag/v0.4",
+    "published": "2026-12-21T08:54:57Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "The port installs the game from the image of your own CD at the first start. Copying the installed game folder from a PC is no longer needed.\n\nAn unofficial fan port, made without permission from the rights holder. These files contain translated game code, and the installer contains game artwork. The game files are not included.\n\n## Changes since version 0.3\n\n- Copy the image of your SuperChix '76 CD (`.cue` and `.bin`) to `ux0:/data/SuperChix76/` and start the game. It installs the game from the CD's own setup files: 1,166 files, 23 MB, each compared with its SHA-256. A progress bar is shown.\n- If the image is incomplete or a file does not match, nothing is started and a message says what is wrong. The next start tries again.\n- Files that are already there with the right size are not written again. Progress and settings are kept.\n- An installed game folder copied from a PC, as with version 0.3, still works.\n\nRaces run at 60 fps as in version 0.3.\n\n## Install\n\n1. Copy `SuperChix76.vpk` to the Vita and install it with VitaShell. It can go over an older version. Saves are kept.\n2. Copy the image of your own CD (`.cue` and `.bin`) to `ux0:/data/SuperChix76/`. Make the folder if it is not there. It is not part of this release.\n3. Optional: install [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker), so that the port can use the fourth processor core.\n\n## Files\n\n| File | Purpose |\n|---|---|\n| `SuperChix76.vpk` | Installer |\n| `sc76.elf` | Symbols of this version, for reading a `psp2core` file after a crash. Not needed on the Vita |\n| `SHA256SUMS.txt` | Checksums |\n",
+    "assets": [
+      {
+        "name": "sc76.elf",
+        "size": 10237612,
+        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/sc76.elf",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 157,
+        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "SuperChix76.vpk",
+        "size": 4771891,
+        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/SuperChix76.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "mctery",
+    "homebrew_name": "SuperChix '76",
+    "homebrew_icon": "https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "An unofficial native port of SuperChix '76, a rally-style racing game released for Windows in 2000. The game files from the original CD edition are required.",
+    "homebrew_long_description": "SuperChix '76 is a racing game for Windows that was developed by Fiendish Games and published by Small Rockets in 2000. The player selects one of eight drivers and one of eight American muscle cars, and competes on circuits set in the Amazon jungle, a desert, England and San Francisco at night. Each circuit can be raced in both directions.\n\nThe game has two modes. In Rally Race, eight cars compete in three championships of three races each. Points are awarded in every race, and the driver with the highest total wins the championship. Winning a championship opens the next one and makes further circuits available. In Cop Chase, the player races against a single opponent while police cars try to slow down both drivers. The circuits in this mode are unlocked by winning championships in Rally Race.\n\nControlled slides are an important part of the driving. The handbrake reduces speed, but it also turns the car into a bend much sooner than steering alone. Some circuits contain shortcuts that can be quicker than the main road.\n\nThis version is an unofficial port for PlayStation Vita. The original program code was translated to C++ and compiled for the console, so the game runs natively and without emulation. A new renderer draws the races at 960x544. On a PS Vita, races on the Amazon and Desert circuits ran at an average of 42 to 47 frames per second and loaded in approximately two to three seconds. The original game limits races to 50 frames per second. The England and San Francisco circuits and the Cop Chase mode have so far been tested only in an emulator on a computer.\n\nThe car is steered with the left stick or the directional buttons. Cross or R accelerates, Square or L brakes and reverses, and Circle applies the handbrake. Triangle changes the camera, Select sounds the horn and Start pauses the race. The menus can be operated with the buttons or the touch screen. Music is played from the user's own disc image, and options and progress are saved automatically.\n\nThe game files and the disc image are not included in the download. Only the CD edition is supported, and the original disc check remains in place. This port is a fan project and is not affiliated with or endorsed by the developer or the publisher of the original game.",
+    "homebrew_id": "superchix-76",
+    "homebrew_authors": [
+      "mctery"
+    ],
+    "homebrew_version": "0.1",
+    "catalog_apps": [
+      {
+        "id": "superchix-76",
+        "name": "SuperChix '76",
+        "icon": "https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png",
+        "category": "ports",
+        "description": "An unofficial native port of SuperChix '76, a rally-style racing game released for Windows in 2000. The game files from the original CD edition are required.",
+        "long_description": "SuperChix '76 is a racing game for Windows that was developed by Fiendish Games and published by Small Rockets in 2000. The player selects one of eight drivers and one of eight American muscle cars, and competes on circuits set in the Amazon jungle, a desert, England and San Francisco at night. Each circuit can be raced in both directions.\n\nThe game has two modes. In Rally Race, eight cars compete in three championships of three races each. Points are awarded in every race, and the driver with the highest total wins the championship. Winning a championship opens the next one and makes further circuits available. In Cop Chase, the player races against a single opponent while police cars try to slow down both drivers. The circuits in this mode are unlocked by winning championships in Rally Race.\n\nControlled slides are an important part of the driving. The handbrake reduces speed, but it also turns the car into a bend much sooner than steering alone. Some circuits contain shortcuts that can be quicker than the main road.\n\nThis version is an unofficial port for PlayStation Vita. The original program code was translated to C++ and compiled for the console, so the game runs natively and without emulation. A new renderer draws the races at 960x544. On a PS Vita, races on the Amazon and Desert circuits ran at an average of 42 to 47 frames per second and loaded in approximately two to three seconds. The original game limits races to 50 frames per second. The England and San Francisco circuits and the Cop Chase mode have so far been tested only in an emulator on a computer.\n\nThe car is steered with the left stick or the directional buttons. Cross or R accelerates, Square or L brakes and reverses, and Circle applies the handbrake. Triangle changes the camera, Select sounds the horn and Start pauses the race. The menus can be operated with the buttons or the touch screen. Music is played from the user's own disc image, and options and progress are saved automatically.\n\nThe game files and the disc image are not included in the download. Only the CD edition is supported, and the original disc check remains in place. This port is a fan project and is not affiliated with or endorsed by the developer or the publisher of the original game.",
+        "version": "0.1",
+        "version_date": "2026-12-20",
+        "author_ids": [
+          "mctery"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.1.vpk",
+            "size": 4304738,
+            "recommended": true
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/mctery/superchix76-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.1 → release v0.4",
+    "catalog_version": "0.1",
+    "archive_current_link": "https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.1.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "ShadowKingPSV/warband-vita",
+    "release_id": "490895640",
+    "tag": "v1.0.2",
+    "name": "Mount & Blade: Warband Vita v1.0.2",
+    "url": "https://github.com/ShadowKingPSV/warband-vita/releases/tag/v1.0.2",
+    "published": "2026-12-21T08:24:01Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "\nInstall the new `warband.vpk` over v1.0.1 with VitaShell. Your game data and saves stay.\n\n- Fixed a crash after long sessions (many battles, towns and sieges in a row): when video memory runs low, the port now frees unused meshes and textures before it gives up. Thanks to [Ater-Solis](https://github.com/Ater-Solis) for the report and logs (#5).\n- Engine fixes from [MNBTool](https://github.com/remixer-dec/MNBTool) by [remixer-dec](https://github.com/remixer-dec): the random video memory refresh when returning to battle is removed, render targets no longer leak their depth buffer, and out-of-range bone indexes (items without a holster frame) no longer corrupt memory.\n- Fixed a possible freeze of up to 10 seconds after a scene loads: the render thread could miss a wakeup and sleep with work queued (fix from MNBTool).\n- Notes window: rebuilding a tab no longer leaves the gamepad controller pointing at freed widgets, and an extra window close on an empty window stack is ignored (fixes from MNBTool).\n- Scrolled lists (Notes, Game Log, Locations and others) no longer draw over the panel edges and the tab bar.\n- Loot screens: the Triangle hint now reads \"Take all\" when the cursor is on the loot side, \"Equip\" on your own items.\n- World map: turning the camera with the right stick is faster.\n- Battle order menus: added the missing texts (weapon usage, fire orders, formations) and the \"not enough money\" message.\n\n",
+    "assets": [
+      {
+        "name": "warband.vpk",
+        "size": 3401591,
+        "download_url": "https://github.com/ShadowKingPSV/warband-vita/releases/download/v1.0.2/warband.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "ShadowKingPSV",
+    "homebrew_name": "Mount & Blade: Warband",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/warband-vita/67e15a1294fba4b64e9e2ef384f32744e1203a71a0be3566e267338b8dbe5464.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial native PS Vita port of Mount & Blade: Warband, based on the original Android version (1.071). Calradia is calling...",
+    "homebrew_long_description": "Click the image to watch the release trailer on YouTube.",
+    "homebrew_id": "warband-vita",
+    "homebrew_authors": [
+      "shadowkingpsv"
+    ],
+    "homebrew_version": "1.0.1",
+    "catalog_apps": [
+      {
+        "id": "warband-vita",
+        "name": "Mount & Blade: Warband",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/warband-vita/67e15a1294fba4b64e9e2ef384f32744e1203a71a0be3566e267338b8dbe5464.png",
+        "category": "ports",
+        "description": "Unofficial native PS Vita port of Mount & Blade: Warband, based on the original Android version (1.071). Calradia is calling...",
+        "long_description": "Click the image to watch the release trailer on YouTube.",
+        "version": "1.0.1",
+        "version_date": "2026-12-17",
+        "author_ids": [
+          "shadowkingpsv"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/ShadowKingPSV/warband-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/ShadowKingPSV/warband-vita/releases/download/v1.0.1/warband.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.1 → release v1.0.2",
+    "catalog_version": "1.0.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "CBOC-Vita-Lab/strikers-charged-vita",
+    "release_id": "490814110",
+    "tag": "v2.2",
+    "name": "Mario Strikers Charged 2.2",
+    "url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/tag/v2.2",
+    "published": "2026-12-21T06:55:43Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "\n**Faster heavy stadiums, a sharper picture under load, a rebuilt shader pack, better behaviour after sleep and on stock Vitas, an online security update, and a drop-in update that still plays with `2.0` to `2.1`.**\n\nDrop-in update (`8.5 MiB` VPK, `02.20`): install it over your current version. Your game files, saves and settings are kept.\n\n### Faster Heavy Stadiums & A Sharper Picture\n- **Sharper when the game has to lower the resolution.** In **SMOOTH 60** the 3D picture now never goes below `800×544` (it used to drop to `728×512`), and matches start at full native `960×544`.\n- **Heavy stadiums run faster.** In our retail-Vita tests *(one Vita with optional plug-ins: CPU at about 480 MHz plus the 4th CPU core; a stock Vita can be slower in the heaviest stadiums; details in [Benchmarks](docs/BENCHMARKS-v2.2.md))*:\n  - **Lava Pit** went from about `32.9` fps to **`59.8` fps** and **Sand Tomb** from about `31.8` fps to **`59.1` fps** *(short opening runs)*. In Smooth 60 live play both omit the heat-shimmer ripple: that deliberate cut is what makes them fast (the lava, fire, Thwomps, lighting and shadows are unchanged, and **30 LOCKED** restores the shimmer at `30.0` fps).\n  - **The Dump** went from about `34.4` fps to **`50.3` fps median** (`3×` runs: `51.3 / 50.3 / 49.9` fps, up to `59.6` fps; `48.3` fps in **NATIVE 60** at 100% `960×544`). It is still the heaviest stadium and often draws at `800×544` in Smooth 60.\n  - **The Vice** **`53.8` fps** (`100%` native `960×544` Direct Display, up to `59.9` fps vs `43.7` fps in 2.1), **Pipeline Central** **`59.1` fps** (`100%` `960×544`, `0.5%` frames `>33.3 ms`), **Crystal Canyon** **`59.8` fps** (`0.0%` `>33.3 ms`), **Bowser Stadium** **`58.2` fps** (`100%` `960×544`).\n  - Replays, goal cut-scenes and Mega Strikes still run at 30 fps.\n- **Fewer first-time stutters.** The prebuilt shader pack now has **1,516** shaders made on a real Vita (up from 1,307). In our test runs of 7 stadiums almost no shader had to be compiled during play. A rare unseen one still compiles once (a short pause) and is then cached on your memory card.\n\n### Under The Hood\n- **Faster game code.** The game and the renderer are optimised as one program and laid out using profiles recorded during real Vita play.\n- **A faster memory manager for the game's own heaps.** The game's heap allocator now finds and frees memory in constant time instead of searching a list, which keeps busy moments smoother.\n- **Steadier frame pacing.** Fewer graphics stalls, and SMOOTH 60 no longer drops to 30 fps too early around kick-off. The single-player pacing changes are switched off in online and LAN matches, so both Vitas still run the match the same way.\n\n### Sleep, Stock Vitas, Storage & Online\n- **Better after sleep.** Your clock plug-in setting (for example a 500 MHz profile) is restored after resume, rumble stops when the Vita goes to sleep, and audio fades back in smoothly.\n- **Better on stock Vitas.** On a Vita with 3 CPU cores and no plug-ins the game spreads its work more evenly. **SAFE START** (hold **L + R** at launch) now also turns off the optional plug-in cache-flush call.\n- **Game files on a `uma0:` card.** If `ux0:data/mscharged/game/` holds no game, the game looks in `uma0:data/mscharged/game/`. Saves and settings stay on `ux0:data/mscharged/`.\n- **Online security update.** The built-in HTTPS library is updated to Mbed TLS 3.6.8, which fixes a TLS client flaw (CVE-2026-115490).\n- **Lighter on the online service.** Setting up an online connection no longer waits behind long-running requests, and the game follows the service's pacing hints. The community online service runs on a free daily allowance; on very busy days new online matches can still pause until the allowance resets.\n\n### Compatibility & Testing\n- **Plays with `2.0`, `2.0.1`, `2.0.2` and `2.1`** online and over Same Wi-Fi / Nearby. The match rules and link version are unchanged and were checked with automated lockstep tests; two-Vita testing across versions is ongoing.\n- **Still lightly tested:** two-Vita play, and 2–4 players on one console (PS TV or extra Bluetooth controllers). Reports are welcome.\n- Known limits, and what to send if the game crashes: [Known Issues](KNOWN-ISSUES.md#if-the-game-crashes--reporting-a-problem). Developer details: [Technical Notes](docs/TECHNICAL.md).\n\n",
+    "assets": [
+      {
+        "name": "cboc-release.json",
+        "size": 2118,
+        "download_url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/download/v2.2/cboc-release.json",
+        "content_type": "application/json"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 276,
+        "download_url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/download/v2.2/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "Strikers-Charged-Vita-install.zip",
+        "size": 25457664,
+        "download_url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/download/v2.2/Strikers-Charged-Vita-install.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "Strikers-Charged-Vita.vpk",
+        "size": 8940887,
+        "download_url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/download/v2.2/Strikers-Charged-Vita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "Mario Strikers Charged",
+    "homebrew_icon": "https://archive.org/download/mario-strikers-charged-ps-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Mario Strikers Charged for PS Vita.",
+    "homebrew_long_description": "A native PS Vita port of Mario Strikers Charged, with Vita controls, audio and graphics support.\n\n- PsVitaAlive -",
+    "homebrew_id": "mario-strikers-charged",
+    "homebrew_authors": [
+      "cboc-vita-lab"
+    ],
+    "homebrew_version": "2.1",
+    "catalog_apps": [
+      {
+        "id": "mario-strikers-charged",
+        "name": "Mario Strikers Charged",
+        "icon": "https://archive.org/download/mario-strikers-charged-ps-vita/icon0.png",
+        "category": "ports",
+        "description": "Mario Strikers Charged for PS Vita.",
+        "long_description": "A native PS Vita port of Mario Strikers Charged, with Vita controls, audio and graphics support.\n\n- PsVitaAlive -",
+        "version": "2.1",
+        "version_date": "2026-12-14",
+        "author_ids": [
+          "cboc-vita-lab"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/mario-strikers-charged-ps-vita/mario-strikers-charged%20v2.1.vpk",
+            "size": 8976674,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/mario-strikers-charged-ps-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 1932735283,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "mscharged"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2.1 → release v2.2",
+    "catalog_version": "2.1",
+    "archive_current_link": "https://archive.org/download/mario-strikers-charged-ps-vita/mario-strikers-charged%20v2.1.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
   },
   {
     "platform": "github",
@@ -2387,138 +3051,6 @@
   },
   {
     "platform": "github",
-    "repo": "TomorrowX6/AliceHub",
-    "release_id": "490203051",
-    "tag": "da0289e",
-    "name": "AliceHub da0289e",
-    "url": "https://github.com/TomorrowX6/AliceHub/releases/tag/da0289e",
-    "published": "2026-12-20T16:39:04Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "### 更新内容\n\n- Android：退出销毁阶段主动通知三引擎干净退出并补充 messageboxShowMessageBox 的 isDestroying 死锁保护（#401）\n- Android：修复在多任务界面划掉独立游戏窗口后 :game 进程残留导致无法重新启动游戏的问题（#399）\n- xsystem4：修复《兰斯06》等 SACT2 游戏 !SACT.Sound_Stop 脚本报错，并在即时存档中完整保存/恢复 WAV 音效通道及明确来源（#400）\n- 鸿蒙：修复退出并二次/多次打开游戏时加载缓慢的问题，跨会话重置常驻引擎时钟与静态状态（#398）\n- Web / WASM：在 Emscripten 音频状态忙等轮询中主动让出执行权，修复《超昂闪忍遥》标题画面卡死（#397）\n- xsystem4：跳过损坏的超大 .fnl 字体并优先采用更高超采样，修复字号大小不一与文本溢出问题（#396）\n- xsystem4：修复《兰斯03》英文版外描边模式逐字加粗留白丢失问题（#387 / #395）\n\n### 附件\n\n- `AliceHub-da0289e-arm64-v8a.apk`：Android\n- `AliceHub-da0289e-ios-unsigned.ipa`：iOS（未签名）\n- `AliceHub-da0289e-ohos-unsigned.hap`：HarmonyOS NEXT（未签名，需开发者模式或自签名安装）\n- `AliceHub-da0289e-macos-arm64.zip`：macOS（Apple Silicon，macOS 13+）\n- `AliceHub-da0289e-macos-x86_64.zip`：macOS（Intel，macOS 13+）\n- `AliceHub-da0289e-switch.zip`：Switch\n- `AliceHub-da0289e-psvita.vpk`：PlayStation Vita（单包多 SELF .vpk；System 4 需安装 libshacccg.suprx）\n- `AliceHub-da0289e-steamdeck-x86_64.AppImage`：Steam Deck（SDL / 手柄版 AppImage）\n- `AliceHub-da0289e-linux-x86_64.flatpak`：Linux 桌面版（KDE，Flatpak）\n- `AliceHub-da0289e-windows-x86_64-setup.exe`：Windows 安装版（Windows 10 19041+ / 11，x64）\n- `AliceHub-da0289e-web-wasm.zip`：Web / 浏览器版（WASM 离线包，支持 System 1–4）\n- `SHA256SUMS.txt`：SHA-256 校验和（sha256sum -c SHA256SUMS.txt）\n",
-    "assets": [
-      {
-        "name": "AliceHub-da0289e-arm64-v8a.apk",
-        "size": 28558409,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-arm64-v8a.apk",
-        "content_type": "application/vnd.android.package-archive"
-      },
-      {
-        "name": "AliceHub-da0289e-ios-unsigned.ipa",
-        "size": 32938261,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-ios-unsigned.ipa",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "AliceHub-da0289e-linux-x86_64.flatpak",
-        "size": 25171960,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-linux-x86_64.flatpak",
-        "content_type": "application/vnd.flatpak"
-      },
-      {
-        "name": "AliceHub-da0289e-macos-arm64.zip",
-        "size": 35610852,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-macos-arm64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AliceHub-da0289e-macos-x86_64.zip",
-        "size": 36535142,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-macos-x86_64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AliceHub-da0289e-ohos-unsigned.hap",
-        "size": 38351220,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-ohos-unsigned.hap",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "AliceHub-da0289e-psvita.vpk",
-        "size": 39499666,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-psvita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "AliceHub-da0289e-steamdeck-x86_64.AppImage",
-        "size": 30976504,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-steamdeck-x86_64.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "AliceHub-da0289e-switch.zip",
-        "size": 43934053,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-switch.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AliceHub-da0289e-web-wasm.zip",
-        "size": 25243022,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-web-wasm.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AliceHub-da0289e-windows-x86_64-setup.exe",
-        "size": 81751378,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/AliceHub-da0289e-windows-x86_64-setup.exe",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 1102,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/da0289e/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "AliceHub",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-alicehub-alhb00001/icon0.png",
-    "homebrew_category": "utilities",
-    "homebrew_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
-    "homebrew_long_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
-    "homebrew_id": "alicehub",
-    "homebrew_authors": [
-      "tomorrowx6"
-    ],
-    "homebrew_version": "2cfff7c",
-    "catalog_apps": [
-      {
-        "id": "alicehub",
-        "name": "AliceHub",
-        "icon": "https://archive.org/download/psvitaalive-alicehub-alhb00001/icon0.png",
-        "category": "utilities",
-        "description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
-        "long_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
-        "version": "2cfff7c",
-        "version_date": "2026-12-18",
-        "author_ids": [
-          "tomorrowx6"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/TomorrowX6/AliceHub"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-alicehub-alhb00001/alicehub%202cfff7c--021922fa910fb8d975d0c7df.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 2cfff7c → release da0289e",
-    "catalog_version": "2cfff7c",
-    "archive_current_link": "https://archive.org/download/psvitaalive-alicehub-alhb00001/alicehub%202cfff7c--021922fa910fb8d975d0c7df.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "jamsilva/emu4vita",
     "release_id": "490175352",
     "tag": "8980fee_20261220",
@@ -3330,85 +3862,6 @@
   },
   {
     "platform": "github",
-    "repo": "mctery/superchix76-vita",
-    "release_id": "489704207",
-    "tag": "v0.1-build2",
-    "name": "SuperChix '76 for PS Vita 0.1 (build 2)",
-    "url": "https://github.com/mctery/superchix76-vita/releases/tag/v0.1-build2",
-    "published": "2026-12-20T04:27:50Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "The build that is installed and played on the Vita since 20 Dec 2026.\n\nAn unofficial fan port, made without permission from the rights holder. These files contain translated game code, and the installer contains game artwork. The game files are not included.\n\n## Changes\n\n- A race loads in 2.3 to 3.0 seconds. The first build took about 12. The menu returns in 1.2 to 1.5 seconds.\n- The camera flight along the track before the start is no longer shown. `track_survey=1` in `sc76.cfg` brings it back.\n- Races run at 42 to 47 fps on average, measured on Amazon and Desert. The game caps them at 50.\n\n## Install\n\n1. Copy `SuperChix76.vpk` to the Vita and install it with VitaShell. It can go over an older build. Saves are kept.\n2. The game files from your own CD and the disc image must be in `ux0:/data/SuperChix76/`. They are not part of this release.\n\n## Files\n\n| File | Purpose |\n|---|---|\n| `SuperChix76.vpk` | Installer |\n| `sc76.elf` | Symbols of this build, for reading a `psp2core` file after a crash. Not needed on the Vita |\n| `SHA256SUMS.txt` | Checksums |\n",
-    "assets": [
-      {
-        "name": "sc76.elf",
-        "size": 9291644,
-        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.1-build2/sc76.elf",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 157,
-        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.1-build2/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "SuperChix76.vpk",
-        "size": 4304738,
-        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.1-build2/SuperChix76.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "mctery",
-    "homebrew_name": "SuperChix '76",
-    "homebrew_icon": "https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "An unofficial native port of SuperChix '76, a rally-style racing game released for Windows in 2000. The game files from the original CD edition are required.",
-    "homebrew_long_description": "SuperChix '76 is a racing game for Windows that was developed by Fiendish Games and published by Small Rockets in 2000. The player selects one of eight drivers and one of eight American muscle cars, and competes on circuits set in the Amazon jungle, a desert, England and San Francisco at night. Each circuit can be raced in both directions.\n\nThe game has two modes. In Rally Race, eight cars compete in three championships of three races each. Points are awarded in every race, and the driver with the highest total wins the championship. Winning a championship opens the next one and makes further circuits available. In Cop Chase, the player races against a single opponent while police cars try to slow down both drivers. The circuits in this mode are unlocked by winning championships in Rally Race.\n\nControlled slides are an important part of the driving. The handbrake reduces speed, but it also turns the car into a bend much sooner than steering alone. Some circuits contain shortcuts that can be quicker than the main road.\n\nThis version is an unofficial port for PlayStation Vita. The original program code was translated to C++ and compiled for the console, so the game runs natively and without emulation. A new renderer draws the races at 960x544. On a PS Vita, races on the Amazon and Desert circuits ran at an average of 42 to 47 frames per second and loaded in approximately two to three seconds. The original game limits races to 50 frames per second. The England and San Francisco circuits and the Cop Chase mode have so far been tested only in an emulator on a computer.\n\nThe car is steered with the left stick or the directional buttons. Cross or R accelerates, Square or L brakes and reverses, and Circle applies the handbrake. Triangle changes the camera, Select sounds the horn and Start pauses the race. The menus can be operated with the buttons or the touch screen. Music is played from the user's own disc image, and options and progress are saved automatically.\n\nThe game files and the disc image are not included in the download. Only the CD edition is supported, and the original disc check remains in place. This port is a fan project and is not affiliated with or endorsed by the developer or the publisher of the original game.",
-    "homebrew_id": "superchix-76",
-    "homebrew_authors": [
-      "mctery"
-    ],
-    "homebrew_version": "0.1",
-    "catalog_apps": [
-      {
-        "id": "superchix-76",
-        "name": "SuperChix '76",
-        "icon": "https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png",
-        "category": "ports",
-        "description": "An unofficial native port of SuperChix '76, a rally-style racing game released for Windows in 2000. The game files from the original CD edition are required.",
-        "long_description": "SuperChix '76 is a racing game for Windows that was developed by Fiendish Games and published by Small Rockets in 2000. The player selects one of eight drivers and one of eight American muscle cars, and competes on circuits set in the Amazon jungle, a desert, England and San Francisco at night. Each circuit can be raced in both directions.\n\nThe game has two modes. In Rally Race, eight cars compete in three championships of three races each. Points are awarded in every race, and the driver with the highest total wins the championship. Winning a championship opens the next one and makes further circuits available. In Cop Chase, the player races against a single opponent while police cars try to slow down both drivers. The circuits in this mode are unlocked by winning championships in Rally Race.\n\nControlled slides are an important part of the driving. The handbrake reduces speed, but it also turns the car into a bend much sooner than steering alone. Some circuits contain shortcuts that can be quicker than the main road.\n\nThis version is an unofficial port for PlayStation Vita. The original program code was translated to C++ and compiled for the console, so the game runs natively and without emulation. A new renderer draws the races at 960x544. On a PS Vita, races on the Amazon and Desert circuits ran at an average of 42 to 47 frames per second and loaded in approximately two to three seconds. The original game limits races to 50 frames per second. The England and San Francisco circuits and the Cop Chase mode have so far been tested only in an emulator on a computer.\n\nThe car is steered with the left stick or the directional buttons. Cross or R accelerates, Square or L brakes and reverses, and Circle applies the handbrake. Triangle changes the camera, Select sounds the horn and Start pauses the race. The menus can be operated with the buttons or the touch screen. Music is played from the user's own disc image, and options and progress are saved automatically.\n\nThe game files and the disc image are not included in the download. Only the CD edition is supported, and the original disc check remains in place. This port is a fan project and is not affiliated with or endorsed by the developer or the publisher of the original game.",
-        "version": "0.1",
-        "version_date": "2026-12-20",
-        "author_ids": [
-          "mctery"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.1.vpk",
-            "size": 4304738,
-            "recommended": true
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/mctery/superchix76-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 0.1 → release v0.1-build2",
-    "catalog_version": "0.1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "FWGS/xash3d-fwgs",
     "release_id": "489676424",
     "tag": "continuous",
@@ -4004,108 +4457,6 @@
   },
   {
     "platform": "github",
-    "repo": "CBOC-Vita-Lab/galaxy-vita",
-    "release_id": "489271026",
-    "tag": "v3.2.2",
-    "name": "Super Mario Galaxy 3.2.2",
-    "url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/tag/v3.2.2",
-    "published": "2026-12-19T16:58:27Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Super Mario Galaxy for PS Vita — Version 3.2.2\n\n**The Star Ball fix, all the way down.** 3.2.1 caught the blue screen at the end of the rolling-ball courses; 3.2.2 removes its cause, fixes the frozen picture some players still saw in Rolling Green, and brings two Performance-mode picture fixes from your reports.\n\n### Fixes\n- **The Star Ball's real bug is fixed (#54, #55, #57).** When the Star Ball left the ground, on a jump hole or a rail, the game worked out its spin from a value it read after that value had already gone out of scope. On the Wii the old value happened to still be there. On the Vita the compiler reuses that memory, so the spin came out invalid and took the ball, Mario and the camera with it: the blue screen in 3.2, and the frozen picture some players still saw in 3.2.1's Rolling Green (#57). The value now lasts as long as it's needed. On a PS Vita, the Melty Molten ride that reproduced the bug now finishes cleanly even with every 3.2.1 safety check turned off.\n- **A second safety net for the Star Ball.** 3.2.2 also checks the ball's own state every frame (its spin, and Mario's pose on it) and resets anything invalid, writing a `hole:` line to the log if it ever has to. 3.2.1's checks stay as well.\n- **Toads and other characters keep their full model up close in Performance mode (#56).** Performance mode switched nearby Toads (and the other characters that use the same detail switch, such as penguins and bunnies) to their simpler distant model too early. Characters near Mario now keep the full model; distant ones still use the cheaper one.\n- **Lamp and window glows no longer flicker in Performance mode (#56).** To save time, Performance mode thins out particle effects. Small glows, like the lamps in the opening town, could lose sparkles from one moment to the next. Small effects (16 particles or fewer at a time) are no longer thinned sparkle by sparkle: each one is drawn complete or, far away, left out, so a glow you can see stays steady. Big effects (dust, grass, snow) are thinned as before. If the lamps at the start still blink for you, please tell us on #56.\n\n### Unchanged\n- The 5,651-shader package, saves, settings, `hdtex.pack` and multiplayer (build id `3.0.0`, protocol 5) are the same as 3.2.1, and so is the speed: on a PS Vita in Performance, the Comet Observatory (the place with the most small effects) runs at 56.6 fps on average with the new rule and with 3.2.1's, and the opening town at 57.3 with both.\n- Checked on a PS Vita (500 MHz, four cores): Melty Molten's Through the Meteor Storm with every safety check turned off, in Performance and in Quality, and with the defaults: the ride ends, the Power Star appears and no invalid value appears anywhere; the opening town and the Comet Observatory in Performance with the new particle rule and with 3.2.1's, including screenshots taken at the same moments; and normal tours of the five test stages in Performance and in Quality, in which no safety check was ever needed. Our test shortcut could not reach Rolling Green's exact jump hole, but the log from #57 shows the same failure there.\n\nStill open: Mario's and Rosalina's eyes in close-ups (#56). See [Known Issues](https://github.com/CBOC-Vita-Lab/galaxy-vita/blob/v3.2.2/KNOWN-ISSUES.md).\n\nFull release notes: [docs/RELEASE-NOTES-3.2.2.md](https://github.com/CBOC-Vita-Lab/galaxy-vita/blob/v3.2.2/docs/RELEASE-NOTES-3.2.2.md) · Engineering notes: [docs/TECHNICAL.md](https://github.com/CBOC-Vita-Lab/galaxy-vita/blob/v3.2.2/docs/TECHNICAL.md#version-322-changes).\n",
-    "assets": [
-      {
-        "name": "cboc-release.json",
-        "size": 2366,
-        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.2/cboc-release.json",
-        "content_type": "application/json"
-      },
-      {
-        "name": "Galaxy-Vita-install.zip",
-        "size": 49284248,
-        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.2/Galaxy-Vita-install.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "Galaxy-Vita.vpk",
-        "size": 13917692,
-        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.2/Galaxy-Vita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS",
-        "size": 853653,
-        "download_url": "https://github.com/CBOC-Vita-Lab/galaxy-vita/releases/download/v3.2.2/SHA256SUMS",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "CBOC-Vita",
-    "homebrew_name": "Super Mario Galaxy",
-    "homebrew_icon": "https://archive.org/download/smg-vita/New%20icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Super Mario Galaxy, running natively on PS Vita. Rear touch Star Bit aiming, touch and tilt controls.",
-    "homebrew_long_description": "This is Super Mario Galaxy running natively on a PS Vita. There's no emulator and no streaming involved: the game itself was rebuilt to run on the Vita's own processor and graphics chip.",
-    "homebrew_id": "super-mario-galaxy",
-    "homebrew_authors": [
-      "cboc-vita-lab"
-    ],
-    "homebrew_version": "3.2.2",
-    "catalog_apps": [
-      {
-        "id": "super-mario-galaxy",
-        "name": "Super Mario Galaxy",
-        "icon": "https://archive.org/download/smg-vita/New%20icon0.png",
-        "category": "ports",
-        "description": "Super Mario Galaxy, running natively on PS Vita. Rear touch Star Bit aiming, touch and tilt controls.",
-        "long_description": "This is Super Mario Galaxy running natively on a PS Vita. There's no emulator and no streaming involved: the game itself was rebuilt to run on the Vita's own processor and graphics chip.",
-        "version": "3.2.2",
-        "version_date": "2026-12-19",
-        "author_ids": [
-          "cboc-vita-lab"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/smg-vita/super-mario-galaxy%20v3.2.2.vpk",
-            "size": 13917692,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files USA",
-            "url": "https://archive.org/download/smg-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 2469606195,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "smg"
-            ]
-          },
-          {
-            "type": "Mod",
-            "name": "HD Textures",
-            "url": "https://archive.org/download/smg-vita/hdtex.pack",
-            "size": 4718592,
-            "extract_path": "ux0:data/smg/"
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/CBOC-Vita-Lab/galaxy-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 3.2.2",
-    "catalog_version": "3.2.2",
-    "archive_current_link": "https://archive.org/download/smg-vita/super-mario-galaxy%20v3.2.2.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "originalflava/psp2xmb",
     "release_id": "489222415",
     "tag": "v0.3.4",
@@ -4206,72 +4557,6 @@
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "No se puede identificar una única descarga principal"
-  },
-  {
-    "platform": "github",
-    "repo": "krappaU/pokerogue-vita",
-    "release_id": "489087392",
-    "tag": "v1.3",
-    "name": "PokeRogue Vita 1.3",
-    "url": "https://github.com/krappaU/pokerogue-vita/releases/tag/v1.3",
-    "published": "2026-12-19T12:55:32Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "PokeRogue for the PS Vita, 1.3. **Runs today's PokeRogue at full speed again: on 19 December 2026 the game updated its engine to Phaser 4.3, and 1.2 still runs it, but at about 10 fps in battles.**\n\nOnline play with cloud saves, offline play, sound, gamepad controls, save import/export and the built-in keyboard for logging in all work. Battles run at about 25-40 fps depending on the map and how far into a run you are (late double battles are at the low end; the 30 fps lock gives an even 30 where the game reaches it).\n\nThis app runs the real PokeRogue web game on the Vita. It does not include a modified copy of the game. It is a small purpose-built \"browser\" (QuickJS-ng plus the web features the game uses, with native code for the heaviest parts of Phaser's rendering) that loads the game from pokerogue.net (or the offline build). A few small pieces of the game's code are swapped for equivalents that do less work as the game loads; `gamefix=0` in `ux0:data/pokerogue/config.txt` turns that off.\n\n## What's new since 1.2\n**Phaser 4.3**\nThe game moved from Phaser 4.2 to Phaser 4.3 on 19 December. Most of the app's native fast paths no longer matched it, so they switched themselves off and left Phaser's own (slower) code running: battles took 90-100 ms of work per frame on the Vita. They are ported to 4.3 and battles are back to about 29 ms. Phaser 4.3 now does some of that work itself (remembering shader programs, animation bookkeeping, and the texture leak below), so those parts are left to it.\n\n**Faster**\n- Battles: the game's tweens step in native code, the arena's colours are worked out once per frame, and the item bar keeps its icons.\n- Menus: the battle hidden behind a full-screen menu (party, summary, starter select, egg gacha) is no longer drawn, and texts are drawn when shown rather than at every change.\n\n**Fixes**\n- **No more black screen when a battle starts or the biome changes:** the game's sprite shaders are now prepared at the title screen (the \"Precompile shaders\" setting works again), and a loading screen shows if a shader still has to be built.\n- **Sound** no longer stutters after a long frame, and pictures are uploaded faster.\n- **Memory:** a texture leaked each time the game drew a masked effect (about 2 MB each on the Vita). Over a long session this pushed graphics memory into the game's memory. Phaser 4.2 did this; the app deleted those textures, and Phaser 4.3 no longer leaks them.\n\n**The first start after installing** compiles the game's code again (about a minute) and prepares the shaders (a few seconds on the title screen). Later starts load both from the memory card.\n\nEarlier changes are listed in the notes of 1.2, 1.1, 1.0, 0.93, 0.81-beta, 0.72-beta and 0.69-beta.\n\n## Two ways to play\nEvery time the app starts, a start screen lets you pick:\n\n- **Play online:** the live game from pokerogue.net, so you always get the current version. You log in with your PokeRogue account and your saves are in the cloud, as in the browser. Needs Wi-Fi.\n- **Play offline:** an offline build of PokeRogue on the memory card. No login, and saves stay on this Vita. The first time, the start screen offers **Download offline game**. This downloads `game.zip` (about 530 MB) from the latest release of [Admiral-Billy/pokerogue](https://github.com/Admiral-Billy/pokerogue/releases), the same build Admiral-Billy's PokeRogue App uses for its offline mode, to `ux0:data/pokerogue/`. You need Wi-Fi for the download. The game runs straight from that file, with no unpacking. Press ○ to cancel the download, and it continues where it stopped next time. When a newer build is released, the start screen offers **Update offline game**.\n\nThe start screen remembers your last choice and selects it for you next time.\n\n## Requirements\n- A hacked PS Vita (HENkaku, h-encore or Ensō). Tested on firmware 3.65.\n- **Enable Unsafe Homebrew** turned on in Settings → HENkaku Settings. The app is marked unsafe so it can raise the CPU clock.\n- `libshacccg.suprx` (Sony's shader compiler) installed at `ur0:data/libshacccg.suprx`. The app compiles the game's shaders with it and does not start without it. It is normally installed with ShaRKBR33D, which extracts it from your console's own files. It cannot be included here.\n- VitaShell, to install the .vpk.\n- Wi-Fi for online mode and for downloading the offline game.\n- For offline mode, about 550 MB free on ux0: (the app checks before downloading).\n\n## Install\n1. Copy `pokerogue-1.3.vpk` to the Vita (for example with VitaShell's FTP or USB mode).\n2. In VitaShell, press ✕ on the .vpk to install it, and accept the permissions prompt. Installing over an earlier version keeps your offline game and saves.\n3. Start **PokeRogue** from the LiveArea.\n4. On the start screen, choose **Play online** or **Play offline** / **Download offline game** with the D-pad or left stick and ✕ (or START), or tap it.\n\nThe first start is the slowest: the app compiles the game's code and prepares its shaders. Both are cached, so later starts are faster. In online mode the code is compiled again once each time PokeRogue publishes an update (more than a minute on that start).\n\n## Controls\n- **Buttons and sticks** reach the game as a PlayStation-style gamepad, so the game uses its own gamepad controls and shows PlayStation button icons. L and R are L1 and R1.\n- **Rear touchpad:** touch its upper half on the left for L2 or on the right for R2 (in starter select: change gender / ability). The lower half, where your fingers rest, does nothing, and the rear touchpad is off while a text field (such as the login form) is on screen.\n- **Front touchscreen:** works as touch or mouse input. You can tap buttons and menus.\n- **L + R + □:** turn the 30 fps lock on or off.\n- **START + SELECT (held together):** quit the app.\n\n**Logging in (online mode):** selecting the username or password field opens the app's keyboard: D-pad or stick to move, ✕ type, ○ delete, △ space, □ capitals, START done, SELECT cancel. You can also tap the keys. To log in, tap the game's login button or select it and press ✕.\n\n## Known limitations\n- **Some moments still pause** for 0.3-0.9 s: the enemy choosing its moves in double battles, the reward shop opening, saving after a wave, the item bar changing, a new enemy appearing, and the first time a move's animation is used. That is the game's own work on one CPU core.\n- **The starter select screen** is slow to move around with many Pokémon caught.\n- **Very long sessions:** memory use still grows slowly over hours of play. Late in long sessions you may see the loading screen for 1-3 s now and then while memory is cleaned up; restarting the app clears it all.\n- **Online saves are refused** if PokeRogue is saved from another device during your session. Close it on the other device.\n- **Signing in with Discord or Google isn't possible**; log in with your PokeRogue username and password.\n- The game's \"submit\" button (the DualShock touchpad click) isn't mapped; tap the button on screen or select it and press ✕. Most game settings are untested.\n\n## Logs and bug reports\nTo write a log, create `ux0:data/pokerogue/config.txt` containing the line `log=1`. The app then writes `ux0:data/pokerogue/log.txt` (and keeps the previous run's as `log-prev.txt`). Bug reports are welcome in [GitHub Issues](https://github.com/krappaU/pokerogue-vita/issues). Please attach the log and say what you did and whether you were playing online or offline.\n\nOffline saves, the downloaded game and the prepared shaders are stored in `ux0:data/pokerogue/`. Deleting that folder deletes them.\n\n## License and credits\nThis app is licensed AGPL-3.0-only. The source for this build is the commit tagged `v1.3` in this repository.\n\nPokeRogue is made by Pagefault Games and is also licensed under AGPL. This project is not affiliated with or endorsed by Pagefault Games. The offline build comes from Admiral-Billy's PokeRogue App project. The LiveArea backdrop is by Vari, from PokeRogue's assets (CC BY-NC-SA 4.0).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
-    "assets": [
-      {
-        "name": "pokerogue-1.3.vpk",
-        "size": 3606241,
-        "download_url": "https://github.com/krappaU/pokerogue-vita/releases/download/v1.3/pokerogue-1.3.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "PokeRogue",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-pokerogue-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Unofficial PS Vita homebrew client for PokeRogue (beta): plays the live game online with cloud saves, or offline, in an embedded QuickJS runtime with native rendering",
-    "homebrew_long_description": "An unofficial PlayStation Vita homebrew client for PokeRogue. It runs the **live pokerogue.net game**, which means automatic updates, online accounts and cloud saves, much like the online mode of Admiral-Billy's PokeRogue App on desktop and Android. It can also play an offline build of the game from the memory card.",
-    "homebrew_id": "pokerogue-vita",
-    "homebrew_authors": [
-      "krappau"
-    ],
-    "homebrew_version": "1.3",
-    "catalog_apps": [
-      {
-        "id": "pokerogue-vita",
-        "name": "PokeRogue",
-        "icon": "https://archive.org/download/psvitaalive-pokerogue-vita/icon0.png",
-        "category": "ports",
-        "description": "Unofficial PS Vita homebrew client for PokeRogue (beta): plays the live game online with cloud saves, or offline, in an embedded QuickJS runtime with native rendering",
-        "long_description": "An unofficial PlayStation Vita homebrew client for PokeRogue. It runs the **live pokerogue.net game**, which means automatic updates, online accounts and cloud saves, much like the online mode of Admiral-Billy's PokeRogue App on desktop and Android. It can also play an offline build of the game from the memory card.",
-        "version": "1.3",
-        "version_date": "2026-12-19",
-        "author_ids": [
-          "krappau"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/krappaU/pokerogue-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-pokerogue-vita/pokerogue-vita%20v1.3.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.3",
-    "catalog_version": "1.3",
-    "archive_current_link": "https://archive.org/download/psvitaalive-pokerogue-vita/pokerogue-vita%20v1.3.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -5382,78 +5667,6 @@
   },
   {
     "platform": "github",
-    "repo": "zilla416/SMT3-port-releases",
-    "release_id": "487615695",
-    "tag": "rp50",
-    "name": "rp50",
-    "url": "https://github.com/zilla416/SMT3-port-releases/releases/tag/rp50",
-    "published": "2026-12-18T08:51:16Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "smt3 test build rp50. The ninth test build of the Nocturne port.\n\nNew since rp49:\n- A credits screen at start: the port's logo and credits show while the game loads, instead of the spinning start-up logo.\n- A battle with many enemies no longer stops during the enemies' turn. A sound the game needed again had been pushed out of memory, and the game waited for it forever; it is now put back when the game asks for it.\n- Widescreen ON 2D 4:3 now knows Nocturne's own battle, camp and field screens. In battle the target ring stays on its demon, and the enemy name bar is no longer torn.\n- A new SCREEN 2 tab with 2D layout: MIDDLE keeps the 4:3 menus and text in the middle of the screen; EDGES puts the side parts (the moon, the press turn icons, the command menu, the area name, the compass) at the screen edges. It only matters with Widescreen ON 2D 4:3.\n- Two DEBUG tabs for testing: Battle soon, Reinforcements, Invincible party, Enemies at 1 HP, End battle (WIN or ESCAPE), Fixed battle luck, Skip title intro and Skip movies. All start OFF.\n\nSetting up: see the README. In short, ux0:data/smt3 needs:\n- disc.iso (your own Shin Megami Tensei III: Nocturne (USA) disc image, a plain .iso),\n- the movies folder, made from the same disc with tools/player_data.py.\nThe game makes the rest by itself (cards holds your save). Keep only these, plus:\n- port.cfg, once you have used the settings menu (it keeps your choices),\n- render.fps only if you want the FPS counter on at every start (you can also switch it in the settings menu).\nNo other file is needed.\n\nPort extras:\n- A settings menu: hold L + R and press Select. L and R switch tabs, Up and Down choose, X changes, O closes. GAMEPLAY: Random encounters, Music, Soft reset (Controls comes later). SCREEN: FPS counter, Widescreen, Upscaling, Screenshot 4x. DEBUG and DEBUG 2: the testing switches above. SCREEN 2: 2D layout. Widescreen and Upscaling start off.\n- Widescreen shows more of the scene to the left and right and fills the whole screen. ON stretches menus and text with it; ON 2D 4:3 keeps menus and text in their 4:3 shape. Widescreen costs no speed.\n- Upscaling draws the game at 1.5x or 2x its size for sharper edges and text, but it is slower, most of all in busy scenes.\n- Screenshot 4x saves the next picture at four times the game's size as a BMP file in ux0:data/smt3/screenshots (2048 x 1152 with Widescreen on).\n- Two optional files in ux0:data/smt3 turn the speed changes off, for comparison or if something looks wrong: an empty file named power.gpu111 keeps the GPU at the Vita's default clock, and an empty file named render.nofieldgpu draws the field models the old way.\n\nKnown in this build:\n- With 2D layout EDGES, the camp menu's party stripes stretch, and the Magatama page, the Config page and the full map can look torn. MIDDLE shows them right. A fix is being tested for the next build.\n- A black square in the scene where the player wakes up.\n- The busy story scene after the hospital basement is still below full speed.\n- The glowing Souls that turn invisible after cutscenes and battles, and some demons that turn see-through in battle (Will o' Wisps, a Brute Shikigami).\n- Battery use and heat at the higher GPU clock have not been measured.\n- Only the start of the game has been played; everything after that is untested.\n\nNeeded once on every Vita: the shader compiler, libshacccg.suprx, in ur0:data/ (or ur0:data/external/), extracted as for other vitaGL ports. Guide: https://samilops2.gitbook.io/vita-troubleshooting-guide/shader-compiler/extract-libshacccg.suprx\nIf the start screen says \"The game cannot look inside ur0: on this Vita\", turn on Settings > HENkaku Settings > Enable Unsafe Homebrew and start the game again.\n\nIf the game hangs at start: an empty file named log.sync in ux0:data/smt3 makes the next start write ux0:data/smt3/log.txt as it goes, so the log shows where it stopped.\n",
-    "assets": [
-      {
-        "name": "smt3_rp50.vpk",
-        "size": 7024733,
-        "download_url": "https://github.com/zilla416/SMT3-port-releases/releases/download/rp50/smt3_rp50.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "zilla416",
-    "homebrew_name": "Shin Megami Tensei III: Nocturne",
-    "homebrew_icon": "https://archive.org/download/nocturne_icon/nocturne_icon.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Native PS Vita port of Shin Megami Tensei III: Nocturne (USA), built from the game's decompiled code.",
-    "homebrew_long_description": "A native PS Vita port of Shin Megami Tensei III: Nocturne (USA). It does not run an emulator. The game's own code, rebuilt from the community decompilation, is compiled for the Vita and draws with the Vita's GPU.\n\nYou need your own disc image of Shin Megami Tensei III: Nocturne (USA), a plain .iso. Nothing from the game is included. Put it in ux0:data/smt3 as disc.iso, together with the movies folder made from the same disc with tools/player_data.py (see the README on the releases page). The game makes its other folders, including the memory card, by itself.\n\nPort extras (hold L + R and press Select):\n- Widescreen: shows more of the scene; ON 2D 4:3 keeps menus and text in their 4:3 shape.\n- Upscaling at 1.5x or 2x for sharper edges and text (slower).\n- FPS counter, 4x screenshots, Random encounters on or off, Music on or off, Soft reset.\n- Debug switches for testing: Invincible party, Enemies at 1 HP, Skip movies and more.\n\nThis is a test build. Only the start of the game has been played; known problems are listed with each release.\n\nNeeds libshacccg.suprx extracted once (as for other vitaGL ports).",
-    "homebrew_id": "shin-megami-tensei-iii-nocturne",
-    "homebrew_authors": [
-      "zilla416"
-    ],
-    "homebrew_version": "rp50",
-    "catalog_apps": [
-      {
-        "id": "shin-megami-tensei-iii-nocturne",
-        "name": "Shin Megami Tensei III: Nocturne",
-        "icon": "https://archive.org/download/nocturne_icon/nocturne_icon.png",
-        "category": "ports",
-        "description": "Native PS Vita port of Shin Megami Tensei III: Nocturne (USA), built from the game's decompiled code.",
-        "long_description": "A native PS Vita port of Shin Megami Tensei III: Nocturne (USA). It does not run an emulator. The game's own code, rebuilt from the community decompilation, is compiled for the Vita and draws with the Vita's GPU.\n\nYou need your own disc image of Shin Megami Tensei III: Nocturne (USA), a plain .iso. Nothing from the game is included. Put it in ux0:data/smt3 as disc.iso, together with the movies folder made from the same disc with tools/player_data.py (see the README on the releases page). The game makes its other folders, including the memory card, by itself.\n\nPort extras (hold L + R and press Select):\n- Widescreen: shows more of the scene; ON 2D 4:3 keeps menus and text in their 4:3 shape.\n- Upscaling at 1.5x or 2x for sharper edges and text (slower).\n- FPS counter, 4x screenshots, Random encounters on or off, Music on or off, Soft reset.\n- Debug switches for testing: Invincible party, Enemies at 1 HP, Skip movies and more.\n\nThis is a test build. Only the start of the game has been played; known problems are listed with each release.\n\nNeeds libshacccg.suprx extracted once (as for other vitaGL ports).",
-        "version": "rp50",
-        "version_date": "2026-12-18",
-        "author_ids": [
-          "zilla416"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/zilla416/SMT3-port-releases/releases/download/rp50/smt3_rp50.vpk",
-            "size": 7025459,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/smt3psvita/smt3.zip",
-            "size": 2469606195,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "smt3"
-            ]
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive rp50",
-    "catalog_version": "rp50",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "nahucirujano/futaribl-vita",
     "release_id": "487447039",
     "tag": "v1.0",
@@ -5600,72 +5813,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "ShadowKingPSV/warband-vita",
-    "release_id": "486904379",
-    "tag": "v1.0.1",
-    "name": "Mount & Blade: Warband Vita v1.0.1",
-    "url": "https://github.com/ShadowKingPSV/warband-vita/releases/tag/v1.0.1",
-    "published": "2026-12-17T19:23:02Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Install the new `warband.vpk` over v1.0 with VitaShell. Your game data and saves stay.\n\n## New\n\n- **Optional L2/R2 grip support (rear touch).** Create an empty `reartouch` file in `ux0:data/warband/`. In battle, a touch on the upper-left / upper-right of the rear panel switches to the next shield / next weapon (like SELECT + L / R). Off by default.\n- **Party screens** (after a battle, garrison, hiring): L/R into the middle column now lands on the action button (Take, Give, Hire...) instead of Done.\n- **Triangle moves a whole stack** on party screens (like Ctrl+click on PC).\n- **Loot screens:** with the cursor on the loot side, Triangle takes everything into your inventory until it is full. On your own items Triangle still equips.\n- Credits screen shows the port version and the contributors.\n\n## Fixes\n\n- Fixed a crash on the Character screen after using the level cheat many times.\n- Automatic character shadows now also turn off when short frame rate dips keep coming, not only after 5 s of low fps in a row. Thanks to u/imtru9989 for the measurements.\n- Release builds no longer run the test builds' performance counters and timers on every frame. Thanks to @RobloxPro1453 (#1).\n\nFull list: [CHANGELOG.md](https://github.com/ShadowKingPSV/warband-vita/blob/main/CHANGELOG.md)\n",
-    "assets": [
-      {
-        "name": "warband.vpk",
-        "size": 3396553,
-        "download_url": "https://github.com/ShadowKingPSV/warband-vita/releases/download/v1.0.1/warband.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "ShadowKingPSV",
-    "homebrew_name": "Mount & Blade: Warband",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/warband-vita/67e15a1294fba4b64e9e2ef384f32744e1203a71a0be3566e267338b8dbe5464.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Unofficial native PS Vita port of Mount & Blade: Warband, based on the original Android version (1.071). Calradia is calling...",
-    "homebrew_long_description": "Click the image to watch the release trailer on YouTube.",
-    "homebrew_id": "warband-vita",
-    "homebrew_authors": [
-      "shadowkingpsv"
-    ],
-    "homebrew_version": "1.0.1",
-    "catalog_apps": [
-      {
-        "id": "warband-vita",
-        "name": "Mount & Blade: Warband",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/warband-vita/67e15a1294fba4b64e9e2ef384f32744e1203a71a0be3566e267338b8dbe5464.png",
-        "category": "ports",
-        "description": "Unofficial native PS Vita port of Mount & Blade: Warband, based on the original Android version (1.071). Calradia is calling...",
-        "long_description": "Click the image to watch the release trailer on YouTube.",
-        "version": "1.0.1",
-        "version_date": "2026-12-17",
-        "author_ids": [
-          "shadowkingpsv"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/ShadowKingPSV/warband-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/ShadowKingPSV/warband-vita/releases/download/v1.0.1/warband.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.1",
-    "catalog_version": "1.0.1",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -9104,101 +9251,6 @@
     "catalog_update_detail": "PSVitaAlive 0.2.4",
     "catalog_version": "0.2.4",
     "archive_current_link": "https://archive.org/download/psvitaalive-maxim-vita/maxim-vita%20v0.2.4.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "CBOC-Vita-Lab/strikers-charged-vita",
-    "release_id": "482068907",
-    "tag": "v2.1",
-    "name": "Mario Strikers Charged 2.1",
-    "url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/tag/v2.1",
-    "published": "2026-12-14T17:57:03Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "\n**Major PS Vita GPU, CPU, shader-pack, and Online UX performance update — delivering Direct Display `960×544` zero-blit presentation, hardware stencil shadow volumes, broad FP16 SGX543 TEV shaders, full-game PGO + hot-code I-cache ordering, native live online player counts with one-press queue switching, and 100% Online & LAN compatibility with `2.0`–`2.0.2`.**\n\n### Major GPU & Rendering Overhaul (60 FPS Headroom at Native `960×544`)\n- **Direct Display native `960×544` zero-blit presentation (`VP28_DIRECT_DISPLAY`).** When gameplay runs at full native `960×544`, the renderer flips straight from the `960×544` EFB texture to the Vita display without an extra upscale scene — eliminating ~2–3 ms of SGX543 GPU overhead per frame. Live play now starts directly at native `960×544` Direct Display with tuned Smooth 60 anti-flap thresholds (`MSC_LOCK60_LATEAT=1.30`, `startGrace`).\n- **Hardware `DF32M_S8` stencil shadow volumes + `MASKFULL` + `HSR_FACTS` + `TILED_RT` + `TILED_DEPTH` + `ValidRegion`.** Moves shadow-volume passes onto native hardware stencil, tiles offscreen color and non-sampled depth targets (`32×32` SGX543 tiles), restricts atlas tile loads/stores via `ValidRegion`, and preserves depth/scissor masks cleanly across scene boundaries.\n- **Broad FP16 TEV fragment shaders (`MSC_VGX_FS_HALF=3`), `TEV_CANON=2`, and cached vertex fog (`MSC_VGX_FOGVTX=2`).** Moves 90.3% of fragment shaders onto SGX543 FP16 ALU pipes while mathematically guarding wide S10 TEV registers (`<= 4/255` over `[-4.0157, 4.0118]`), canonicalizes TEV equations, and offloads perspective fog to vertex shaders with an exact 4-slot register-word memo (`FogLinearCached`, recovering `-2.54 ms` on Core 2 front-end). In head-to-head retail PS Vita A/B tests (`v2.0.2` vs `v2.1`, see [Benchmarks](docs/BENCHMARKS-v2.1.md)):\n  - **Pipeline Central:** **100.0% native `960×544` Direct Display** (`1,103/1,103` live frames vs `v2.0.2`'s `728×512`), **58.8 FPS steady-state** (`57.3 / 58.5 / 59.6 / 59.7` vs `55.4 FPS`), **5× fewer dropped frames** (`1.6%` vs `8.0%`), and **`13.10 ms` GPU** (`11.5–12.3 ms` steady vs `17.16 ms` — **`-23.7%` GPU at +76% pixels**).\n  - **The Vice:** Faster across every lane (`game -0.89 ms`, `fe -0.57 ms`, `be -0.12 ms`, open-play GPU `10.5–11.7 ms` at `960×544` Direct Display, up to `59.7 FPS`).\n  - **The Dump:** `+1.15 FPS` overall (`53.7 FPS` peak vs `51.1 FPS`), **`+24.3%` more 60 Hz 1-vblank frames**, `17.4%` native `960×544` Direct Display, and `-0.80 ms` Core 1 backend CPU (`MSC_FX_TIGHT` kept at `0` after hardware bisect).\n- **Rebuilt full-game retail-Vita shader pack (`dec22718.pack`, 1,307 shaders).** Pre-compiled on real retail PS Vita hardware across all 17 stadiums, 12 captains, 11 power-ups, Mega Strikes, menus, and all 60-row `PALMERGE=2` skinned character twins — delivering **~380 ms** boot warm-up and **0 mid-match shader compiles**.\n\n### Core 0–3 CPU, Memory & Toolchain Speedups\n- **Full-program Clang ThinLTO + PGO (`NP_PGO_ALL=1`) + `NP_MTX_LTO=1` + hot-code I-cache ordering (`NP_ORDER`).** Packs 90% of hot execution weight into compact 64 KiB pages (`1,315/1,315` statements matched, 100% `.text.hot.` recovery on `libvgx` and Core 0), slashing Core 0 game thread and Core 2 front-end latency across every stadium.\n- **Zero-DMB fast TLS, NEON & hot-path CPU optimizations.** Moved single-publish `np_tls_fast_init()` and `NpRenderNeonInit()` ahead of worker creation to eliminate `dmb ish` hardware barriers from `__getreent`, `pthread_getspecific`, `__emutls_get_address`, `BuildNodeMatricesImpl`, and `DrawableCharacter::Blend` (`0 dmb` verified in ELF), added NEON uniform copies, unified `sceKernelGetProcessTimeWide` timing, `NpTexPretouchStep` O(1) generation fast-path, and kept `MSC_SKIN_POSE_PAR_AVOID=12` (hardware-proven Core 0/3 balance).\n- **Slimmer VPK.** Stripped non-runtime DWARF debug info before `vita-elf-create`, cutting `eboot.bin` in half (38 MB → 18.6 MB uncompressed) with zero launch decompression penalty.\n\n### Native Live Online Player Counts, One-Press Queue Switch & Netcode Hardening\n- **Live player counts inside native menus (English, Spanish & French).** The Online hub (`QUICK PLAY`, `RANKED MATCH`, `PRIVATE ROOM`) and matchmaking screens show live counts of players online, searching Ranked, searching Quick Play, and in matches directly in the native UI without overflowing or shifting popups.\n- **One-press `△` queue switching.** While searching Ranked or Quick Play, if someone is waiting in the other queue, press **Triangle (`△`)** to switch cleanly via an atomic server-side `DELETE /v1/ranked/queue?switch=1` handshake — without voiding an already-paired match or corrupting Ranked leaderboards.\n- **Online & hardware stability fixes.** Fixed >5-minute relayed match drops (`TURN 438` stale nonce refresh), TLS 1.3 `NewSessionTicket` idle-connection draining on Cloudflare, 3-server STUN fast completion (300 ms grace once 2 distinct IPs reply, eliminating 7.25 s stalls), DNS cache invalidation on network/TLS faults, OLED-safe movie keep-awake watchdog (never dims during active cutscenes, releases on pause/loop/stall), and 500 MHz overclock detection alignment.\n\n### Compatibility & Drop-In Upgrade\n- **100% `2.0 ↔ 2.0.1 ↔ 2.0.2 ↔ 2.1` Online & Local cross-compatibility.** Preserves the exact simulation and lockstep link fingerprint (`435ab3e9`) and server `MIN_APP_VERSION = 2.0.0`, so `2.0`–`2.1` consoles play seamlessly together online and over local Wi-Fi / Nearby play.\n- **Clean `2.1` (`02.10`) drop-in update.** Installs directly over `2.0`–`2.0.2` via VPK or CBOC Vita Installer without touching your game files, saves, or settings.\n\n",
-    "assets": [
-      {
-        "name": "cboc-release.json",
-        "size": 1771,
-        "download_url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/download/v2.1/cboc-release.json",
-        "content_type": "application/json"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 276,
-        "download_url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/download/v2.1/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "Strikers-Charged-Vita-install.zip",
-        "size": 25288853,
-        "download_url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/download/v2.1/Strikers-Charged-Vita-install.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "Strikers-Charged-Vita.vpk",
-        "size": 8976674,
-        "download_url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita/releases/download/v2.1/Strikers-Charged-Vita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "Mario Strikers Charged",
-    "homebrew_icon": "https://archive.org/download/mario-strikers-charged-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Mario Strikers Charged for PS Vita.",
-    "homebrew_long_description": "A native PS Vita port of Mario Strikers Charged, with Vita controls, audio and graphics support.\n\n- PsVitaAlive -",
-    "homebrew_id": "mario-strikers-charged",
-    "homebrew_authors": [
-      "cboc-vita-lab"
-    ],
-    "homebrew_version": "2.1",
-    "catalog_apps": [
-      {
-        "id": "mario-strikers-charged",
-        "name": "Mario Strikers Charged",
-        "icon": "https://archive.org/download/mario-strikers-charged-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "Mario Strikers Charged for PS Vita.",
-        "long_description": "A native PS Vita port of Mario Strikers Charged, with Vita controls, audio and graphics support.\n\n- PsVitaAlive -",
-        "version": "2.1",
-        "version_date": "2026-12-14",
-        "author_ids": [
-          "cboc-vita-lab"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/mario-strikers-charged-ps-vita/mario-strikers-charged%20v2.1.vpk",
-            "size": 8976674,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/mario-strikers-charged-ps-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 1932735283,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "mscharged"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/CBOC-Vita-Lab/strikers-charged-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 2.1",
-    "catalog_version": "2.1",
-    "archive_current_link": "https://archive.org/download/mario-strikers-charged-ps-vita/mario-strikers-charged%20v2.1.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -20316,68 +20368,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Israel-SQlr/vitanuvio",
-    "release_id": "470741484",
-    "tag": "v1.0.2",
-    "name": "VitaNuvio 1.0.2",
-    "url": "https://github.com/Israel-SQlr/vitanuvio/releases/tag/v1.0.2",
-    "published": "2026-12-05T23:37:19Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**VitaNuvio 1.0.2** fixes the connection problems testers reported and brings type tabs and five new looks to Home.\n\n### New\n- **Type tabs on Home:** All, Movies and Series (plus any other type your add-ons have) filter every row, including Continue Watching and Library. Press Triangle to switch from anywhere on Home.\n- **Five Home layouts** in Settings › Home screen › Layout, each shown with a little preview:\n  - **Cinema:** the art and synopsis above rows of posters.\n  - **Showcase:** full-screen artwork with one row along the bottom.\n  - **Wide:** landscape backdrop cards, like a TV streaming app.\n  - **Compact:** small posters and a slim title bar, so more rows fit on screen.\n  - **Poster wall:** pick a row, then browse all of it as a poster grid.\n- **Streams load as they arrive:** each add-on's links show up as soon as it answers, with a note saying which add-ons are still searching.\n\n### Fixed\n- **\"Can't reach the Nuvio server\", QR sign-in not loading, and add-on links failing:** VitaNuvio now brings its own modern secure connection support (curl and Mbed TLS), so it works on Vitas whose system TLS is too old for today's servers.\n- **\"Couldn't save the update to the memory card\":** updates now download to ux0:data, where homebrew is allowed to write.\n- **What's new** shows the changes as bullet points.\n\n### Install or update\n- **On the Vita:** open Settings › Updates › Download update › Install update. If the update download fails on 1.0.1, install the VPK below with VitaShell this one time.\n- **Or:** download **VitaNuvio.vpk** below and install it with VitaShell.\n\nYour add-ons, sign-in, Library and history are kept.\n\n### Support\nVitaNuvio is free. If you'd like to support my family and future development, you can donate at **[paypal.me/IsraelSQlr](https://paypal.me/IsraelSQlr)**. Thank you!\n\n*Unofficial project. Not affiliated with Nuvio, Stremio or Sony. VitaNuvio doesn't host or provide any content.*\n",
-    "assets": [
-      {
-        "name": "VitaNuvio.vpk",
-        "size": 3134959,
-        "download_url": "https://github.com/Israel-SQlr/vitanuvio/releases/download/v1.0.2/VitaNuvio.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Israel-SQlr",
-    "homebrew_name": "VitaNuvio",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitanuvio/icon0.png",
-    "homebrew_category": "networking",
-    "homebrew_description": "Native PS Vita video streaming client.",
-    "homebrew_long_description": "Browse and play streams from configured Stremio-compatible add-ons, with optional Nuvio account sync.",
-    "homebrew_id": "vitanuvio",
-    "homebrew_authors": [
-      "israel-sqlr"
-    ],
-    "homebrew_version": "1.0.2",
-    "catalog_apps": [
-      {
-        "id": "vitanuvio",
-        "name": "VitaNuvio",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/vitanuvio/icon0.png",
-        "category": "networking",
-        "description": "Native PS Vita video streaming client.",
-        "long_description": "Browse and play streams from configured Stremio-compatible add-ons, with optional Nuvio account sync.",
-        "version": "1.0.2",
-        "version_date": "2026-12-05",
-        "author_ids": [
-          "israel-sqlr"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/Israel-SQlr/vitanuvio/releases/download/v1.0.2/VitaNuvio.vpk",
-            "size": 3134959,
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.2",
-    "catalog_version": "1.0.2",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -42745,217 +42735,5 @@
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org",
     "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "Rocroverss/The-Dark-Queen-Of-Mortholme-psvita",
-    "release_id": "409686651",
-    "tag": "v1.0",
-    "name": "v.1.0",
-    "url": "https://github.com/Rocroverss/The-Dark-Queen-Of-Mortholme-psvita/releases/tag/v1.0",
-    "published": "2026-10-11T13:28:15Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## Changelog v1.00:\r\n- First release.\r\n- The some shaders have been disabled.\r\n- Reflections are enabled.",
-    "assets": [
-      {
-        "name": "The-Dark-Queen-Of-Mortholme.vpk",
-        "size": 26360314,
-        "download_url": "https://github.com/Rocroverss/The-Dark-Queen-Of-Mortholme-psvita/releases/download/v1.0/The-Dark-Queen-Of-Mortholme.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Rocroverss",
-    "homebrew_name": "The Dark Queen of Mortholme",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-the-dark-queen-of-mortholme-psvita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of The Dark Queen Of Mortholme for PSVITA.",
-    "homebrew_long_description": "A patch for _The Dark Queen Of Mortholme_ to run on the PlayStation Vita. The Dark Queen Of Mortholme** is a game where you play as the Dark Queen—the most powerful being of your entire universe. Your lair is breached by an aspiring hero—a pitiful thing, easily crushed.",
-    "homebrew_id": "the-dark-queen-of-mortholme-psvita",
-    "homebrew_authors": [
-      "rocroverss"
-    ],
-    "homebrew_version": "1.0",
-    "catalog_apps": [
-      {
-        "id": "the-dark-queen-of-mortholme-psvita",
-        "name": "The Dark Queen of Mortholme",
-        "icon": "https://archive.org/download/psvitaalive-the-dark-queen-of-mortholme-psvita/icon0.png",
-        "category": "ports",
-        "description": "Port of The Dark Queen Of Mortholme for PSVITA.",
-        "long_description": "A patch for _The Dark Queen Of Mortholme_ to run on the PlayStation Vita. The Dark Queen Of Mortholme** is a game where you play as the Dark Queen—the most powerful being of your entire universe. Your lair is breached by an aspiring hero—a pitiful thing, easily crushed.",
-        "version": "1.0",
-        "version_date": "2026-10-11",
-        "author_ids": [
-          "rocroverss"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Rocroverss/The-Dark-Queen-Of-Mortholme-psvita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-the-dark-queen-of-mortholme-psvita/the-dark-queen-of-mortholme-psvita%20v1.0.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0",
-    "catalog_version": "1.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-the-dark-queen-of-mortholme-psvita/the-dark-queen-of-mortholme-psvita%20v1.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "DarthTigerson/ABSvita",
-    "release_id": "409639841",
-    "tag": "v0.1.2",
-    "name": "v0.1.2",
-    "url": "https://github.com/DarthTigerson/ABSvita/releases/tag/v0.1.2",
-    "published": "2026-10-11T11:58:53Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## Install\nDownload `ABSvita.vpk` below on your computer, copy it to your Vita with VitaShell's FTP server (SELECT) or USB mode, then select it in VitaShell and install. (The Vita can't open GitHub itself: its built-in certificates are too old.)\n\n\n## What's Changed\n* Added background playback support with BGM port, suspend/wake handlin… by @DarthTigerson in https://github.com/DarthTigerson/ABSvita/pull/1\n\n## New Contributors\n* @DarthTigerson made their first contribution in https://github.com/DarthTigerson/ABSvita/pull/1\n\n**Full Changelog**: https://github.com/DarthTigerson/ABSvita/compare/v0.1.1...v0.1.2",
-    "assets": [
-      {
-        "name": "ABSvita.vpk",
-        "size": 1948819,
-        "download_url": "https://github.com/DarthTigerson/ABSvita/releases/download/v0.1.2/ABSvita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "ABSvita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-absvita/icon0.png",
-    "homebrew_category": "media",
-    "homebrew_description": "Audiobook Shelf Client for Vita",
-    "homebrew_long_description": "An Audiobookshelf client for the PlayStation Vita. Stream your audiobooks from your own server, pick up where you left off, and keep your progress in sync with every other Audiobookshelf app.",
-    "homebrew_id": "absvita",
-    "homebrew_authors": [
-      "darthtigerson"
-    ],
-    "homebrew_version": "0.1.2",
-    "catalog_apps": [
-      {
-        "id": "absvita",
-        "name": "ABSvita",
-        "icon": "https://archive.org/download/psvitaalive-absvita/icon0.png",
-        "category": "media",
-        "description": "Audiobook Shelf Client for Vita",
-        "long_description": "An Audiobookshelf client for the PlayStation Vita. Stream your audiobooks from your own server, pick up where you left off, and keep your progress in sync with every other Audiobookshelf app.",
-        "version": "0.1.2",
-        "version_date": "2026-10-11",
-        "author_ids": [
-          "darthtigerson"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/DarthTigerson/ABSvita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-absvita/absvita%20v0.1.2.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.1.2",
-    "catalog_version": "0.1.2",
-    "archive_current_link": "https://archive.org/download/psvitaalive-absvita/absvita%20v0.1.2.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "inigosui/VitaCar",
-    "release_id": "409589117",
-    "tag": "v0.6.0",
-    "name": "VitaCar 0.6.0: idiomas, ajustes y mapa que se mueve",
-    "url": "https://github.com/inigosui/VitaCar/releases/tag/v0.6.0",
-    "published": "2026-10-11T10:13:40Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "**VitaCar ya habla tu idioma.** Español, inglés, francés, alemán e italiano, con ajustes de verdad que se comparten entre la Vita y el móvil. Además, el mapa ya se mueve con el dedo.\n\n*English:* VitaCar is now available in English, French, German and Italian, with real settings (mph, °F, 12-hour clock) shared between the Vita and the phone, and a map you can drag with your finger.\n\n## Novedades\n\n### Idiomas\n- La app de la Vita y la del móvil están en **español, inglés, francés, alemán e italiano**.\n- La primera vez cada una toma el **idioma del sistema**.\n- También se traducen las fechas, los días de la semana y las respuestas rápidas («I'm driving, I'll text you later.»).\n\n### Ajustes\n- **Vita:** Ajustes tiene opciones que se pueden cambiar: idioma, unidades (km/h o mph), temperatura (°C o °F) y reloj (24 o 12 horas con AM/PM). Al lado sigue el estado de la conexión.\n- **Móvil:** pantalla nueva de Ajustes (botón arriba a la derecha) con las mismas opciones.\n- **Se comparten:** lo cambias en uno y el otro se pone igual. Si se cambiaron en los dos estando desconectados, al conectar gana el cambio más reciente.\n- Las unidades se aplican en todo: velocidad del mapa, distancias de la ruta, tiempo, agenda y todas las horas.\n\n### Mapa\n- **Se mueve con el dedo.** Mientras lo exploras deja de seguirte y aparece un botón azul de ubicación bajo el zoom; tócalo (o pulsa X) para volver a tu posición.\n- El zoom actúa sobre lo que estás viendo, y al abrir Mapas vuelve a seguirte.\n\n### Puente para iPhone 0.2 (ESP32)\n- La **página de la pantalla** (Velocidad, Estado, Música) se cambia también **desde la Vita**: Ajustes › Pantalla de la placa. El botón BOOT sigue funcionando y la Vita se actualiza sola.\n- La pantalla usa el **idioma y las unidades** elegidos en la Vita y los recuerda al apagarla.\n\n## Instalación\n- `VitaCar.vpk`: PS Vita (VitaShell, HENkaku/Ensō). Se instala encima de la versión anterior; la agenda y el mapa guardados se mantienen.\n- `VitaCar.apk`: Android 8.0 o superior. **Hay que actualizarla** (los ajustes y las traducciones van en las dos apps).\n- `VitaCar-puente-ESP32-0.2.bin`: solo para iPhone. Se graba en la dirección `0x0`, igual que la 0.1; pasos en la [guía](https://github.com/inigosui/VitaCar/blob/main/docs/IPHONE.md).\n\n## Problemas conocidos\n- Al mover el mapa a una zona nueva, las teselas tardan un poco en cargar.\n- Las traducciones pueden tener algún fallo: si ves algo raro en tu idioma, abre un issue.\n",
-    "assets": [
-      {
-        "name": "VitaCar-puente-ESP32-0.2.bin",
-        "size": 1171712,
-        "download_url": "https://github.com/inigosui/VitaCar/releases/download/v0.6.0/VitaCar-puente-ESP32-0.2.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "VitaCar.apk",
-        "size": 793616,
-        "download_url": "https://github.com/inigosui/VitaCar/releases/download/v0.6.0/VitaCar.apk",
-        "content_type": "application/vnd.android.package-archive"
-      },
-      {
-        "name": "VitaCar.vpk",
-        "size": 2201427,
-        "download_url": "https://github.com/inigosui/VitaCar/releases/download/v0.6.0/VitaCar.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "inigosui",
-    "no_stable_release": true,
-    "homebrew_name": "VitaCar",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-vitacar/icon0.png",
-    "homebrew_category": "utilities",
-    "homebrew_description": "Use the Vita as a wireless companion display for a phone.",
-    "homebrew_long_description": "Use the Vita as a wireless companion display for a phone.",
-    "homebrew_id": "vitacar",
-    "homebrew_authors": [
-      "inigosui"
-    ],
-    "homebrew_version": "0.6.0",
-    "catalog_apps": [
-      {
-        "id": "vitacar",
-        "name": "VitaCar",
-        "icon": "https://archive.org/download/psvitaalive-vitacar/icon0.png",
-        "category": "utilities",
-        "description": "Use the Vita as a wireless companion display for a phone.",
-        "long_description": "Use the Vita as a wireless companion display for a phone.",
-        "version": "0.6.0",
-        "version_date": "2026-10-11",
-        "author_ids": [
-          "inigosui"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-vitacar/vitacar%20v0.6.0.vpk",
-            "size": 2201427,
-            "recommended": true
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/inigosui/VitaCar"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.6.0",
-    "catalog_version": "0.6.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-vitacar/vitacar%20v0.6.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   }
 ]
