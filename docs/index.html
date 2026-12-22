@@ -260,10 +260,10 @@
         </div>
       </div>
       <div class="stats">
-        <div class="stat"><strong>492</strong><span>apps con release</span></div>
-        <div class="stat"><strong class="green">438</strong><span>al día en PSVitaAlive</span></div>
-        <div class="stat"><strong>54</strong><span>pendientes</span></div>
-        <div class="stat"><strong>490</strong><span>GitHub</span></div>
+        <div class="stat"><strong>490</strong><span>apps con release</span></div>
+        <div class="stat"><strong class="green">431</strong><span>al día en PSVitaAlive</span></div>
+        <div class="stat"><strong>59</strong><span>pendientes</span></div>
+        <div class="stat"><strong>488</strong><span>GitHub</span></div>
         <div class="stat"><strong>2</strong><span>GitLab</span></div>
       </div>
     </section>
@@ -287,16 +287,16 @@
     </select>
     <select id="catalog-status" aria-label="Filtrar por actualización del catálogo">
       <option value="all">Todas las actualizaciones</option>
-      <option value="uptodate">✓ Al día en PSVitaAlive (438)</option>
-      <option value="pending">↻ Pendientes por actualizar (54)</option>
+      <option value="uptodate">✓ Al día en PSVitaAlive (431)</option>
+      <option value="pending">↻ Pendientes por actualizar (59)</option>
     </select>
     <select id="backup-status" aria-label="Filtrar por respaldo en Archive.org">
       <option value="all">Todos los respaldos</option>
-      <option value="needs-backup">Pendientes de respaldar (46)</option>
-      <option value="matched">✓ VPK en Archive.org (366)</option>
+      <option value="needs-backup">Pendientes de respaldar (47)</option>
+      <option value="matched">✓ VPK en Archive.org (363)</option>
       <option value="vpk_pending">Multimedia lista, VPK pendiente (0)</option>
-      <option value="missing">VPK sin respaldo detectado (40)</option>
-      <option value="outdated">Nueva versión sin respaldo (6)</option>
+      <option value="missing">VPK sin respaldo detectado (39)</option>
+      <option value="outdated">Nueva versión sin respaldo (8)</option>
       <option value="review">Revisar respaldo (78)</option>
       <option value="unknown">Sin ficha asociada (2)</option>
     </select>
@@ -306,105 +306,528 @@
 
   <main class="wrap" id="releases">
     
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="missing" data-search="infection infection palidino/vita-dot-hack-imoq v0.0.7 v0.0.7 ports .hack imoq series ported to ps vita">
+            <article class="card" data-platform="github" data-catalog="pending" data-backup="outdated" data-search="pac&#x27;n-jump pac&#x27;n-jump heyjonanderson/pacnjumpnative pac&#x27;n-jump native 0.9.2 (preliminary) v0.9.2 ports # pac&#x27;n-jump native 0.9.2 (preliminary)
+
+**this is a preliminary release.** the nintendo ds version, the wii u version, and the iphone and ipad browser build are basically untested. the ds and wii u builds have never run on a console, and the browser build has never run on an iphone. expect rough edges, and please report what you find.
+
+a port of pac&#x27;n-jump (namco, 2011), a mobile game that was pulled from the android and ios app stores. portable c99 core with an sdl3 shell. all 8 stages, menus, help and achievements are in.
+
+the release has none of the original game&#x27;s art, sound or level data. you bring your own copy of the original android apk (`com.namcobandaigames.pacnjump_and.apk`) and the game builds its data file from it, on the device or in your browser. if you misplaced your apk, someone on the internet may have archived it.
+
+## platforms
+
+| platform | how you get it | tested |
+| --- | --- | --- |
+| android | build an apk in your browser at the project page, or import on the phone https://heyjonanderson.github.io/pacnjumpnative/ | tested on an old lg g8 |
+| windows, macos, linux | download below, drag your apk onto the game window | built by ci. tested on windows w/ hdr, macos, and linux vm. steam deck untested |
+| nintendo 3ds | download the 3ds zip below, copy the `.cia` inside to your sd card, and install it with fbi. copy your apk to the sd card `sd:/3ds/pacnjump/` and it imports on the console on load | tested on azahar and new 3ds xl, with stereo 3d. original 3ds and 2ds untested |
+| wii u | download the wii u zip below, copy the `.wuhb` inside to `sd:/wiiu/apps/` and run it from aroma. the game data (`pnj.pack`) is made on a pc by importing your apk into the desktop app, then copied to `sd:/wiiu/apps/pnj/` | basically untested. built by ci and checked against the desktop build on a pc. never run on a console |
+| iphone, ipad, any browser | open the play page https://heyjonanderson.github.io/pacnjumpnative/play.html, choose your apk, and play. the game data is built in the browser and kept there | basically untested on iphone and ipad. built by ci and tried in desktop browsers only |
+| nintendo ds | download the ds zip below. it holds the rom and a txt on cutting your apk down to the ds data pack with the python tools in the repo | basically untested. built by ci and run in a pc test harness only, never on a ds |
+| sega dreamcast | build one cdi from your apk in your browser, on the project page https://heyjonanderson.github.io/pacnjumpnative/dreamcast.html | real console with mode, progressive and interlaced video on crts. vmu saves work. burned discs and pal consoles untested |
+| ps vita | download the vita zip below, install the `.vpk` inside with vitashell, then copy your apk into `ux0:data/jon/pnj/` | vita3k, real vita |
+
+## what is new in 0.9.2
+
+- wii u port (aroma). the tv and the gamepad show the same picture, and the gamepad touch screen works like a phone screen.
+- nintendo ds port. every menu control is on the touch screen, l + select swaps the two screens, and a one-file rom can carry its own game data. the download is the rom only. the game data has to be cut down from your apk with a few python tools, and the zip&#x27;s txt walks through it.
+- play in a browser, including on iphone and ipad. the play page builds the game data from your apk, keeps it in the browser, and runs the same game as the other versions. sound resumes after the page was in the background, and the iphone silent switch does not mute it.
+- closer to the original on the title screen and in the air. the title is silent until you tap, then the menu music starts. each letter of the logo chomps as it lands. ring platforms point outward from the ring, and every spinning sprite now turns the way it does in the original.
+- tilt steering on android and vita (options &gt; controls &gt; tilt). it follows the screen when it is rotated.
+- the stage music now carries on after a power-up and after you pause, instead of starting over.
+- 3ds builds again after the sound library&#x27;s upstream history was rewritten. the game itself is unchanged.
+
+## what came in 0.9.1
+
+- recomplauncher support for the desktop builds. the release files now include a `recomplauncher.json` so the launcher can start the game and show its settings (window or fullscreen, screen rotation, hdr). the project is not listed in the launcher yet, and the file has not been tested inside it.
+- the desktop downloads now carry the version and platform in their names, for example `pacnjump-v0.9.1-windows-x64.zip`, which is how the launcher looks for them. the contents are the same.
+- the 3ds and vita downloads are now zips (`pacnjump-v0.9.1-3ds.zip` and `pacnjump-v0.9.1-vita.zip`). each holds the `.cia` or `.vpk` plus a short txt on where to put the files.
+- the readme is rewritten for first-time readers, with a features list.
+
+## what came in 0.9.0
+
+- nintendo 3ds, ps vita, and sega dreamcast ports.
+- browser builders for android and dreamcast. your apk stays in your browser and is not uploaded.
+- 3ds: stereo 3d, menus and pause screen on the bottom screen, import progress on the top screen, and a clean app exit.
+- dreamcast: 60 fps with loading screens and tate. scores and preferences save to the vmu (about 1 block).
+- vita: tate mode, and both sticks steer.
+- the power-up jingle is decoded by the game&#x27;s own aac decoder, so it works in browsers with no aac support.
+- tate mode (rotated screen) on desktop, vita, and dreamcast.
+
+## known limits
+
+- analog sticks are read as a digital direction. true analog control is planned for every version.
+- the windows exe is unsigned, so smartscreen may warn the first time. macos needs the open anyway step on first launch.
+- the help pages come from the original game, so they describe its phone controls (touch and tilt), including on the dreamcast.
+- recomplauncher support is new. it has not been tested in the launcher yet.
+- tilt steering, the wii u port, the ds port, and the browser build on an iphone have not been tried on real hardware yet.
+- platforms marked untested above should work, but nobody has tried them. reports are welcome.">
               <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/psvitaalive-vita-dot-hack-imoq/icon0.png" alt="Icono de Infection" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/pacn-jump-ps-vita/icon0.png" alt="Icono de Pac'N-Jump" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
                 <div class="card-content">
                   <div class="card-top">
                     <div class="title-block">
-                      <div class="eyebrow">PORTS · GITHUB · Palidino/vita-dot-hack-imoq</div>
-                      <h2><a href="https://github.com/Palidino/vita-dot-hack-imoq/releases/tag/v0.0.7" target="_blank" rel="noopener">Infection</a></h2>
-                      <div class="release-name">v0.0.7</div>
+                      <div class="eyebrow">PORTS · GITHUB · heyjonanderson/PacNJumpNative</div>
+                      <h2><a href="https://github.com/heyjonanderson/PacNJumpNative/releases/tag/v0.9.2" target="_blank" rel="noopener">Pac'N-Jump</a></h2>
+                      <div class="release-name">Pac'N-Jump native 0.9.2 (preliminary)</div>
                     </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><span class="badge backup-missing" title="El VPK actual todavía no está enlazado desde Archive.org">VPK pendiente de respaldo</span></div>
+                    <div class="badges"><span class="badge catalog-pending">↻ Pendiente PSVitaAlive</span><span class="badge backup-outdated" title="Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente">Versión nueva sin respaldo</span></div>
                   </div>
                   <div class="meta">
-                    <span class="tag">v0.0.7</span>
-                    <span>2026-12-21 22:26 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: 0.0.7</span>
+                    <span class="tag">v0.9.2</span>
+                    <span>2026-12-22 03:08 UTC</span>
+                    <span class="catalog-version">PSVitaAlive: 0.9.1</span>
                   </div>
-                  <div class="catalog-detail">PSVitaAlive 0.0.7</div>
-                  <div class="catalog-detail">El VPK actual todavía no está enlazado desde Archive.org</div>
+                  <div class="catalog-detail">PSVitaAlive 0.9.1 → release v0.9.2 · Revisión manual: release sin VPK</div>
+                  <div class="catalog-detail">Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente</div>
                   
-                  <div class="body markdown-body"><p>.Hack IMOQ series ported to PS Vita</p>
+                  <div class="body markdown-body"><h1>Pac'N-Jump native 0.9.2 (preliminary)</h1>
+<p><strong>This is a preliminary release.</strong> The Nintendo DS version, the Wii U version, and the iPhone and iPad browser build are basically untested. The DS and Wii U builds have never run on a console, and the browser build has never run on an iPhone. Expect rough edges, and please report what you find.</p>
+<p>A port of Pac'N-Jump (Namco, 2011), a mobile game that was pulled from the Android and iOS app stores. Portable C99 core with an SDL3 shell. All 8 stages, menus, help and achievements are in.</p>
+<p>The release has none of the original game's art, sound or level data. You bring your own copy of the original Android APK (<code>com.namcobandaigames.pacnjump_and.apk</code>) and the game builds its data file from it, on the device or in your browser. If you misplaced your APK, someone on the INTERNET may have ARCHIVED it.</p>
+<h2>Platforms</h2>
+<table>
+<thead>
+<tr>
+  <th>Platform</th>
+  <th>How you get it</th>
+  <th>Tested</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Android</td>
+  <td>Build an APK in your browser at the project page, or import on the phone <a target="_blank" rel="noopener noreferrer" href="https://heyjonanderson.github.io/PacNJumpNative/">https://heyjonanderson.github.io/PacNJumpNative/</a></td>
+  <td>Tested on an old LG G8</td>
+</tr>
+<tr>
+  <td>Windows, macOS, Linux</td>
+  <td>Download below, drag your APK onto the game window</td>
+  <td>Built by CI. Tested on Windows w/ HDR, MacOS, and Linux VM. Steam Deck untested</td>
+</tr>
+<tr>
+  <td>Nintendo 3DS</td>
+  <td>Download the 3DS zip below, copy the <code>.cia</code> inside to your SD card, and install it with FBI. Copy your APK to the SD card <code>SD:/3ds/pacnjump/</code> and it imports on the console on load</td>
+  <td>Tested on Azahar and New 3DS XL, with stereo 3D. Original 3DS and 2DS untested</td>
+</tr>
+<tr>
+  <td>Wii U</td>
+  <td>Download the Wii U zip below, copy the <code>.wuhb</code> inside to <code>sd:/wiiu/apps/</code> and run it from Aroma. The game data (<code>pnj.pack</code>) is made on a PC by importing your APK into the desktop app, then copied to <code>sd:/wiiu/apps/pnj/</code></td>
+  <td>Basically untested. Built by CI and checked against the desktop build on a PC. Never run on a console</td>
+</tr>
+<tr>
+  <td>iPhone, iPad, any browser</td>
+  <td>Open the play page <a target="_blank" rel="noopener noreferrer" href="https://heyjonanderson.github.io/PacNJumpNative/play.html">https://heyjonanderson.github.io/PacNJumpNative/play.html</a>, choose your APK, and play. The game data is built in the browser and kept there</td>
+  <td>Basically untested on iPhone and iPad. Built by CI and tried in desktop browsers only</td>
+</tr>
+<tr>
+  <td>Nintendo DS</td>
+  <td>Download the DS zip below. It holds the ROM and a txt on cutting your APK down to the DS data pack with the Python tools in the repo</td>
+  <td>Basically untested. Built by CI and run in a PC test harness only, never on a DS</td>
+</tr>
+<tr>
+  <td>Sega Dreamcast</td>
+  <td>Build one CDI from your APK in your browser, on the project page <a target="_blank" rel="noopener noreferrer" href="https://heyjonanderson.github.io/PacNJumpNative/dreamcast.html">https://heyjonanderson.github.io/PacNJumpNative/dreamcast.html</a></td>
+  <td>Real console with MODE, progressive and interlaced video on CRTs. VMU saves work. Burned discs and PAL consoles untested</td>
+</tr>
+<tr>
+  <td>PS Vita</td>
+  <td>Download the Vita zip below, install the <code>.vpk</code> inside with VitaShell, then copy your APK into <code>ux0:data/jon/pnj/</code></td>
+  <td>Vita3K, Real Vita</td>
+</tr>
+</tbody>
+</table>
+<h2>What is new in 0.9.2</h2>
+<ul>
+<li>Wii U port (Aroma). The TV and the GamePad show the same picture, and the GamePad touch screen works like a phone screen.</li>
+<li>Nintendo DS port. Every menu control is on the touch screen, L + Select swaps the two screens, and a one-file ROM can carry its own game data. The download is the ROM only. The game data has to be cut down from your APK with a few Python tools, and the zip's txt walks through it.</li>
+<li>Play in a browser, including on iPhone and iPad. The play page builds the game data from your APK, keeps it in the browser, and runs the same game as the other versions. Sound resumes after the page was in the background, and the iPhone silent switch does not mute it.</li>
+<li>Closer to the original on the title screen and in the air. The title is silent until you tap, then the menu music starts. Each letter of the logo chomps as it lands. Ring platforms point outward from the ring, and every spinning sprite now turns the way it does in the original.</li>
+<li>Tilt steering on Android and Vita (Options &gt; Controls &gt; TILT). It follows the screen when it is rotated.</li>
+<li>The stage music now carries on after a power-up and after you pause, instead of starting over.</li>
+<li>3DS builds again after the sound library's upstream history was rewritten. The game itself is unchanged.</li>
+</ul>
+<h2>What came in 0.9.1</h2>
+<ul>
+<li>RecompLauncher support for the desktop builds. The release files now include a <code>recomplauncher.json</code> so the launcher can start the game and show its settings (window or fullscreen, screen rotation, HDR). The project is not listed in the launcher yet, and the file has not been tested inside it.</li>
+<li>The desktop downloads now carry the version and platform in their names, for example <code>PacNJump-v0.9.1-Windows-x64.zip</code>, which is how the launcher looks for them. The contents are the same.</li>
+<li>The 3DS and Vita downloads are now zips (<code>PacNJump-v0.9.1-3DS.zip</code> and <code>PacNJump-v0.9.1-Vita.zip</code>). Each holds the <code>.cia</code> or <code>.vpk</code> plus a short txt on where to put the files.</li>
+<li>The README is rewritten for first-time readers, with a features list.</li>
+</ul>
+<h2>What came in 0.9.0</h2>
+<ul>
+<li>Nintendo 3DS, PS Vita, and Sega Dreamcast ports.</li>
+<li>Browser builders for Android and Dreamcast. Your APK stays in your browser and is not uploaded.</li>
+<li>3DS: stereo 3D, menus and pause screen on the bottom screen, import progress on the top screen, and a clean app exit.</li>
+<li>Dreamcast: 60 fps with loading screens and tate. Scores and preferences save to the VMU (about 1 block).</li>
+<li>Vita: tate mode, and both sticks steer.</li>
+<li>The power-up jingle is decoded by the game's own AAC decoder, so it works in browsers with no AAC support.</li>
+<li>Tate mode (rotated screen) on desktop, Vita, and Dreamcast.</li>
+</ul>
+<h2>Known limits</h2>
+<ul>
+<li>Analog sticks are read as a digital direction. True analog control is planned for every version.</li>
+<li>The Windows exe is unsigned, so SmartScreen may warn the first time. macOS needs the Open Anyway step on first launch.</li>
+<li>The Help pages come from the original game, so they describe its phone controls (touch and tilt), including on the Dreamcast.</li>
+<li>RecompLauncher support is new. It has not been tested in the launcher yet.</li>
+<li>Tilt steering, the Wii U port, the DS port, and the browser build on an iPhone have not been tried on real hardware yet.</li>
+<li>Platforms marked untested above should work, but nobody has tried them. Reports are welcome.</li>
+</ul>
 </div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/Palidino/vita-dot-hack-imoq/releases/download/v0.0.7/Infection.vpk" target="_blank" rel="noopener">⬇ Infection.vpk · 8.6 MB</a></div>
+                  <div class="assets"><a class="btn primary" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-3DS.zip" target="_blank" rel="noopener">⬇ PacNJump-v0.9.2-3DS.zip · 657.6 KB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-DS.zip" target="_blank" rel="noopener">PacNJump-v0.9.2-DS.zip · 209.2 KB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-Linux-x64.tar.gz" target="_blank" rel="noopener">PacNJump-v0.9.2-Linux-x64.tar.gz · 1.9 MB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-macOS-universal.zip" target="_blank" rel="noopener">PacNJump-v0.9.2-macOS-universal.zip · 2.6 MB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-Vita.zip" target="_blank" rel="noopener">PacNJump-v0.9.2-Vita.zip · 1.1 MB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-WiiU.zip" target="_blank" rel="noopener">PacNJump-v0.9.2-WiiU.zip · 845.6 KB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-Windows-x64.zip" target="_blank" rel="noopener">PacNJump-v0.9.2-Windows-x64.zip · 1.8 MB</a></div>
                 </div>
               </div>
             </article>
             
 
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="review" data-search="touhou12.3vita hisoutensoku touhou12.3vita hisoutensoku botarguirix/touhou123vita touhou123vita beta 0.3.1 — traducción inglesa más completa v0.3.1-beta ports mejoras de la traducción al inglés y del logo sobre la beta 0.3.0.
+            <article class="card" data-platform="github" data-catalog="pending" data-backup="review" data-search="touhou12.3vita hisoutensoku touhou12.3vita hisoutensoku botarguirix/touhou123vita touhou123vita beta 0.3.2 — traducción inglesa completa (fase 3b) v0.3.2-beta ports fase 3b de la traducción al inglés: con ella, el parche th123e v1.1a funciona entero.
 
-fuentes: rama `recomp/rendimiento-p1`, commit 3d392af (pr #4, todavía sin unir a `main`). el vpk adjunto se compiló desde ese commit.
+fuentes: `main`, commit 98aa9a2. el vpk adjunto se compiló desde `main`; su `eboot.bin` es idéntico al probado en la consola.
 
 ## novedades
-- **fase 3 de la traducción (primera parte).** con `th123e.dll` del parche inglés v1.1a junto a `th123e.dat` en `ux0:data/touhou123vita/`, el juego aplica también los cambios de código del parche:
-  - las cadenas inglesas del exe: mensajes de inicio, replays, perfiles y menú de red;
-  - la maquetación del texto: letra de 16 px, lienzos y celdas más anchos y algunas posiciones;
-  - los cambios de fuente según el texto: winterthurcondensed y bitstream vera sans mono, además de monospatialmodswr.
+con `th123e.dat` y `th123e.dll` del parche en `ux0:data/touhou123vita/`:
+- **las descripciones de cartas ya no se cortan en las comas.** por ejemplo, la de &quot;left-handed folding fan&quot; terminaba en `if blocked\` y ahora continúa: &quot;if blocked, it causes a guard crush…&quot;.
+- **escapes del texto:** `\&#x27;`, `\&quot;`, `\\` y `\,` se muestran como el carácter.
+- **ancho de los cuadros de texto** según sus caracteres, sin contar las etiquetas `&lt;…&gt;`.
+- **ajustes menores del parche:** espaciado mínimo, texto sin etiquetas al formatearlo y un ajuste de posición.
 
-  el dll se lee como datos; nunca se ejecuta. sin él, el juego funciona como en la 0.3.0. `th123e-layout-off.txt` lo desactiva.
-- **logo del menú corregido:** ahora se ve completo, con la línea «12.3th touhou project».
+con esto se aplican todos los cambios de código del parche. las únicas excepciones son las que el port resuelve por su cuenta (fuentes y recursos) y un error del propio parche, que no se reproduce.
 
 ## estado (ps vita real, fw 3.65)
-- igual que la 0.3.0: 60 fps en combate (99,2 % de los pasos en 10 minutos de práctica) y carga de pelea en unos 24 s.
-- comprobado con esta versión: título, menús, menú de red con su texto en inglés y diálogos de story.
-- **aún no están:** el ancho proporcional de cada carácter, las comas dentro de los csv en inglés y tres ajustes menores del parche (fase 3b).
-- story y arcade completos y el juego en red siguen sin probarse.
+- 60 fps en combate y carga de pelea en unos 24 s, como en la 0.3.0.
+- según las pruebas del usuario: arcade y story se completan sin cuelgues, los mazos se editan y se guardan, y los replays se graban y se guardan.
+- **problemas conocidos:**
+  - en el editor de mazos, la columna equip / total sale amontonada y los nombres largos la invaden.
+  - las descripciones se parten a mitad de palabra.
+  - el juego en red no se ha probado entre dos vitas.
 
 ## requisitos
-los mismos de la 0.3.0. para el inglés, copia **`th123e.dat` y `th123e.dll`** de tu parche th123e v1.1a en `ux0:data/touhou123vita/`. el paquete no incluye ningún archivo del juego ni del parche.
+los mismos de la 0.3.1. el paquete no incluye ningún archivo del juego ni del parche.
 
-sha-256 de touhou123vita-beta-0.3.1.vpk:
-70572544c3fdab77eff916039a171d63e16feb3239de8189e3d82a459c331597">
+sha-256 de touhou123vita-beta-0.3.2.vpk:
+dfd4469d01c1289b06862f098ad090462f4c71e4971ecd82fcd8ae7c415bf372">
               <div class="card-layout">
                 <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/touhou-12-3-vita/icon0.png" alt="Icono de Touhou12.3Vita Hisoutensoku" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
                 <div class="card-content">
                   <div class="card-top">
                     <div class="title-block">
                       <div class="eyebrow">PORTS · GITHUB · Botarguirix/Touhou123Vita</div>
-                      <h2><a href="https://github.com/Botarguirix/Touhou123Vita/releases/tag/v0.3.1-beta" target="_blank" rel="noopener">Touhou12.3Vita Hisoutensoku</a></h2>
-                      <div class="release-name">Touhou123Vita beta 0.3.1 — traducción inglesa más completa</div>
+                      <h2><a href="https://github.com/Botarguirix/Touhou123Vita/releases/tag/v0.3.2-beta" target="_blank" rel="noopener">Touhou12.3Vita Hisoutensoku</a></h2>
+                      <div class="release-name">Touhou123Vita beta 0.3.2 — traducción inglesa completa (fase 3b)</div>
+                    </div>
+                    <div class="badges"><span class="badge catalog-pending">↻ Pendiente PSVitaAlive</span><span class="badge backup-review" title="La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org">Revisar VPK</span><span class="badge pre">PRE-RELEASE</span></div>
+                  </div>
+                  <div class="meta">
+                    <span class="tag">v0.3.2-beta</span>
+                    <span>2026-12-22 01:28 UTC</span>
+                    <span class="catalog-version">PSVitaAlive: 0.3.1-beta</span>
+                  </div>
+                  <div class="catalog-detail">PSVitaAlive 0.3.1-beta → release v0.3.2-beta</div>
+                  <div class="catalog-detail">La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org</div>
+                  
+                  <div class="body markdown-body"><p>Fase 3b de la traducción al inglés: con ella, el parche th123e v1.1a funciona entero.</p>
+<p>Fuentes: <code>main</code>, commit 98aa9a2. El VPK adjunto se compiló desde <code>main</code>; su <code>eboot.bin</code> es idéntico al probado en la consola.</p>
+<h2>Novedades</h2>
+<p>Con <code>th123e.dat</code> y <code>th123e.dll</code> del parche en <code>ux0:data/touhou123vita/</code>:</p>
+<ul>
+<li><strong>Las descripciones de cartas ya no se cortan en las comas.</strong> Por ejemplo, la de &quot;Left-handed Folding Fan&quot; terminaba en <code>If blocked\</code> y ahora continúa: &quot;If blocked, it causes a guard crush…&quot;.</li>
+<li><strong>Escapes del texto:</strong> <code>\'</code>, <code>\&quot;</code>, <code>\\</code> y <code>\,</code> se muestran como el carácter.</li>
+<li><strong>Ancho de los cuadros de texto</strong> según sus caracteres, sin contar las etiquetas <code>&lt;…&gt;</code>.</li>
+<li><strong>Ajustes menores del parche:</strong> espaciado mínimo, texto sin etiquetas al formatearlo y un ajuste de posición.</li>
+</ul>
+<p>Con esto se aplican todos los cambios de código del parche. Las únicas excepciones son las que el port resuelve por su cuenta (fuentes y recursos) y un error del propio parche, que no se reproduce.</p>
+<h2>Estado (PS Vita real, FW 3.65)</h2>
+<ul>
+<li>60 FPS en combate y carga de pelea en unos 24 s, como en la 0.3.0.</li>
+<li>Según las pruebas del usuario: Arcade y Story se completan sin cuelgues, los mazos se editan y se guardan, y los replays se graban y se guardan.</li>
+<li><strong>Problemas conocidos:</strong><ul>
+<li>En el editor de mazos, la columna Equip / Total sale amontonada y los nombres largos la invaden.</li>
+<li>Las descripciones se parten a mitad de palabra.</li>
+<li>El juego en red no se ha probado entre dos Vitas.</li>
+</ul>
+</li>
+</ul>
+<h2>Requisitos</h2>
+<p>Los mismos de la 0.3.1. El paquete no incluye ningún archivo del juego ni del parche.</p>
+<p>SHA-256 de Touhou123Vita-beta-0.3.2.vpk:
+dfd4469d01c1289b06862f098ad090462f4c71e4971ecd82fcd8ae7c415bf372</p>
+</div>
+                  <div class="assets"><a class="btn primary" href="https://github.com/Botarguirix/Touhou123Vita/releases/download/v0.3.2-beta/Touhou123Vita-beta-0.3.2.vpk" target="_blank" rel="noopener">⬇ Touhou123Vita-beta-0.3.2.vpk · 24.9 MB</a></div>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="card" data-platform="github" data-catalog="pending" data-backup="missing" data-search="infection infection palidino/vita-dot-hack-imoq v0.1.0 v0.1.0 ports .hack imoq series ported to ps vita">
+              <div class="card-layout">
+                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/psvitaalive-vita-dot-hack-imoq/icon0.png" alt="Icono de Infection" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="card-content">
+                  <div class="card-top">
+                    <div class="title-block">
+                      <div class="eyebrow">PORTS · GITHUB · Palidino/vita-dot-hack-imoq</div>
+                      <h2><a href="https://github.com/Palidino/vita-dot-hack-imoq/releases/tag/v0.1.0" target="_blank" rel="noopener">Infection</a></h2>
+                      <div class="release-name">v0.1.0</div>
+                    </div>
+                    <div class="badges"><span class="badge catalog-pending">↻ Pendiente PSVitaAlive</span><span class="badge backup-missing" title="El VPK actual todavía no está enlazado desde Archive.org">VPK pendiente de respaldo</span></div>
+                  </div>
+                  <div class="meta">
+                    <span class="tag">v0.1.0</span>
+                    <span>2026-12-22 01:27 UTC</span>
+                    <span class="catalog-version">PSVitaAlive: 0.0.7</span>
+                  </div>
+                  <div class="catalog-detail">PSVitaAlive 0.0.7 → release v0.1.0</div>
+                  <div class="catalog-detail">El VPK actual todavía no está enlazado desde Archive.org</div>
+                  
+                  <div class="body markdown-body"><p>.Hack IMOQ series ported to PS Vita</p>
+</div>
+                  <div class="assets"><a class="btn primary" href="https://github.com/Palidino/vita-dot-hack-imoq/releases/download/v0.1.0/dothack-imoq.vpk" target="_blank" rel="noopener">⬇ dothack-imoq.vpk · 9.4 MB</a></div>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="missing" data-search="tsukihime -a piece of blue glass moon- (ps vita port) tsukihime -a piece of blue glass moon- (ps vita port) atspwang618/tsik-vita 0.15 0.15 ports 版本	主要优化
+
+1.基础减负：
+减少粒子裁切、缓存键计算等 cpu 开销；
+跳过被不透明背景完全遮住的绘制；
+减少视频播放的重复同步；
+默认关闭昂贵的完整性能采样，保留普通日志。
+
+2.预加载与重场景优化：
+修复大型纹理预加载受预算限制的问题；
+增加内存余量检查和受控回退；
+检测持续低帧，复用稳定背景；
+减少分色重影中的一次画面复制。
+
+3.战斗分组复用：
+修复同一帧内缓冲区重复使用导致的缓存失效；
+支持稳定战斗分组前缀复用；
+缓存遮罩、裁切不可见区域，减少重复绘制；增加轻量慢帧统计。
+
+4.动态战斗与大型音效：
+支持“前面动态、后面静态”的独立像素组复用；
+减少双组战斗的渲染目标切换；
+减少分色重影被覆盖区域的绘制；
+大型音效改为压缩驻留、分块解码，降低内存需求；
+细分资源准备、渲染执行和显示耗时。">
+              <div class="card-layout">
+                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/psvitaalive-tsik-vita-knif00541/icon0.png" alt="Icono de TSUKIHIME -A piece of blue glass moon- (PS Vita Port)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="card-content">
+                  <div class="card-top">
+                    <div class="title-block">
+                      <div class="eyebrow">PORTS · GITHUB · ATSPwang618/tsik-vita</div>
+                      <h2><a href="https://github.com/ATSPwang618/tsik-vita/releases/tag/0.15" target="_blank" rel="noopener">TSUKIHIME -A piece of blue glass moon- (PS Vita Port)</a></h2>
+                      <div class="release-name">0.15</div>
+                    </div>
+                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><span class="badge backup-missing" title="El VPK actual todavía no está enlazado desde Archive.org">VPK pendiente de respaldo</span></div>
+                  </div>
+                  <div class="meta">
+                    <span class="tag">0.15</span>
+                    <span>2026-12-22 01:24 UTC</span>
+                    <span class="catalog-version">PSVitaAlive: 0.15</span>
+                  </div>
+                  <div class="catalog-detail">PSVitaAlive 0.15</div>
+                  <div class="catalog-detail">El VPK actual todavía no está enlazado desde Archive.org</div>
+                  
+                  <div class="body markdown-body"><p>版本	主要优化</p>
+<p>1.基础减负：
+减少粒子裁切、缓存键计算等 CPU 开销；
+跳过被不透明背景完全遮住的绘制；
+减少视频播放的重复同步；
+默认关闭昂贵的完整性能采样，保留普通日志。</p>
+<p>2.预加载与重场景优化：
+修复大型纹理预加载受预算限制的问题；
+增加内存余量检查和受控回退；
+检测持续低帧，复用稳定背景；
+减少分色重影中的一次画面复制。</p>
+<p>3.战斗分组复用：
+修复同一帧内缓冲区重复使用导致的缓存失效；
+支持稳定战斗分组前缀复用；
+缓存遮罩、裁切不可见区域，减少重复绘制；增加轻量慢帧统计。</p>
+<p>4.动态战斗与大型音效：
+支持“前面动态、后面静态”的独立像素组复用；
+减少双组战斗的渲染目标切换；
+减少分色重影被覆盖区域的绘制；
+大型音效改为压缩驻留、分块解码，降低内存需求；
+细分资源准备、渲染执行和显示耗时。</p>
+</div>
+                  <div class="assets"><a class="btn primary" href="https://github.com/ATSPwang618/tsik-vita/releases/download/0.15/tsuk-vita-0.15.vpk" target="_blank" rel="noopener">⬇ tsuk-vita-0.15.vpk · 14.5 MB</a></div>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="review" data-search="ethornell ethornell xmoezzz/ethornell-rs ethornell rolling (28c5294) pre-release games rolling build from commit 28c5294b80d554e6c7e6d49f6d16d9994b6bc66d.">
+              <div class="card-layout">
+                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png" alt="Icono de Ethornell" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="card-content">
+                  <div class="card-top">
+                    <div class="title-block">
+                      <div class="eyebrow">GAMES · GITHUB · xmoezzz/ethornell-rs</div>
+                      <h2><a href="https://github.com/xmoezzz/ethornell-rs/releases/tag/pre-release" target="_blank" rel="noopener">Ethornell</a></h2>
+                      <div class="release-name">ethornell rolling (28c5294)</div>
                     </div>
                     <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><span class="badge backup-review" title="La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org">Revisar VPK</span><span class="badge pre">PRE-RELEASE</span></div>
                   </div>
                   <div class="meta">
-                    <span class="tag">v0.3.1-beta</span>
-                    <span>2026-12-21 22:18 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: 0.3.1-beta</span>
+                    <span class="tag">pre-release</span>
+                    <span>2026-12-22 01:15 UTC</span>
+                    <span class="catalog-version">PSVitaAlive: pre-release</span>
                   </div>
-                  <div class="catalog-detail">PSVitaAlive 0.3.1-beta</div>
+                  <div class="catalog-detail">PSVitaAlive pre-release</div>
                   <div class="catalog-detail">La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org</div>
                   
-                  <div class="body markdown-body"><p>Mejoras de la traducción al inglés y del logo sobre la beta 0.3.0.</p>
-<p>Fuentes: rama <code>recomp/rendimiento-p1</code>, commit 3d392af (PR #4, todavía sin unir a <code>main</code>). El VPK adjunto se compiló desde ese commit.</p>
-<h2>Novedades</h2>
-<ul>
-<li><p><strong>Fase 3 de la traducción (primera parte).</strong> Con <code>th123e.dll</code> del parche inglés v1.1a junto a <code>th123e.dat</code> en <code>ux0:data/touhou123vita/</code>, el juego aplica también los cambios de código del parche:</p>
-<ul>
-<li>las cadenas inglesas del EXE: mensajes de inicio, replays, perfiles y menú de red;</li>
-<li>la maquetación del texto: letra de 16 px, lienzos y celdas más anchos y algunas posiciones;</li>
-<li>los cambios de fuente según el texto: WinterthurCondensed y Bitstream Vera Sans Mono, además de MonoSpatialModSWR.</li>
-</ul>
-<p>El DLL se lee como datos; nunca se ejecuta. Sin él, el juego funciona como en la 0.3.0. <code>th123e-layout-off.txt</code> lo desactiva.</p>
-</li>
-<li><p><strong>Logo del menú corregido:</strong> ahora se ve completo, con la línea «12.3th Touhou Project».</p>
-</li>
-</ul>
-<h2>Estado (PS Vita real, FW 3.65)</h2>
-<ul>
-<li>Igual que la 0.3.0: 60 FPS en combate (99,2 % de los pasos en 10 minutos de Práctica) y carga de pelea en unos 24 s.</li>
-<li>Comprobado con esta versión: título, menús, menú de red con su texto en inglés y diálogos de Story.</li>
-<li><strong>Aún no están:</strong> el ancho proporcional de cada carácter, las comas dentro de los CSV en inglés y tres ajustes menores del parche (fase 3b).</li>
-<li>Story y Arcade completos y el juego en red siguen sin probarse.</li>
-</ul>
-<h2>Requisitos</h2>
-<p>Los mismos de la 0.3.0. Para el inglés, copia <strong><code>th123e.dat</code> y <code>th123e.dll</code></strong> de tu parche th123e v1.1a en <code>ux0:data/touhou123vita/</code>. El paquete no incluye ningún archivo del juego ni del parche.</p>
-<p>SHA-256 de Touhou123Vita-beta-0.3.1.vpk:
-70572544c3fdab77eff916039a171d63e16feb3239de8189e3d82a459c331597</p>
+                  <div class="body markdown-body"><p>Rolling build from commit 28c5294b80d554e6c7e6d49f6d16d9994b6bc66d.</p>
 </div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/Botarguirix/Touhou123Vita/releases/download/v0.3.1-beta/Touhou123Vita-beta-0.3.1.vpk" target="_blank" rel="noopener">⬇ Touhou123Vita-beta-0.3.1.vpk · 24.9 MB</a></div>
+                  <div class="assets"><a class="btn primary" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-psvita.vpk" target="_blank" rel="noopener">⬇ ethornell-psvita.vpk · 7.0 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-android.apk" target="_blank" rel="noopener">ethornell-android.apk · 76.9 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-ios-unsigned.ipa" target="_blank" rel="noopener">ethornell-ios-unsigned.ipa · 10.8 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-aarch64.tar.gz" target="_blank" rel="noopener">ethornell-linux-aarch64.tar.gz · 15.7 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-x86_64.tar.gz" target="_blank" rel="noopener">ethornell-linux-x86_64.tar.gz · 15.7 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.tar.gz" target="_blank" rel="noopener">ethornell-macos-universal.tar.gz · 26.1 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.zip" target="_blank" rel="noopener">ethornell-macos-universal.zip · 26.1 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-switch.nro" target="_blank" rel="noopener">ethornell-switch.nro · 9.6 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-web.zip" target="_blank" rel="noopener">ethornell-web.zip · 7.3 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-windows-x86_64.zip" target="_blank" rel="noopener">ethornell-windows-x86_64.zip · 13.4 MB</a></div>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="card" data-platform="github" data-catalog="pending" data-backup="missing" data-search="resident evil resident evil kiddrwxssj/biohazard-vita biohazard-vita 1.1 1.1 ports brings the port up to v1.4.3 of the pc project it&#x27;s based on.
+
+new from upstream:
+
+- options on the title screen: change the buttons, game mode, region, skip any movie, western difficulty, outfits and bonus weapons
+- sega saturn mode and the battle game (needs a `saturn/` folder made from your own disc, see the readme)
+- 16 save slots, showing the mode and date of each save
+- plenty of game fixes from the pc side
+
+on the vita side:
+
+- the mod manager can pick saturn mode too
+- the options menu only shows what makes sense on a vita, with vita button names
+- the title menu font comes in the vpk, so there&#x27;s nothing extra to copy
+
+heads up: i haven&#x27;t been able to try this one on a real console yet. the menus, button changes and the load screen were checked in an emulator, but not actual gameplay, sound or saturn mode. back up your `save` folder first, and if something breaks open an issue and go back to 1.0.
+
+to update, install the vpk over the old one. your data and saves stay where they are.">
+              <div class="card-layout">
+                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/biohazard-vita/e03739176d4328a1a1f849ad02e5acf9e54ca39c9eeeb2f1a30903ff916b03f9.png" alt="Icono de Resident Evil" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="card-content">
+                  <div class="card-top">
+                    <div class="title-block">
+                      <div class="eyebrow">PORTS · GITHUB · KiddRwxSsj/biohazard-vita</div>
+                      <h2><a href="https://github.com/KiddRwxSsj/biohazard-vita/releases/tag/1.1" target="_blank" rel="noopener">Resident Evil</a></h2>
+                      <div class="release-name">biohazard-vita 1.1</div>
+                    </div>
+                    <div class="badges"><span class="badge catalog-pending">↻ Pendiente PSVitaAlive</span><span class="badge backup-missing" title="El VPK actual todavía no está enlazado desde Archive.org">VPK pendiente de respaldo</span></div>
+                  </div>
+                  <div class="meta">
+                    <span class="tag">1.1</span>
+                    <span>2026-12-21 23:05 UTC</span>
+                    <span class="catalog-version">PSVitaAlive: 1.0</span>
+                  </div>
+                  <div class="catalog-detail">PSVitaAlive 1.0 → release 1.1</div>
+                  <div class="catalog-detail">El VPK actual todavía no está enlazado desde Archive.org</div>
+                  
+                  <div class="body markdown-body"><p>Brings the port up to v1.4.3 of the PC project it's based on.</p>
+<p>New from upstream:</p>
+<ul>
+<li>OPTIONS on the title screen: change the buttons, game mode, region, skip any movie, western difficulty, outfits and bonus weapons</li>
+<li>Sega Saturn mode and the Battle Game (needs a <code>SATURN/</code> folder made from your own disc, see the README)</li>
+<li>16 save slots, showing the mode and date of each save</li>
+<li>plenty of game fixes from the PC side</li>
+</ul>
+<p>On the Vita side:</p>
+<ul>
+<li>the mod manager can pick Saturn mode too</li>
+<li>the options menu only shows what makes sense on a Vita, with Vita button names</li>
+<li>the title menu font comes in the VPK, so there's nothing extra to copy</li>
+</ul>
+<p>Heads up: I haven't been able to try this one on a real console yet. The menus, button changes and the load screen were checked in an emulator, but not actual gameplay, sound or Saturn mode. Back up your <code>SAVE</code> folder first, and if something breaks open an issue and go back to 1.0.</p>
+<p>To update, install the VPK over the old one. Your data and saves stay where they are.</p>
+</div>
+                  <div class="assets"><a class="btn primary" href="https://github.com/KiddRwxSsj/biohazard-vita/releases/download/1.1/biohazard-vita.1.1.vpk" target="_blank" rel="noopener">⬇ biohazard-vita.1.1.vpk · 5.6 MB</a></div>
+                </div>
+              </div>
+            </article>
+            
+
+            <article class="card" data-platform="github" data-catalog="pending" data-backup="outdated" data-search="superchix &#x27;76 superchix &#x27;76 mctery/superchix76-vita superchix &#x27;76 for ps vita 0.5 v0.5 ports the red hub of the speedometer needle is round again, and the log says more if the picture stops in a race.
+
+an unofficial fan port, made without permission from the rights holder. these files contain translated game code, and the installer contains game artwork. the game files are not included.
+
+## changes since version 0.4
+
+- in races the needle of the speedometer was bent when it leaned, its red hub was an oval, and it pointed a few degrees beside the speed. the port now keeps it straight at every angle, with a round hub, as the game draws it at 640x480.
+- if the picture stops for 3 seconds in a race, the port writes what it is doing to `ux0:/data/superchix76/sc76.log`. this is for a rare hang seen once with version 0.4, after a crash: the picture stood still and the sound went on. its cause is not known yet. if it happens, that file shows what the port was doing.
+
+the frame rate is the same as with version 0.4: 60 fps, with short drops in a few heavy places. the game is still installed from the image of your own cd.
+
+## install
+
+1. copy `superchix76.vpk` to the vita and install it with vitashell. it can go over an older version. saves are kept.
+2. if the game is not installed yet, copy the image of your own cd (`.cue` and `.bin`) to `ux0:/data/superchix76/`. make the folder if it is not there. it is not part of this release.
+3. optional: install [capunlocker](https://github.com/graphenect/capunlocker), so that the port can use the fourth processor core.
+
+## files
+
+| file | purpose |
+|---|---|
+| `superchix76.vpk` | installer |
+| `sc76.elf` | symbols of this version, for reading a `psp2core` file after a crash. not needed on the vita |
+| `sha256sums.txt` | checksums |">
+              <div class="card-layout">
+                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png" alt="Icono de SuperChix '76" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="card-content">
+                  <div class="card-top">
+                    <div class="title-block">
+                      <div class="eyebrow">PORTS · GITHUB · mctery/superchix76-vita</div>
+                      <h2><a href="https://github.com/mctery/superchix76-vita/releases/tag/v0.5" target="_blank" rel="noopener">SuperChix '76</a></h2>
+                      <div class="release-name">SuperChix '76 for PS Vita 0.5</div>
+                    </div>
+                    <div class="badges"><span class="badge catalog-pending">↻ Pendiente PSVitaAlive</span><span class="badge backup-outdated" title="Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente">Versión nueva sin respaldo</span><span class="badge pre">PRE-RELEASE</span></div>
+                  </div>
+                  <div class="meta">
+                    <span class="tag">v0.5</span>
+                    <span>2026-12-21 22:45 UTC</span>
+                    <span class="catalog-version">PSVitaAlive: 0.4</span>
+                  </div>
+                  <div class="catalog-detail">PSVitaAlive 0.4 → release v0.5</div>
+                  <div class="catalog-detail">Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente</div>
+                  
+                  <div class="body markdown-body"><p>The red hub of the speedometer needle is round again, and the log says more if the picture stops in a race.</p>
+<p>An unofficial fan port, made without permission from the rights holder. These files contain translated game code, and the installer contains game artwork. The game files are not included.</p>
+<h2>Changes since version 0.4</h2>
+<ul>
+<li>In races the needle of the speedometer was bent when it leaned, its red hub was an oval, and it pointed a few degrees beside the speed. The port now keeps it straight at every angle, with a round hub, as the game draws it at 640x480.</li>
+<li>If the picture stops for 3 seconds in a race, the port writes what it is doing to <code>ux0:/data/SuperChix76/sc76.log</code>. This is for a rare hang seen once with version 0.4, after a crash: the picture stood still and the sound went on. Its cause is not known yet. If it happens, that file shows what the port was doing.</li>
+</ul>
+<p>The frame rate is the same as with version 0.4: 60 fps, with short drops in a few heavy places. The game is still installed from the image of your own CD.</p>
+<h2>Install</h2>
+<ol>
+<li>Copy <code>SuperChix76.vpk</code> to the Vita and install it with VitaShell. It can go over an older version. Saves are kept.</li>
+<li>If the game is not installed yet, copy the image of your own CD (<code>.cue</code> and <code>.bin</code>) to <code>ux0:/data/SuperChix76/</code>. Make the folder if it is not there. It is not part of this release.</li>
+<li>Optional: install <a target="_blank" rel="noopener noreferrer" href="https://github.com/GrapheneCt/CapUnlocker">CapUnlocker</a>, so that the port can use the fourth processor core.</li>
+</ol>
+<h2>Files</h2>
+<table>
+<thead>
+<tr>
+  <th>File</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>SuperChix76.vpk</code></td>
+  <td>Installer</td>
+</tr>
+<tr>
+  <td><code>sc76.elf</code></td>
+  <td>Symbols of this version, for reading a <code>psp2core</code> file after a crash. Not needed on the Vita</td>
+</tr>
+<tr>
+  <td><code>SHA256SUMS.txt</code></td>
+  <td>Checksums</td>
+</tr>
+</tbody>
+</table>
+</div>
+                  <div class="assets"><a class="btn primary" href="https://github.com/mctery/superchix76-vita/releases/download/v0.5/SuperChix76.vpk" target="_blank" rel="noopener">⬇ SuperChix76.vpk · 4.6 MB</a><a class="btn" href="https://github.com/mctery/superchix76-vita/releases/download/v0.5/sc76.elf" target="_blank" rel="noopener">sc76.elf · 9.8 MB</a><a class="btn" href="https://github.com/mctery/superchix76-vita/releases/download/v0.5/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt · 157.0 B</a></div>
                 </div>
               </div>
             </article>
@@ -784,62 +1207,6 @@ full instructions are in the [readme](https://github.com/jimbob4000/vita-return-
             </article>
             
 
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="missing" data-search="tsukihime -a piece of blue glass moon- (ps vita port) tsukihime -a piece of blue glass moon- (ps vita port) atspwang618/tsik-vita 0.14 0.14 ports 1. 全屏背景遮挡剔除
-之前部分剧情即使前面的图片已经完全覆盖了后面的背景，gpu 仍然会绘制被遮挡的内容。
-现在增加了 dxt1 纹理不透明检测：
-- 完全不透明且覆盖整个屏幕时，跳过符合条件的底层绘制。
-- 半透明、淡入淡出、画面露边时保留原绘制流程。
-- 图片重新加载后重新验证，防止错误复用。
-2. 减少视频 gpu 同步等待
-优化了标题动态背景及影片播放时的纹理重新绑定。
-以前即使上一帧已经处理完毕，也会再次等待 gpu。现在只有确认上一帧采样已经完成时，才跳过这次重复等待。
-保留必要的 gpu 同步保护，避免解码器过早回收视频缓冲区。
-3. 进一步降低底层性能统计开销
-关闭不必要的计时操作，同时保留手动开启性能采样的功能。">
-              <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/psvitaalive-tsik-vita-knif00541/icon0.png" alt="Icono de TSUKIHIME -A piece of blue glass moon- (PS Vita Port)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
-                <div class="card-content">
-                  <div class="card-top">
-                    <div class="title-block">
-                      <div class="eyebrow">PORTS · GITHUB · ATSPwang618/tsik-vita</div>
-                      <h2><a href="https://github.com/ATSPwang618/tsik-vita/releases/tag/0.14" target="_blank" rel="noopener">TSUKIHIME -A piece of blue glass moon- (PS Vita Port)</a></h2>
-                      <div class="release-name">0.14</div>
-                    </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><span class="badge backup-missing" title="El VPK actual todavía no está enlazado desde Archive.org">VPK pendiente de respaldo</span></div>
-                  </div>
-                  <div class="meta">
-                    <span class="tag">0.14</span>
-                    <span>2026-12-21 19:09 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: 0.15</span>
-                  </div>
-                  <div class="catalog-detail">PSVitaAlive 0.15</div>
-                  <div class="catalog-detail">El VPK actual todavía no está enlazado desde Archive.org</div>
-                  
-                  <div class="body markdown-body"><ol>
-<li>全屏背景遮挡剔除
-之前部分剧情即使前面的图片已经完全覆盖了后面的背景，GPU 仍然会绘制被遮挡的内容。
-现在增加了 DXT1 纹理不透明检测：</li>
-</ol>
-<ul>
-<li>完全不透明且覆盖整个屏幕时，跳过符合条件的底层绘制。</li>
-<li>半透明、淡入淡出、画面露边时保留原绘制流程。</li>
-<li>图片重新加载后重新验证，防止错误复用。</li>
-</ul>
-<ol>
-<li>减少视频 GPU 同步等待
-优化了标题动态背景及影片播放时的纹理重新绑定。
-以前即使上一帧已经处理完毕，也会再次等待 GPU。现在只有确认上一帧采样已经完成时，才跳过这次重复等待。
-保留必要的 GPU 同步保护，避免解码器过早回收视频缓冲区。</li>
-<li>进一步降低底层性能统计开销
-关闭不必要的计时操作，同时保留手动开启性能采样的功能。</li>
-</ol>
-</div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/ATSPwang618/tsik-vita/releases/download/0.14/tsuk-vita-0.14.vpk" target="_blank" rel="noopener">⬇ tsuk-vita-0.14.vpk · 14.4 MB</a></div>
-                </div>
-              </div>
-            </article>
-            
-
             <article class="card" data-platform="github" data-catalog="uptodate" data-backup="matched" data-search="brewstore brewstore theherogac/brewstorevita 1.09 1.09 utilities added
 discover showcase screen : added a new discover home tile  opening a curated storefront with a 5-slot hero spotlight banner (new spotlight, most popular, game pick, essential pick, psp spotlight / plugin &amp; dev, switchable via l/r, swipe, or tap dots, showing real app icon, badges, cleaned downloads/version/status panel, and cached description blurb) alongside a scrollable 3-column ultime uscite latest-releases grid (x open, tri / all new &gt; for full list, sqr live refresh, full front-touch support).
 fixed
@@ -874,7 +1241,7 @@ Text &amp; badge overlap prevention</p>
             </article>
             
 
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="missing" data-search="fifa street 2 fifa street 2 vitarchy/fifa-street-2-vita fifa street 2 for ps vita 1.0 v1.0 ports **fifa street 2 for ps vita 1.0**: a native port of the psp game, made by statically recompiling its executable with psprecomp. it is not an emulator.
+            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="matched" data-search="fifa street 2 fifa street 2 vitarchy/fifa-street-2-vita fifa street 2 for ps vita 1.0 v1.0 ports **fifa street 2 for ps vita 1.0**: a native port of the psp game, made by statically recompiling its executable with psprecomp. it is not an emulator.
 
 **why this game?**
 i spent countless hours as a kid playing fifa street on the ps2, and it&#x27;s always stuck with me. the psp version never got the care it deserved back when it was made: it ran at 30 fps and looked rough even for its time. the vita can do so much better, so i wanted to give it the version it deserves: smooth 60 fps matches, hd textures and the 2006 kits, playing natively on the handheld.
@@ -905,7 +1272,7 @@ open the zip in vitashell, copy the `fifast` folder inside it and paste it into 
 **credits and licences**
 built on psprecomp and burnout legends vita (mit). the vpk includes vitagl and vitashark by rinnegatamante (lgpl-3.0), sceshacccgext (lgpl-2.1), ffmpeg&#x27;s atrac decoder via ppsspp (lgpl-2.1) and math-neon (mit). licence texts are in `licenses/` and the full source and build script are in this repository, so the vpk can be rebuilt with modified versions of those libraries.">
               <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/vitarchy/fifa-street-2-vita/main/profile/vita/icon0.png" alt="Icono de FIFA Street 2" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/psvitaalive-fifa-street-2-vita-fifs00264/icon0.png" alt="Icono de FIFA Street 2" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
                 <div class="card-content">
                   <div class="card-top">
                     <div class="title-block">
@@ -913,7 +1280,7 @@ built on psprecomp and burnout legends vita (mit). the vpk includes vitagl and v
                       <h2><a href="https://github.com/vitarchy/fifa-street-2-vita/releases/tag/v1.0" target="_blank" rel="noopener">FIFA Street 2</a></h2>
                       <div class="release-name">FIFA Street 2 for PS Vita 1.0</div>
                     </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><span class="badge backup-missing" title="El VPK actual todavía no está enlazado desde Archive.org">VPK pendiente de respaldo</span></div>
+                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><a class="badge backup-matched" href="https://archive.org/download/psvitaalive-fifa-street-2-vita-fifs00264/fifa-street-2-vita%20v1.0.vpk" target="_blank" rel="noopener noreferrer" title="Descarga principal en Archive.org con nombre de versión coincidente (no verificado)">VPK en Archive.org</a></div>
                   </div>
                   <div class="meta">
                     <span class="tag">v1.0</span>
@@ -921,7 +1288,7 @@ built on psprecomp and burnout legends vita (mit). the vpk includes vitagl and v
                     <span class="catalog-version">PSVitaAlive: 1.0</span>
                   </div>
                   <div class="catalog-detail">PSVitaAlive 1.0</div>
-                  <div class="catalog-detail">El VPK actual todavía no está enlazado desde Archive.org</div>
+                  <div class="catalog-detail">Descarga principal en Archive.org con nombre de versión coincidente (no verificado)</div>
                   
                   <div class="body markdown-body"><p><strong>FIFA Street 2 for PS Vita 1.0</strong>: a native port of the PSP game, made by statically recompiling its executable with PSPRecomp. It is not an emulator.</p>
 <p><strong>Why this game?</strong>
@@ -2292,97 +2659,6 @@ vitanuvio is free. if you&#x27;d like to support my family and future developmen
 </ul>
 </div>
                   <div class="assets"><a class="btn primary" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-psvita.vpk" target="_blank" rel="noopener">⬇ AliceHub-ed4bf1d-psvita.vpk · 37.7 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-arm64-v8a.apk" target="_blank" rel="noopener">AliceHub-ed4bf1d-arm64-v8a.apk · 27.3 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-ios-unsigned.ipa" target="_blank" rel="noopener">AliceHub-ed4bf1d-ios-unsigned.ipa · 31.5 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-linux-x86_64.flatpak" target="_blank" rel="noopener">AliceHub-ed4bf1d-linux-x86_64.flatpak · 24.2 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-macos-arm64.zip" target="_blank" rel="noopener">AliceHub-ed4bf1d-macos-arm64.zip · 34.0 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-macos-x86_64.zip" target="_blank" rel="noopener">AliceHub-ed4bf1d-macos-x86_64.zip · 34.9 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-ohos-unsigned.hap" target="_blank" rel="noopener">AliceHub-ed4bf1d-ohos-unsigned.hap · 36.6 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-steamdeck-x86_64.AppImage" target="_blank" rel="noopener">AliceHub-ed4bf1d-steamdeck-x86_64.AppImage · 29.6 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-switch.zip" target="_blank" rel="noopener">AliceHub-ed4bf1d-switch.zip · 41.9 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-web-wasm.zip" target="_blank" rel="noopener">AliceHub-ed4bf1d-web-wasm.zip · 24.1 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/AliceHub-ed4bf1d-windows-x86_64-setup.exe" target="_blank" rel="noopener">AliceHub-ed4bf1d-windows-x86_64-setup.exe · 78.0 MB</a><a class="btn" href="https://github.com/TomorrowX6/AliceHub/releases/download/ed4bf1d/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt · 1.1 KB</a></div>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="matched" data-search="superchix &#x27;76 superchix &#x27;76 mctery/superchix76-vita superchix &#x27;76 for ps vita 0.4 v0.4 ports the port installs the game from the image of your own cd at the first start. copying the installed game folder from a pc is no longer needed.
-
-an unofficial fan port, made without permission from the rights holder. these files contain translated game code, and the installer contains game artwork. the game files are not included.
-
-## changes since version 0.3
-
-- copy the image of your superchix &#x27;76 cd (`.cue` and `.bin`) to `ux0:/data/superchix76/` and start the game. it installs the game from the cd&#x27;s own setup files: 1,166 files, 23 mb, each compared with its sha-256. a progress bar is shown.
-- if the image is incomplete or a file does not match, nothing is started and a message says what is wrong. the next start tries again.
-- files that are already there with the right size are not written again. progress and settings are kept.
-- an installed game folder copied from a pc, as with version 0.3, still works.
-
-races run at 60 fps as in version 0.3.
-
-## install
-
-1. copy `superchix76.vpk` to the vita and install it with vitashell. it can go over an older version. saves are kept.
-2. copy the image of your own cd (`.cue` and `.bin`) to `ux0:/data/superchix76/`. make the folder if it is not there. it is not part of this release.
-3. optional: install [capunlocker](https://github.com/graphenect/capunlocker), so that the port can use the fourth processor core.
-
-## files
-
-| file | purpose |
-|---|---|
-| `superchix76.vpk` | installer |
-| `sc76.elf` | symbols of this version, for reading a `psp2core` file after a crash. not needed on the vita |
-| `sha256sums.txt` | checksums |">
-              <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png" alt="Icono de SuperChix '76" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
-                <div class="card-content">
-                  <div class="card-top">
-                    <div class="title-block">
-                      <div class="eyebrow">PORTS · GITHUB · mctery/superchix76-vita</div>
-                      <h2><a href="https://github.com/mctery/superchix76-vita/releases/tag/v0.4" target="_blank" rel="noopener">SuperChix '76</a></h2>
-                      <div class="release-name">SuperChix '76 for PS Vita 0.4</div>
-                    </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><a class="badge backup-matched" href="https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.4.vpk" target="_blank" rel="noopener noreferrer" title="Descarga principal en Archive.org con nombre de versión coincidente (no verificado)">VPK en Archive.org</a></div>
-                  </div>
-                  <div class="meta">
-                    <span class="tag">v0.4</span>
-                    <span>2026-12-21 08:54 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: 0.4</span>
-                  </div>
-                  <div class="catalog-detail">PSVitaAlive 0.4</div>
-                  <div class="catalog-detail">Descarga principal en Archive.org con nombre de versión coincidente (no verificado)</div>
-                  
-                  <div class="body markdown-body"><p>The port installs the game from the image of your own CD at the first start. Copying the installed game folder from a PC is no longer needed.</p>
-<p>An unofficial fan port, made without permission from the rights holder. These files contain translated game code, and the installer contains game artwork. The game files are not included.</p>
-<h2>Changes since version 0.3</h2>
-<ul>
-<li>Copy the image of your SuperChix '76 CD (<code>.cue</code> and <code>.bin</code>) to <code>ux0:/data/SuperChix76/</code> and start the game. It installs the game from the CD's own setup files: 1,166 files, 23 MB, each compared with its SHA-256. A progress bar is shown.</li>
-<li>If the image is incomplete or a file does not match, nothing is started and a message says what is wrong. The next start tries again.</li>
-<li>Files that are already there with the right size are not written again. Progress and settings are kept.</li>
-<li>An installed game folder copied from a PC, as with version 0.3, still works.</li>
-</ul>
-<p>Races run at 60 fps as in version 0.3.</p>
-<h2>Install</h2>
-<ol>
-<li>Copy <code>SuperChix76.vpk</code> to the Vita and install it with VitaShell. It can go over an older version. Saves are kept.</li>
-<li>Copy the image of your own CD (<code>.cue</code> and <code>.bin</code>) to <code>ux0:/data/SuperChix76/</code>. Make the folder if it is not there. It is not part of this release.</li>
-<li>Optional: install <a target="_blank" rel="noopener noreferrer" href="https://github.com/GrapheneCt/CapUnlocker">CapUnlocker</a>, so that the port can use the fourth processor core.</li>
-</ol>
-<h2>Files</h2>
-<table>
-<thead>
-<tr>
-  <th>File</th>
-  <th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>SuperChix76.vpk</code></td>
-  <td>Installer</td>
-</tr>
-<tr>
-  <td><code>sc76.elf</code></td>
-  <td>Symbols of this version, for reading a <code>psp2core</code> file after a crash. Not needed on the Vita</td>
-</tr>
-<tr>
-  <td><code>SHA256SUMS.txt</code></td>
-  <td>Checksums</td>
-</tr>
-</tbody>
-</table>
-</div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/mctery/superchix76-vita/releases/download/v0.4/SuperChix76.vpk" target="_blank" rel="noopener">⬇ SuperChix76.vpk · 4.6 MB</a><a class="btn" href="https://github.com/mctery/superchix76-vita/releases/download/v0.4/sc76.elf" target="_blank" rel="noopener">sc76.elf · 9.8 MB</a><a class="btn" href="https://github.com/mctery/superchix76-vita/releases/download/v0.4/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt · 157.0 B</a></div>
                 </div>
               </div>
             </article>
@@ -3973,34 +4249,6 @@ sha-256:
 <p><em>Not affiliated with or endorsed by Electronic Arts, Stormfront Studios, Middle-earth Enterprises, New Line Cinema, Warner Bros., Microsoft or Sony.</em></p>
 </div>
                   <div class="assets"><a class="btn primary" href="https://github.com/maxxieheart/towers-rebuilt-vita/releases/download/v1.9/LOTR.vpk" target="_blank" rel="noopener">⬇ LOTR.vpk · 8.9 MB</a><a class="btn" href="https://github.com/maxxieheart/towers-rebuilt-vita/releases/download/v1.9/TowersRebuiltInstaller.exe" target="_blank" rel="noopener">TowersRebuiltInstaller.exe · 29.7 MB</a></div>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="review" data-search="ethornell ethornell xmoezzz/ethornell-rs ethornell rolling (957c0ee) pre-release games rolling build from commit 957c0ee3598bfb794cceabb6de46e218224e7f08.">
-              <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png" alt="Icono de Ethornell" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
-                <div class="card-content">
-                  <div class="card-top">
-                    <div class="title-block">
-                      <div class="eyebrow">GAMES · GITHUB · xmoezzz/ethornell-rs</div>
-                      <h2><a href="https://github.com/xmoezzz/ethornell-rs/releases/tag/pre-release" target="_blank" rel="noopener">Ethornell</a></h2>
-                      <div class="release-name">ethornell rolling (957c0ee)</div>
-                    </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><span class="badge backup-review" title="La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org">Revisar VPK</span><span class="badge pre">PRE-RELEASE</span></div>
-                  </div>
-                  <div class="meta">
-                    <span class="tag">pre-release</span>
-                    <span>2026-12-20 17:25 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: pre-release</span>
-                  </div>
-                  <div class="catalog-detail">PSVitaAlive pre-release</div>
-                  <div class="catalog-detail">La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org</div>
-                  
-                  <div class="body markdown-body"><p>Rolling build from commit 957c0ee3598bfb794cceabb6de46e218224e7f08.</p>
-</div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-psvita.vpk" target="_blank" rel="noopener">⬇ ethornell-psvita.vpk · 7.0 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-android.apk" target="_blank" rel="noopener">ethornell-android.apk · 76.9 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-ios-unsigned.ipa" target="_blank" rel="noopener">ethornell-ios-unsigned.ipa · 10.8 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-aarch64.tar.gz" target="_blank" rel="noopener">ethornell-linux-aarch64.tar.gz · 15.7 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-x86_64.tar.gz" target="_blank" rel="noopener">ethornell-linux-x86_64.tar.gz · 15.7 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.tar.gz" target="_blank" rel="noopener">ethornell-macos-universal.tar.gz · 26.0 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.zip" target="_blank" rel="noopener">ethornell-macos-universal.zip · 26.0 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-switch.nro" target="_blank" rel="noopener">ethornell-switch.nro · 9.6 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-web.zip" target="_blank" rel="noopener">ethornell-web.zip · 7.3 MB</a><a class="btn" href="https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-windows-x86_64.zip" target="_blank" rel="noopener">ethornell-windows-x86_64.zip · 13.4 MB</a></div>
                 </div>
               </div>
             </article>
@@ -33709,7 +33957,7 @@ full list of changes can be found [here](https://github.com/ihhub/fheroes2/blob/
 
 please follow the [**installation guide**](https://ihhub.github.io/fheroes2/install.html) to download and install fheroes2.">
               <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/robin994/NeoVitaDB-Catalog/main/icons_vita/0354-fheroes2.png" alt="Icono de fheroes2" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
+                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/psvitaalive-fheroes2/media_3c5226edb9e0e6d2f076745dbccb3f89c2c6fd87f0adca96b04fbea48c0f4186.png" alt="Icono de fheroes2" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
                 <div class="card-content">
                   <div class="card-top">
                     <div class="title-block">
@@ -33774,137 +34022,6 @@ please follow the [**installation guide**](https://ihhub.github.io/fheroes2/inst
 </ul>
 </div>
                   <div class="assets"><a class="btn primary" href="https://github.com/Rinnegatamante/soulcalibur_vita/releases/download/v.1.2/soulcalibur.vpk" target="_blank" rel="noopener">⬇ soulcalibur.vpk · 2.8 MB</a></div>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="matched" data-search="pac&#x27;n-jump pac&#x27;n-jump heyjonanderson/pacnjumpnative v0.9.1 v0.9.1 ports # pac&#x27;n-jump native 0.9.1
-
-a port of pac&#x27;n-jump (namco, 2011), a mobile game that was pulled from the android and ios app stores. portable c99 core with an sdl3 shell. all 8 stages, menus, help and achievements are in.
-
-the release has none of the original game&#x27;s art, sound or level data. you bring your own copy of the original android apk (`com.namcobandaigames.pacnjump_and.apk`) and the game builds its data file from it, on the device or in your browser. if you misplaced your apk, someone on the internet may have archived it.
-
-## platforms
-
-| platform | how you get it | tested |
-| --- | --- | --- |
-| android | build an apk in your browser at the project page, or import on the phone https://heyjonanderson.github.io/pacnjumpnative/ | tested on an old lg g8 |
-| windows, macos, linux | download below, drag your apk onto the game window | built by ci. tested on windows w/ hdr, macos, and linux vm. steam deck untested |
-| nintendo 3ds | download the 3ds zip below, copy the `.cia` inside to your sd card, and install it with fbi. copy your apk to the sd card `sd:/3ds/pacnjump/` and it imports on the console on load | tested on azahar and new 3ds xl, with stereo 3d. original 3ds and 2ds untested |
-| sega dreamcast | build one cdi from your apk in your browser, on the project page https://heyjonanderson.github.io/pacnjumpnative/dreamcast.html | real console with mode, progressive and interlaced video on crts. vmu saves work. burned discs and pal consoles untested |
-| ps vita | download the vita zip below, install the `.vpk` inside with vitashell, then copy your apk into `ux0:data/jon/pnj/` | vita3k, real vita |
-
-## what is new in 0.9.1
-
-- recomplauncher support for the desktop builds. the release files now include a `recomplauncher.json` so the launcher can start the game and show its settings (window or fullscreen, screen rotation, hdr). the project is not listed in the launcher yet, and the file has not been tested inside it.
-- the desktop downloads now carry the version and platform in their names, for example `pacnjump-v0.9.1-windows-x64.zip`, which is how the launcher looks for them. the contents are the same.
-- the 3ds and vita downloads are now zips (`pacnjump-v0.9.1-3ds.zip` and `pacnjump-v0.9.1-vita.zip`). each holds the `.cia` or `.vpk` plus a short txt on where to put the files.
-- the readme is rewritten for first-time readers, with a features list.
-
-## what came in 0.9.0
-
-- nintendo 3ds, ps vita, and sega dreamcast ports.
-- browser builders for android and dreamcast. your apk stays in your browser and is not uploaded.
-- 3ds: stereo 3d, menus and pause screen on the bottom screen, import progress on the top screen, and a clean app exit.
-- dreamcast: 60 fps with loading screens and tate. scores and preferences save to the vmu (about 1 block).
-- vita: tate mode, and both sticks steer.
-- the power-up jingle is decoded by the game&#x27;s own aac decoder, so it works in browsers with no aac support.
-- tate mode (rotated screen) on desktop, vita, and dreamcast.
-
-## known limits
-
-- analog sticks are read as a digital direction. true analog control is planned for every version.
-- the windows exe is unsigned, so smartscreen may warn the first time. macos needs the open anyway step on first launch.
-- the help pages come from the original game, so they describe its phone controls (touch and tilt), including on the dreamcast.
-- recomplauncher support is new. it has not been tested in the launcher yet.
-- platforms marked untested above should work, but nobody has tried them. reports are welcome.">
-              <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/pacn-jump-ps-vita/icon0.png" alt="Icono de Pac'N-Jump" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
-                <div class="card-content">
-                  <div class="card-top">
-                    <div class="title-block">
-                      <div class="eyebrow">PORTS · GITHUB · heyjonanderson/PacNJumpNative</div>
-                      <h2><a href="https://github.com/heyjonanderson/PacNJumpNative/releases/tag/v0.9.1" target="_blank" rel="noopener">Pac'N-Jump</a></h2>
-                      <div class="release-name">v0.9.1</div>
-                    </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><a class="badge backup-matched" href="https://archive.org/download/pacn-jump-ps-vita/pacnjump%20v0.9.1.vpk" target="_blank" rel="noopener noreferrer" title="Descarga principal en Archive.org con nombre de versión coincidente (no verificado)">VPK en Archive.org</a></div>
-                  </div>
-                  <div class="meta">
-                    <span class="tag">v0.9.1</span>
-                    <span>2026-11-08 06:01 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: 0.9.1</span>
-                  </div>
-                  <div class="catalog-detail">PSVitaAlive 0.9.1</div>
-                  <div class="catalog-detail">Descarga principal en Archive.org con nombre de versión coincidente (no verificado)</div>
-                  
-                  <div class="body markdown-body"><h1>Pac'N-Jump native 0.9.1</h1>
-<p>A port of Pac'N-Jump (Namco, 2011), a mobile game that was pulled from the Android and iOS app stores. Portable C99 core with an SDL3 shell. All 8 stages, menus, help and achievements are in.</p>
-<p>The release has none of the original game's art, sound or level data. You bring your own copy of the original Android APK (<code>com.namcobandaigames.pacnjump_and.apk</code>) and the game builds its data file from it, on the device or in your browser. If you misplaced your APK, someone on the INTERNET may have ARCHIVED it.</p>
-<h2>Platforms</h2>
-<table>
-<thead>
-<tr>
-  <th>Platform</th>
-  <th>How you get it</th>
-  <th>Tested</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>Android</td>
-  <td>Build an APK in your browser at the project page, or import on the phone <a target="_blank" rel="noopener noreferrer" href="https://heyjonanderson.github.io/PacNJumpNative/">https://heyjonanderson.github.io/PacNJumpNative/</a></td>
-  <td>Tested on an old LG G8</td>
-</tr>
-<tr>
-  <td>Windows, macOS, Linux</td>
-  <td>Download below, drag your APK onto the game window</td>
-  <td>Built by CI. Tested on Windows w/ HDR, MacOS, and Linux VM. Steam Deck untested</td>
-</tr>
-<tr>
-  <td>Nintendo 3DS</td>
-  <td>Download the 3DS zip below, copy the <code>.cia</code> inside to your SD card, and install it with FBI. Copy your APK to the SD card <code>SD:/3ds/pacnjump/</code> and it imports on the console on load</td>
-  <td>Tested on Azahar and New 3DS XL, with stereo 3D. Original 3DS and 2DS untested</td>
-</tr>
-<tr>
-  <td>Sega Dreamcast</td>
-  <td>Build one CDI from your APK in your browser, on the project page <a target="_blank" rel="noopener noreferrer" href="https://heyjonanderson.github.io/PacNJumpNative/dreamcast.html">https://heyjonanderson.github.io/PacNJumpNative/dreamcast.html</a></td>
-  <td>Real console with MODE, progressive and interlaced video on CRTs. VMU saves work. Burned discs and PAL consoles untested</td>
-</tr>
-<tr>
-  <td>PS Vita</td>
-  <td>Download the Vita zip below, install the <code>.vpk</code> inside with VitaShell, then copy your APK into <code>ux0:data/jon/pnj/</code></td>
-  <td>Vita3K, Real Vita</td>
-</tr>
-</tbody>
-</table>
-<h2>What is new in 0.9.1</h2>
-<ul>
-<li>RecompLauncher support for the desktop builds. The release files now include a <code>recomplauncher.json</code> so the launcher can start the game and show its settings (window or fullscreen, screen rotation, HDR). The project is not listed in the launcher yet, and the file has not been tested inside it.</li>
-<li>The desktop downloads now carry the version and platform in their names, for example <code>PacNJump-v0.9.1-Windows-x64.zip</code>, which is how the launcher looks for them. The contents are the same.</li>
-<li>The 3DS and Vita downloads are now zips (<code>PacNJump-v0.9.1-3DS.zip</code> and <code>PacNJump-v0.9.1-Vita.zip</code>). Each holds the <code>.cia</code> or <code>.vpk</code> plus a short txt on where to put the files.</li>
-<li>The README is rewritten for first-time readers, with a features list.</li>
-</ul>
-<h2>What came in 0.9.0</h2>
-<ul>
-<li>Nintendo 3DS, PS Vita, and Sega Dreamcast ports.</li>
-<li>Browser builders for Android and Dreamcast. Your APK stays in your browser and is not uploaded.</li>
-<li>3DS: stereo 3D, menus and pause screen on the bottom screen, import progress on the top screen, and a clean app exit.</li>
-<li>Dreamcast: 60 fps with loading screens and tate. Scores and preferences save to the VMU (about 1 block).</li>
-<li>Vita: tate mode, and both sticks steer.</li>
-<li>The power-up jingle is decoded by the game's own AAC decoder, so it works in browsers with no AAC support.</li>
-<li>Tate mode (rotated screen) on desktop, Vita, and Dreamcast.</li>
-</ul>
-<h2>Known limits</h2>
-<ul>
-<li>Analog sticks are read as a digital direction. True analog control is planned for every version.</li>
-<li>The Windows exe is unsigned, so SmartScreen may warn the first time. macOS needs the Open Anyway step on first launch.</li>
-<li>The Help pages come from the original game, so they describe its phone controls (touch and tilt), including on the Dreamcast.</li>
-<li>RecompLauncher support is new. It has not been tested in the launcher yet.</li>
-<li>Platforms marked untested above should work, but nobody has tried them. Reports are welcome.</li>
-</ul>
-</div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-3DS.zip" target="_blank" rel="noopener">⬇ PacNJump-v0.9.1-3DS.zip · 657.2 KB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-Linux-x64.tar.gz" target="_blank" rel="noopener">PacNJump-v0.9.1-Linux-x64.tar.gz · 1.9 MB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-macOS-universal.zip" target="_blank" rel="noopener">PacNJump-v0.9.1-macOS-universal.zip · 2.6 MB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-Vita.zip" target="_blank" rel="noopener">PacNJump-v0.9.1-Vita.zip · 1.1 MB</a><a class="btn" href="https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-Windows-x64.zip" target="_blank" rel="noopener">PacNJump-v0.9.1-Windows-x64.zip · 1.8 MB</a></div>
                 </div>
               </div>
             </article>
@@ -41197,34 +41314,6 @@ ur0:tai/kubridge.skprx
             </article>
             
 
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="missing" data-search="resident evil resident evil kiddrwxssj/biohazard-vita biohazard-vita 1.0 1.0 ports first release">
-              <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/biohazard-vita/e03739176d4328a1a1f849ad02e5acf9e54ca39c9eeeb2f1a30903ff916b03f9.png" alt="Icono de Resident Evil" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
-                <div class="card-content">
-                  <div class="card-top">
-                    <div class="title-block">
-                      <div class="eyebrow">PORTS · GITHUB · KiddRwxSsj/biohazard-vita</div>
-                      <h2><a href="https://github.com/KiddRwxSsj/biohazard-vita/releases/tag/1.0" target="_blank" rel="noopener">Resident Evil</a></h2>
-                      <div class="release-name">biohazard-vita 1.0</div>
-                    </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><span class="badge backup-missing" title="El VPK actual todavía no está enlazado desde Archive.org">VPK pendiente de respaldo</span></div>
-                  </div>
-                  <div class="meta">
-                    <span class="tag">1.0</span>
-                    <span>2026-10-19 17:51 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: 1.0</span>
-                  </div>
-                  <div class="catalog-detail">PSVitaAlive 1.0</div>
-                  <div class="catalog-detail">El VPK actual todavía no está enlazado desde Archive.org</div>
-                  
-                  <div class="body markdown-body"><p>First Release</p>
-</div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/KiddRwxSsj/biohazard-vita/releases/download/1.0/biohazard-vita.1.0.vpk" target="_blank" rel="noopener">⬇ biohazard-vita.1.0.vpk · 5.4 MB</a></div>
-                </div>
-              </div>
-            </article>
-            
-
             <article class="card" data-platform="github" data-catalog="uptodate" data-backup="matched" data-search="retsend retsend mxmgorin/retsend v1.0.0 v1.0.0 networking **added:**
 - ps vita port
 - crossmix-os, knulli, nextui and nx redux packages; spruceos for aarch64 handhelds; 32-bit android apk
@@ -42821,161 +42910,12 @@ Enhanced rear touchpad inputs.</p>
               </div>
             </article>
             
-
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="matched" data-search="vitaday vitaday s1zzle5486/vitaday vitaday 0.10.34 — fixes and faster startup v0.10.34 utilities a small maintenance update for homebrew-enabled ps vita.
-
-## changes
-
-- applied community corrections to the simplified chinese interface and holiday translations.
-- added handling for the system quit request, cancellation of active network requests, and orderly release of the music worker, audio port and system services when closing the app.
-- reduced startup work: load the selected language first, defer built-in photo thumbnails until appearance is opened, and prepare fonts and circle masks when needed.
-- added startup and shutdown diagnostics in `ux0:data/vitaday/startup-status.txt` and `shutdown-status.txt`.
-
-thanks to [whale-circus](https://github.com/whale-circus) for the simplified chinese corrections and the report about other apps failing to launch after exiting vitaday.
-
-## install
-
-install **vitaday-0.10.34.vpk** with vitashell over your existing installation. settings, events, cached data and playlists stay in `ux0:data/vitaday/`; title id remains `vday00001`.
-
-## validation
-
-native vitasdk build, elf relocation checks, livearea checks, vpk integrity and the complete offline asan/ubsan test suite passed. on a physical vita, application entry to first frame improved from **8.48 to 3.22 seconds**; the owner measured approximately **5 seconds** from tapping start. system loading before application entry is outside the logged interval.
-
-the system-wide app-launch issue after closing vitaday still needs confirmation from affected hardware; the shutdown changes address that report, but this release does not claim that the original scenario has been verified as resolved.
-
-sha-256: `3e5c122b059b8163fcc92abbb95b63f51174db205295b98626d52560ed9e7217`.">
-              <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://archive.org/download/psvitaalive-vitaday/icon0.png" alt="Icono de VitaDay" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
-                <div class="card-content">
-                  <div class="card-top">
-                    <div class="title-block">
-                      <div class="eyebrow">UTILITIES · GITHUB · s1zzle5486/VitaDay</div>
-                      <h2><a href="https://github.com/s1zzle5486/VitaDay/releases/tag/v0.10.34" target="_blank" rel="noopener">VitaDay</a></h2>
-                      <div class="release-name">VitaDay 0.10.34 — fixes and faster startup</div>
-                    </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><a class="badge backup-matched" href="https://archive.org/download/psvitaalive-vitaday/vitaday%20v0.10.34.vpk" target="_blank" rel="noopener noreferrer" title="Descarga principal en Archive.org con nombre de versión coincidente (no verificado)">VPK en Archive.org</a></div>
-                  </div>
-                  <div class="meta">
-                    <span class="tag">v0.10.34</span>
-                    <span>2026-10-11 18:47 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: 0.10.34</span>
-                  </div>
-                  <div class="catalog-detail">PSVitaAlive 0.10.34</div>
-                  <div class="catalog-detail">Descarga principal en Archive.org con nombre de versión coincidente (no verificado)</div>
-                  
-                  <div class="body markdown-body"><p>A small maintenance update for homebrew-enabled PS Vita.</p>
-<h2>Changes</h2>
-<ul>
-<li>Applied community corrections to the Simplified Chinese interface and holiday translations.</li>
-<li>Added handling for the system quit request, cancellation of active network requests, and orderly release of the music worker, audio port and system services when closing the app.</li>
-<li>Reduced startup work: load the selected language first, defer built-in photo thumbnails until Appearance is opened, and prepare fonts and circle masks when needed.</li>
-<li>Added startup and shutdown diagnostics in <code>ux0:data/VitaDay/startup-status.txt</code> and <code>shutdown-status.txt</code>.</li>
-</ul>
-<p>Thanks to <a target="_blank" rel="noopener noreferrer" href="https://github.com/Whale-Circus">Whale-Circus</a> for the Simplified Chinese corrections and the report about other apps failing to launch after exiting VitaDay.</p>
-<h2>Install</h2>
-<p>Install <strong>VitaDay-0.10.34.vpk</strong> with VitaShell over your existing installation. Settings, events, cached data and playlists stay in <code>ux0:data/VitaDay/</code>; title ID remains <code>VDAY00001</code>.</p>
-<h2>Validation</h2>
-<p>Native VitaSDK build, ELF relocation checks, LiveArea checks, VPK integrity and the complete offline ASan/UBSan test suite passed. On a physical Vita, application entry to first frame improved from <strong>8.48 to 3.22 seconds</strong>; the owner measured approximately <strong>5 seconds</strong> from tapping Start. System loading before application entry is outside the logged interval.</p>
-<p>The system-wide app-launch issue after closing VitaDay still needs confirmation from affected hardware; the shutdown changes address that report, but this release does not claim that the original scenario has been verified as resolved.</p>
-<p>SHA-256: <code>3e5c122b059b8163fcc92abbb95b63f51174db205295b98626d52560ed9e7217</code>.</p>
-</div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/s1zzle5486/VitaDay/releases/download/v0.10.34/VitaDay-0.10.34.vpk" target="_blank" rel="noopener">⬇ VitaDay-0.10.34.vpk · 33.8 MB</a><a class="btn" href="https://github.com/s1zzle5486/VitaDay/releases/download/v0.10.34/VitaDay-0.10.34-SHA256SUMS.txt" target="_blank" rel="noopener">VitaDay-0.10.34-SHA256SUMS.txt · 86.0 B</a></div>
-                </div>
-              </div>
-            </article>
-            
-
-            <article class="card" data-platform="github" data-catalog="uptodate" data-backup="matched" data-search="breakout breakout kion-dgl/vitabreak v0.4.0 v0.4.0 games # breakout v0.4.0
-
-cross-platform breakout game for ps vita, linux, windows, webassembly, and portmaster.
-
-## downloads
-
-- **ps vita**: `breakout.vpk` (install with vitashell)
-- **linux (x86_64)**: `breakout-linux-x86_64.tar.gz`
-- **windows (x86_64)**: `breakout-windows-x86_64.zip` (includes sdl2.dll)
-- **webassembly**: `breakout-webassembly.zip` (extract and serve with http server)
-- **portmaster (arm64)**: `breakout-portmaster-arm64.zip` (for anbernic/handheld devices)
-
-## play online
-
-🎮 [play in browser](https://kion-dgl.github.io/vitabreak/)
-
-## controls
-
-- **move paddle**: arrow keys / wasd / d-pad
-- **launch ball**: space / a button
-- **quit**: esc / select
-
-## what&#x27;s included
-
-- core gameplay: paddle, ball, brick collision
-- lives system (3 lives)
-- score tracking
-- stage progression
-- ball speed scaling (2% per collision)
-
----
-built with sdl2 and ❤️">
-              <div class="card-layout">
-                <div class="icon-wrap"><img class="app-icon" src="https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png" alt="Icono de BreakOut" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('icon-failed');this.remove()"><span class="icon-fallback">PSV</span></div>
-                <div class="card-content">
-                  <div class="card-top">
-                    <div class="title-block">
-                      <div class="eyebrow">GAMES · GITHUB · kion-dgl/VitaBreak</div>
-                      <h2><a href="https://github.com/kion-dgl/VitaBreak/releases/tag/v0.4.0" target="_blank" rel="noopener">BreakOut</a></h2>
-                      <div class="release-name">v0.4.0</div>
-                    </div>
-                    <div class="badges"><span class="badge catalog-ok">✓ Al día en PSVitaAlive</span><a class="badge backup-matched" href="https://archive.org/download/psvitaalive-vitabreak-brkout001/vitabreak%20v0.4.0.vpk" target="_blank" rel="noopener noreferrer" title="Descarga principal en Archive.org con nombre de versión coincidente (no verificado)">VPK en Archive.org</a></div>
-                  </div>
-                  <div class="meta">
-                    <span class="tag">v0.4.0</span>
-                    <span>2025-10-07 13:02 UTC</span>
-                    <span class="catalog-version">PSVitaAlive: 0.4.0</span>
-                  </div>
-                  <div class="catalog-detail">PSVitaAlive 0.4.0</div>
-                  <div class="catalog-detail">Descarga principal en Archive.org con nombre de versión coincidente (no verificado)</div>
-                  
-                  <div class="body markdown-body"><h1>BreakOut v0.4.0</h1>
-<p>Cross-platform Breakout game for PS Vita, Linux, Windows, WebAssembly, and PortMaster.</p>
-<h2>Downloads</h2>
-<ul>
-<li><strong>PS Vita</strong>: <code>BreakOut.vpk</code> (install with VitaShell)</li>
-<li><strong>Linux (x86_64)</strong>: <code>BreakOut-Linux-x86_64.tar.gz</code></li>
-<li><strong>Windows (x86_64)</strong>: <code>BreakOut-Windows-x86_64.zip</code> (includes SDL2.dll)</li>
-<li><strong>WebAssembly</strong>: <code>BreakOut-WebAssembly.zip</code> (extract and serve with HTTP server)</li>
-<li><strong>PortMaster (ARM64)</strong>: <code>BreakOut-PortMaster-ARM64.zip</code> (for Anbernic/handheld devices)</li>
-</ul>
-<h2>Play Online</h2>
-<p>🎮 <a target="_blank" rel="noopener noreferrer" href="https://kion-dgl.github.io/VitaBreak/">Play in browser</a></p>
-<h2>Controls</h2>
-<ul>
-<li><strong>Move Paddle</strong>: Arrow Keys / WASD / D-pad</li>
-<li><strong>Launch Ball</strong>: Space / A button</li>
-<li><strong>Quit</strong>: ESC / SELECT</li>
-</ul>
-<h2>What's Included</h2>
-<ul>
-<li>Core gameplay: paddle, ball, brick collision</li>
-<li>Lives system (3 lives)</li>
-<li>Score tracking</li>
-<li>Stage progression</li>
-<li>Ball speed scaling (2% per collision)</li>
-</ul>
-<hr>
-<p>Built with SDL2 and ❤️</p>
-</div>
-                  <div class="assets"><a class="btn primary" href="https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut.vpk" target="_blank" rel="noopener">⬇ BreakOut.vpk · 1023.7 KB</a><a class="btn" href="https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut-Linux-x86_64.tar.gz" target="_blank" rel="noopener">BreakOut-Linux-x86_64.tar.gz · 11.3 KB</a><a class="btn" href="https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut-PortMaster-ARM64.zip" target="_blank" rel="noopener">BreakOut-PortMaster-ARM64.zip · 12.8 KB</a><a class="btn" href="https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut-WebAssembly.zip" target="_blank" rel="noopener">BreakOut-WebAssembly.zip · 730.1 KB</a><a class="btn" href="https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut-Windows-x86_64.zip" target="_blank" rel="noopener">BreakOut-Windows-x86_64.zip · 16.8 MB</a></div>
-                </div>
-              </div>
-            </article>
-            
     <div class="no-results" id="no-results" hidden>No hay aplicaciones que coincidan con estos filtros.</div>
   </main>
 
   <section class="wrap" id="gd-panel" aria-labelledby="gd-heading" hidden><div class="gd-summary"><h2 id="gd-heading">Búsqueda de Game Data</h2><p>Solo ports con enlaces documentados: archivos identificados en releases oficiales, descargas de una hoja comunitaria y enlaces de archivos señalados por un catálogo público. Los archivos no se descargan ni se verifican: contenido, compatibilidad, derechos y disponibilidad quedan pendientes de revisión.</p><p>Última exploración: 2026-12-22 01:00 UTC.</p><p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294">Consultar hoja comunitaria</a> <a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/r/VitaPiracy/comments/1xd0dai/full_list_of_ps_vita_ports_google_sheets/">Publicación de Reddit</a></p><div class="gd-totals"><div class="gd-total"><strong>75</strong>ports con referencias</div><div class="gd-total"><strong>4</strong>con archivos en releases</div><div class="gd-total"><strong>59</strong>con datos de la hoja</div><div class="gd-total"><strong>19</strong>con referencias de catálogo público</div><div class="gd-total"><strong>1</strong>nuevas referencias</div></div></div><div class="gd-tools"><input class="gd-input" id="gd-search" type="search" placeholder="Buscar port o Title ID…" autocomplete="off" aria-label="Buscar port o Title ID"><select id="gd-filter" aria-label="Filtrar por tipo de evidencia"><option value="all">Todos con referencias (75)</option><option value="official">Archivo identificado en release (4)</option><option value="community">Referencia de hoja comunitaria (59)</option><option value="catalog">Archivo en catálogo público (19)</option></select></div><div class="gd-grid" id="gd-list"><article class="gd-item" data-found="catalog" data-search="burnout 3: takedown brnv00003 burnout3-takedown-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://raw.githubusercontent.com/gt5juanpiquer-star/Burnout-3-Takedown-Vita/main/src/platform/vita/sce_sys/icon0.png"><div><div class="gd-title">Burnout 3: Takedown</div><div class="gd-id">BRNV00003 · burnout3-takedown-vita · Fecha de versión: 2026-12-21</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 2087.1 MiB · 2026-12-21<span class="gd-new">Nuevo</span></div><a href="https://archive.org/download/bundle-data-vitaforge/BRNV00003_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/gt5juanpiquer-star/Burnout-3-Takedown-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Burnout+3%3A+Takedown+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="need for speed iii: hot pursuit nfs300001 nfs3 need for speed iii: hot pursuit"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-nfs3/icon0.png"><div><div class="gd-title">Need for Speed III: Hot Pursuit</div><div class="gd-id">NFS300001 · nfs3 · Fecha de versión: 2026-12-20</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-10-30</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A250" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com, mega.nz)</a></div><div class="gd-links"><a href="https://github.com/Buyukcaglar/NFS3" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Need+for+Speed+III%3A+Hot+Pursuit+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="nfs underground 2 nfsu20001 vita-nfsu2 need for speed: underground need for speed: underground 2"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-vita-nfsu2/icon0.png"><div><div class="gd-title">NFS Underground 2</div><div class="gd-id">NFSU20001 · vita-nfsu2 · Fecha de versión: 2026-12-20</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción corta; revisar identidad · Título en hoja: Need For Speed: Underground · 2026-11-04</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A252" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (vegettosan.github.io)</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Need For Speed: Underground 2 · 2026-11-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A253" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (drive.google.com, www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/elmnt22/vita-nfsu2" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=NFS+Underground+2+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="the towers rebuilt lotr00002 towers-rebuilt-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-towers-rebuilt-vita/icon0.png"><div><div class="gd-title">The Towers Rebuilt</div><div class="gd-id">LOTR00002 · towers-rebuilt-vita · Fecha de versión: 2026-12-20</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 3989.1 MiB · 2026-12-20</div><a href="https://archive.org/download/vf-lotr00002-res/lotr00002_res.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/maxxieheart/towers-rebuilt-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=The+Towers+Rebuilt+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="the punisher punr00001 punisher-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-punisher-vita-punr00001/icon0.png"><div><div class="gd-title">The Punisher</div><div class="gd-id">PUNR00001 · punisher-vita · Fecha de versión: 2026-12-19</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 1580.7 MiB · 2026-12-19</div><a href="https://archive.org/download/vf-punr00001-res/punr00001_res.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/HenryKun55/punisher-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=The+Punisher+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="duskonvita twvt00001 duskonvita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-duskonvita/icon0.png"><div><div class="gd-title">DuskOnVita</div><div class="gd-id">TWVT00001 · duskonvita · Fecha de versión: 2026-12-15</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 1286.4 MiB · 2026-12-15</div><a href="https://archive.org/download/psv-twvt00001-runtime-resources/twvt00001_res.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/NathanKneT/DuskOnVita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=DuskOnVita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="interspecies cave udongcave interspecies-cave-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-interspecies-cave-vita/icon0.png"><div><div class="gd-title">Interspecies Cave</div><div class="gd-id">UDONGCAVE · interspecies-cave-vita · Fecha de versión: 2026-12-14</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 134.0 MiB · 2026-12-14</div><a href="https://archive.org/download/vf-udongcave-res/udongcave_res.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/me11yb3an/Interspecies-Cave-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Interspecies+Cave+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="kingdom hearts: chain of memories khcom0001 kh-com-vita kingdom hearts: chain of memories"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-kh-com-vita/icon0.png"><div><div class="gd-title">Kingdom Hearts: Chain of Memories</div><div class="gd-id">KHCOM0001 · kh-com-vita · Fecha de versión: 2026-12-13</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-10-23</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A211" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (wowroms-dw.com)</a></div><div class="gd-links"><a href="https://github.com/ggdrn/KH_COM_VITA" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Kingdom+Hearts%3A+Chain+of+Memories+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="castle of illusion oz0000001 oz castle of illusion starring mickey mouse"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/oz/63ba1835e0d4d1372258fb957e6f956e15349fca16dfa1973e5e82c2cc140568.png"><div><div class="gd-title">Castle of Illusion</div><div class="gd-id">OZ0000001 · oz · Fecha de versión: 2026-12-11</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción larga; revisar identidad · Título en hoja: Castle of Illusion Starring Mickey Mouse · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A68" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/usineur/oz" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Castle+of+Illusion+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="zenonia 2 psvz00002 zenonia-2 "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-zenonia-2/icon0.png"><div><div class="gd-title">Zenonia 2</div><div class="gd-id">PSVZ00002 · zenonia-2 · Fecha de versión: 2026-12-07</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 12.3 MiB · 2026-12-07</div><a href="https://cdn.josephinoo.dev/psvz00002-zenonia-2-vita/PSVZ00002_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/MetalSyntax/Zenonia2-psvita-port" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Zenonia+2+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community catalog" data-search="resident evil 4 - definitive edition re4gc0001 resident-evil-4-definitive-edition  resident evil 4 (gamecube)"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/re4-psvita/icon0.png"><div><div class="gd-title">Resident Evil 4 - Definitive Edition</div><div class="gd-id">RE4GC0001 · resident-evil-4-definitive-edition · Fecha de versión: 2026-12-04</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 3263.2 MiB · 2026-12-04</div><a href="https://archive.org/download/psv-re4gc0001-files/re4gc0001_res.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Resident Evil 4 (GameCube) · 2026-12-04</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A309" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (gofile.io)</a></div><div class="gd-links"><a href="https://github.com/mgdldev-droid/RE4-PSVITA" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Resident+Evil+4+-+Definitive+Edition+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="sadx vita sadx00001 sonic-adventure-dx-psvita-port "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-sonic-adventure-dx-psvita-port/icon0.png"><div><div class="gd-title">SADX Vita</div><div class="gd-id">SADX00001 · sonic-adventure-dx-psvita-port · Fecha de versión: 2026-11-30</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 1427.0 MiB · 2026-12-12</div><a href="https://archive.org/download/vf-sadx00001-res/sadx00001_res.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/Acer-2006/Sonic-Adventure-DX-PSVita-port" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=SADX+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="deathsmiles dsms00001 deathsmiles-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-deathsmiles-vita/icon0.png"><div><div class="gd-title">Deathsmiles</div><div class="gd-id">DSMS00001 · deathsmiles-vita · Fecha de versión: 2026-11-25</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 279.6 MiB · Idioma: en · 2026-11-25</div><a href="https://archive.org/download/deathsmiles.app/deathsmiles.app.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data (en)</a></div><div class="gd-links"><a href="https://github.com/nahucirujano/deathsmiles-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Deathsmiles+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="rayman jungle run psvrjr001 rayman-jungle-run-vita rayman jungle run"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-rayman-jungle-run-vita/icon0.png"><div><div class="gd-title">Rayman Jungle Run</div><div class="gd-id">PSVRJR001 · rayman-jungle-run-vita · Fecha de versión: 2026-11-06</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A299" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/MetalSyntax/Rayman-Jungle-Run-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Rayman+Jungle+Run+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="resident evil: degeneration redegen01 redeg-vita resident evil: degeneration"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-redeg-vita/icon0.png"><div><div class="gd-title">Resident Evil: Degeneration</div><div class="gd-id">REDEGEN01 · redeg-vita · Fecha de versión: 2026-11-04</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción corta; revisar identidad · 2026-10-31</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A311" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com, pixeldrain.com)</a></div><div class="gd-links"><a href="https://github.com/lferrete/redeg-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Resident+Evil%3A+Degeneration+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="vector vctr00001 vectorvita vector"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-vectorvita/icon0.png"><div><div class="gd-title">Vector</div><div class="gd-id">VCTR00001 · vectorvita · Fecha de versión: 2026-11-04</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A427" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/PKpro4/VectorVita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Vector+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="crow country crow country crow-country crow country"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/crow-country-vita/icon0.png"><div><div class="gd-title">Crow Country</div><div class="gd-id">Crow Country · crow-country · Fecha de versión: 2026-11-01</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-11-10</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A84" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (buzzheavier.com)</a></div><div class="gd-links"><a href="https://github.com/xob0t/crow-country-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Crow+Country+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="duke nukem advance dnav00001 duke-nukem-advance-tc-vita duke nukem advance (native)"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-duke-nukem-advance-tc-vita/icon0.png"><div><div class="gd-title">Duke Nukem Advance</div><div class="gd-id">DNAV00001 · duke-nukem-advance-tc-vita · Fecha de versión: 2026-10-29</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Duke Nukem Advance (Native) · 2026-11-09</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A120" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/ShayVD/duke-nukem-advance-tc-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Duke+Nukem+Advance+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="lightners live plus vita dllp40001 deltarunelightnersvita deltarune"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-deltarunelightnersvita/icon0.png"><div><div class="gd-title">Lightners Live Plus Vita</div><div class="gd-id">DLLP40001 · deltarunelightnersvita · Fecha de versión: 2026-10-29</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción larga; revisar identidad · Título en hoja: Deltarune · 2026-11-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A94" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (vegettosan.github.io)</a></div><div class="gd-links"><a href="https://github.com/WolffsRoom/DeltaruneLightnersVita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Lightners+Live+Plus+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="subway surfers susu01010 subway-surfers subway surfers"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/subway-surfers-ps-vita/icon0.png"><div><div class="gd-title">Subway Surfers</div><div class="gd-id">SUSU01010 · subway-surfers · Fecha de versión: 2026-10-28</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Asociado por nombre exacto · 2026-10-24</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A372" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (mega.nz)</a></div><div class="gd-links"><a href="https://www.reddit.com/search/?q=Subway+Surfers+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community catalog" data-search="arx libertatis arxl00001 arx-libertatis  arx fatalis (arx libertatis)"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-arx-libertatis/icon0.png"><div><div class="gd-title">Arx Libertatis</div><div class="gd-id">ARXL00001 · arx-libertatis · Fecha de versión: 2026-10-25</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 612.3 MiB · 2026-10-25</div><a href="https://archive.org/download/arx-libertatis-vita-data/arx_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Arx Fatalis (Arx Libertatis) · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A21" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/TheLostPantheon/ArxLibertatis" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Arx+Libertatis+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="hungry shark evolution vita hgske1178 hungry-shark-evolution-vita hungry shark evolution"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/hungry-shark-evolution-vita/icon0.png"><div><div class="gd-title">Hungry Shark Evolution Vita</div><div class="gd-id">HGSKE1178 · hungry-shark-evolution-vita · Fecha de versión: 2026-10-23</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Hungry Shark Evolution · 2026-10-24</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A188" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (gofile.io)</a></div><div class="gd-links"><a href="https://github.com/VegettoSan/Hungry-Shark-Evolution-Ps-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Hungry+Shark+Evolution+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="resident evil resi00001 biohazard-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/biohazard-vita/e03739176d4328a1a1f849ad02e5acf9e54ca39c9eeeb2f1a30903ff916b03f9.png"><div><div class="gd-title">Resident Evil</div><div class="gd-id">RESI00001 · biohazard-vita · Fecha de versión: 2026-10-19</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 429.7 MiB · 2026-12-21</div><a href="https://cdn.josephinoo.dev/resi00001-resident-evil-vita/RESI00001_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/KiddRwxSsj/biohazard-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Resident+Evil+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="link&#x27;s awakening dx hd ladx00001 link-s-awakening-dx-hd the legend of zelda: link&#x27;s awakening dx"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/ladxhd-vita/icon0.png"><div><div class="gd-title">Link&#x27;s Awakening DX HD</div><div class="gd-id">LADX00001 · link-s-awakening-dx-hd · Fecha de versión: 2026-10-17</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: The Legend of Zelda: Link&#x27;s Awakening DX · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A401" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/vogtmh/ladxhd-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Link%27s+Awakening+DX+HD+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="project igi pigi00001 igi-vita project igi"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-igi-vita/icon0.png"><div><div class="gd-title">Project IGI</div><div class="gd-id">PIGI00001 · igi-vita · Fecha de versión: 2026-10-13</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Asociado por nombre exacto</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A286" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (archive.org)</a></div><div class="gd-links"><a href="https://github.com/HenryKun55/igi-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Project+IGI+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="best park in the universe bpark0001 regular-show-best-park-in-the-universe-vita regular show: best park in the universe"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-regular-show-best-park-in-the-universe-vita/icon0.png"><div><div class="gd-title">Best Park in the Universe</div><div class="gd-id">BPARK0001 · regular-show-best-park-in-the-universe-vita · Fecha de versión: 2026-10-08</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Regular Show: Best Park in the Universe · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A306" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/jwfeniello/regular-show-best-park-in-the-universe-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Best+Park+in+the+Universe+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="eternal legacy psvelg001 eternal-legacy-vita eternal legacy"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-eternal-legacy-vita/icon0.png"><div><div class="gd-title">Eternal Legacy</div><div class="gd-id">PSVELG001 · eternal-legacy-vita · Fecha de versión: 2026-09-29</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-12-05</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A128" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/MetalSyntax/Eternal-Legacy-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Eternal+Legacy+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="gt racing hyundai edition psvgtrhe1 gt-racing-hyundai-edition-vita gt racing: hyundai edition"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-gt-racing-hyundai-edition-vita/icon0.png"><div><div class="gd-title">GT Racing Hyundai Edition</div><div class="gd-id">PSVGTRHE1 · gt-racing-hyundai-edition-vita · Fecha de versión: 2026-09-24</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: GT Racing: Hyundai Edition · 2026-11-30</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A165" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/MetalSyntax/GT-Racing-Hyundai-Edition-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=GT+Racing+Hyundai+Edition+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="apotris apot00001 apotris-psvita apotris"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-apotris-psvita/icon0.png"><div><div class="gd-title">Apotris</div><div class="gd-id">APOT00001 · apotris-psvita · Fecha de versión: 2026-09-23</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción corta; revisar identidad · 2026-10-25</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A19" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.gamebrew.org)</a></div><div class="gd-links"><a href="https://github.com/Rocroverss/apotris-psvita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Apotris+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="illusia illusia01 illusia-vita illusia"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-illusia-vita/icon0.png"><div><div class="gd-title">Illusia</div><div class="gd-id">ILLUSIA01 · illusia-vita · Fecha de versión: 2026-09-02</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-10-24</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A193" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (vegettosan.github.io)</a></div><div class="gd-links"><a href="https://github.com/MetalSyntax/ILLUSIA-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Illusia+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="advena: legend of emeris advena001 advena-vita advena: legend of emeris"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-advena-vita/icon0.png"><div><div class="gd-title">Advena: Legend of Emeris</div><div class="gd-id">ADVENA001 · advena-vita · Fecha de versión: 2026-08-31</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-10-30</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A7" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/MetalSyntax/Advena-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Advena%3A+Legend+of+Emeris+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="samurai ii: vengeance sv2espjcr samurai-ii-vengeance samurai ii: vengeance"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/samurai-ii-v.-1.1/icon0.png"><div><div class="gd-title">Samurai II: Vengeance</div><div class="gd-id">SV2ESPJCR · samurai-ii-vengeance · Fecha de versión: 2026-08-27</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Asociado por nombre exacto · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A320" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org, www.mediafire.com)</a></div><div class="gd-links"><a href="https://www.reddit.com/search/?q=Samurai+II%3A+Vengeance+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="destinia vita dest00001 destinia-vita destinia"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-destinia-vita/icon0.png"><div><div class="gd-title">Destinia Vita</div><div class="gd-id">DEST00001 · destinia-vita · Fecha de versión: 2026-08-20</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Nombre original en descripción corta; revisar identidad · Título en hoja: DESTINIA · 2026-11-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A95" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/withLogic/destinia-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Destinia+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="minecraft pe mcpe00000 minecraft-pe minecraft: pocket edition"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-minecraft-pe/icon0.png"><div><div class="gd-title">Minecraft PE</div><div class="gd-id">MCPE00000 · minecraft-pe · Fecha de versión: 2026-08-05</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción corta; revisar identidad · Título en hoja: Minecraft: Pocket Edition · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A231" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (github.com)</a></div><div class="gd-links"><a href="https://github.com/minecraftpe-vita/minecraftpe-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Minecraft+PE+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="earn to die vita e2dv00001 earn-to-die-vita earn to die"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-earn-to-die-vita/icon0.png"><div><div class="gd-title">Earn to Die Vita</div><div class="gd-id">E2DV00001 · earn-to-die-vita · Fecha de versión: 2026-07-30</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Asociado por nombre exacto · Título en hoja: Earn to Die · 2026-11-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A125" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (disk.yandex.ru, drive.google.com)</a></div><div class="gd-links"><a href="https://www.reddit.com/search/?q=Earn+to+Die+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="unreal vita unrl00001 unreal-vita unreal"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-unreal-vita/icon0.png"><div><div class="gd-title">Unreal Vita</div><div class="gd-id">UNRL00001 · unreal-vita · Fecha de versión: 2026-07-13</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Unreal · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A422" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/fgsfdsfgs/UE1" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Unreal+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="goldenidol-vita idol00001 goldenidol-vita the case of the golden idol"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-goldenidol-vita/icon0.png"><div><div class="gd-title">GoldenIdol-Vita</div><div class="gd-id">IDOL00001 · goldenidol-vita · Fecha de versión: 2026-06-25</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: The Case of The Golden Idol · 2026-10-23</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A390" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/WolffsRoom/GoldenIdol-PSVita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=GoldenIdol-Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="a bite at freddy&#x27;s vita abaf00011 a-bite-at-freddy-s-vita a bite at freddy’s"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-a-bite-at-freddy-s-vita/icon0.png"><div><div class="gd-title">A Bite at Freddy&#x27;s Vita</div><div class="gd-id">ABAF00011 · a-bite-at-freddy-s-vita · Fecha de versión: 2026-06-15</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: A Bite at Freddy’s · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A4" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/Rocroverss/A-Bite-at-Freddy-s-psvita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=A+Bite+at+Freddy%27s+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="red space vita redvitass  red-space-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-red-space-vita/icon0.png"><div><div class="gd-title">Red Space Vita</div><div class="gd-id">REDVITASS  · red-space-vita · Fecha de versión: 2026-05-23</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 103.4 MiB · 2026-05-23</div><a href="https://cdn.josephinoo.dev/redvitass-red-space-vita/REDVITASS_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/rerulon/redvitas" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Red+Space+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community catalog" data-search="vitartcw rtcw00001 vitartcw  return to castle wolfenstein"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-vitartcw/icon0.png"><div><div class="gd-title">vitaRTCW</div><div class="gd-id">RTCW00001 · vitartcw · Fecha de versión: 2026-05-17</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 18.1 MiB · 2026-05-17</div><a href="https://cdn.josephinoo.dev/rtcw00001-vitartcw/RTCW00001_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Nombre original en descripción larga; revisar identidad · Título en hoja: Return to Castle Wolfenstein · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A313" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/vitaRTCW" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=vitaRTCW+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="wagic the homebrew vita wagc00001 wagic-the-homebrew-vita wagic the homebrew"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-wagic-the-homebrew-vita/icon0.png"><div><div class="gd-title">Wagic the Homebrew Vita</div><div class="gd-id">WAGC00001 · wagic-the-homebrew-vita · Fecha de versión: 2026-05-09</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Wagic The Homebrew · 2026-10-23</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A431" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/Brendonm17/wagic-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Wagic+the+Homebrew+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="zombieville usa 2 zusa42069 zombieville-usa-2 zombieville usa 2"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/zombieville-usa-2-psvita-port/icon0.png"><div><div class="gd-title">Zombieville USA 2</div><div class="gd-id">ZUSA42069 · zombieville-usa-2 · Fecha de versión: 2026-04-17</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-11-30</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A445" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (github.com)</a></div><div class="gd-links"><a href="https://github.com/AJ170/ZombievilleUSA2-PSVita-Port" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Zombieville+USA+2+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="official" data-search="super mega runners vita smrv00000 super-mega-runners-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-super-mega-runners-vita/icon0.png"><div><div class="gd-title">Super Mega Runners Vita</div><div class="gd-id">SMRV00000 · super-mega-runners-vita · Fecha de versión: 2026-02-22</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">GitHub Releases · Archivo identificado en release oficial · 2026-02-22</div><a href="https://github.com/RegularCharacter07/SuperMegaRunnersVita/releases/tag/1.0" target="_blank" rel="noopener noreferrer">Posible paquete: datafiles.zip</a></div><div class="gd-links"><a href="https://github.com/RegularCharacter07/SuperMegaRunnersVita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Super+Mega+Runners+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="nba jam vita nbaj00000 nba-jam-vita nba jam"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-nba-jam-vita/icon0.png"><div><div class="gd-title">NBA Jam Vita</div><div class="gd-id">NBAJ00000 · nba-jam-vita · Fecha de versión: 2026-02-02</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: NBA Jam · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A246" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/elliencode/nba-jam-psv" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=NBA+Jam+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="official community" data-search="alisa vita alsa50001 alisa-vita    alisa: developer&#x27;s cut"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-alisa-vita/icon0.png"><div><div class="gd-title">Alisa Vita</div><div class="gd-id">ALSA50001 · alisa-vita · Fecha de versión: 2026-01-10</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">GitHub Releases · Archivo identificado en release oficial · 2026-01-09</div><a href="https://github.com/Rinnegatamante/Alisa-Vita/releases/tag/v.1.2" target="_blank" rel="noopener noreferrer">Posible paquete: datafiles.zip</a></div><div class="gd-result"><div class="gd-label">GitHub Releases · Archivo identificado en release oficial · 2025-12-31</div><a href="https://github.com/Rinnegatamante/Alisa-Vita/releases/tag/v.1.1" target="_blank" rel="noopener noreferrer">Posible paquete: datafiles.zip</a></div><div class="gd-result"><div class="gd-label">GitHub Releases · Archivo identificado en release oficial · 2025-12-29</div><a href="https://github.com/Rinnegatamante/Alisa-Vita/releases/tag/v.1.0" target="_blank" rel="noopener noreferrer">Posible paquete: datafiles.zip</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Alisa: Developer&#x27;s Cut · 2026-10-24</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A12" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/Alisa-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Alisa+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="devilutionx dvlx00001 devilutionx diablo i (devilutionx)"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-devilutionx/icon0.png"><div><div class="gd-title">devilutionX</div><div class="gd-id">DVLX00001 · devilutionx · Fecha de versión: 2025-10-30</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Diablo I (DevilutionX) · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A101" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/diasurgical/DevilutionX" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://github.com/diasurgical/devilutionX" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=devilutionX+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="eldritch vita eldritch1 eldritch-vita eldritch"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-eldritch-vita/icon0.png"><div><div class="gd-title">Eldritch Vita</div><div class="gd-id">ELDRITCH1 · eldritch-vita · Fecha de versión: 2025-10-29</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Eldritch · 2026-11-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A127" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/eldritch-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Eldritch+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="punch club vita pnch11111 punch-club-vita punch club"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-punch-club-vita/icon0.png"><div><div class="gd-title">Punch Club Vita</div><div class="gd-id">PNCH11111 · punch-club-vita · Fecha de versión: 2025-09-18</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Punch Club · 2026-10-25</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A287" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/PatnosDD/Punch-Club-Ps-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Punch+Club+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="cat quest vita cats11111 cat-quest-vita cat quest"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-cat-quest-vita/icon0.png"><div><div class="gd-title">Cat Quest Vita</div><div class="gd-id">CATS11111 · cat-quest-vita · Fecha de versión: 2025-08-15</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Asociado por nombre exacto · Título en hoja: Cat Quest · 2026-11-09</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A69" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/PatnosDD/Cat-Quest-Ps-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Cat+Quest+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="valiant hearts vita valhearts valiant-hearts-vita valiant hearts"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-valiant-hearts-vita/icon0.png"><div><div class="gd-title">Valiant Hearts Vita</div><div class="gd-id">VALHEARTS · valiant-hearts-vita · Fecha de versión: 2025-08-03</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Asociado por nombre exacto · Título en hoja: Valiant Hearts · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A425" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/valiant-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Valiant+Hearts+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="everlasting summer vita evs000010 everlasting-summer-vita everlasting summer"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-everlasting-summer-vita/icon0.png"><div><div class="gd-title">Everlasting Summer Vita</div><div class="gd-id">EVS000010 · everlasting-summer-vita · Fecha de versión: 2025-06-19</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Asociado por nombre exacto · Título en hoja: Everlasting Summer · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A129" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.rinnegatamante.eu)</a></div><div class="gd-links"><a href="https://github.com/DrDecki/VitaDBtoo-db" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Everlasting+Summer+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="coffee talk vita cftk12345 coffee-talk-vita coffee talk"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-coffee-talk-vita/icon0.png"><div><div class="gd-title">Coffee Talk Vita</div><div class="gd-id">CFTK12345 · coffee-talk-vita · Fecha de versión: 2024-04-01</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Coffee Talk · 2026-11-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A73" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/PatnosDD/Coffee-Talk-PS-VITA" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Coffee+Talk+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="night in the woods nitw22222 night-in-the-woods night in the woods"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-night-in-the-woods/icon0.png"><div><div class="gd-title">Night in the Woods</div><div class="gd-id">NITW22222 · night-in-the-woods · Fecha de versión: 2024-01-26</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A259" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/PatnosDD/Night-In-The-Woods-PS-VITA" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Night+in+the+Woods+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="redriver2 redriver2 redriver2 driver 2 (redriver2)"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-redriver2/icon0.png"><div><div class="gd-title">REDRIVER2</div><div class="gd-id">REDRIVER2 · redriver2 · Fecha de versión: 2023-09-22</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Driver 2 (REDRIVER2) · 2026-11-04</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A117" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/OsirizX/REDRIVER2" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=REDRIVER2+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="official community" data-search="fahrenheit vita fahreneit fahrenheit-vita   fahrenheit: indigo prophecy"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-fahrenheit-vita/icon0.png"><div><div class="gd-title">Fahrenheit Vita</div><div class="gd-id">FAHRENEIT · fahrenheit-vita · Fecha de versión: 2023-09-05</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">GitHub Releases · Archivo identificado en release oficial · 2023-09-01</div><a href="https://github.com/Rinnegatamante/fahrenheit-vita/releases/tag/v.0.9" target="_blank" rel="noopener noreferrer">Posible paquete: datafiles.zip</a></div><div class="gd-result"><div class="gd-label">GitHub Releases · Archivo identificado en release oficial · 2022-07-07</div><a href="https://github.com/Rinnegatamante/fahrenheit-vita/releases/tag/v.0.8" target="_blank" rel="noopener noreferrer">Posible paquete: datafiles.zip</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Fahrenheit: Indigo Prophecy · 2026-11-04</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A130" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/fahrenheit-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Fahrenheit+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="the world ends with you vita neku23850 the-world-ends-with-you-vita the world ends with you"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-the-world-ends-with-you-vita/icon0.png"><div><div class="gd-title">The World Ends With You Vita</div><div class="gd-id">NEKU23850 · the-world-ends-with-you-vita · Fecha de versión: 2023-08-16</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Asociado por nombre exacto · Título en hoja: The World Ends With You · 2026-10-23</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A411" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/hatoving/twewy-old-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=The+World+Ends+With+You+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="backstab hd backstab0 backstab-vita backstab hd"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-backstab-vita/icon0.png"><div><div class="gd-title">Backstab HD</div><div class="gd-id">BACKSTAB0 · backstab-vita · Fecha de versión: 2023-03-27</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A32" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/v-atamanenko/backstab-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Backstab+HD+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="the conduit hd vita conduit00 the-conduit-hd-vita the conduit hd"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-the-conduit-hd-vita/icon0.png"><div><div class="gd-title">The Conduit HD Vita</div><div class="gd-id">CONDUIT00 · the-conduit-hd-vita · Fecha de versión: 2023-03-11</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: The Conduit HD · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A391" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/TheOfficialFloW/conduit_vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=The+Conduit+HD+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="monument valley vlly22132 monument-valley monument valley"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-monument-valley/icon0.png"><div><div class="gd-title">Monument Valley</div><div class="gd-id">VLLY22132 · monument-valley · Fecha de versión: 2022-12-16</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · 2026-10-24</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A241" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/hatoving/MonumentValley" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://github.com/hatoving/mvalley-old-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Monument+Valley+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="jfblood-vita jfblood01 jfblood-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-jfblood-vita/icon0.png"><div><div class="gd-title">jfblood-vita</div><div class="gd-id">JFBLOOD01 · jfblood-vita · Fecha de versión: 2022-11-16</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 21.5 MiB · 2022-11-16</div><a href="https://cdn.josephinoo.dev/jfblood01-jfblood-vita/JFBLOOD01_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/jfblood" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=jfblood-vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="spelunky classic hd vita spcl00001 spelunky-classic-hd-vita spelunky classic hd"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-spelunky-classic-hd-vita/icon0.png"><div><div class="gd-title">Spelunky Classic HD Vita</div><div class="gd-id">SPCL00001 · spelunky-classic-hd-vita · Fecha de versión: 2022-10-19</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Asociado por nombre exacto · Título en hoja: Spelunky Classic HD · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A354" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/SiulPop/Spelunky.Classic.HD.VITA." target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Spelunky+Classic+HD+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="doom64ex doom64ex1 doom64ex doom 64 (doom64ex)"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-doom64ex/icon0.png"><div><div class="gd-title">Doom64EX</div><div class="gd-id">DOOM64EX1 · doom64ex · Fecha de versión: 2022-09-17</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: DOOM 64 (Doom64EX) · 2026-11-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A110" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (pixeldrain.com, www.mediafire.com)</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/Doom64EX" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Doom64EX+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community catalog" data-search="baba is you vita babaisyou baba-is-you-vita  baba is you"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-baba-is-you-vita/icon0.png"><div><div class="gd-title">Baba Is You Vita</div><div class="gd-id">BABAISYOU · baba-is-you-vita · Fecha de versión: 2022-09-09</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 82.7 MiB · 2022-09-09</div><a href="https://cdn.josephinoo.dev/babaisyou-baba-is-you-vita/BABAISYOU_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Baba Is You · 2026-11-04</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A31" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/v-atamanenko/baba-is-you-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Baba+Is+You+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="official" data-search="death road to canada lite drtcanada death-road-to-canada-lite "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-death-road-to-canada-lite/icon0.png"><div><div class="gd-title">Death Road to Canada Lite</div><div class="gd-id">DRTCANADA · death-road-to-canada-lite · Fecha de versión: 2022-07-29</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">GitHub Releases · Archivo identificado en release oficial · 2022-07-26</div><a href="https://github.com/Rinnegatamante/Death-Road-to-Canada-Lite/releases/tag/v.0.9.1" target="_blank" rel="noopener noreferrer">Posible paquete: datafiles.zip</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/Death-Road-to-Canada-Lite" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Death+Road+to+Canada+Lite+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="space cadet pinball vita spacepinb space-cadet-pinball-vita space cadet pinball"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-space-cadet-pinball-vita/icon0.png"><div><div class="gd-title">Space Cadet Pinball Vita</div><div class="gd-id">SPACEPINB · space-cadet-pinball-vita · Fecha de versión: 2021-09-29</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Título en hoja: Space Cadet Pinball · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A352" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/suicvne/SpaceCadetPinball_Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Space+Cadet+Pinball+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="doki doki literature club vita rnpyddlc1 doki-doki-literature-club-vita doki doki literature club"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-doki-doki-literature-club-vita/icon0.png"><div><div class="gd-title">Doki Doki Literature Club Vita</div><div class="gd-id">RNPYDDLC1 · doki-doki-literature-club-vita · Fecha de versión: 2021-09-15</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Doki Doki Literature Club · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A107" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/SonicMastr/Doki-Doki-Literature-Club-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Doki+Doki+Literature+Club+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community catalog" data-search="jfsw-vita shdwwrr32 jfsw-vita  shadow warrior"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-jfsw-vita/icon0.png"><div><div class="gd-title">jfsw-vita</div><div class="gd-id">SHDWWRR32 · jfsw-vita · Fecha de versión: 2021-08-17</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 104.3 MiB · 2021-08-17</div><a href="https://cdn.josephinoo.dev/shdwwrr32-jfsw-vita/SHDWWRR32_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Shadow Warrior · 2026-10-24</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A328" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (www.gamebrew.org)</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/jfsw-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=jfsw-vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="bc2 vita bc2000000 bc2-vita battlefield: bad company 2"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-bc2-vita/icon0.png"><div><div class="gd-title">BC2 Vita</div><div class="gd-id">BC2000000 · bc2-vita · Fecha de versión: 2021-08-01</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: Battlefield: Bad Company 2 · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A40" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/TheOfficialFloW/bc2_vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=BC2+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="ccleste-vita cclestvit ccleste-vita celeste celeste classic (pico-8)"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-ccleste-vita/icon0.png"><div><div class="gd-title">ccleste-vita</div><div class="gd-id">CCLESTVIT · ccleste-vita · Fecha de versión: 2021-03-06</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción corta; revisar identidad · Título en hoja: Celeste · 2026-11-23</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A70" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (vegettosan.github.io)</a></div><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Título en hoja: CELESTE Classic (PICO-8) · 2026-12-03</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A71" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (github.com)</a></div><div class="gd-links"><a href="https://github.com/Decomius/ccleste-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=ccleste-vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="supermariowar smwar0000 supermariowar "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-supermariowar/icon0.png"><div><div class="gd-title">SuperMarioWar</div><div class="gd-id">SMWAR0000 · supermariowar · Fecha de versión: 2020-12-03</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 12.2 MiB · 2020-12-03</div><a href="https://cdn.josephinoo.dev/smwar0000-supermariowar/SMWAR0000_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/smw-vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=SuperMarioWar+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="baldi&#x27;s basics classic bald14030 baldi-s-basics-classic baldi’s basics"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-baldi-s-basics-classic/icon0.png"><div><div class="gd-title">Baldi&#x27;s Basics Classic</div><div class="gd-id">BALD14030 · baldi-s-basics-classic · Fecha de versión: 2020-08-12</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción corta; revisar identidad · Título en hoja: Baldi’s Basics · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A35" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (drive.google.com)</a></div><div class="gd-links"><a href="https://github.com/DrDecki/VitaDBtoo-db" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=Baldi%27s+Basics+Classic+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="hode hodevita1 hode heart of darkness"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-hode/icon0.png"><div><div class="gd-title">hode</div><div class="gd-id">HODEVITA1 · hode · Fecha de versión: 2020-05-04</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Descarga comunitaria con datos anunciados, contenido sin inspeccionar · Nombre original en descripción corta; revisar identidad · Título en hoja: Heart of Darkness · 2026-11-04</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A179" target="_blank" rel="noopener noreferrer">Hoja comunitaria: descarga de port con datos anunciados (mega.nz)</a></div><div class="gd-links"><a href="https://github.com/usineur/hode" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=hode+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="community" data-search="vitahexenii hxen00001 vitahexenii quake"><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-vitahexenii/icon0.png"><div><div class="gd-title">vitaHexenII</div><div class="gd-id">HXEN00001 · vitahexenii · Fecha de versión: 2020-03-26</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">PS Vita Ports Tracker (Reddit / Google Sheets) · Archivo citado en hoja comunitaria, contenido sin inspeccionar · Nombre original en descripción larga; revisar identidad · Título en hoja: Quake · 2026-10-22</div><a href="https://docs.google.com/spreadsheets/d/1_nuD1Sr5sNCtZPjWMliR-fFZDvQToUtnMwhh_dJkNeE/edit?gid=1739999294&amp;range=A290" target="_blank" rel="noopener noreferrer">Hoja comunitaria: posible archivo de datos (archive.org)</a></div><div class="gd-links"><a href="https://github.com/Rinnegatamante/vitaHexenII" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=vitaHexenII+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="sdl prince of persia vita spop00001 sdl-prince-of-persia-vita "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-sdl-prince-of-persia-vita/icon0.png"><div><div class="gd-title">SDL Prince of Persia Vita</div><div class="gd-id">SPOP00001 · sdl-prince-of-persia-vita · Fecha de versión: 2019-10-13</div></div></div><p class="gd-note">No hay enlaces Game Files / Data Files registrados</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 0.3 MiB · 2019-10-13</div><a href="https://cdn.josephinoo.dev/spop00001-sdl-prince-of-persia-vita/SPOP00001_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/usineur/SDLPoP-Vita" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://github.com/usineur/SDLPoP" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=SDL+Prince+of+Persia+Vita+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article><article class="gd-item" data-found="catalog" data-search="vitaxash3d xash00001 vitaxash3d "><div class="gd-top"><img class="gd-icon" alt="" loading="lazy" src="https://archive.org/download/psvitaalive-vitaxash3d/icon0.png"><div><div class="gd-title">vitaXash3D</div><div class="gd-id">XASH00001 · vitaxash3d · Fecha de versión: 2018-08-01</div></div></div><p class="gd-note">El port menciona archivos externos, pero no tiene Game/Data Files</p><div class="gd-result"><div class="gd-label">Catálogo público · Enlace de archivo sin verificar · Tamaño declarado: 50.5 MiB · 2018-08-01</div><a href="https://cdn.josephinoo.dev/xash00001-vitaxash3d/XASH00001_data.zip" target="_blank" rel="noopener noreferrer">Posible archivo Game Data</a></div><div class="gd-links"><a href="https://github.com/fgsfdsfgs/vitaXash3D" target="_blank" rel="noopener noreferrer">Repositorio</a><a href="https://www.reddit.com/search/?q=vitaXash3D+PS+Vita+game+data" target="_blank" rel="noopener noreferrer">Buscar en Reddit</a></div></article></div><div class="gd-empty-filter" id="gd-empty-filter" hidden>No hay ports que coincidan con estos filtros.</div></section>
   <footer class="wrap">
-    Actualizado: 2026-12-22 04:03 UTC · Metadatos y paleta visual: PSVitaAlive
+    Actualizado: 2026-12-22 04:18 UTC · Metadatos y paleta visual: PSVitaAlive
   </footer>
 
   <script>

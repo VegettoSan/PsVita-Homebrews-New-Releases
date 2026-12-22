@@ -1,86 +1,133 @@
 [
   {
     "platform": "github",
-    "repo": "Palidino/vita-dot-hack-imoq",
-    "release_id": "491948816",
-    "tag": "v0.0.7",
-    "name": "v0.0.7",
-    "url": "https://github.com/Palidino/vita-dot-hack-imoq/releases/tag/v0.0.7",
-    "published": "2026-12-21T22:26:55Z",
+    "repo": "heyjonanderson/PacNJumpNative",
+    "release_id": "492189122",
+    "tag": "v0.9.2",
+    "name": "Pac'N-Jump native 0.9.2 (preliminary)",
+    "url": "https://github.com/heyjonanderson/PacNJumpNative/releases/tag/v0.9.2",
+    "published": "2026-12-22T03:08:43Z",
     "prerelease": false,
     "draft": false,
-    "body": "",
+    "body": "# Pac'N-Jump native 0.9.2 (preliminary)\n\n**This is a preliminary release.** The Nintendo DS version, the Wii U version, and the iPhone and iPad browser build are basically untested. The DS and Wii U builds have never run on a console, and the browser build has never run on an iPhone. Expect rough edges, and please report what you find.\n\nA port of Pac'N-Jump (Namco, 2011), a mobile game that was pulled from the Android and iOS app stores. Portable C99 core with an SDL3 shell. All 8 stages, menus, help and achievements are in.\n\nThe release has none of the original game's art, sound or level data. You bring your own copy of the original Android APK (`com.namcobandaigames.pacnjump_and.apk`) and the game builds its data file from it, on the device or in your browser. If you misplaced your APK, someone on the INTERNET may have ARCHIVED it.\n\n## Platforms\n\n| Platform | How you get it | Tested |\n| --- | --- | --- |\n| Android | Build an APK in your browser at the project page, or import on the phone https://heyjonanderson.github.io/PacNJumpNative/ | Tested on an old LG G8 |\n| Windows, macOS, Linux | Download below, drag your APK onto the game window | Built by CI. Tested on Windows w/ HDR, MacOS, and Linux VM. Steam Deck untested |\n| Nintendo 3DS | Download the 3DS zip below, copy the `.cia` inside to your SD card, and install it with FBI. Copy your APK to the SD card `SD:/3ds/pacnjump/` and it imports on the console on load | Tested on Azahar and New 3DS XL, with stereo 3D. Original 3DS and 2DS untested |\n| Wii U | Download the Wii U zip below, copy the `.wuhb` inside to `sd:/wiiu/apps/` and run it from Aroma. The game data (`pnj.pack`) is made on a PC by importing your APK into the desktop app, then copied to `sd:/wiiu/apps/pnj/` | Basically untested. Built by CI and checked against the desktop build on a PC. Never run on a console |\n| iPhone, iPad, any browser | Open the play page https://heyjonanderson.github.io/PacNJumpNative/play.html, choose your APK, and play. The game data is built in the browser and kept there | Basically untested on iPhone and iPad. Built by CI and tried in desktop browsers only |\n| Nintendo DS | Download the DS zip below. It holds the ROM and a txt on cutting your APK down to the DS data pack with the Python tools in the repo | Basically untested. Built by CI and run in a PC test harness only, never on a DS |\n| Sega Dreamcast | Build one CDI from your APK in your browser, on the project page https://heyjonanderson.github.io/PacNJumpNative/dreamcast.html | Real console with MODE, progressive and interlaced video on CRTs. VMU saves work. Burned discs and PAL consoles untested |\n| PS Vita | Download the Vita zip below, install the `.vpk` inside with VitaShell, then copy your APK into `ux0:data/jon/pnj/` | Vita3K, Real Vita |\n\n## What is new in 0.9.2\n\n- Wii U port (Aroma). The TV and the GamePad show the same picture, and the GamePad touch screen works like a phone screen.\n- Nintendo DS port. Every menu control is on the touch screen, L + Select swaps the two screens, and a one-file ROM can carry its own game data. The download is the ROM only. The game data has to be cut down from your APK with a few Python tools, and the zip's txt walks through it.\n- Play in a browser, including on iPhone and iPad. The play page builds the game data from your APK, keeps it in the browser, and runs the same game as the other versions. Sound resumes after the page was in the background, and the iPhone silent switch does not mute it.\n- Closer to the original on the title screen and in the air. The title is silent until you tap, then the menu music starts. Each letter of the logo chomps as it lands. Ring platforms point outward from the ring, and every spinning sprite now turns the way it does in the original.\n- Tilt steering on Android and Vita (Options > Controls > TILT). It follows the screen when it is rotated.\n- The stage music now carries on after a power-up and after you pause, instead of starting over.\n- 3DS builds again after the sound library's upstream history was rewritten. The game itself is unchanged.\n\n## What came in 0.9.1\n\n- RecompLauncher support for the desktop builds. The release files now include a `recomplauncher.json` so the launcher can start the game and show its settings (window or fullscreen, screen rotation, HDR). The project is not listed in the launcher yet, and the file has not been tested inside it.\n- The desktop downloads now carry the version and platform in their names, for example `PacNJump-v0.9.1-Windows-x64.zip`, which is how the launcher looks for them. The contents are the same.\n- The 3DS and Vita downloads are now zips (`PacNJump-v0.9.1-3DS.zip` and `PacNJump-v0.9.1-Vita.zip`). Each holds the `.cia` or `.vpk` plus a short txt on where to put the files.\n- The README is rewritten for first-time readers, with a features list.\n\n## What came in 0.9.0\n\n- Nintendo 3DS, PS Vita, and Sega Dreamcast ports.\n- Browser builders for Android and Dreamcast. Your APK stays in your browser and is not uploaded.\n- 3DS: stereo 3D, menus and pause screen on the bottom screen, import progress on the top screen, and a clean app exit.\n- Dreamcast: 60 fps with loading screens and tate. Scores and preferences save to the VMU (about 1 block).\n- Vita: tate mode, and both sticks steer.\n- The power-up jingle is decoded by the game's own AAC decoder, so it works in browsers with no AAC support.\n- Tate mode (rotated screen) on desktop, Vita, and Dreamcast.\n\n## Known limits\n\n- Analog sticks are read as a digital direction. True analog control is planned for every version.\n- The Windows exe is unsigned, so SmartScreen may warn the first time. macOS needs the Open Anyway step on first launch.\n- The Help pages come from the original game, so they describe its phone controls (touch and tilt), including on the Dreamcast.\n- RecompLauncher support is new. It has not been tested in the launcher yet.\n- Tilt steering, the Wii U port, the DS port, and the browser build on an iPhone have not been tried on real hardware yet.\n- Platforms marked untested above should work, but nobody has tried them. Reports are welcome.\n\n",
     "assets": [
       {
-        "name": "Infection.vpk",
-        "size": 9061550,
-        "download_url": "https://github.com/Palidino/vita-dot-hack-imoq/releases/download/v0.0.7/Infection.vpk",
-        "content_type": "application/octet-stream"
+        "name": "PacNJump-v0.9.2-3DS.zip",
+        "size": 673393,
+        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-3DS.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "PacNJump-v0.9.2-DS.zip",
+        "size": 214235,
+        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-DS.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "PacNJump-v0.9.2-Linux-x64.tar.gz",
+        "size": 1997563,
+        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-Linux-x64.tar.gz",
+        "content_type": "application/gzip"
+      },
+      {
+        "name": "PacNJump-v0.9.2-macOS-universal.zip",
+        "size": 2761180,
+        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-macOS-universal.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "PacNJump-v0.9.2-Vita.zip",
+        "size": 1189144,
+        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-Vita.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "PacNJump-v0.9.2-WiiU.zip",
+        "size": 865872,
+        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-WiiU.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "PacNJump-v0.9.2-Windows-x64.zip",
+        "size": 1858057,
+        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.2/PacNJump-v0.9.2-Windows-x64.zip",
+        "content_type": "application/zip"
       }
     ],
-    "author": "Palidino",
-    "homebrew_name": "Infection",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-vita-dot-hack-imoq/icon0.png",
+    "author": "heyjonanderson",
+    "homebrew_name": "Pac'N-Jump",
+    "homebrew_icon": "https://archive.org/download/pacn-jump-ps-vita/icon0.png",
     "homebrew_category": "ports",
-    "homebrew_description": ".Hack IMOQ series ported to PS Vita",
-    "homebrew_long_description": "A native PlayStation Vita port of **.hack//Infection** (PS2, 2002), played from your own copy of the game.",
-    "homebrew_id": "vita-dot-hack-imoq",
+    "homebrew_description": "Native port of Pac'N-Jump (Namco, 2011) for Ps Vita",
+    "homebrew_long_description": "A fan port of Pac'N-Jump, Namco's 2011 phone game that has since been pulled from the Android and iOS app stores. It plays like the original, with all 8 stages, the menus, Help pages and achievements, and it runs on Windows, macOS, Linux, Android, Nintendo 3DS, PS Vita, and Sega Dreamcast.",
+    "homebrew_id": "pac-n-jump",
     "homebrew_authors": [
-      "palidino"
+      "heyjonanderson"
     ],
-    "homebrew_version": "0.0.7",
+    "homebrew_version": "0.9.1",
     "catalog_apps": [
       {
-        "id": "vita-dot-hack-imoq",
-        "name": "Infection",
-        "icon": "https://archive.org/download/psvitaalive-vita-dot-hack-imoq/icon0.png",
+        "id": "pac-n-jump",
+        "name": "Pac'N-Jump",
+        "icon": "https://archive.org/download/pacn-jump-ps-vita/icon0.png",
         "category": "ports",
-        "description": ".Hack IMOQ series ported to PS Vita",
-        "long_description": "A native PlayStation Vita port of **.hack//Infection** (PS2, 2002), played from your own copy of the game.",
-        "version": "0.0.7",
-        "version_date": "2026-12-21",
+        "description": "Native port of Pac'N-Jump (Namco, 2011) for Ps Vita",
+        "long_description": "A fan port of Pac'N-Jump, Namco's 2011 phone game that has since been pulled from the Android and iOS app stores. It plays like the original, with all 8 stages, the menus, Help pages and achievements, and it runs on Windows, macOS, Linux, Android, Nintendo 3DS, PS Vita, and Sega Dreamcast.",
+        "version": "0.9.1",
+        "version_date": "2026-11-08",
         "author_ids": [
-          "palidino"
+          "heyjonanderson"
         ],
         "links": [
           {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Palidino/vita-dot-hack-imoq"
-          },
-          {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/Palidino/vita-dot-hack-imoq/releases/download/v0.0.7/Infection.vpk",
+            "url": "https://archive.org/download/pacn-jump-ps-vita/pacnjump%20v0.9.1.vpk",
+            "size": 1153434,
             "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/pacn-jump-ps-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 20237517,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "jon"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/heyjonanderson/PacNJumpNative"
           }
         ]
       }
     ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.0.7",
-    "catalog_version": "0.0.7",
-    "archive_current_link": "",
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.9.1 → release v0.9.2 · Revisión manual: release sin VPK",
+    "catalog_version": "0.9.1",
+    "archive_current_link": "https://archive.org/download/pacn-jump-ps-vita/pacnjump%20v0.9.1.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
   },
   {
     "platform": "github",
     "repo": "Botarguirix/Touhou123Vita",
-    "release_id": "491939497",
-    "tag": "v0.3.1-beta",
-    "name": "Touhou123Vita beta 0.3.1 — traducción inglesa más completa",
-    "url": "https://github.com/Botarguirix/Touhou123Vita/releases/tag/v0.3.1-beta",
-    "published": "2026-12-21T22:18:00Z",
+    "release_id": "492106888",
+    "tag": "v0.3.2-beta",
+    "name": "Touhou123Vita beta 0.3.2 — traducción inglesa completa (fase 3b)",
+    "url": "https://github.com/Botarguirix/Touhou123Vita/releases/tag/v0.3.2-beta",
+    "published": "2026-12-22T01:28:28Z",
     "prerelease": true,
     "draft": false,
-    "body": "Mejoras de la traducción al inglés y del logo sobre la beta 0.3.0.\n\nFuentes: rama `recomp/rendimiento-p1`, commit 3d392af (PR #4, todavía sin unir a `main`). El VPK adjunto se compiló desde ese commit.\n\n## Novedades\n- **Fase 3 de la traducción (primera parte).** Con `th123e.dll` del parche inglés v1.1a junto a `th123e.dat` en `ux0:data/touhou123vita/`, el juego aplica también los cambios de código del parche:\n  - las cadenas inglesas del EXE: mensajes de inicio, replays, perfiles y menú de red;\n  - la maquetación del texto: letra de 16 px, lienzos y celdas más anchos y algunas posiciones;\n  - los cambios de fuente según el texto: WinterthurCondensed y Bitstream Vera Sans Mono, además de MonoSpatialModSWR.\n\n  El DLL se lee como datos; nunca se ejecuta. Sin él, el juego funciona como en la 0.3.0. `th123e-layout-off.txt` lo desactiva.\n- **Logo del menú corregido:** ahora se ve completo, con la línea «12.3th Touhou Project».\n\n## Estado (PS Vita real, FW 3.65)\n- Igual que la 0.3.0: 60 FPS en combate (99,2 % de los pasos en 10 minutos de Práctica) y carga de pelea en unos 24 s.\n- Comprobado con esta versión: título, menús, menú de red con su texto en inglés y diálogos de Story.\n- **Aún no están:** el ancho proporcional de cada carácter, las comas dentro de los CSV en inglés y tres ajustes menores del parche (fase 3b).\n- Story y Arcade completos y el juego en red siguen sin probarse.\n\n## Requisitos\nLos mismos de la 0.3.0. Para el inglés, copia **`th123e.dat` y `th123e.dll`** de tu parche th123e v1.1a en `ux0:data/touhou123vita/`. El paquete no incluye ningún archivo del juego ni del parche.\n\nSHA-256 de Touhou123Vita-beta-0.3.1.vpk:\n70572544c3fdab77eff916039a171d63e16feb3239de8189e3d82a459c331597\n",
+    "body": "Fase 3b de la traducción al inglés: con ella, el parche th123e v1.1a funciona entero.\n\nFuentes: `main`, commit 98aa9a2. El VPK adjunto se compiló desde `main`; su `eboot.bin` es idéntico al probado en la consola.\n\n## Novedades\nCon `th123e.dat` y `th123e.dll` del parche en `ux0:data/touhou123vita/`:\n- **Las descripciones de cartas ya no se cortan en las comas.** Por ejemplo, la de \"Left-handed Folding Fan\" terminaba en `If blocked\\` y ahora continúa: \"If blocked, it causes a guard crush…\".\n- **Escapes del texto:** `\\'`, `\\\"`, `\\\\` y `\\,` se muestran como el carácter.\n- **Ancho de los cuadros de texto** según sus caracteres, sin contar las etiquetas `<…>`.\n- **Ajustes menores del parche:** espaciado mínimo, texto sin etiquetas al formatearlo y un ajuste de posición.\n\nCon esto se aplican todos los cambios de código del parche. Las únicas excepciones son las que el port resuelve por su cuenta (fuentes y recursos) y un error del propio parche, que no se reproduce.\n\n## Estado (PS Vita real, FW 3.65)\n- 60 FPS en combate y carga de pelea en unos 24 s, como en la 0.3.0.\n- Según las pruebas del usuario: Arcade y Story se completan sin cuelgues, los mazos se editan y se guardan, y los replays se graban y se guardan.\n- **Problemas conocidos:**\n  - En el editor de mazos, la columna Equip / Total sale amontonada y los nombres largos la invaden.\n  - Las descripciones se parten a mitad de palabra.\n  - El juego en red no se ha probado entre dos Vitas.\n\n## Requisitos\nLos mismos de la 0.3.1. El paquete no incluye ningún archivo del juego ni del parche.\n\nSHA-256 de Touhou123Vita-beta-0.3.2.vpk:\ndfd4469d01c1289b06862f098ad090462f4c71e4971ecd82fcd8ae7c415bf372\n",
     "assets": [
       {
-        "name": "Touhou123Vita-beta-0.3.1.vpk",
-        "size": 26080396,
-        "download_url": "https://github.com/Botarguirix/Touhou123Vita/releases/download/v0.3.1-beta/Touhou123Vita-beta-0.3.1.vpk",
+        "name": "Touhou123Vita-beta-0.3.2.vpk",
+        "size": 26081252,
+        "download_url": "https://github.com/Botarguirix/Touhou123Vita/releases/download/v0.3.2-beta/Touhou123Vita-beta-0.3.2.vpk",
         "content_type": "application/octet-stream"
       }
     ],
@@ -135,13 +182,462 @@
         ]
       }
     ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.3.1-beta",
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.3.1-beta → release v0.3.2-beta",
     "catalog_version": "0.3.1-beta",
     "archive_current_link": "https://archive.org/download/touhou-12-3-vita/touhou12-3vita-hisoutensoku%20v0.3.1-beta.vpk",
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "Palidino/vita-dot-hack-imoq",
+    "release_id": "492105672",
+    "tag": "v0.1.0",
+    "name": "v0.1.0",
+    "url": "https://github.com/Palidino/vita-dot-hack-imoq/releases/tag/v0.1.0",
+    "published": "2026-12-22T01:27:00Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "",
+    "assets": [
+      {
+        "name": "dothack-imoq.vpk",
+        "size": 9873755,
+        "download_url": "https://github.com/Palidino/vita-dot-hack-imoq/releases/download/v0.1.0/dothack-imoq.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Palidino",
+    "homebrew_name": "Infection",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-vita-dot-hack-imoq/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": ".Hack IMOQ series ported to PS Vita",
+    "homebrew_long_description": "A native PlayStation Vita port of **.hack//Infection** (PS2, 2002), played from your own copy of the game.",
+    "homebrew_id": "vita-dot-hack-imoq",
+    "homebrew_authors": [
+      "palidino"
+    ],
+    "homebrew_version": "0.0.7",
+    "catalog_apps": [
+      {
+        "id": "vita-dot-hack-imoq",
+        "name": "Infection",
+        "icon": "https://archive.org/download/psvitaalive-vita-dot-hack-imoq/icon0.png",
+        "category": "ports",
+        "description": ".Hack IMOQ series ported to PS Vita",
+        "long_description": "A native PlayStation Vita port of **.hack//Infection** (PS2, 2002), played from your own copy of the game.",
+        "version": "0.0.7",
+        "version_date": "2026-12-21",
+        "author_ids": [
+          "palidino"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Palidino/vita-dot-hack-imoq"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/Palidino/vita-dot-hack-imoq/releases/download/v0.0.7/Infection.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.0.7 → release v0.1.0",
+    "catalog_version": "0.0.7",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "ATSPwang618/tsik-vita",
+    "release_id": "492102826",
+    "tag": "0.15",
+    "name": "0.15",
+    "url": "https://github.com/ATSPwang618/tsik-vita/releases/tag/0.15",
+    "published": "2026-12-22T01:24:41Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "版本\t主要优化\r\n\r\n1.基础减负：\r\n减少粒子裁切、缓存键计算等 CPU 开销；\r\n跳过被不透明背景完全遮住的绘制；\r\n减少视频播放的重复同步；\r\n默认关闭昂贵的完整性能采样，保留普通日志。\r\n\r\n2.预加载与重场景优化：\r\n修复大型纹理预加载受预算限制的问题；\r\n增加内存余量检查和受控回退；\r\n检测持续低帧，复用稳定背景；\r\n减少分色重影中的一次画面复制。\r\n\r\n3.战斗分组复用：\r\n修复同一帧内缓冲区重复使用导致的缓存失效；\r\n支持稳定战斗分组前缀复用；\r\n缓存遮罩、裁切不可见区域，减少重复绘制；增加轻量慢帧统计。\r\n\r\n4.动态战斗与大型音效：\r\n支持“前面动态、后面静态”的独立像素组复用；\r\n减少双组战斗的渲染目标切换；\r\n减少分色重影被覆盖区域的绘制；\r\n大型音效改为压缩驻留、分块解码，降低内存需求；\r\n细分资源准备、渲染执行和显示耗时。",
+    "assets": [
+      {
+        "name": "tsuk-vita-0.15.vpk",
+        "size": 15155450,
+        "download_url": "https://github.com/ATSPwang618/tsik-vita/releases/download/0.15/tsuk-vita-0.15.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "ATSPwang618",
+    "homebrew_name": "TSUKIHIME -A piece of blue glass moon- (PS Vita Port)",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-tsik-vita-knif00541/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial PS Vita port of the Tsukihime remake, with Simplified Chinese and Japanese. A separate asset pack is required.",
+    "homebrew_long_description": "An unofficial PS Vita port of the Tsukihime remake by ATSPwang618 and SpriteLisen, based on AuroraWright/knife and mofa-vita. It uses assets converted from the overseas Nintendo Switch release. Simplified Chinese is selected by default; Japanese is also supported.\n\nDownload the separate 7z asset pack on a computer, extract it, and copy its assets directory to ux0:data/TSUKIHIME-RE/assets/. Keep the sibling saves/ directory when upgrading. PSVitaAlive does not install the asset pack automatically.\n\nVersion 0.15 improves battle-layer reuse, masked rendering and RGB ghost-effect rendering; adds bounded block decoding for large sound effects; and improves large-texture prefetch and lightweight performance diagnostics. Existing compatible assets and saves can be kept. Back up saves before upgrading. No new save files or asset conversion are required.",
+    "homebrew_id": "tsik-vita",
+    "homebrew_authors": [
+      "atspwang618",
+      "spritelisen"
+    ],
+    "homebrew_version": "0.15",
+    "catalog_apps": [
+      {
+        "id": "tsik-vita",
+        "name": "TSUKIHIME -A piece of blue glass moon- (PS Vita Port)",
+        "icon": "https://archive.org/download/psvitaalive-tsik-vita-knif00541/icon0.png",
+        "category": "ports",
+        "description": "Unofficial PS Vita port of the Tsukihime remake, with Simplified Chinese and Japanese. A separate asset pack is required.",
+        "long_description": "An unofficial PS Vita port of the Tsukihime remake by ATSPwang618 and SpriteLisen, based on AuroraWright/knife and mofa-vita. It uses assets converted from the overseas Nintendo Switch release. Simplified Chinese is selected by default; Japanese is also supported.\n\nDownload the separate 7z asset pack on a computer, extract it, and copy its assets directory to ux0:data/TSUKIHIME-RE/assets/. Keep the sibling saves/ directory when upgrading. PSVitaAlive does not install the asset pack automatically.\n\nVersion 0.15 improves battle-layer reuse, masked rendering and RGB ghost-effect rendering; adds bounded block decoding for large sound effects; and improves large-texture prefetch and lightweight performance diagnostics. Existing compatible assets and saves can be kept. Back up saves before upgrading. No new save files or asset conversion are required.",
+        "version": "0.15",
+        "version_date": "2026-12-22",
+        "author_ids": [
+          "atspwang618",
+          "spritelisen"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/ATSPwang618/tsik-vita/releases/download/0.15/tsuk-vita-0.15.vpk",
+            "size": 15155450,
+            "recommended": true
+          },
+          {
+            "type": "Other",
+            "name": "Asset pack (Archive.org, manual installation)",
+            "url": "https://archive.org/details/tsukihime-re.7z"
+          },
+          {
+            "type": "Repository",
+            "name": "Source code",
+            "url": "https://github.com/ATSPwang618/tsik-vita"
+          },
+          {
+            "type": "Official Website",
+            "name": "Project website (unofficial port)",
+            "url": "https://atspwang618.github.io/myvita.github.io/tsik-vita/"
+          },
+          {
+            "type": "Documentation",
+            "name": "Installation and asset preparation (English)",
+            "url": "https://github.com/ATSPwang618/tsik-vita/blob/main/README.en.md"
+          },
+          {
+            "type": "Issues",
+            "name": "Report an issue",
+            "url": "https://github.com/ATSPwang618/tsik-vita/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.15",
+    "catalog_version": "0.15",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "xmoezzz/ethornell-rs",
+    "release_id": "492096100",
+    "tag": "pre-release",
+    "name": "ethornell rolling (28c5294)",
+    "url": "https://github.com/xmoezzz/ethornell-rs/releases/tag/pre-release",
+    "published": "2026-12-22T01:15:28Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "Rolling build from commit 28c5294b80d554e6c7e6d49f6d16d9994b6bc66d.",
+    "assets": [
+      {
+        "name": "ethornell-android.apk",
+        "size": 80631471,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-android.apk",
+        "content_type": "application/vnd.android.package-archive"
+      },
+      {
+        "name": "ethornell-ios-unsigned.ipa",
+        "size": 11316711,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-ios-unsigned.ipa",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "ethornell-linux-aarch64.tar.gz",
+        "size": 16478396,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-aarch64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "ethornell-linux-x86_64.tar.gz",
+        "size": 16421377,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-x86_64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "ethornell-macos-universal.tar.gz",
+        "size": 27337133,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "ethornell-macos-universal.zip",
+        "size": 27339591,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "ethornell-psvita.vpk",
+        "size": 7318613,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-psvita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "ethornell-switch.nro",
+        "size": 10053360,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-switch.nro",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "ethornell-web.zip",
+        "size": 7681104,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-web.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "ethornell-windows-x86_64.zip",
+        "size": 14073424,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-windows-x86_64.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "no_stable_release": true,
+    "homebrew_name": "Ethornell",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
+    "homebrew_category": "games",
+    "homebrew_description": "ethornell-rs is a reimplementation of the Ethornell / BURIKO General Interpreter (a.k.a. \"BGI\") visual novel engine.",
+    "homebrew_long_description": "The runtime detects the native game identifier from the comparison in `system.arc:ipl._bp`. If detection is unavailable, the identifier falls back to `Tayutama2TV`. For example:",
+    "homebrew_id": "ethornell-rs",
+    "homebrew_authors": [
+      "xmoezzz"
+    ],
+    "homebrew_version": "pre-release",
+    "catalog_apps": [
+      {
+        "id": "ethornell-rs",
+        "name": "Ethornell",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
+        "category": "games",
+        "description": "ethornell-rs is a reimplementation of the Ethornell / BURIKO General Interpreter (a.k.a. \"BGI\") visual novel engine.",
+        "long_description": "The runtime detects the native game identifier from the comparison in `system.arc:ipl._bp`. If detection is unavailable, the identifier falls back to `Tayutama2TV`. For example:",
+        "version": "pre-release",
+        "version_date": "2026-12-02",
+        "author_ids": [
+          "xmoezzz"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/xmoezzz/ethornell-rs"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-ethornell-rs/ethornell-rs%20pre-release--edb240e72ac9293bdfd0459a.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive pre-release",
+    "catalog_version": "pre-release",
+    "archive_current_link": "https://archive.org/download/psvitaalive-ethornell-rs/ethornell-rs%20pre-release--edb240e72ac9293bdfd0459a.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "KiddRwxSsj/biohazard-vita",
+    "release_id": "491985281",
+    "tag": "1.1",
+    "name": "biohazard-vita 1.1",
+    "url": "https://github.com/KiddRwxSsj/biohazard-vita/releases/tag/1.1",
+    "published": "2026-12-21T23:05:33Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Brings the port up to v1.4.3 of the PC project it's based on.\n\nNew from upstream:\n\n- OPTIONS on the title screen: change the buttons, game mode, region, skip any movie, western difficulty, outfits and bonus weapons\n- Sega Saturn mode and the Battle Game (needs a `SATURN/` folder made from your own disc, see the README)\n- 16 save slots, showing the mode and date of each save\n- plenty of game fixes from the PC side\n\nOn the Vita side:\n\n- the mod manager can pick Saturn mode too\n- the options menu only shows what makes sense on a Vita, with Vita button names\n- the title menu font comes in the VPK, so there's nothing extra to copy\n\nHeads up: I haven't been able to try this one on a real console yet. The menus, button changes and the load screen were checked in an emulator, but not actual gameplay, sound or Saturn mode. Back up your `SAVE` folder first, and if something breaks open an issue and go back to 1.0.\n\nTo update, install the VPK over the old one. Your data and saves stay where they are.\n",
+    "assets": [
+      {
+        "name": "biohazard-vita.1.1.vpk",
+        "size": 5856372,
+        "download_url": "https://github.com/KiddRwxSsj/biohazard-vita/releases/download/1.1/biohazard-vita.1.1.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "KiddRwxSsj",
+    "homebrew_name": "Resident Evil",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/biohazard-vita/e03739176d4328a1a1f849ad02e5acf9e54ca39c9eeeb2f1a30903ff916b03f9.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "A PS Vita port of Resident Evil 1 PC based on the Decompilation",
+    "homebrew_long_description": "A PS Vita port of the Resident Evil 1 PC decompilation. It's the 1997 PC game's own code, rebuilt from the decomp with a new platform layer for the Vita: vitaGL for the renderer, sceCtrl and the touch panel for input, SceAudio for sound, ffmpeg and SceAvPlayer for the movies.",
+    "homebrew_id": "biohazard-vita",
+    "homebrew_authors": [
+      "kiddrwxssj"
+    ],
+    "homebrew_version": "1.0",
+    "catalog_apps": [
+      {
+        "id": "biohazard-vita",
+        "name": "Resident Evil",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/biohazard-vita/e03739176d4328a1a1f849ad02e5acf9e54ca39c9eeeb2f1a30903ff916b03f9.png",
+        "category": "ports",
+        "description": "A PS Vita port of Resident Evil 1 PC based on the Decompilation",
+        "long_description": "A PS Vita port of the Resident Evil 1 PC decompilation. It's the 1997 PC game's own code, rebuilt from the decomp with a new platform layer for the Vita: vitaGL for the renderer, sceCtrl and the touch panel for input, SceAudio for sound, ffmpeg and SceAvPlayer for the movies.",
+        "version": "1.0",
+        "version_date": "2026-10-19",
+        "author_ids": [
+          "kiddrwxssj"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/KiddRwxSsj/biohazard-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/KiddRwxSsj/biohazard-vita/releases/download/1.0/biohazard-vita.1.0.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0 → release 1.1",
+    "catalog_version": "1.0",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "mctery/superchix76-vita",
+    "release_id": "491966623",
+    "tag": "v0.5",
+    "name": "SuperChix '76 for PS Vita 0.5",
+    "url": "https://github.com/mctery/superchix76-vita/releases/tag/v0.5",
+    "published": "2026-12-21T22:45:42Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "The red hub of the speedometer needle is round again, and the log says more if the picture stops in a race.\n\nAn unofficial fan port, made without permission from the rights holder. These files contain translated game code, and the installer contains game artwork. The game files are not included.\n\n## Changes since version 0.4\n\n- In races the needle of the speedometer was bent when it leaned, its red hub was an oval, and it pointed a few degrees beside the speed. The port now keeps it straight at every angle, with a round hub, as the game draws it at 640x480.\n- If the picture stops for 3 seconds in a race, the port writes what it is doing to `ux0:/data/SuperChix76/sc76.log`. This is for a rare hang seen once with version 0.4, after a crash: the picture stood still and the sound went on. Its cause is not known yet. If it happens, that file shows what the port was doing.\n\nThe frame rate is the same as with version 0.4: 60 fps, with short drops in a few heavy places. The game is still installed from the image of your own CD.\n\n## Install\n\n1. Copy `SuperChix76.vpk` to the Vita and install it with VitaShell. It can go over an older version. Saves are kept.\n2. If the game is not installed yet, copy the image of your own CD (`.cue` and `.bin`) to `ux0:/data/SuperChix76/`. Make the folder if it is not there. It is not part of this release.\n3. Optional: install [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker), so that the port can use the fourth processor core.\n\n## Files\n\n| File | Purpose |\n|---|---|\n| `SuperChix76.vpk` | Installer |\n| `sc76.elf` | Symbols of this version, for reading a `psp2core` file after a crash. Not needed on the Vita |\n| `SHA256SUMS.txt` | Checksums |\n",
+    "assets": [
+      {
+        "name": "sc76.elf",
+        "size": 10243680,
+        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.5/sc76.elf",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 157,
+        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.5/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "SuperChix76.vpk",
+        "size": 4773308,
+        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.5/SuperChix76.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "mctery",
+    "stable_release": {
+      "platform": "github",
+      "repo": "mctery/superchix76-vita",
+      "tag": "v0.4",
+      "release_id": "490928341",
+      "published": "2026-12-21T08:54:57Z",
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "sc76.elf",
+          "size": 10237612,
+          "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/sc76.elf",
+          "content_type": "application/octet-stream"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 157,
+          "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/SHA256SUMS.txt",
+          "content_type": "text/plain; charset=utf-8"
+        },
+        {
+          "name": "SuperChix76.vpk",
+          "size": 4771891,
+          "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/SuperChix76.vpk",
+          "content_type": "application/octet-stream"
+        }
+      ]
+    },
+    "homebrew_name": "SuperChix '76",
+    "homebrew_icon": "https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "An unofficial native port of SuperChix '76, a rally-style racing game released for Windows in 2000. The game files from the original CD edition are required.",
+    "homebrew_long_description": "SuperChix '76 is a racing game for Windows that was developed by Fiendish Games and published by Small Rockets in 2000. The player selects one of eight drivers and one of eight American muscle cars, and competes on circuits set in the Amazon jungle, a desert, England and San Francisco at night. Each circuit can be raced in both directions.\n\nThe game has two modes. In Rally Race, eight cars compete in three championships of three races each. Points are awarded in every race, and the driver with the highest total wins the championship. Winning a championship opens the next one and makes further circuits available. In Cop Chase, the player races against a single opponent while police cars try to slow down both drivers. The circuits in this mode are unlocked by winning championships in Rally Race.\n\nControlled slides are an important part of the driving. The handbrake reduces speed, but it also turns the car into a bend much sooner than steering alone. Some circuits contain shortcuts that can be quicker than the main road.\n\nThis version is an unofficial port for PlayStation Vita. The original program code was translated to C++ and compiled for the console, so the game runs natively and without emulation. A new renderer draws the races at 960x544. On a PS Vita, races on the Amazon and Desert circuits ran at an average of 42 to 47 frames per second and loaded in approximately two to three seconds. The original game limits races to 50 frames per second. The England and San Francisco circuits and the Cop Chase mode have so far been tested only in an emulator on a computer.\n\nThe car is steered with the left stick or the directional buttons. Cross or R accelerates, Square or L brakes and reverses, and Circle applies the handbrake. Triangle changes the camera, Select sounds the horn and Start pauses the race. The menus can be operated with the buttons or the touch screen. Music is played from the user's own disc image, and options and progress are saved automatically.\n\nThe game files and the disc image are not included in the download. Only the CD edition is supported, and the original disc check remains in place. This port is a fan project and is not affiliated with or endorsed by the developer or the publisher of the original game.",
+    "homebrew_id": "superchix-76",
+    "homebrew_authors": [
+      "mctery"
+    ],
+    "homebrew_version": "0.4",
+    "catalog_apps": [
+      {
+        "id": "superchix-76",
+        "name": "SuperChix '76",
+        "icon": "https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png",
+        "category": "ports",
+        "description": "An unofficial native port of SuperChix '76, a rally-style racing game released for Windows in 2000. The game files from the original CD edition are required.",
+        "long_description": "SuperChix '76 is a racing game for Windows that was developed by Fiendish Games and published by Small Rockets in 2000. The player selects one of eight drivers and one of eight American muscle cars, and competes on circuits set in the Amazon jungle, a desert, England and San Francisco at night. Each circuit can be raced in both directions.\n\nThe game has two modes. In Rally Race, eight cars compete in three championships of three races each. Points are awarded in every race, and the driver with the highest total wins the championship. Winning a championship opens the next one and makes further circuits available. In Cop Chase, the player races against a single opponent while police cars try to slow down both drivers. The circuits in this mode are unlocked by winning championships in Rally Race.\n\nControlled slides are an important part of the driving. The handbrake reduces speed, but it also turns the car into a bend much sooner than steering alone. Some circuits contain shortcuts that can be quicker than the main road.\n\nThis version is an unofficial port for PlayStation Vita. The original program code was translated to C++ and compiled for the console, so the game runs natively and without emulation. A new renderer draws the races at 960x544. On a PS Vita, races on the Amazon and Desert circuits ran at an average of 42 to 47 frames per second and loaded in approximately two to three seconds. The original game limits races to 50 frames per second. The England and San Francisco circuits and the Cop Chase mode have so far been tested only in an emulator on a computer.\n\nThe car is steered with the left stick or the directional buttons. Cross or R accelerates, Square or L brakes and reverses, and Circle applies the handbrake. Triangle changes the camera, Select sounds the horn and Start pauses the race. The menus can be operated with the buttons or the touch screen. Music is played from the user's own disc image, and options and progress are saved automatically.\n\nThe game files and the disc image are not included in the download. Only the CD edition is supported, and the original disc check remains in place. This port is a fan project and is not affiliated with or endorsed by the developer or the publisher of the original game.",
+        "version": "0.4",
+        "version_date": "2026-12-21",
+        "author_ids": [
+          "mctery"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.4.vpk",
+            "size": 4771891,
+            "recommended": true
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/mctery/superchix76-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.4 → release v0.5",
+    "catalog_version": "0.4",
+    "archive_current_link": "https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.4.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
   },
   {
     "platform": "github",
@@ -635,95 +1131,6 @@
   },
   {
     "platform": "github",
-    "repo": "ATSPwang618/tsik-vita",
-    "release_id": "491702988",
-    "tag": "0.14",
-    "name": "0.14",
-    "url": "https://github.com/ATSPwang618/tsik-vita/releases/tag/0.14",
-    "published": "2026-12-21T19:09:58Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "1. 全屏背景遮挡剔除\r\n之前部分剧情即使前面的图片已经完全覆盖了后面的背景，GPU 仍然会绘制被遮挡的内容。\r\n现在增加了 DXT1 纹理不透明检测：\r\n- 完全不透明且覆盖整个屏幕时，跳过符合条件的底层绘制。\r\n- 半透明、淡入淡出、画面露边时保留原绘制流程。\r\n- 图片重新加载后重新验证，防止错误复用。\r\n2. 减少视频 GPU 同步等待\r\n优化了标题动态背景及影片播放时的纹理重新绑定。\r\n以前即使上一帧已经处理完毕，也会再次等待 GPU。现在只有确认上一帧采样已经完成时，才跳过这次重复等待。\r\n保留必要的 GPU 同步保护，避免解码器过早回收视频缓冲区。\r\n3. 进一步降低底层性能统计开销\r\n关闭不必要的计时操作，同时保留手动开启性能采样的功能。",
-    "assets": [
-      {
-        "name": "tsuk-vita-0.14.vpk",
-        "size": 15137701,
-        "download_url": "https://github.com/ATSPwang618/tsik-vita/releases/download/0.14/tsuk-vita-0.14.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "ATSPwang618",
-    "homebrew_name": "TSUKIHIME -A piece of blue glass moon- (PS Vita Port)",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-tsik-vita-knif00541/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Unofficial PS Vita port of the Tsukihime remake, with Simplified Chinese and Japanese. A separate asset pack is required.",
-    "homebrew_long_description": "An unofficial PS Vita port of the Tsukihime remake by ATSPwang618 and SpriteLisen, based on AuroraWright/knife and mofa-vita. It uses assets converted from the overseas Nintendo Switch release. Simplified Chinese is selected by default; Japanese is also supported.\n\nDownload the separate 7z asset pack on a computer, extract it, and copy its assets directory to ux0:data/TSUKIHIME-RE/assets/. Keep the sibling saves/ directory when upgrading. PSVitaAlive does not install the asset pack automatically.\n\nVersion 0.15 improves battle-layer reuse, masked rendering and RGB ghost-effect rendering; adds bounded block decoding for large sound effects; and improves large-texture prefetch and lightweight performance diagnostics. Existing compatible assets and saves can be kept. Back up saves before upgrading. No new save files or asset conversion are required.",
-    "homebrew_id": "tsik-vita",
-    "homebrew_authors": [
-      "atspwang618",
-      "spritelisen"
-    ],
-    "homebrew_version": "0.15",
-    "catalog_apps": [
-      {
-        "id": "tsik-vita",
-        "name": "TSUKIHIME -A piece of blue glass moon- (PS Vita Port)",
-        "icon": "https://archive.org/download/psvitaalive-tsik-vita-knif00541/icon0.png",
-        "category": "ports",
-        "description": "Unofficial PS Vita port of the Tsukihime remake, with Simplified Chinese and Japanese. A separate asset pack is required.",
-        "long_description": "An unofficial PS Vita port of the Tsukihime remake by ATSPwang618 and SpriteLisen, based on AuroraWright/knife and mofa-vita. It uses assets converted from the overseas Nintendo Switch release. Simplified Chinese is selected by default; Japanese is also supported.\n\nDownload the separate 7z asset pack on a computer, extract it, and copy its assets directory to ux0:data/TSUKIHIME-RE/assets/. Keep the sibling saves/ directory when upgrading. PSVitaAlive does not install the asset pack automatically.\n\nVersion 0.15 improves battle-layer reuse, masked rendering and RGB ghost-effect rendering; adds bounded block decoding for large sound effects; and improves large-texture prefetch and lightweight performance diagnostics. Existing compatible assets and saves can be kept. Back up saves before upgrading. No new save files or asset conversion are required.",
-        "version": "0.15",
-        "version_date": "2026-12-22",
-        "author_ids": [
-          "atspwang618",
-          "spritelisen"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/ATSPwang618/tsik-vita/releases/download/0.15/tsuk-vita-0.15.vpk",
-            "size": 15155450,
-            "recommended": true
-          },
-          {
-            "type": "Other",
-            "name": "Asset pack (Archive.org, manual installation)",
-            "url": "https://archive.org/details/tsukihime-re.7z"
-          },
-          {
-            "type": "Repository",
-            "name": "Source code",
-            "url": "https://github.com/ATSPwang618/tsik-vita"
-          },
-          {
-            "type": "Official Website",
-            "name": "Project website (unofficial port)",
-            "url": "https://atspwang618.github.io/myvita.github.io/tsik-vita/"
-          },
-          {
-            "type": "Documentation",
-            "name": "Installation and asset preparation (English)",
-            "url": "https://github.com/ATSPwang618/tsik-vita/blob/main/README.en.md"
-          },
-          {
-            "type": "Issues",
-            "name": "Report an issue",
-            "url": "https://github.com/ATSPwang618/tsik-vita/issues"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.15",
-    "catalog_version": "0.15",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "theheroGAC/BrewStoreVita",
     "release_id": "491681133",
     "tag": "1.09",
@@ -815,7 +1222,7 @@
     ],
     "author": "vitarchy",
     "homebrew_name": "FIFA Street 2",
-    "homebrew_icon": "https://raw.githubusercontent.com/vitarchy/fifa-street-2-vita/main/profile/vita/icon0.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-fifa-street-2-vita-fifs00264/icon0.png",
     "homebrew_category": "ports",
     "homebrew_description": "Native PS Vita port of FIFA Street 2 (PSP), statically recompiled: matches at a locked 60 fps.",
     "homebrew_long_description": "A native PS Vita port of FIFA Street 2 (PSP). It is not an emulator: the PSP executable is statically recompiled to ARM with PSPRecomp, the approach behind Burnout Legends Vita. Matches run at a locked 60 fps (30 on the PSP) at native 960x544 with 2x MSAA, with music, sound effects, the intro movie and saves working. A new ALL VENUES row in the main menu opens every venue for quick matches without playing through the game first. No game data is included: you need your own European ISO (ULES-00264, version 1.01). The port was written with the help of an AI assistant (Claude Code) and every build was tested on a real PS Vita 1000.",
@@ -828,7 +1235,7 @@
       {
         "id": "fifa-street-2-vita",
         "name": "FIFA Street 2",
-        "icon": "https://raw.githubusercontent.com/vitarchy/fifa-street-2-vita/main/profile/vita/icon0.png",
+        "icon": "https://archive.org/download/psvitaalive-fifa-street-2-vita-fifs00264/icon0.png",
         "category": "ports",
         "description": "Native PS Vita port of FIFA Street 2 (PSP), statically recompiled: matches at a locked 60 fps.",
         "long_description": "A native PS Vita port of FIFA Street 2 (PSP). It is not an emulator: the PSP executable is statically recompiled to ARM with PSPRecomp, the approach behind Burnout Legends Vita. Matches run at a locked 60 fps (30 on the PSP) at native 960x544 with 2x MSAA, with music, sound effects, the intro movie and saves working. A new ALL VENUES row in the main menu opens every venue for quick matches without playing through the game first. No game data is included: you need your own European ISO (ULES-00264, version 1.01). The port was written with the help of an AI assistant (Claude Code) and every build was tested on a real PS Vita 1000.",
@@ -841,7 +1248,7 @@
           {
             "type": "Download",
             "name": "VPK",
-            "url": "https://github.com/vitarchy/fifa-street-2-vita/releases/download/v1.0/fifa-street-2-vita-1.0.vpk",
+            "url": "https://archive.org/download/psvitaalive-fifa-street-2-vita-fifs00264/fifa-street-2-vita%20v1.0.vpk",
             "size": 16618453,
             "recommended": true
           },
@@ -866,10 +1273,10 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 1.0",
     "catalog_version": "1.0",
-    "archive_current_link": "",
+    "archive_current_link": "https://archive.org/download/psvitaalive-fifa-street-2-vita-fifs00264/fifa-street-2-vita%20v1.0.vpk",
     "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -1729,85 +2136,6 @@
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "mctery/superchix76-vita",
-    "release_id": "490928341",
-    "tag": "v0.4",
-    "name": "SuperChix '76 for PS Vita 0.4",
-    "url": "https://github.com/mctery/superchix76-vita/releases/tag/v0.4",
-    "published": "2026-12-21T08:54:57Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "The port installs the game from the image of your own CD at the first start. Copying the installed game folder from a PC is no longer needed.\n\nAn unofficial fan port, made without permission from the rights holder. These files contain translated game code, and the installer contains game artwork. The game files are not included.\n\n## Changes since version 0.3\n\n- Copy the image of your SuperChix '76 CD (`.cue` and `.bin`) to `ux0:/data/SuperChix76/` and start the game. It installs the game from the CD's own setup files: 1,166 files, 23 MB, each compared with its SHA-256. A progress bar is shown.\n- If the image is incomplete or a file does not match, nothing is started and a message says what is wrong. The next start tries again.\n- Files that are already there with the right size are not written again. Progress and settings are kept.\n- An installed game folder copied from a PC, as with version 0.3, still works.\n\nRaces run at 60 fps as in version 0.3.\n\n## Install\n\n1. Copy `SuperChix76.vpk` to the Vita and install it with VitaShell. It can go over an older version. Saves are kept.\n2. Copy the image of your own CD (`.cue` and `.bin`) to `ux0:/data/SuperChix76/`. Make the folder if it is not there. It is not part of this release.\n3. Optional: install [CapUnlocker](https://github.com/GrapheneCt/CapUnlocker), so that the port can use the fourth processor core.\n\n## Files\n\n| File | Purpose |\n|---|---|\n| `SuperChix76.vpk` | Installer |\n| `sc76.elf` | Symbols of this version, for reading a `psp2core` file after a crash. Not needed on the Vita |\n| `SHA256SUMS.txt` | Checksums |\n",
-    "assets": [
-      {
-        "name": "sc76.elf",
-        "size": 10237612,
-        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/sc76.elf",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 157,
-        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "SuperChix76.vpk",
-        "size": 4771891,
-        "download_url": "https://github.com/mctery/superchix76-vita/releases/download/v0.4/SuperChix76.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "mctery",
-    "homebrew_name": "SuperChix '76",
-    "homebrew_icon": "https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "An unofficial native port of SuperChix '76, a rally-style racing game released for Windows in 2000. The game files from the original CD edition are required.",
-    "homebrew_long_description": "SuperChix '76 is a racing game for Windows that was developed by Fiendish Games and published by Small Rockets in 2000. The player selects one of eight drivers and one of eight American muscle cars, and competes on circuits set in the Amazon jungle, a desert, England and San Francisco at night. Each circuit can be raced in both directions.\n\nThe game has two modes. In Rally Race, eight cars compete in three championships of three races each. Points are awarded in every race, and the driver with the highest total wins the championship. Winning a championship opens the next one and makes further circuits available. In Cop Chase, the player races against a single opponent while police cars try to slow down both drivers. The circuits in this mode are unlocked by winning championships in Rally Race.\n\nControlled slides are an important part of the driving. The handbrake reduces speed, but it also turns the car into a bend much sooner than steering alone. Some circuits contain shortcuts that can be quicker than the main road.\n\nThis version is an unofficial port for PlayStation Vita. The original program code was translated to C++ and compiled for the console, so the game runs natively and without emulation. A new renderer draws the races at 960x544. On a PS Vita, races on the Amazon and Desert circuits ran at an average of 42 to 47 frames per second and loaded in approximately two to three seconds. The original game limits races to 50 frames per second. The England and San Francisco circuits and the Cop Chase mode have so far been tested only in an emulator on a computer.\n\nThe car is steered with the left stick or the directional buttons. Cross or R accelerates, Square or L brakes and reverses, and Circle applies the handbrake. Triangle changes the camera, Select sounds the horn and Start pauses the race. The menus can be operated with the buttons or the touch screen. Music is played from the user's own disc image, and options and progress are saved automatically.\n\nThe game files and the disc image are not included in the download. Only the CD edition is supported, and the original disc check remains in place. This port is a fan project and is not affiliated with or endorsed by the developer or the publisher of the original game.",
-    "homebrew_id": "superchix-76",
-    "homebrew_authors": [
-      "mctery"
-    ],
-    "homebrew_version": "0.4",
-    "catalog_apps": [
-      {
-        "id": "superchix-76",
-        "name": "SuperChix '76",
-        "icon": "https://raw.githubusercontent.com/mctery/superchix76-vita/main/psvitaalive/media/icon0.png",
-        "category": "ports",
-        "description": "An unofficial native port of SuperChix '76, a rally-style racing game released for Windows in 2000. The game files from the original CD edition are required.",
-        "long_description": "SuperChix '76 is a racing game for Windows that was developed by Fiendish Games and published by Small Rockets in 2000. The player selects one of eight drivers and one of eight American muscle cars, and competes on circuits set in the Amazon jungle, a desert, England and San Francisco at night. Each circuit can be raced in both directions.\n\nThe game has two modes. In Rally Race, eight cars compete in three championships of three races each. Points are awarded in every race, and the driver with the highest total wins the championship. Winning a championship opens the next one and makes further circuits available. In Cop Chase, the player races against a single opponent while police cars try to slow down both drivers. The circuits in this mode are unlocked by winning championships in Rally Race.\n\nControlled slides are an important part of the driving. The handbrake reduces speed, but it also turns the car into a bend much sooner than steering alone. Some circuits contain shortcuts that can be quicker than the main road.\n\nThis version is an unofficial port for PlayStation Vita. The original program code was translated to C++ and compiled for the console, so the game runs natively and without emulation. A new renderer draws the races at 960x544. On a PS Vita, races on the Amazon and Desert circuits ran at an average of 42 to 47 frames per second and loaded in approximately two to three seconds. The original game limits races to 50 frames per second. The England and San Francisco circuits and the Cop Chase mode have so far been tested only in an emulator on a computer.\n\nThe car is steered with the left stick or the directional buttons. Cross or R accelerates, Square or L brakes and reverses, and Circle applies the handbrake. Triangle changes the camera, Select sounds the horn and Start pauses the race. The menus can be operated with the buttons or the touch screen. Music is played from the user's own disc image, and options and progress are saved automatically.\n\nThe game files and the disc image are not included in the download. Only the CD edition is supported, and the original disc check remains in place. This port is a fan project and is not affiliated with or endorsed by the developer or the publisher of the original game.",
-        "version": "0.4",
-        "version_date": "2026-12-21",
-        "author_ids": [
-          "mctery"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.4.vpk",
-            "size": 4771891,
-            "recommended": true
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/mctery/superchix76-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.4",
-    "catalog_version": "0.4",
-    "archive_current_link": "https://archive.org/download/psvitaalive-superchix-76-schix0076/superchix-76%20v0.4.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -3864,127 +4192,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "xmoezzz/ethornell-rs",
-    "release_id": "490240518",
-    "tag": "pre-release",
-    "name": "ethornell rolling (957c0ee)",
-    "url": "https://github.com/xmoezzz/ethornell-rs/releases/tag/pre-release",
-    "published": "2026-12-20T17:25:53Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "Rolling build from commit 957c0ee3598bfb794cceabb6de46e218224e7f08.",
-    "assets": [
-      {
-        "name": "ethornell-android.apk",
-        "size": 80664239,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-android.apk",
-        "content_type": "application/vnd.android.package-archive"
-      },
-      {
-        "name": "ethornell-ios-unsigned.ipa",
-        "size": 11314565,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-ios-unsigned.ipa",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "ethornell-linux-aarch64.tar.gz",
-        "size": 16459948,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-aarch64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "ethornell-linux-x86_64.tar.gz",
-        "size": 16410819,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-x86_64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "ethornell-macos-universal.tar.gz",
-        "size": 27303684,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "ethornell-macos-universal.zip",
-        "size": 27306276,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "ethornell-psvita.vpk",
-        "size": 7299758,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-psvita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "ethornell-switch.nro",
-        "size": 10028784,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-switch.nro",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "ethornell-web.zip",
-        "size": 7675587,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-web.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "ethornell-windows-x86_64.zip",
-        "size": 14070577,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-windows-x86_64.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "no_stable_release": true,
-    "homebrew_name": "Ethornell",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
-    "homebrew_category": "games",
-    "homebrew_description": "ethornell-rs is a reimplementation of the Ethornell / BURIKO General Interpreter (a.k.a. \"BGI\") visual novel engine.",
-    "homebrew_long_description": "The runtime detects the native game identifier from the comparison in `system.arc:ipl._bp`. If detection is unavailable, the identifier falls back to `Tayutama2TV`. For example:",
-    "homebrew_id": "ethornell-rs",
-    "homebrew_authors": [
-      "xmoezzz"
-    ],
-    "homebrew_version": "pre-release",
-    "catalog_apps": [
-      {
-        "id": "ethornell-rs",
-        "name": "Ethornell",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
-        "category": "games",
-        "description": "ethornell-rs is a reimplementation of the Ethornell / BURIKO General Interpreter (a.k.a. \"BGI\") visual novel engine.",
-        "long_description": "The runtime detects the native game identifier from the comparison in `system.arc:ipl._bp`. If detection is unavailable, the identifier falls back to `Tayutama2TV`. For example:",
-        "version": "pre-release",
-        "version_date": "2026-12-02",
-        "author_ids": [
-          "xmoezzz"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/xmoezzz/ethornell-rs"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-ethornell-rs/ethornell-rs%20pre-release--edb240e72ac9293bdfd0459a.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive pre-release",
-    "catalog_version": "pre-release",
-    "archive_current_link": "https://archive.org/download/psvitaalive-ethornell-rs/ethornell-rs%20pre-release--edb240e72ac9293bdfd0459a.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -34998,7 +35205,7 @@
     ],
     "author": "ihhub",
     "homebrew_name": "fheroes2",
-    "homebrew_icon": "https://raw.githubusercontent.com/robin994/NeoVitaDB-Catalog/main/icons_vita/0354-fheroes2.png",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-fheroes2/media_3c5226edb9e0e6d2f076745dbccb3f89c2c6fd87f0adca96b04fbea48c0f4186.png",
     "homebrew_category": "ports",
     "homebrew_description": "HoMM II port for PSVITA.",
     "homebrew_long_description": "Heroes of Might and Magic II: The Succession Wars is a turn-based strategy video game developed by Jon Van Caneghem through New World Computing and published in 1996 by the 3DO Company. The game is the second installment of the Heroes of Might and Magic series and is typically credited as the breakout game for the series. Heroes II was voted the sixth-best PC game of all time by PC Gamer in May 1997.\nAn expansion pack, The Price of Loyalty, was released in 1997. Later, 3DO bundled Heroes II and its expansion pack in one box, released as Heroes of Might and Magic II Gold in 1998.\n\n- PsVitaAlive -",
@@ -35012,7 +35219,7 @@
       {
         "id": "fheroes2",
         "name": "fheroes2",
-        "icon": "https://raw.githubusercontent.com/robin994/NeoVitaDB-Catalog/main/icons_vita/0354-fheroes2.png",
+        "icon": "https://archive.org/download/psvitaalive-fheroes2/media_3c5226edb9e0e6d2f076745dbccb3f89c2c6fd87f0adca96b04fbea48c0f4186.png",
         "category": "ports",
         "description": "HoMM II port for PSVITA.",
         "long_description": "Heroes of Might and Magic II: The Succession Wars is a turn-based strategy video game developed by Jon Van Caneghem through New World Computing and published in 1996 by the 3DO Company. The game is the second installment of the Heroes of Might and Magic series and is typically credited as the breakout game for the series. Heroes II was voted the sixth-best PC game of all time by PC Gamer in May 1997.\nAn expansion pack, The Price of Loyalty, was released in 1997. Later, 3DO bundled Heroes II and its expansion pack in one box, released as Heroes of Might and Magic II Gold in 1998.\n\n- PsVitaAlive -",
@@ -35138,107 +35345,6 @@
     "catalog_update_detail": "PSVitaAlive v.1.2",
     "catalog_version": "v.1.2",
     "archive_current_link": "https://archive.org/download/psvitaalive-soulcalibur-vita/soulcalibur%20v1.2.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "heyjonanderson/PacNJumpNative",
-    "release_id": "438064864",
-    "tag": "v0.9.1",
-    "name": "v0.9.1",
-    "url": "https://github.com/heyjonanderson/PacNJumpNative/releases/tag/v0.9.1",
-    "published": "2026-11-08T06:01:15Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Pac'N-Jump native 0.9.1\n\nA port of Pac'N-Jump (Namco, 2011), a mobile game that was pulled from the Android and iOS app stores. Portable C99 core with an SDL3 shell. All 8 stages, menus, help and achievements are in.\n\nThe release has none of the original game's art, sound or level data. You bring your own copy of the original Android APK (`com.namcobandaigames.pacnjump_and.apk`) and the game builds its data file from it, on the device or in your browser. If you misplaced your APK, someone on the INTERNET may have ARCHIVED it.\n\n## Platforms\n\n| Platform | How you get it | Tested |\n| --- | --- | --- |\n| Android | Build an APK in your browser at the project page, or import on the phone https://heyjonanderson.github.io/PacNJumpNative/ | Tested on an old LG G8 |\n| Windows, macOS, Linux | Download below, drag your APK onto the game window | Built by CI. Tested on Windows w/ HDR, MacOS, and Linux VM. Steam Deck untested |\n| Nintendo 3DS | Download the 3DS zip below, copy the `.cia` inside to your SD card, and install it with FBI. Copy your APK to the SD card `SD:/3ds/pacnjump/` and it imports on the console on load | Tested on Azahar and New 3DS XL, with stereo 3D. Original 3DS and 2DS untested |\n| Sega Dreamcast | Build one CDI from your APK in your browser, on the project page https://heyjonanderson.github.io/PacNJumpNative/dreamcast.html | Real console with MODE, progressive and interlaced video on CRTs. VMU saves work. Burned discs and PAL consoles untested |\n| PS Vita | Download the Vita zip below, install the `.vpk` inside with VitaShell, then copy your APK into `ux0:data/jon/pnj/` | Vita3K, Real Vita |\n\n## What is new in 0.9.1\n\n- RecompLauncher support for the desktop builds. The release files now include a `recomplauncher.json` so the launcher can start the game and show its settings (window or fullscreen, screen rotation, HDR). The project is not listed in the launcher yet, and the file has not been tested inside it.\n- The desktop downloads now carry the version and platform in their names, for example `PacNJump-v0.9.1-Windows-x64.zip`, which is how the launcher looks for them. The contents are the same.\n- The 3DS and Vita downloads are now zips (`PacNJump-v0.9.1-3DS.zip` and `PacNJump-v0.9.1-Vita.zip`). Each holds the `.cia` or `.vpk` plus a short txt on where to put the files.\n- The README is rewritten for first-time readers, with a features list.\n\n## What came in 0.9.0\n\n- Nintendo 3DS, PS Vita, and Sega Dreamcast ports.\n- Browser builders for Android and Dreamcast. Your APK stays in your browser and is not uploaded.\n- 3DS: stereo 3D, menus and pause screen on the bottom screen, import progress on the top screen, and a clean app exit.\n- Dreamcast: 60 fps with loading screens and tate. Scores and preferences save to the VMU (about 1 block).\n- Vita: tate mode, and both sticks steer.\n- The power-up jingle is decoded by the game's own AAC decoder, so it works in browsers with no AAC support.\n- Tate mode (rotated screen) on desktop, Vita, and Dreamcast.\n\n## Known limits\n\n- Analog sticks are read as a digital direction. True analog control is planned for every version.\n- The Windows exe is unsigned, so SmartScreen may warn the first time. macOS needs the Open Anyway step on first launch.\n- The Help pages come from the original game, so they describe its phone controls (touch and tilt), including on the Dreamcast.\n- RecompLauncher support is new. It has not been tested in the launcher yet.\n- Platforms marked untested above should work, but nobody has tried them. Reports are welcome.\n\n",
-    "assets": [
-      {
-        "name": "PacNJump-v0.9.1-3DS.zip",
-        "size": 673013,
-        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-3DS.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "PacNJump-v0.9.1-Linux-x64.tar.gz",
-        "size": 1997214,
-        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-Linux-x64.tar.gz",
-        "content_type": "application/gzip"
-      },
-      {
-        "name": "PacNJump-v0.9.1-macOS-universal.zip",
-        "size": 2757661,
-        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-macOS-universal.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "PacNJump-v0.9.1-Vita.zip",
-        "size": 1188854,
-        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-Vita.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "PacNJump-v0.9.1-Windows-x64.zip",
-        "size": 1855894,
-        "download_url": "https://github.com/heyjonanderson/PacNJumpNative/releases/download/v0.9.1/PacNJump-v0.9.1-Windows-x64.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "heyjonanderson",
-    "homebrew_name": "Pac'N-Jump",
-    "homebrew_icon": "https://archive.org/download/pacn-jump-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Native port of Pac'N-Jump (Namco, 2011) for Ps Vita",
-    "homebrew_long_description": "A fan port of Pac'N-Jump, Namco's 2011 phone game that has since been pulled from the Android and iOS app stores. It plays like the original, with all 8 stages, the menus, Help pages and achievements, and it runs on Windows, macOS, Linux, Android, Nintendo 3DS, PS Vita, and Sega Dreamcast.",
-    "homebrew_id": "pac-n-jump",
-    "homebrew_authors": [
-      "heyjonanderson"
-    ],
-    "homebrew_version": "0.9.1",
-    "catalog_apps": [
-      {
-        "id": "pac-n-jump",
-        "name": "Pac'N-Jump",
-        "icon": "https://archive.org/download/pacn-jump-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "Native port of Pac'N-Jump (Namco, 2011) for Ps Vita",
-        "long_description": "A fan port of Pac'N-Jump, Namco's 2011 phone game that has since been pulled from the Android and iOS app stores. It plays like the original, with all 8 stages, the menus, Help pages and achievements, and it runs on Windows, macOS, Linux, Android, Nintendo 3DS, PS Vita, and Sega Dreamcast.",
-        "version": "0.9.1",
-        "version_date": "2026-11-08",
-        "author_ids": [
-          "heyjonanderson"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/pacn-jump-ps-vita/pacnjump%20v0.9.1.vpk",
-            "size": 1153434,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/pacn-jump-ps-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 20237517,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "jon"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/heyjonanderson/PacNJumpNative"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.9.1",
-    "catalog_version": "0.9.1",
-    "archive_current_link": "https://archive.org/download/pacn-jump-ps-vita/pacnjump%20v0.9.1.vpk",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)",
     "archive_media_item": ""
@@ -41269,72 +41375,6 @@
   },
   {
     "platform": "github",
-    "repo": "KiddRwxSsj/biohazard-vita",
-    "release_id": "417578052",
-    "tag": "1.0",
-    "name": "biohazard-vita 1.0",
-    "url": "https://github.com/KiddRwxSsj/biohazard-vita/releases/tag/1.0",
-    "published": "2026-10-19T17:51:20Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "First Release",
-    "assets": [
-      {
-        "name": "biohazard-vita.1.0.vpk",
-        "size": 5631889,
-        "download_url": "https://github.com/KiddRwxSsj/biohazard-vita/releases/download/1.0/biohazard-vita.1.0.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "KiddRwxSsj",
-    "homebrew_name": "Resident Evil",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/biohazard-vita/e03739176d4328a1a1f849ad02e5acf9e54ca39c9eeeb2f1a30903ff916b03f9.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "A PS Vita port of Resident Evil 1 PC based on the Decompilation",
-    "homebrew_long_description": "A PS Vita port of the Resident Evil 1 PC decompilation. It's the 1997 PC game's own code, rebuilt from the decomp with a new platform layer for the Vita: vitaGL for the renderer, sceCtrl and the touch panel for input, SceAudio for sound, ffmpeg and SceAvPlayer for the movies.",
-    "homebrew_id": "biohazard-vita",
-    "homebrew_authors": [
-      "kiddrwxssj"
-    ],
-    "homebrew_version": "1.0",
-    "catalog_apps": [
-      {
-        "id": "biohazard-vita",
-        "name": "Resident Evil",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/biohazard-vita/e03739176d4328a1a1f849ad02e5acf9e54ca39c9eeeb2f1a30903ff916b03f9.png",
-        "category": "ports",
-        "description": "A PS Vita port of Resident Evil 1 PC based on the Decompilation",
-        "long_description": "A PS Vita port of the Resident Evil 1 PC decompilation. It's the 1997 PC game's own code, rebuilt from the decomp with a new platform layer for the Vita: vitaGL for the renderer, sceCtrl and the touch panel for input, SceAudio for sound, ffmpeg and SceAvPlayer for the movies.",
-        "version": "1.0",
-        "version_date": "2026-10-19",
-        "author_ids": [
-          "kiddrwxssj"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/KiddRwxSsj/biohazard-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/KiddRwxSsj/biohazard-vita/releases/download/1.0/biohazard-vita.1.0.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0",
-    "catalog_version": "1.0",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "mxmgorin/retsend",
     "release_id": "416645200",
     "tag": "v1.0.0",
@@ -42954,163 +42994,5 @@
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
     "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "s1zzle5486/VitaDay",
-    "release_id": "409853707",
-    "tag": "v0.10.34",
-    "name": "VitaDay 0.10.34 — fixes and faster startup",
-    "url": "https://github.com/s1zzle5486/VitaDay/releases/tag/v0.10.34",
-    "published": "2026-10-11T18:47:46Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "A small maintenance update for homebrew-enabled PS Vita.\r\n\r\n## Changes\r\n\r\n- Applied community corrections to the Simplified Chinese interface and holiday translations.\r\n- Added handling for the system quit request, cancellation of active network requests, and orderly release of the music worker, audio port and system services when closing the app.\r\n- Reduced startup work: load the selected language first, defer built-in photo thumbnails until Appearance is opened, and prepare fonts and circle masks when needed.\r\n- Added startup and shutdown diagnostics in `ux0:data/VitaDay/startup-status.txt` and `shutdown-status.txt`.\r\n\r\nThanks to [Whale-Circus](https://github.com/Whale-Circus) for the Simplified Chinese corrections and the report about other apps failing to launch after exiting VitaDay.\r\n\r\n## Install\r\n\r\nInstall **VitaDay-0.10.34.vpk** with VitaShell over your existing installation. Settings, events, cached data and playlists stay in `ux0:data/VitaDay/`; title ID remains `VDAY00001`.\r\n\r\n## Validation\r\n\r\nNative VitaSDK build, ELF relocation checks, LiveArea checks, VPK integrity and the complete offline ASan/UBSan test suite passed. On a physical Vita, application entry to first frame improved from **8.48 to 3.22 seconds**; the owner measured approximately **5 seconds** from tapping Start. System loading before application entry is outside the logged interval.\r\n\r\nThe system-wide app-launch issue after closing VitaDay still needs confirmation from affected hardware; the shutdown changes address that report, but this release does not claim that the original scenario has been verified as resolved.\r\n\r\nSHA-256: `3e5c122b059b8163fcc92abbb95b63f51174db205295b98626d52560ed9e7217`.",
-    "assets": [
-      {
-        "name": "VitaDay-0.10.34-SHA256SUMS.txt",
-        "size": 86,
-        "download_url": "https://github.com/s1zzle5486/VitaDay/releases/download/v0.10.34/VitaDay-0.10.34-SHA256SUMS.txt",
-        "content_type": "text/plain"
-      },
-      {
-        "name": "VitaDay-0.10.34.vpk",
-        "size": 35409698,
-        "download_url": "https://github.com/s1zzle5486/VitaDay/releases/download/v0.10.34/VitaDay-0.10.34.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "s1zzle5486",
-    "homebrew_name": "VitaDay",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-vitaday/icon0.png",
-    "homebrew_category": "utilities",
-    "homebrew_description": "A native clock, weather and calendar dashboard for Vita.",
-    "homebrew_long_description": "A native clock, weather and calendar dashboard for Vita.",
-    "homebrew_id": "vitaday",
-    "homebrew_authors": [
-      "s1zzle5486"
-    ],
-    "homebrew_version": "0.10.34",
-    "catalog_apps": [
-      {
-        "id": "vitaday",
-        "name": "VitaDay",
-        "icon": "https://archive.org/download/psvitaalive-vitaday/icon0.png",
-        "category": "utilities",
-        "description": "A native clock, weather and calendar dashboard for Vita.",
-        "long_description": "A native clock, weather and calendar dashboard for Vita.",
-        "version": "0.10.34",
-        "version_date": "2026-10-11",
-        "author_ids": [
-          "s1zzle5486"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-vitaday/vitaday%20v0.10.34.vpk",
-            "size": 35409698,
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.10.34",
-    "catalog_version": "0.10.34",
-    "archive_current_link": "https://archive.org/download/psvitaalive-vitaday/vitaday%20v0.10.34.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "kion-dgl/VitaBreak",
-    "release_id": "252705640",
-    "tag": "v0.4.0",
-    "name": "v0.4.0",
-    "url": "https://github.com/kion-dgl/VitaBreak/releases/tag/v0.4.0",
-    "published": "2025-10-07T13:02:43Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# BreakOut v0.4.0\n\nCross-platform Breakout game for PS Vita, Linux, Windows, WebAssembly, and PortMaster.\n\n## Downloads\n\n- **PS Vita**: `BreakOut.vpk` (install with VitaShell)\n- **Linux (x86_64)**: `BreakOut-Linux-x86_64.tar.gz`\n- **Windows (x86_64)**: `BreakOut-Windows-x86_64.zip` (includes SDL2.dll)\n- **WebAssembly**: `BreakOut-WebAssembly.zip` (extract and serve with HTTP server)\n- **PortMaster (ARM64)**: `BreakOut-PortMaster-ARM64.zip` (for Anbernic/handheld devices)\n\n## Play Online\n\n🎮 [Play in browser](https://kion-dgl.github.io/VitaBreak/)\n\n## Controls\n\n- **Move Paddle**: Arrow Keys / WASD / D-pad\n- **Launch Ball**: Space / A button\n- **Quit**: ESC / SELECT\n\n## What's Included\n\n- Core gameplay: paddle, ball, brick collision\n- Lives system (3 lives)\n- Score tracking\n- Stage progression\n- Ball speed scaling (2% per collision)\n\n---\nBuilt with SDL2 and ❤️\n",
-    "assets": [
-      {
-        "name": "BreakOut-Linux-x86_64.tar.gz",
-        "size": 11616,
-        "download_url": "https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut-Linux-x86_64.tar.gz",
-        "content_type": "application/gzip"
-      },
-      {
-        "name": "BreakOut-PortMaster-ARM64.zip",
-        "size": 13112,
-        "download_url": "https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut-PortMaster-ARM64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "BreakOut-WebAssembly.zip",
-        "size": 747603,
-        "download_url": "https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut-WebAssembly.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "BreakOut-Windows-x86_64.zip",
-        "size": 17592162,
-        "download_url": "https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut-Windows-x86_64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "BreakOut.vpk",
-        "size": 1048241,
-        "download_url": "https://github.com/kion-dgl/VitaBreak/releases/download/v0.4.0/BreakOut.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "BreakOut",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
-    "homebrew_category": "games",
-    "homebrew_description": "A classic Breakout game built in C with SDL2, targeting PS Vita, Linux, Windows, WebAssembly, and PortMaster (Anbernic/handheld devices).",
-    "homebrew_long_description": "A classic Breakout game built in C with SDL2, targeting PS Vita, Linux, Windows, WebAssembly, and PortMaster (Anbernic/handheld devices).",
-    "homebrew_id": "vitabreak",
-    "homebrew_authors": [
-      "kion-dgl"
-    ],
-    "homebrew_version": "0.4.0",
-    "catalog_apps": [
-      {
-        "id": "vitabreak",
-        "name": "BreakOut",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
-        "category": "games",
-        "description": "A classic Breakout game built in C with SDL2, targeting PS Vita, Linux, Windows, WebAssembly, and PortMaster (Anbernic/handheld devices).",
-        "long_description": "A classic Breakout game built in C with SDL2, targeting PS Vita, Linux, Windows, WebAssembly, and PortMaster (Anbernic/handheld devices).",
-        "version": "0.4.0",
-        "version_date": "2025-10-07",
-        "author_ids": [
-          "kion-dgl"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/kion-dgl/VitaBreak"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-vitabreak-brkout001/vitabreak%20v0.4.0.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.4.0",
-    "catalog_version": "0.4.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-vitabreak-brkout001/vitabreak%20v0.4.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   }
 ]
