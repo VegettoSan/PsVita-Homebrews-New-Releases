@@ -1,97 +1,404 @@
 [
   {
     "platform": "github",
+    "repo": "AGTS10k/Gish-vita-revibed",
+    "release_id": "499191808",
+    "tag": "vita-2.3-revibed",
+    "name": "Vita 2.3 ReVibed",
+    "url": "https://github.com/AGTS10k/Gish-vita-revibed/releases/tag/vita-2.3-revibed",
+    "published": "2026-12-27T04:57:15Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "##### Just as I was about to leave the project be, Monstreboss (aka [Anezium](https://github.com/Anezium)) hit me up with a cool pull request!\r\n\r\nThis release includes a **sweeping optimization pass** (graphics, physics, audio) and engine bug fixes, **boosting FPS for up to 2.5x** in certain levels! All that was done by a mix of Gemini Neon, GPT-6.3 Astra, and Claude Opus 5.6 - all frontier models, the best there are at the time of writing.\r\n\r\n### What was done\r\n\r\n- ...a lot. The PR was too large and touched too many things for me to put into a clear description. However, here's a short summary from the AI that did it:\r\n>- **CPU/build**: `-Dmemcpy=sceClibMemcpy` was turning every tiny 12-byte `copyvector()` inside the physics loop into a slow external function call. Fixing that + `-O3` + setting Bus/Xbar clocks (`222`/`166`) was a huge win on its own.\r\n>- **Audio**: moved Ogg music decoding onto a background thread on Vita's spare cores instead of polling it inside the object/rope loops.\r\n>- **Renderer & loads**: merged atlas draws into one call per texture instead of one per tile ID, batched particles/ropes/text, fixed half-broken light culling, stopped uploading the 250 unused individual 32?32 tiles, and moved `resetglcontext()` *after* `unloadleveltextures()` so it stops re-uploading the previous level's textures right before deleting them.\r\n>- **Physics**: same 32 sweeps and exact collision order, just cut wasted math (dead `sqrt`s, 2D friction without `sqrt`, cached edge normals, and a spatial grid so chains/wheels only check nearby objects). Plus a few small bug fixes (`object[-1]` OOB write in `playsound`, uninitialized vec in `cave6` boss lighting, stale light batch counts).\r\n- This PR was the largest change since the initial port: 37 files, +1995/−2097 lines across 5 commits. Because of this, I have taken the time to **fully complete the main campaign from start to finish** and can confirm: everything works as it should, just much smoother.\r\n- Most importantly - the frontier AIs managed to **fix the long-standing bug with FPS drop over extended play sessions**!\r\n- This PR aside - some work was done on Warp Zone levels: fixed the bugged visuals in the second level (occured when both MSAA and pixelation are on); forced 4:3 aspect ratio for all WZ levels when using the _Full_ option; made WarpZone Pixelation option On by default and moved to Experimental - because the first WZ level runs at 20 FPS with it now - which is a bit low, but playable.\r\n\r\n**Enjoy!** The game plays really good now on the Vita.\r\n\r\n### Notes from the vibecoder\r\n\r\nWell, this optimization pass from a mix of frontier models did show me where I'm lacking for sure. A knowledgeable programmer would've been able to think about those cases and use the free-tier models as helpers in implementation. But by themselves DeepSeek V4.1 Flash or Muse Ember 1.1 are incapable of such wide and deep thinking, sadly. And with that goes my limit as a vibecoder.\r\n\r\nLike, I totally forgot about compilation flags... Just enabling -O3 would've given me a good FPS boost.\r\n\r\nThere's another thing. Keeping in mind that the models I use are not the best and aren't the same as a real programmer, I was cautious and did not allow AI to do any big changes. Perhaps I should have? That doesn't matter now, of course - the game runs better than it ever was, and I'm not sure there's anything to improve without losing graphics or physics fidelity.\r\n\r\nIs this PR more slop than what I'm doing? Technically - yes, because I have even less of an idea about what everything of this does and why. However, given that this is what a mix of frontier models generated, with one checking and correcting others - it's probably a better quality code than what my AI is doing under my (not very qualified) human supervision. So... yeah.\r\n\r\nAnyway, sending thanks to Monstreboss aka [Anezium](https://github.com/Anezium) for choosing to burn tokens on this project. This kind of optimization wouldn't be possible without this help!",
+    "assets": [
+      {
+        "name": "Gish.vpk",
+        "size": 3839202,
+        "download_url": "https://github.com/AGTS10k/Gish-vita-revibed/releases/download/vita-2.3-revibed/Gish.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "AGTS10k",
+    "homebrew_name": "Gish ReVibed",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-gish-revibed-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Physics-based platformer with Vita controls and custom levels.",
+    "homebrew_long_description": "AGTS10k revises isage’s Vita port with configurable input and local menus. Uses the original PC game data, not included.",
+    "homebrew_id": "gish-revibed-vita",
+    "homebrew_authors": [
+      "agts10k"
+    ],
+    "homebrew_version": "2.1.1",
+    "catalog_apps": [
+      {
+        "id": "gish-revibed-vita",
+        "name": "Gish ReVibed",
+        "icon": "https://archive.org/download/psvitaalive-gish-revibed-vita/icon0.png",
+        "category": "ports",
+        "description": "Physics-based platformer with Vita controls and custom levels.",
+        "long_description": "AGTS10k revises isage’s Vita port with configurable input and local menus. Uses the original PC game data, not included.",
+        "version": "2.1.1",
+        "version_date": "2026-12-06",
+        "author_ids": [
+          "agts10k"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-gish-revibed-vita/gish-revibed-vita%20v2.1.1.vpk",
+            "size": 3810252,
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2.1.1 → release vita-2.3-revibed",
+    "catalog_version": "2.1.1",
+    "archive_current_link": "https://archive.org/download/psvitaalive-gish-revibed-vita/gish-revibed-vita%20v2.1.1.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "HenryKun55/celosia",
+    "release_id": "499126361",
+    "tag": "v0.5.0",
+    "name": "Shadow of the Colossus for PS Vita 0.5.0 (test build)",
+    "url": "https://github.com/HenryKun55/celosia/releases/tag/v0.5.0",
+    "published": "2026-12-27T03:15:00Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**New to Celosia? Read the [install guide](https://github.com/HenryKun55/celosia#playing-on-a-ps-vita-install-guide)**:\nHENkaku / Enso, installing `celosia.vpk` with VitaShell, and where your own USA disc's files go (`ux0:data/celosia/disc/`).\n\nUpdating from 0.4: **Options > Game > Update**. From 0.3: it finds this version by itself at start (\"Look for updates\" on) and\ntells you where to install it. Or install this `celosia.vpk` over the old one with VitaShell. Saves, options, languages and game\nfiles are kept.\n\n### What's new\n\n- **The game's code compiled again with a fresh profile and ordered by use**, so that the code that runs most sits together in\n  memory. The app is a little smaller too. We have not measured the speed on a real Vita yet: please tell us how it runs on yours.\n- **Heat haze**: its work moved off the main thread, and is not done at all when the option is off.\n- **Better logs**: `err.txt` now says what a long stall was doing, and what went wrong if the world disappears while riding.\n\nNew in 0.4 (options inside the game, 17 languages, true 16:9, controls): see the\n[0.4.0 notes](https://github.com/HenryKun55/celosia/releases/tag/v0.4.0).\n\n### Adding a language by hand\n\nDownload `lang-<code>.bin` from the assets below (`lang-md5.txt` has their MD5s): `pt-BR` Português (Brasil), `es`\nEspañol, `fr` Français, `de` Deutsch, `it` Italiano, `ru` Русский, `tr` Türkçe, `id` Bahasa Indonesia, `vi` Tiếng Việt,\n`zh-Hans` 中文(简体), `ja` 日本語, `ko` 한국어, `hi` हिन्दी, `bn` বাংলা, `ar` العربية, `ur` اردو. Copy it with VitaShell (FTP: press\nSELECT in VitaShell and open the address it shows on your PC; or USB) to `ux0:data/celosia/lang/` (make the `lang` folder if\nit is not there), named `<code>.bin` (`pt-BR.bin`) or as downloaded. Start the game and pick it in Options > Game > Language.\nA pack belongs to this version (0.5.0): after an update, get that version's packs.\n\n### Known issues\n\n- The frame rate is not locked at 30 yet and drops in heavy scenes.\n- This version was tested in the Vita3K emulator, not yet on a real Vita: please report anything odd.\n- The game's own tutorial pictures still show the default buttons after a remap.\n- Seen four times in our tests, always after a test tool had moved the player across the map: while riding, the ground, Agro and\n  Wander disappeared and the screen stayed white. The cause is not found yet. If it happens to you, please send `flight.txt` and\n  `err.txt`, and load your last save.\n\n### Reporting bugs\n\n[Open an issue](https://github.com/HenryKun55/celosia/issues) with where it happened, and attach `err.txt` and `log.txt`\n(and `flight.txt` / `crash.txt` / `nb_stop.txt` if present) from `ux0:data/celosia/`, copied before starting the game again.\n\nNo game data is included: you need your own copy of the game (USA, SCUS-97472).\n",
+    "assets": [
+      {
+        "name": "celosia.vpk",
+        "size": 14680822,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/celosia.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-ar.bin",
+        "size": 1190569,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-ar.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-bn.bin",
+        "size": 1400962,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-bn.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-de.bin",
+        "size": 1228476,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-de.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-es.bin",
+        "size": 1202922,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-es.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-fr.bin",
+        "size": 1208521,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-fr.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-hi.bin",
+        "size": 1252550,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-hi.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-id.bin",
+        "size": 1188047,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-id.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-it.bin",
+        "size": 1189429,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-it.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-ja.bin",
+        "size": 1513952,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-ja.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-ko.bin",
+        "size": 1132258,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-ko.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-md5.txt",
+        "size": 744,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-md5.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "lang-pt-BR.bin",
+        "size": 1191654,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-pt-BR.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-ru.bin",
+        "size": 1512922,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-ru.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-tr.bin",
+        "size": 1295161,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-tr.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-ur.bin",
+        "size": 1136277,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-ur.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-vi.bin",
+        "size": 1398122,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-vi.bin",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "lang-zh-Hans.bin",
+        "size": 1166498,
+        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.5.0/lang-zh-Hans.bin",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "HenryKun55",
+    "homebrew_name": "Shadow of the Colossus",
+    "homebrew_icon": "https://archive.org/download/celosia-ps-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Native port of Shadow of the Colossus (PS2) to macOS and PS Vita",
+    "homebrew_long_description": "A native port of Shadow of the Colossus (PS2, USA, SCUS-97472) to macOS (Apple Silicon) and the PS Vita, built by statically recompiling the game's MIPS code to C++ with PS2Recomp.",
+    "homebrew_id": "shadow-of-the-colossus",
+    "homebrew_authors": [
+      "henrykun55"
+    ],
+    "homebrew_version": "1.0",
+    "catalog_apps": [
+      {
+        "id": "shadow-of-the-colossus",
+        "name": "Shadow of the Colossus",
+        "icon": "https://archive.org/download/celosia-ps-vita/icon0.png",
+        "category": "ports",
+        "description": "Native port of Shadow of the Colossus (PS2) to macOS and PS Vita",
+        "long_description": "A native port of Shadow of the Colossus (PS2, USA, SCUS-97472) to macOS (Apple Silicon) and the PS Vita, built by statically recompiling the game's MIPS code to C++ with PS2Recomp.",
+        "version": "1.0",
+        "version_date": "2026-11-14",
+        "author_ids": [
+          "henrykun55"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/celosia-ps-vita/colossusfinals.vpk",
+            "size": 34288435,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/celosia-ps-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 2684354560,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "celosia"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/HenryKun55/celosia"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0",
+    "catalog_version": "1.0",
+    "archive_current_link": "https://archive.org/download/celosia-ps-vita/colossusfinals.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "faqro/glimmerdeep-psvita",
+    "release_id": "499112043",
+    "tag": "v1.11.8r1",
+    "name": "v1.11.8r1",
+    "url": "https://github.com/faqro/glimmerdeep-psvita/releases/tag/v1.11.8r1",
+    "published": "2026-12-27T02:53:13Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**Full Changelog**: https://github.com/faqro/glimmerdeep-psvita/compare/v1.11.7r1...v1.11.8r1",
+    "assets": [
+      {
+        "name": "glimmerdeep-psvita.vpk",
+        "size": 8554253,
+        "download_url": "https://github.com/faqro/glimmerdeep-psvita/releases/download/v1.11.8r1/glimmerdeep-psvita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "faqro",
+    "homebrew_name": "Glimmerdeep",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
+    "homebrew_long_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
+    "homebrew_id": "glimmerdeep-psvita",
+    "homebrew_authors": [
+      "faqro"
+    ],
+    "homebrew_version": "1.10.3r1",
+    "catalog_apps": [
+      {
+        "id": "glimmerdeep-psvita",
+        "name": "Glimmerdeep",
+        "icon": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/icon0.png",
+        "category": "ports",
+        "description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
+        "long_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
+        "version": "1.10.3r1",
+        "version_date": "2026-12-15",
+        "author_ids": [
+          "faqro"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/faqro/glimmerdeep-psvita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.10.3r1 → release v1.11.8r1",
+    "catalog_version": "1.10.3r1",
+    "archive_current_link": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
     "repo": "isledecomp/isle-portable",
-    "release_id": "498979352",
+    "release_id": "499097937",
     "tag": "continuous",
     "name": "Continuous build",
     "url": "https://github.com/isledecomp/isle-portable/releases/tag/continuous",
-    "published": "2026-12-26T23:39:35Z",
+    "published": "2026-12-27T02:32:10Z",
     "prerelease": true,
     "draft": false,
-    "body": "GitHub Actions build log: https://github.com/isledecomp/isle-portable/actions/runs/52023793940",
+    "body": "GitHub Actions build log: https://github.com/isledecomp/isle-portable/actions/runs/52042162528",
     "assets": [
       {
         "name": "app-debug.apk",
-        "size": 14004487,
+        "size": 14006958,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/app-debug.apk",
         "content_type": "application/vnd.android.package-archive"
       },
       {
         "name": "app-release.apk",
-        "size": 12916900,
+        "size": 12918889,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/app-release.apk",
         "content_type": "application/vnd.android.package-archive"
       },
       {
         "name": "isle-0.1-Darwin-arm64.dmg",
-        "size": 23724174,
+        "size": 23724699,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Darwin-arm64.dmg",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Darwin-x64.dmg",
-        "size": 24233014,
+        "size": 24233659,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Darwin-x64.dmg",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-DOS-x86.tar.gz",
-        "size": 2464976,
+        "size": 2465879,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-DOS-x86.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Emscripten-emscripten.tar.gz",
-        "size": 1072925,
+        "size": 1073409,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Emscripten-emscripten.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-FreeBSD-x64.tar.gz",
-        "size": 3575437,
+        "size": 3576572,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-FreeBSD-x64.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-iOS-arm64.ipa",
-        "size": 2493643,
+        "size": 2493898,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-iOS-arm64.ipa",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Linux-x64.tar.gz",
-        "size": 4308785,
+        "size": 4309513,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Linux-x64.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Windows-arm64.zip",
-        "size": 2284614,
+        "size": 2284876,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Windows-arm64.zip",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Windows-x64.tar.gz",
-        "size": 20220222,
+        "size": 20220682,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Windows-x64.tar.gz",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Windows-x64.zip",
-        "size": 21450651,
+        "size": 21451421,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Windows-x64.zip",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Windows-x86.zip",
-        "size": 1444873,
+        "size": 1445125,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Windows-x86.zip",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle-0.1-Xbox_One_Series_XS-x64.zip",
-        "size": 2341437,
+        "size": 2341447,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle-0.1-Xbox_One_Series_XS-x64.zip",
         "content_type": "application/octet-stream"
       },
@@ -109,13 +416,13 @@
       },
       {
         "name": "isle.3dsx",
-        "size": 3120588,
+        "size": 3121580,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle.3dsx",
         "content_type": "application/octet-stream"
       },
       {
         "name": "isle.cia",
-        "size": 2236864,
+        "size": 2237376,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle.cia",
         "content_type": "application/octet-stream"
       },
@@ -127,7 +434,7 @@
       },
       {
         "name": "isle.vpk",
-        "size": 7253173,
+        "size": 7252909,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/isle.vpk",
         "content_type": "application/octet-stream"
       },
@@ -139,13 +446,13 @@
       },
       {
         "name": "org.legoisland.Isle.aarch64.flatpak",
-        "size": 2516976,
+        "size": 2520640,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/org.legoisland.Isle.aarch64.flatpak",
         "content_type": "application/octet-stream"
       },
       {
         "name": "org.legoisland.Isle.x86_64.flatpak",
-        "size": 2738472,
+        "size": 2744272,
         "download_url": "https://github.com/isledecomp/isle-portable/releases/download/continuous/org.legoisland.Isle.x86_64.flatpak",
         "content_type": "application/octet-stream"
       }
@@ -204,6 +511,84 @@
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "Chimi6/khrevita",
+    "release_id": "499074313",
+    "tag": "v1.3.3",
+    "name": "khReVita 1.3.3",
+    "url": "https://github.com/Chimi6/khrevita/releases/tag/v1.3.3",
+    "published": "2026-12-27T01:56:48Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "The game shows your Vita's buttons now.\n\n**New**\n- **Vita button icons:** where the game said A, B, X and Y, it now shows circle, cross, triangle and square, in the tutorials, the menus, the battle HUD and the finish command ring. Change what a button does, and the icons follow. Miss the DS letters? Set **Start + Select > Controls > Button icons** to DS.\n- **Circle or Cross to confirm:** pick it under **Controls > Confirm button**. **Japanese** (Circle attacks and confirms) is how it has always been and stays the default. **Western** makes Cross attack and confirm, and Circle jump and go back. The names are only the two styles; either works on any Vita.\n- **Swapped Circle and Cross in the Vita's own settings?** (Accessibility > Button Assignment) khReVita sees that now and shows the button you really press. You start on Western, so your buttons do what they did before.\n\n**Updating changes nobody's controls.** Only the icons are new, until you pick something else.\n\n**If you host a server:** it's the same file as in 1.3.2, nothing to update. The [guide](https://github.com/Chimi6/khrevita/blob/main/docs/tag_server.md) now says how updating works.\n\n**Everything else is from [1.3.2](https://github.com/Chimi6/khrevita/releases/tag/v1.3.2)** (new notes reach your friends) **and [1.3](https://github.com/Chimi6/khrevita/releases/tag/v1.3)** (Tag Mode online, the Avatar Menu on one screen, a camera on the right stick, photo mode, a bigger HUD).\n\n**Install**\nComing from an earlier version? Install `khrevita.vpk` over it with VitaShell. Your save and settings are kept.\n\nNew here? You need a Vita with HENkaku or Ensō, `libshacccg.suprx`, and your own US copy of the game (`BK9E`). There is no ROM in here, and I can't give you one.\n1. In HENkaku Settings, turn on **Enable Unsafe Homebrew**.\n2. Put `libshacccg.suprx` in `ur0:data/`.\n3. Install `khrevita.vpk` with VitaShell.\n4. Put your `.nds` file in `ux0:data/khrevita/`.\n5. Start it. The first start takes about a minute longer than usual.\n\nPress **Start + Select** in the game for the menu. The [README](https://github.com/Chimi6/khrevita#readme) has the rest.\n\n**Good to know**\n- Start, Select, the D-pad and the small L and R tabs in the menus still look like the DS's.\n- A mod that changes the font or the button pictures keeps its own.\n- Changed Button Assignment in the Vita's settings? Start khReVita again, it only looks when it starts.\n- Two friends with the same name and exactly the same avatar share one letter, so give yours a look of its own.\n- Debug Reports, the Theater and a battle's report still show two screens.\n- Hosting a server takes a computer that stays on, with Python, and one setting in your router. Players only type in an address and a password.\n\nFound something? [Open an issue](https://github.com/Chimi6/khrevita/issues) with what you were doing and your `ux0:data/khrevita/log.txt`.\n\n**Credits**\n- The game's code comes from the [Re:coded decompilation](https://github.com/kh-recoded-decomp/kh-recoded-decomp).\n- The graphics and sound code builds on [khdays-port](https://github.com/Yokimitsuro/khdays-port), the 358/2 Days port. The movie decoder is from [khdays-decomp](https://github.com/Yokimitsuro/khdays-decomp).\n- Drawing on the Vita uses [vitaGL](https://github.com/Rinnegatamante/vitaGL) and [vitaShaRK](https://github.com/Rinnegatamante/vitaShaRK) (LGPL). Their source is attached as `library-sources.tar.gz`; you don't need it to play.\n- Every licence is in the package's `licenses` folder and in [THIRD_PARTY.md](https://github.com/Chimi6/khrevita/blob/main/THIRD_PARTY.md).\n\nNot connected to Square Enix or Disney.\n\n",
+    "assets": [
+      {
+        "name": "khrevita.vpk",
+        "size": 2453198,
+        "download_url": "https://github.com/Chimi6/khrevita/releases/download/v1.3.3/khrevita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "khrevita_tag_server.py",
+        "size": 78989,
+        "download_url": "https://github.com/Chimi6/khrevita/releases/download/v1.3.3/khrevita_tag_server.py",
+        "content_type": "text/x-python; charset=utf-8"
+      },
+      {
+        "name": "library-sources.tar.gz",
+        "size": 577958,
+        "download_url": "https://github.com/Chimi6/khrevita/releases/download/v1.3.3/library-sources.tar.gz",
+        "content_type": "application/x-gtar"
+      }
+    ],
+    "author": "Chimi6",
+    "homebrew_name": "khReVita",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/khrevita/e8b6243580a600836fede978a0b0f4ed088301bbb638cab0f02fd1ed82d94427.png",
+    "homebrew_category": "emulators",
+    "homebrew_description": "Kingdom Hearts Re:coded running natively on the PS Vita. 60 fps, widescreen, mods. Bring your own ROM.",
+    "homebrew_long_description": "Kingdom Hearts Re:coded, running natively on the PS Vita. 60 fps, widescreen, sharper 3D, no emulator. Battery Optimized.",
+    "homebrew_id": "khrevita",
+    "homebrew_authors": [
+      "chimi6"
+    ],
+    "homebrew_version": "1.3.2",
+    "catalog_apps": [
+      {
+        "id": "khrevita",
+        "name": "khReVita",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/khrevita/e8b6243580a600836fede978a0b0f4ed088301bbb638cab0f02fd1ed82d94427.png",
+        "category": "emulators",
+        "description": "Kingdom Hearts Re:coded running natively on the PS Vita. 60 fps, widescreen, mods. Bring your own ROM.",
+        "long_description": "Kingdom Hearts Re:coded, running natively on the PS Vita. 60 fps, widescreen, sharper 3D, no emulator. Battery Optimized.",
+        "version": "1.3.2",
+        "version_date": "2026-12-26",
+        "author_ids": [
+          "chimi6"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Chimi6/khrevita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/Chimi6/khrevita/releases/download/v1.3.2/khrevita.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.3.2 → release v1.3.3",
+    "catalog_version": "1.3.2",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -715,68 +1100,6 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "AGTS10k/Gish-vita-revibed",
-    "release_id": "498651407",
-    "tag": "vita-2.2-revibed",
-    "name": "Vita 2.2 ReVibed",
-    "url": "https://github.com/AGTS10k/Gish-vita-revibed/releases/tag/vita-2.2-revibed",
-    "published": "2026-12-26T18:42:54Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "This release includes another menus rework with much improved control scheme, more performance, and some small fixes sprinkled in.\r\n\r\n### What was done\r\n\r\n- Fixed the gradually worsening performance while playing different levels - **for good now**!\r\n  - This was achieved by resetting GL context on level load. This means slightly longer load times - but it's better than having your performance drop by half in extreme cases.\r\n- Added some small optimizations to texture/memory usage and batched the draws of Gish's sticky \"hairs\".\r\n  - These were found using Gemini Neon's analysis done by Monstreboss - thanks!\r\n- Reworked controls for menus!\r\n  - Now, instead of using Start to choose anything in the game, you use Cross - just as with every normal PS Vita game out there.\r\n  - Same with Circle - any menu that includes a \"back\" function will now have that use Circle instead of manual highlighting and confirming.\r\n  - Some other actions also got bindings: Square now deletes letters during name entry, Start confirms important things, and Select is used for some other extra actions.\r\n  - In-game pause menu is still bound to Start, and can be dismissed by either choosing Return To Game with Cross/tap, or pressing Start again.\r\n  - Using the Japanese layout? No problem - Cross and Circle bindings respect that and swap accordingly to your Vita's system region (or Henkaku setting).\r\n- Reworked the menus themselves!\r\n  - All the above functions that are now bound to a button will now have this button displayed alongside their text label. They also can't get selected with D-Pad/LStick now - but will still react to touch. This makes the menus much more pleasant when using physical controls while not affecting touch inputs!\r\n  - Majorly reworked navigation in the player selection menu, including name entry and player deletion. It's less confusing and not (as) clunky now.\r\n  - Changed the labels of some functions to better reflect what they do.\r\n- Made background textures scale using bilinear filtering. This resulted in slightly less crisp but much smoother backgrounds, including the loading screen posters - which were a bit rough-looking before.\r\n- Fixed the pillarboxed white background in church5.lvl (the boss battle) when playing with the *Full* aspect ratio mode.\r\n- The game now should support hotplugging 2-4 controller without a restart - this is UNTESTED, because I don't have another DualShock 3/4 or DualSense, unfortunately.\r\n  - If you do have 2 or 4 of such controllers - you can help with testing this and the 2-4 players Versus mode! Please see [this Discussions topic](https://github.com/AGTS10k/Gish-vita-revibed/discussions/1).\r\n- Expanded the debug diagnostic instrumentation yet again, for development use.\r\n\r\nMost work for this update was achieved using Muse Ember 1.1, which has a much larger context window compared to the free offering of DeepSeek V4.1 Flash 1214 on OpenCode. I guess even Meta does something good and useful from time to time :)\r\n\r\n### Notes from the vibecoder\r\n\r\nAt this point I consider this port enhancement project to be **complete**. The game runs better than ever, is on-par graphically with PC, and is a pretty good experience on the Vita - at least as long as you don't touch the custom levels! There isn't much left to improve, and I'm frankly am getting a bit burned out of working on this one project.\r\nHowever, any contributions are more than welcome! That includes bug reports - if you find anything broken, let me know, and I'll try to fix it!",
-    "assets": [
-      {
-        "name": "Gish-2.2.vpk",
-        "size": 3812203,
-        "download_url": "https://github.com/AGTS10k/Gish-vita-revibed/releases/download/vita-2.2-revibed/Gish-2.2.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "AGTS10k",
-    "homebrew_name": "Gish ReVibed",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-gish-revibed-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Physics-based platformer with Vita controls and custom levels.",
-    "homebrew_long_description": "AGTS10k revises isage’s Vita port with configurable input and local menus. Uses the original PC game data, not included.",
-    "homebrew_id": "gish-revibed-vita",
-    "homebrew_authors": [
-      "agts10k"
-    ],
-    "homebrew_version": "2.1.1",
-    "catalog_apps": [
-      {
-        "id": "gish-revibed-vita",
-        "name": "Gish ReVibed",
-        "icon": "https://archive.org/download/psvitaalive-gish-revibed-vita/icon0.png",
-        "category": "ports",
-        "description": "Physics-based platformer with Vita controls and custom levels.",
-        "long_description": "AGTS10k revises isage’s Vita port with configurable input and local menus. Uses the original PC game data, not included.",
-        "version": "2.1.1",
-        "version_date": "2026-12-06",
-        "author_ids": [
-          "agts10k"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-gish-revibed-vita/gish-revibed-vita%20v2.1.1.vpk",
-            "size": 3810252,
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 2.1.1 → release vita-2.2-revibed",
-    "catalog_version": "2.1.1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-gish-revibed-vita/gish-revibed-vita%20v2.1.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -1967,185 +2290,6 @@
   },
   {
     "platform": "github",
-    "repo": "HenryKun55/celosia",
-    "release_id": "498407177",
-    "tag": "v0.4.0",
-    "name": "Shadow of the Colossus for PS Vita 0.4.0 (test build)",
-    "url": "https://github.com/HenryKun55/celosia/releases/tag/v0.4.0",
-    "published": "2026-12-26T12:49:26Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**New to Celosia? Read the [install guide](https://github.com/HenryKun55/celosia#playing-on-a-ps-vita-install-guide)**:\nHENkaku / Enso, installing `celosia.vpk` with VitaShell, and where your own USA disc's files go (`ux0:data/celosia/disc/`).\n\nUpdating from 0.3: 0.3 finds this version by itself at start (\"Look for updates\" on) and tells you where to install it\n(its System tab), or install this `celosia.vpk` over the old one with VitaShell. Saves, options and game files are kept.\nFrom 0.4 on, updates are in **Options > Game > Update**.\n\n### What's new\n\n- **Options inside the game.** The options are now in the game's own Options screen (title menu > Options, or START in\n  play > Options), in pages: Game, Display, Graphics, Sound, Controls, Control mapping and Accessibility.\n- **17 languages.** The game's text, subtitles and menus in English, Português (Brasil), Español, Français, Deutsch,\n  Italiano, Русский, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文(简体), 日本語, 한국어, हिन्दी, বাংলা, العربية and اردو. The game\n  starts in your Vita's system language (English when there is no translation for it); change it any time in\n  Options > Game > Language, live. If 0.3 showed you Portuguese, the game now follows your Vita's language.\n  The app (15 MB) carries English; every other language is a 1-1.5 MB pack on this page (`lang-<code>.bin`), which the game\n  downloads itself: it offers your Vita's language at the first start, and Options > Game > Language downloads any other\n  (Wi-Fi needed). No Wi-Fi? See \"Adding a language by hand\" below.\n- **Widescreen fixed.** *Screen Aspect Ratio 16:9* now fills the Vita's screen with the game's own wider view (more to the\n  sides, nothing stretched, the HUD and menus keep their shape), and it is the default. Choose 4:3 in Options > Display for the\n  original picture. (In 0.3 the 16:9 picture was shown squeezed into 4:3, and with Progressive Scan on it was the 4:3 view\n  again.) In 16:9 the life bar, grip and weapon sit at the right edge and the colossus' bar at the left one.\n- **Left stick fixed.** Pushing the left stick all the way now always makes Wander run. Many Vitas' sticks stop a little short\n  of the full range the game wants, so he walked. The old behaviour is Options > Controls > Left stick > Range > Classic.\n- **New controls options.** Remap every action (Control mapping, with a drawing of the Vita), a Southpaw layout, gyro aim,\n  the rear touchpad and the front screen's corners as buttons, dead zones / outer zones / response curves for each stick,\n  camera sensitivity, field of view, subtitles on or off with an optional dark band.\n- **Fixed:** scenery that flashed or went missing for a frame while riding (ground and water streaming in late), and Hydrus'\n  electric sparks showing through the lake's walls. The life bar no longer breaks into pieces when your maximum life has\n  grown. A rare memory error, which could crash the game, when new scenery arrived from the disc in the middle of a frame.\n\n### Adding a language by hand\n\nDownload `lang-<code>.bin` from the assets below (`lang-md5.txt` has their MD5s): `pt-BR` Português (Brasil), `es`\nEspañol, `fr` Français, `de` Deutsch, `it` Italiano, `ru` Русский, `tr` Türkçe, `id` Bahasa Indonesia, `vi` Tiếng Việt,\n`zh-Hans` 中文(简体), `ja` 日本語, `ko` 한국어, `hi` हिन्दी, `bn` বাংলা, `ar` العربية, `ur` اردو. Copy it with VitaShell (FTP: press\nSELECT in VitaShell and open the address it shows on your PC; or USB) to `ux0:data/celosia/lang/` (make the `lang` folder if\nit is not there), named `<code>.bin` (`pt-BR.bin`) or as downloaded. Start the game and pick it in Options > Game > Language.\nA pack belongs to this version (0.4.0): after an update, get that version's packs.\n\n### Known issues\n\n- The frame rate is not locked at 30 yet and drops in heavy scenes.\n- This version was tested in the Vita3K emulator, not yet on a real Vita: please report anything odd.\n- The game's own tutorial pictures still show the default buttons after a remap.\n- Seen once in our tests, about 40 test rides and scenery changes: while riding, right after a test tool had moved the player across the map, the\n  ground, Agro and Wander disappeared and the screen stayed white. We could not make it happen again. If it happens to you, please\n  send `flight.txt` and `err.txt`, and load your last save.\n\n### Reporting bugs\n\n[Open an issue](https://github.com/HenryKun55/celosia/issues) with where it happened, and attach `err.txt` and `log.txt`\n(and `flight.txt` / `crash.txt` / `nb_stop.txt` if present) from `ux0:data/celosia/`, copied before starting the game again.\n\nNo game data is included: you need your own copy of the game (USA, SCUS-97472).\n",
-    "assets": [
-      {
-        "name": "celosia.vpk",
-        "size": 15318137,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/celosia.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-ar.bin",
-        "size": 1190569,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-ar.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-bn.bin",
-        "size": 1400962,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-bn.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-de.bin",
-        "size": 1228476,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-de.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-es.bin",
-        "size": 1202922,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-es.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-fr.bin",
-        "size": 1208521,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-fr.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-hi.bin",
-        "size": 1252550,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-hi.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-id.bin",
-        "size": 1188047,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-id.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-it.bin",
-        "size": 1189429,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-it.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-ja.bin",
-        "size": 1513952,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-ja.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-ko.bin",
-        "size": 1132258,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-ko.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-md5.txt",
-        "size": 744,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-md5.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "lang-pt-BR.bin",
-        "size": 1191654,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-pt-BR.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-ru.bin",
-        "size": 1512922,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-ru.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-tr.bin",
-        "size": 1295161,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-tr.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-ur.bin",
-        "size": 1136277,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-ur.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-vi.bin",
-        "size": 1398122,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-vi.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "lang-zh-Hans.bin",
-        "size": 1166498,
-        "download_url": "https://github.com/HenryKun55/celosia/releases/download/v0.4.0/lang-zh-Hans.bin",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "HenryKun55",
-    "homebrew_name": "Shadow of the Colossus",
-    "homebrew_icon": "https://archive.org/download/celosia-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Native port of Shadow of the Colossus (PS2) to macOS and PS Vita",
-    "homebrew_long_description": "A native port of Shadow of the Colossus (PS2, USA, SCUS-97472) to macOS (Apple Silicon) and the PS Vita, built by statically recompiling the game's MIPS code to C++ with PS2Recomp.",
-    "homebrew_id": "shadow-of-the-colossus",
-    "homebrew_authors": [
-      "henrykun55"
-    ],
-    "homebrew_version": "1.0",
-    "catalog_apps": [
-      {
-        "id": "shadow-of-the-colossus",
-        "name": "Shadow of the Colossus",
-        "icon": "https://archive.org/download/celosia-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "Native port of Shadow of the Colossus (PS2) to macOS and PS Vita",
-        "long_description": "A native port of Shadow of the Colossus (PS2, USA, SCUS-97472) to macOS (Apple Silicon) and the PS Vita, built by statically recompiling the game's MIPS code to C++ with PS2Recomp.",
-        "version": "1.0",
-        "version_date": "2026-11-14",
-        "author_ids": [
-          "henrykun55"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/celosia-ps-vita/colossusfinals.vpk",
-            "size": 34288435,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/celosia-ps-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 2684354560,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "celosia"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/HenryKun55/celosia"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0",
-    "catalog_version": "1.0",
-    "archive_current_link": "https://archive.org/download/celosia-ps-vita/colossusfinals.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org; VPK antiguo sin versión en el nombre (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "xmoezzz/ethornell-rs",
     "release_id": "498385092",
     "tag": "pre-release",
@@ -2831,84 +2975,6 @@
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
-    "platform": "github",
-    "repo": "Chimi6/khrevita",
-    "release_id": "498122289",
-    "tag": "v1.3.2",
-    "name": "khReVita 1.3.2",
-    "url": "https://github.com/Chimi6/khrevita/releases/tag/v1.3.2",
-    "published": "2026-12-26T06:37:51Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Change your note, and your friends get the new one.\n\n**New**\n- **New notes reach your friends:** change your note under **Start + Select > Extras > Avatar note** as often as you like. A friend who already has your letter gets the new note on a balloon the next time they're in Tag Mode, once a day at most. It goes into the letter they have, so there is no second floor and nothing to scratch. It works over a server and on the same Wi-Fi.\n\n**If you host a server:** replace `khrevita_tag_server.py` with the one below and start it again. Players, passwords and settings stay as they are.\n\n**With older versions:** everybody can still meet. A friend on 1.3 or 1.3.1 keeps your old note until they update, and with an old server a new note takes three days.\n\n**Everything else is from [1.3.1](https://github.com/Chimi6/khrevita/releases/tag/v1.3.1)** (typing your avatar's name and note) **and [1.3](https://github.com/Chimi6/khrevita/releases/tag/v1.3)** (Tag Mode online, the Avatar Menu on one screen, a camera on the right stick, photo mode, a bigger HUD).\n\n**Install**\nComing from an earlier version? Install `khrevita.vpk` over it with VitaShell. Your save and settings are kept.\n\nNew here? You need a Vita with HENkaku or Ensō, `libshacccg.suprx`, and your own US copy of the game (`BK9E`). There is no ROM in here, and I can't give you one.\n1. In HENkaku Settings, turn on **Enable Unsafe Homebrew**.\n2. Put `libshacccg.suprx` in `ur0:data/`.\n3. Install `khrevita.vpk` with VitaShell.\n4. Put your `.nds` file in `ux0:data/khrevita/`.\n5. Start it. The first start takes about a minute longer than usual.\n\nPress **Start + Select** in the game for the menu. The [README](https://github.com/Chimi6/khrevita#readme) has the rest.\n\n**Good to know**\n- Two friends with the same name and exactly the same avatar share one letter, so give yours a look of its own.\n- Debug Reports, the Theater and a battle's report still show two screens.\n- Hosting a server takes a computer that stays on, with Python, and one setting in your router. Players only type in an address and a password.\n\nFound something? [Open an issue](https://github.com/Chimi6/khrevita/issues) with what you were doing and your `ux0:data/khrevita/log.txt`.\n\n**Credits**\n- The game's code comes from the [Re:coded decompilation](https://github.com/kh-recoded-decomp/kh-recoded-decomp).\n- The graphics and sound code builds on [khdays-port](https://github.com/Yokimitsuro/khdays-port), the 358/2 Days port. The movie decoder is from [khdays-decomp](https://github.com/Yokimitsuro/khdays-decomp).\n- Drawing on the Vita uses [vitaGL](https://github.com/Rinnegatamante/vitaGL) and [vitaShaRK](https://github.com/Rinnegatamante/vitaShaRK) (LGPL). Their source is attached as `library-sources.tar.gz`; you don't need it to play.\n- Every licence is in the package's `licenses` folder and in [THIRD_PARTY.md](https://github.com/Chimi6/khrevita/blob/main/THIRD_PARTY.md).\n\nNot connected to Square Enix or Disney.\n",
-    "assets": [
-      {
-        "name": "khrevita.vpk",
-        "size": 2446584,
-        "download_url": "https://github.com/Chimi6/khrevita/releases/download/v1.3.2/khrevita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "khrevita_tag_server.py",
-        "size": 78989,
-        "download_url": "https://github.com/Chimi6/khrevita/releases/download/v1.3.2/khrevita_tag_server.py",
-        "content_type": "text/x-python; charset=utf-8"
-      },
-      {
-        "name": "library-sources.tar.gz",
-        "size": 577958,
-        "download_url": "https://github.com/Chimi6/khrevita/releases/download/v1.3.2/library-sources.tar.gz",
-        "content_type": "application/x-gtar"
-      }
-    ],
-    "author": "Chimi6",
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.3.2",
-    "catalog_version": "1.3.2",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org",
-    "homebrew_name": "khReVita",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/khrevita/e8b6243580a600836fede978a0b0f4ed088301bbb638cab0f02fd1ed82d94427.png",
-    "homebrew_category": "emulators",
-    "homebrew_description": "Kingdom Hearts Re:coded running natively on the PS Vita. 60 fps, widescreen, mods. Bring your own ROM.",
-    "homebrew_long_description": "Kingdom Hearts Re:coded, running natively on the PS Vita. 60 fps, widescreen, sharper 3D, no emulator. Battery Optimized.",
-    "homebrew_id": "khrevita",
-    "homebrew_authors": [
-      "chimi6"
-    ],
-    "homebrew_version": "1.3.2",
-    "catalog_apps": [
-      {
-        "id": "khrevita",
-        "name": "khReVita",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/khrevita/e8b6243580a600836fede978a0b0f4ed088301bbb638cab0f02fd1ed82d94427.png",
-        "category": "emulators",
-        "description": "Kingdom Hearts Re:coded running natively on the PS Vita. 60 fps, widescreen, mods. Bring your own ROM.",
-        "long_description": "Kingdom Hearts Re:coded, running natively on the PS Vita. 60 fps, widescreen, sharper 3D, no emulator. Battery Optimized.",
-        "version": "1.3.2",
-        "version_date": "2026-12-26",
-        "author_ids": [
-          "chimi6"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Chimi6/khrevita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/Chimi6/khrevita/releases/download/v1.3.2/khrevita.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ]
-  },
-  {
     "platform": "gitlab",
     "repo": "sexcurrybeats/nba2k16-vita",
     "release_id": "v0.4",
@@ -3065,72 +3131,6 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "faqro/glimmerdeep-psvita",
-    "release_id": "498024665",
-    "tag": "v1.11.7r1",
-    "name": "v1.11.7r1",
-    "url": "https://github.com/faqro/glimmerdeep-psvita/releases/tag/v1.11.7r1",
-    "published": "2026-12-26T04:07:20Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**Full Changelog**: https://github.com/faqro/glimmerdeep-psvita/compare/v1.11.6r2...v1.11.7r1",
-    "assets": [
-      {
-        "name": "glimmerdeep-psvita.vpk",
-        "size": 8544617,
-        "download_url": "https://github.com/faqro/glimmerdeep-psvita/releases/download/v1.11.7r1/glimmerdeep-psvita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "faqro",
-    "homebrew_name": "Glimmerdeep",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
-    "homebrew_long_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
-    "homebrew_id": "glimmerdeep-psvita",
-    "homebrew_authors": [
-      "faqro"
-    ],
-    "homebrew_version": "1.10.3r1",
-    "catalog_apps": [
-      {
-        "id": "glimmerdeep-psvita",
-        "name": "Glimmerdeep",
-        "icon": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/icon0.png",
-        "category": "ports",
-        "description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
-        "long_description": "A PlayStation Vita homebrew port of **Glimmerdeep** (16-bit top-down action roguelike), built with VitaSDK and Wiistero for cross-play online co-op with the Phaser/browser version.",
-        "version": "1.10.3r1",
-        "version_date": "2026-12-15",
-        "author_ids": [
-          "faqro"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/faqro/glimmerdeep-psvita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 1.10.3r1 → release v1.11.7r1",
-    "catalog_version": "1.10.3r1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -43801,5 +43801,158 @@
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org",
     "archive_media_item": ""
+  },
+  {
+    "platform": "github",
+    "repo": "Franckrst/D2Vita",
+    "release_id": "429885371",
+    "tag": "v0.2.3",
+    "name": "v0.2.3",
+    "url": "https://github.com/Franckrst/D2Vita/releases/tag/v0.2.3",
+    "published": "2026-10-31T11:11:01Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "\nStable release of the 0.2.2 and 0.2.3 betas (details in their entries\nbelow).\n\n- **More headroom in crowded fights**: the game's locks and clock reads are\n  3–4× cheaper on a real console (Act V patrol: 6 % less work per frame).\n- **No more sound crackle or dropouts** in crowded fights (output limiter,\n  audio thread moved off the graphics core).\n- **Short presses are no longer lost when the frame rate drops**, and a\n  quick tap of the aim button attacks/clicks once (reported fixed by a\n  player on console with 0.2.3-beta).\n- The app version shown by the Vita now follows the release (`APP_VER`\n  00.23 instead of 00.00).\n\n\nVersion française : [journal des versions](https://github.com/Franckrst/D2Vita/blob/main/docs-site/changelog.fr.md).\n\n\n**Full Changelog**: https://github.com/Franckrst/D2Vita/compare/v0.2.1...v0.2.3",
+    "assets": [
+      {
+        "name": "d2vita.vpk",
+        "size": 8083946,
+        "download_url": "https://github.com/Franckrst/D2Vita/releases/download/v0.2.3/d2vita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "D2Vita",
+    "homebrew_icon": "https://archive.org/download/D2Vita/newicon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Port of Diablo II: Lord of Destruction to the PlayStation Vita.",
+    "homebrew_long_description": "Port of Diablo II: Lord of Destruction to the PlayStation Vita.\n\nTarget: 960×544 · classic renderer.\nStrategy: run the genuine Diablo II: LoD 1.14d Game.exe through a Win32/x86 runtime (PE loader + import bridge + an x86→ARMv7 dynarec derived from Box86), shimming only the OS layer — run Diablo, don't rewrite Diablo. An earlier clean-room D2MOO+Ghidra-decompilation approach was abandoned before it shipped anything.\nStatus: boots and plays solo (Rogue Encampment) on real Vita hardware; online play (realm → character → game → act) proven end-to-end on console, including against official Battle.net. See ROADMAP.md for what's done and what's open.\n\n- PsVitaAlive -",
+    "homebrew_id": "d2vita",
+    "homebrew_authors": [
+      "franckrst"
+    ],
+    "homebrew_version": "0.2.3",
+    "catalog_apps": [
+      {
+        "id": "d2vita",
+        "name": "D2Vita",
+        "icon": "https://archive.org/download/D2Vita/newicon0.png",
+        "category": "ports",
+        "description": "Port of Diablo II: Lord of Destruction to the PlayStation Vita.",
+        "long_description": "Port of Diablo II: Lord of Destruction to the PlayStation Vita.\n\nTarget: 960×544 · classic renderer.\nStrategy: run the genuine Diablo II: LoD 1.14d Game.exe through a Win32/x86 runtime (PE loader + import bridge + an x86→ARMv7 dynarec derived from Box86), shimming only the OS layer — run Diablo, don't rewrite Diablo. An earlier clean-room D2MOO+Ghidra-decompilation approach was abandoned before it shipped anything.\nStatus: boots and plays solo (Rogue Encampment) on real Vita hardware; online play (realm → character → game → act) proven end-to-end on console, including against official Battle.net. See ROADMAP.md for what's done and what's open.\n\n- PsVitaAlive -",
+        "version": "0.2.3",
+        "version_date": "2026-10-31",
+        "author_ids": [
+          "franckrst"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/D2Vita/d2vita%20v0.2.3.vpk",
+            "size": 8074035,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files English",
+            "url": "https://archive.org/download/D2Vita/Game%20Files%20English.zip",
+            "size": 2018634629,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "d2vita"
+            ]
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files Spanish",
+            "url": "https://archive.org/download/D2Vita/Game%20Files%20Spanish.zip",
+            "size": 2190433321,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "d2vita"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Franckrst/D2Vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.2.3",
+    "catalog_version": "0.2.3",
+    "archive_current_link": "https://archive.org/download/D2Vita/d2vita%20v0.2.3.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "MDashK/rof-vita",
+    "release_id": "429707295",
+    "tag": "v1.0",
+    "name": "v1.0",
+    "url": "https://github.com/MDashK/rof-vita/releases/tag/v1.0",
+    "published": "2026-10-31T03:55:58Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "v1.0",
+    "assets": [
+      {
+        "name": "rof.vpk",
+        "size": 2862837,
+        "download_url": "https://github.com/MDashK/rof-vita/releases/download/v1.0/rof.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MDashK",
+    "homebrew_name": "THE RHYTHM OF FIGHTERS",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-rof-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "THE RHYTHM OF FIGHTERS PSVita Port",
+    "homebrew_long_description": "A PS Vita port of the Android version (1.4.1) of SNK PLAYMORE's rhythm game THE RHYTHM OF FIGHTERS**.",
+    "homebrew_id": "rof-vita",
+    "homebrew_authors": [
+      "mdashk"
+    ],
+    "homebrew_version": "1.0",
+    "catalog_apps": [
+      {
+        "id": "rof-vita",
+        "name": "THE RHYTHM OF FIGHTERS",
+        "icon": "https://archive.org/download/psvitaalive-rof-vita/icon0.png",
+        "category": "ports",
+        "description": "THE RHYTHM OF FIGHTERS PSVita Port",
+        "long_description": "A PS Vita port of the Android version (1.4.1) of SNK PLAYMORE's rhythm game THE RHYTHM OF FIGHTERS**.",
+        "version": "1.0",
+        "version_date": "2026-10-31",
+        "author_ids": [
+          "mdashk"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MDashK/rof-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-rof-vita/rof-vita%20v1.0.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0",
+    "catalog_version": "1.0",
+    "archive_current_link": "https://archive.org/download/psvitaalive-rof-vita/rof-vita%20v1.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   }
 ]
