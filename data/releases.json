@@ -2,19 +2,19 @@
   {
     "platform": "github",
     "repo": "faqro/glimmerdeep-psvita",
-    "release_id": "499816461",
-    "tag": "v1.11.9r1",
-    "name": "v1.11.9r1",
-    "url": "https://github.com/faqro/glimmerdeep-psvita/releases/tag/v1.11.9r1",
-    "published": "2026-12-27T17:29:57Z",
+    "release_id": "499921409",
+    "tag": "v1.11.10r1",
+    "name": "v1.11.10r1",
+    "url": "https://github.com/faqro/glimmerdeep-psvita/releases/tag/v1.11.10r1",
+    "published": "2026-12-27T19:25:25Z",
     "prerelease": false,
     "draft": false,
-    "body": "**Full Changelog**: https://github.com/faqro/glimmerdeep-psvita/compare/v1.11.8r1...v1.11.9r1",
+    "body": "**Full Changelog**: https://github.com/faqro/glimmerdeep-psvita/compare/v1.11.9r1...v1.11.10r1",
     "assets": [
       {
         "name": "glimmerdeep-psvita.vpk",
-        "size": 8561290,
-        "download_url": "https://github.com/faqro/glimmerdeep-psvita/releases/download/v1.11.9r1/glimmerdeep-psvita.vpk",
+        "size": 8561104,
+        "download_url": "https://github.com/faqro/glimmerdeep-psvita/releases/download/v1.11.10r1/glimmerdeep-psvita.vpk",
         "content_type": "application/octet-stream"
       }
     ],
@@ -58,9 +58,77 @@
       }
     ],
     "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 1.10.3r1 → release v1.11.9r1",
+    "catalog_update_detail": "PSVitaAlive 1.10.3r1 → release v1.11.10r1",
     "catalog_version": "1.10.3r1",
     "archive_current_link": "https://archive.org/download/psvitaalive-glimmerdeep-psvita/glimmerdeep-psvita%201.10.3r1--0b7d1cb8b4077b71abddde90.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "Breezyslasher/VitaSurf",
+    "release_id": "499911085",
+    "tag": "Alpha-0.0.7",
+    "name": "Alpha 0.0.7",
+    "url": "https://github.com/Breezyslasher/VitaSurf/releases/tag/Alpha-0.0.7",
+    "published": "2026-12-27T19:20:54Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "# VitaSurf — 0.0.7\r\n\r\n**Date:** December 27, 2026\r\n**Status:** Alpha\r\n**PRs:** #22 and #24 (#19, #20 and #21 are contained in #22)\r\n\r\n> **Alpha, and parts of it are untested on hardware.** The site tests in `docs/benchmarks.md` run up to build `8581789` on 24 December. The last 40 commits of #22 and almost all of #24 have not been run on a console. Worth a try on a Vita before this goes out.\r\n\r\n> **Build requirement:** building from source now also needs `pngquant`, alongside the `rsvg-convert` added in 0.0.6.\r\n\r\n---\r\n\r\n## Protected video plays\r\n\r\nWidevine playback works. The previous release had only the groundwork; this one has the whole path.\r\n\r\n- You supply the module yourself — put it on the memory card. None is included, and 0.0.6's Settings action that fetches one from a Chrome OS recovery image is still there.\r\n- A kernel plugin (`vitasurf_cdm.skprx`) catches the module's direct Linux system calls and VitaSurf answers them as Linux would. The module's own code is not modified.\r\n- A virtual filesystem supplies the `/proc` entries the module expects.\r\n- Tested on a Vita with Shaka Player against the public Angel One stream.\r\n\r\n> **Read this before relying on it.** The release has known problems around Widevine that the pull request itself lists as things to settle first:\r\n> - The security level granted to sites is wrong. VitaSurf grants `SW_SECURE_DECODE`, but that is not what happens — the module only decrypts and the Vita's own decoder handles the frame outside it, which is `SW_SECURE_CRYPTO`. A site asking honestly for `SW_SECURE_CRYPTO` is now refused.\r\n> - With a module on the card, about 25 MB is set aside at every start whether or not you play anything protected.\r\n> - The kernel plugin is packed into every VPK and cannot be unloaded — it stays until the console restarts, because the kernel offers no way to take its handler back.\r\n> - Licence requests run on the main thread.\r\n> - `MediaKeySession.remove()` is rejected; `close()` ends a session.\r\n> - There are no automated tests of Widevine playback, and this exact commit has not been run on a Vita.\r\n\r\n---\r\n\r\n## More video and audio\r\n\r\n- **WebM and Ogg** — VP8, VP9, Opus and Vorbis.\r\n- **Captions** load and display, and scripts get the text tracks.\r\n- **Video, audio and text open from the memory card or a link.**\r\n- **Clear samples in a protected MP4 track** play under Clear Key.\r\n- **Pictures no longer appear out of order.** The Vita's decoder hands frames back in stored order, so a video with B-frames jumped back and forth whenever decoding fell behind. A decoder made to return frames out of order and slow produced 50 to 58 backward jumps in 180 frames before the fix and none after.\r\n- **A video scrolled partly off the page is no longer drawn over the toolbar**, and a video is held to the height of the screen unless the page sets its own. That last one departs from desktop browsers deliberately, where a tall video runs off the bottom.\r\n- **\"Video full screen\" in the Start menu** plays the video itself rather than the page's player, fitted both ways, with Circle to leave.\r\n- **Upright video** is oriented correctly, a quality change that cannot open no longer crashes the player, and a page's heavy timers rest while something is playing.\r\n\r\n---\r\n\r\n## Asian, Indic and emoji text\r\n\r\nThis is what issue #23 asked for.\r\n\r\n- **Japanese, Chinese and Korean characters** the bundled fonts lack are drawn from the console's own PVF fonts, so the VPK carries no extra font.\r\n- **Lines break beside Chinese and Japanese characters**, with the basic kinsoku rules. NetSurf broke at spaces only, which left CJK pages running off the screen.\r\n- **Hindi, Bengali, Thai and similar scripts** are shaped and broken properly.\r\n- **Colour emoji** are drawn.\r\n\r\nNot yet: `word-break: keep-all` does not stop these breaks, and characters past U+FFFF are still drawn as boxes.\r\n\r\n---\r\n\r\n## Layout and CSS as Chrome has them\r\n\r\nThe largest part of this release by volume. Lines, margins, floats, baselines, list markers, tables and grid rows are now placed the way Chrome places them, checked by comparing both live sites and generated pages against it.\r\n\r\n- **Layout:** `aspect-ratio` in both directions, percentage sizes and gaps, `calc()` in every size and inset, vertical text and buttons, justified text, letter and word spacing, MathML, and `width: stretch`.\r\n- **CSS:** `revert`, cascade layers, registered custom properties with their types, media lists, scoped rules, `::slotted()`, `:focus-within`, focus and pointer reaching through slots, `:is()` and `:where()` nested inside one another the way Tailwind 4 writes them, percentages in font-size arithmetic, and `scroll-margin` from `calc()`.\r\n- **Drawing:** every layer of backgrounds and masks, every `clip-path` shape, border and decoration styles, blends, fades and blurs applied to a box as a whole, transforms with depth (including measuring and tapping through them), AVIF images, and form controls drawn as Chrome draws them.\r\n- **A space at the start of an inline element is kept.** `HTML<span> Tutorial</span>` used to read \"HTMLTutorial\".\r\n- `ch` and `ex` come from the font, `em` measures by the size set, and container units resolve in every property.\r\n\r\n---\r\n\r\n## Animation and scrolling\r\n\r\n- **Transitions, CSS animations and `element.animate()`** run frame by frame.\r\n- **Smooth scrolling** where a page asks for it, **scroll snap**, and **full-screen elements**.\r\n- Elements are scrolled into view the way Chrome does it.\r\n\r\n---\r\n\r\n## Using it\r\n\r\n- **The browser's own interface is dark** in Dark mode — toolbar, URL bar, status bar and scrollbars, which the menus already were. The toolbar icons have their grey lightness inverted, so no second icon set is needed.\r\n- **Find in page**, and suggestions in the address bar.\r\n- **Text selection by finger.**\r\n- **File uploads** — a page can take a file from you.\r\n- **One-time code fields** accept a code typed into single-digit boxes.\r\n- **Private browsing**, whose files are kept out of the disc cache.\r\n- **Saved logins and form entries**, offered back in the fields they belong to. Passwords get no word suggestions and what is typed stays out of the log.\r\n- **A search can be run again from a results page.** A search box that is a `textarea` got the multi-line keyboard, whose Enter only breaks the line.\r\n- **Settings take effect without a restart**, and every setting in a category now appears.\r\n- **New bubble icon, splash and LiveArea art**, rendered from SVG at build time.\r\n- **Menu redraw fixes** — a page redrawing itself, such as an animated image, used to draw over the open Start menu, and closing a menu over such a page left pieces of it on screen. The toolbar's history view has a Back button, and Circle or Start close it.\r\n- **Windows opened by a page have a way back.**\r\n- **A Cloudflare check is only asked about once it has gone quiet**, and a site whose check keeps failing can have its cookies cleared from the menu.\r\n\r\n---\r\n\r\n## Safety and privacy\r\n\r\n- **Content-Security-Policy** is honoured, and scripts are held to their hash.\r\n- **Frames a page forbids are refused**, and sandboxed frames run in origins of their own.\r\n- **Pages are asked about** before they get your location, camera or microphone.\r\n- **Cookies are read and kept as browsers do.**\r\n- The walk up from an advert's frames is ended rather than followed.\r\n\r\n---\r\n\r\n## Scripts and web APIs\r\n\r\n- **An experimental JIT, off by default.** Site test runs with it on and off are both in the benchmarks.\r\n- **The Navigation API and scheduler**, shared workers, Web Locks, channels between an origin's windows, frames and workers.\r\n- **Compression and decompression streams.**\r\n- **All of XPath 1.0 and XML documents.**\r\n- **Real NodeLists**, fetch bodies delivered as they arrive, and the older non-Unicode text encodings.\r\n- Deferred modules run in order and request their imports early, `nomodule` scripts are skipped, built-in members are methods and read-only attributes stay read-only, and lists sort with Chrome's comparisons.\r\n- Pages get idle time alongside regular timers, and scripts are stopped when memory runs out rather than taking the browser down with them.\r\n\r\n---\r\n\r\n## Crashes and freezes\r\n\r\n- Memory errors and crashes found on live sites, including yahoo.com and vimeo.com.\r\n- **A freeze on a floated first letter** — tailwindcss.com hung on it.\r\n- Crash reports now record where a fault was, and a freeze that takes the overlay thread with it still leaves a dump.\r\n- `crypto` works again for pages.\r\n\r\n---\r\n\r\n## Known limits\r\n\r\n- No tabs; one page at a time.\r\n- The Widevine problems listed above.\r\n- `word-break: keep-all` does not prevent CJK line breaks, and characters past U+FFFF draw as boxes.\r\n- YouTube stops after about a minute.\r\n- Files and Log are still web pages rather than native screens, and downloads are listed but cannot be opened.\r\n- The system keyboard takes at most 1023 characters, so longer field text is cut.\r\n- Some large news and commerce sites still time out.\r\n- The JIT is experimental and off by default; with it off, heavy JavaScript is bounded by an interpreter on a 333 MHz processor.",
+    "assets": [
+      {
+        "name": "VitaSurf.Alpha-0.0.7.vpk",
+        "size": 22031887,
+        "download_url": "https://github.com/Breezyslasher/VitaSurf/releases/download/Alpha-0.0.7/VitaSurf.Alpha-0.0.7.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Breezyslasher",
+    "no_stable_release": true,
+    "homebrew_name": "VitaSurf",
+    "homebrew_icon": "https://raw.githubusercontent.com/Breezyslasher/VitaSurf/main/sce_sys/icon0.png",
+    "homebrew_category": "networking",
+    "homebrew_description": "A standalone web browser for the PS Vita.",
+    "homebrew_long_description": "A standalone web browser for the PS Vita.",
+    "homebrew_id": "vitasurf",
+    "homebrew_authors": [
+      "breezyslasher"
+    ],
+    "homebrew_version": "Alpha-0.0.6",
+    "catalog_apps": [
+      {
+        "id": "vitasurf",
+        "name": "VitaSurf",
+        "icon": "https://raw.githubusercontent.com/Breezyslasher/VitaSurf/main/sce_sys/icon0.png",
+        "category": "networking",
+        "description": "A standalone web browser for the PS Vita.",
+        "long_description": "A standalone web browser for the PS Vita.",
+        "version": "Alpha-0.0.6",
+        "version_date": "2026-12-22",
+        "author_ids": [
+          "breezyslasher"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-vitasurf/vitasurf%20Alpha-0.0.6--cc286dafbad57a7b1f82e7ba.vpk",
+            "size": 15217303,
+            "recommended": true
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Breezyslasher/VitaSurf"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive Alpha-0.0.6 → release Alpha-0.0.7",
+    "catalog_version": "Alpha-0.0.6",
+    "archive_current_link": "https://archive.org/download/psvitaalive-vitasurf/vitasurf%20Alpha-0.0.6--cc286dafbad57a7b1f82e7ba.vpk",
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
@@ -10168,74 +10236,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Breezyslasher/VitaSurf",
-    "release_id": "493565964",
-    "tag": "Alpha-0.0.6",
-    "name": "Alpha 0.0.6",
-    "url": "https://github.com/Breezyslasher/VitaSurf/releases/tag/Alpha-0.0.6",
-    "published": "2026-12-22T21:32:24Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "# VitaSurf — 0.0.6\r\n\r\n**Date:** December 22, 2026\r\n**Status:** Alpha\r\n**PRs:** #15, #16, #18 (#17 was folded into #18 before merge)\r\n\r\n> **Alpha.** Expect crashes and sites that render wrong. Logs are at `ux0:data/VitaSurf/log.txt`, and the Start menu has a Log screen.\r\n\r\n> **A large part of this release has not been run on a Vita.** The touch, menu, zoom and image-saving work is confirmed on hardware. The media, forms, editing and settings work landed after the last hardware run and has only been tested in the desktop harness — worth trying before you rely on it.\r\n\r\n---\r\n\r\n## Using it on the console\r\n\r\nThe browser was built for a desktop and it showed. This is the first release aimed at the Vita as a handheld.\r\n\r\n- **Pages open at 150% zoom** — text and links are larger and easier to hit, and responsive sites serve their narrow layout instead of the desktop one. An existing saved zoom setting is kept.\r\n- **The touch panel is read on its own thread.** A tap made while the browser is busy is replayed when it frees up rather than lost, and a slightly moving finger still counts as a tap rather than a drag.\r\n- **Taps, long presses, flings, box scrolling, drags and pinch zoom** all work, with the zoom following your fingers as they move.\r\n- **The Start menu is a full screen of large buttons** in two columns, with sub-menus for Zoom, Settings and Tools, usable by touch or D-pad, with the selected button highlighted.\r\n- **Bookmarks, history and downloads are native lists**, not generated web pages, so they open immediately and are readable. History shows the 20 most recent sites, the start guide stays first in the bookmarks, and any page can be set as the home page.\r\n- **A Settings screen** covers every switch the browser has.\r\n- **The toolbar is at least 60 px tall** and its icons are drawn from SVG at the size shown, instead of small bitmaps scaled up.\r\n- **Cross and Circle are swapped on consoles set to confirm with Circle**, matching what the system keyboard already did.\r\n\r\n## Saving images\r\n\r\n- **Hold a finger on an image for half a second**, or use Save image in the Start menu.\r\n- JPEG, PNG, WebP and BMP go to the system Photos app, where they can be set as wallpaper. Anything else is saved to `ux0:picture/`. Progressive JPEGs and unusual PNGs are rewritten in a plain form, because the first version produced entries Photos refused to display.\r\n- A progress bar at the bottom left follows the save.\r\n\r\n---\r\n\r\n## Audio and video\r\n\r\nNew in this release, and the largest feature addition.\r\n\r\n- **MP4, MP3, AAC and WAV play through the system's own decoders**, with video drawn by the GPU underneath the page.\r\n- **Media Source Extensions** over fragmented MP4, so sites that stream in segments work, including Blob URLs.\r\n- **The Web Audio API**, including AudioWorklet.\r\n- **Encrypted Media Extensions with Clear Key.**\r\n- Media Capabilities answers from what the decoder can actually do, rather than claiming support it does not have.\r\n\r\n> **DRM video does not work.** There is a loader and host for a Widevine module, and a Settings action that fetches one from a Chrome OS recovery image, but this is groundwork: the module test is still being traced on hardware and protected playback is reported as unsupported. Do not expect Netflix or similar to play.\r\n\r\n---\r\n\r\n## Pages load faster, and more of them load at all\r\n\r\nThe goal this release worked toward: as many sites as possible, each usable within 20 seconds, by making the browser faster or more correct rather than special-casing any site.\r\n\r\nOn build 709 the Start menu's site test loaded 22 of 27 public sites with no crashes, 14 of them inside 20 seconds. Reddit, BBC, NYT, NPR and eBay still timed out at that point.\r\n\r\n- **Most changes are now applied in place.** A hover, a script changing a class, an attribute write — each restyles and rebuilds only the elements it actually touched, and only the boxes that changed are laid out and redrawn. Rebuilding the whole page was the single largest cost on script-driven sites.\r\n- **Scripts compile on two worker threads as they arrive**, a page's functions compile on first call rather than all at once, and network and image decoding each run on threads of their own.\r\n- **Ad and tracking hosts are blocked at the DNS resolver**, on by default with a Settings toggle. These are hosts that serve no part of a page: one obfuscated ad scanner was 61 per cent of ESPN's script and 26 per cent of the BBC's. Nothing serving content, fonts, reCAPTCHA or video is on the list.\r\n- **Fetches use HTTP/2**, so one connection carries all of a host's requests, with 24 running at once instead of 12 and TLS sessions shared between them.\r\n- **Host names are looked up off the main thread**, and the network's own DNS servers are asked before the system resolver. A slow lookup used to freeze the screen for over thirty seconds.\r\n- **Lazy images load as they approach the screen**, and each image is fetched once.\r\n- **There is no longer an automatic script time limit.** The budget that cut runaway scripts off was leaving pages half built; Circle on the busy overlay still stops a script by hand.\r\n\r\n---\r\n\r\n## Forms, typing and editing\r\n\r\n- **Every input type** the HTML standard defines, with its values, steps and validity, including working range and colour pickers and the right keyboard for each field.\r\n- **Editing a text field loads its current text into the keyboard** and replaces it, so typing no longer appends to what was already there. Tapping the address bar opens the keyboard.\r\n- **`contenteditable` and `execCommand`** work, so in-page editors are usable.\r\n- **Forms submit by the standard** — from script, by tap, or by Enter, as POST, multipart or plain text — with checked and selected state kept properly apart from the attributes.\r\n\r\n---\r\n\r\n## Layout, CSS and drawing\r\n\r\n- **Flex, grid, block and table layout were fuzzed against Chromium and corrected.** Dozens of fixes came out of that, from flex line stretching and grid track sizing to margin collapsing and baseline alignment.\r\n- **A fixed-point overflow in the stylesheet engine** was laying MDN out millions of pixels wide.\r\n- **Font sizes in container units resolve against their container**, which is what was breaking Amazon's card titles.\r\n- **SVG is properly styled, filled and drawn** — gradients, clips, masks, patterns, markers and `use` — and inline SVG is sized from its attributes.\r\n- **`srcset` and `<picture>`** choose the right image for the screen.\r\n- **CSS transitions** run and fire their events.\r\n- **Rounded borders, shadows, filters and overlay scrollbars** are drawn properly, including rounded shadows on rounded boxes and corners where the sides differ.\r\n- **`getComputedStyle` and inline styles read back as browsers have them**, across transforms, filters, gaps, logical properties and the shorthands — a page that reads its own styles now gets the right answer.\r\n- **Sticky and fixed headers hold still while scrolling** without leaving streaks behind, and scrolling no longer copies the whole screen buffer.\r\n- Web fonts, icon ligatures, and the CSS properties and values a survey of real stylesheets found being silently dropped.\r\n\r\n---\r\n\r\n## Shadow DOM and the web platform\r\n\r\n- **Shadow roots are real trees.** Page CSS stops at a shadow root, a shadow tree's own sheets style only that tree, and focus, slots, `::part()` and declarative shadow roots all work. Sites built from web components were the worst-affected before this.\r\n- **The QuickJS conformance failures are fixed**, and the JavaScript features Chrome has that it lacked were added — the RegExp `v` flag, explicit resource management, `Atomics.waitAsync`, base64 and hex.\r\n- **Objects have the shapes and prototype chains WebIDL gives them**, and the browser's internal natives are no longer visible on `window`.\r\n- **The HTML parser follows the standard's tree-construction tests**, `document.write` works during parsing, and scripts, modules, workers, idle callbacks and load events run in the standard's order.\r\n- **New:** ResizeObserver, the Cache API, BroadcastChannel, EventSource, Trusted Types, `navigator.permissions`, Clipboard, a URL parser written to the URL Standard, and complete `performance` and User Timing.\r\n- **A tap sends what a browser sends** — pointerdown, mousedown, pointerup, mouseup and one click, as trusted events — and labels, `<summary>` and popover buttons run their activation.\r\n\r\n---\r\n\r\n## Network, cookies and privacy\r\n\r\n- **Cookies follow RFC 6265 and Chrome's parsing**, with SameSite enforced, and \"Clear this site's cookies\" in the Start menu.\r\n- **Cookies with a long lifetime no longer expire the moment they are set.** The Vita's 32-bit clock meant any `Max-Age` running past 2038 wrapped, which is why some sites asked you to accept their terms on every single visit.\r\n- **Requests carry what a browser sends** — `Accept-Language`, per-destination `Accept`, Fetch Metadata, `Referer`, `Origin` and correct body types — and binary bodies go byte for byte.\r\n- **The user agent names the browser honestly** as a mobile NetSurf on the Vita.\r\n- **A Start menu option asks sites for their mobile versions**, and pages that ask for the device width are laid out at a phone's width.\r\n\r\n---\r\n\r\n## Stability and diagnostics\r\n\r\n- Crashes fixed from hardware reports on Google, ESPN, BBC, DuckDuckGo, Vimeo and old.reddit, plus builds 773, 922 and 975.\r\n- The media code validates every size and offset a server or file gives it, tested against deliberately malformed files.\r\n- Heap checks, a dump when the main thread hangs, a request log, and a script profile that names the slow place with its source.\r\n- The browser can take commands from a file, for testing from a PC.\r\n- **A Cloudflare check that loops or stalls now asks whether to retry or go back**, instead of restarting forever. This does not make the check pass. With a FlareSolverr server configured, the request runs on its own thread so the browser no longer freezes while waiting.\r\n\r\n---\r\n\r\n## Building\r\n\r\nBuilding from source now needs `rsvg-convert` (librsvg) to render the toolbar icons.\r\n\r\n---\r\n\r\n## Known limits\r\n\r\n- No tabs; one page at a time.\r\n- DRM video does not play.\r\n- Files and Log are still web pages rather than native screens, and downloads are listed but cannot be opened.\r\n- The system keyboard takes at most 1023 characters, so longer field text is cut.\r\n- Some large news and commerce sites still time out.\r\n- There is no JIT, so a page doing heavy JavaScript is bounded by an interpreter on a 333 MHz processor.\r\n",
-    "assets": [
-      {
-        "name": "VitaSurf.Alpha-0.0.6.vpk",
-        "size": 15217303,
-        "download_url": "https://github.com/Breezyslasher/VitaSurf/releases/download/Alpha-0.0.6/VitaSurf.Alpha-0.0.6.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Breezyslasher",
-    "no_stable_release": true,
-    "homebrew_name": "VitaSurf",
-    "homebrew_icon": "https://raw.githubusercontent.com/Breezyslasher/VitaSurf/main/sce_sys/icon0.png",
-    "homebrew_category": "networking",
-    "homebrew_description": "A standalone web browser for the PS Vita.",
-    "homebrew_long_description": "A standalone web browser for the PS Vita.",
-    "homebrew_id": "vitasurf",
-    "homebrew_authors": [
-      "breezyslasher"
-    ],
-    "homebrew_version": "Alpha-0.0.6",
-    "catalog_apps": [
-      {
-        "id": "vitasurf",
-        "name": "VitaSurf",
-        "icon": "https://raw.githubusercontent.com/Breezyslasher/VitaSurf/main/sce_sys/icon0.png",
-        "category": "networking",
-        "description": "A standalone web browser for the PS Vita.",
-        "long_description": "A standalone web browser for the PS Vita.",
-        "version": "Alpha-0.0.6",
-        "version_date": "2026-12-22",
-        "author_ids": [
-          "breezyslasher"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-vitasurf/vitasurf%20Alpha-0.0.6--cc286dafbad57a7b1f82e7ba.vpk",
-            "size": 15217303,
-            "recommended": true
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Breezyslasher/VitaSurf"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive Alpha-0.0.6",
-    "catalog_version": "Alpha-0.0.6",
-    "archive_current_link": "https://archive.org/download/psvitaalive-vitasurf/vitasurf%20Alpha-0.0.6--cc286dafbad57a7b1f82e7ba.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -44036,6 +44036,344 @@
     "catalog_update_detail": "PSVitaAlive 1.3",
     "catalog_version": "1.3",
     "archive_current_link": "https://archive.org/download/psvitaalive-scratch-everywhere/scratch-everywhere%20v1.3.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "rikujoukoro/stardew-valley-enhanced-vita",
+    "release_id": "429957329",
+    "tag": "v1.0",
+    "name": "Stardew Valley Enhanced v1.0",
+    "url": "https://github.com/rikujoukoro/stardew-valley-enhanced-vita/releases/tag/v1.0",
+    "published": "2026-10-31T13:35:56Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Please report any bug or crash to me.",
+    "assets": [
+      {
+        "name": "StardewVitaBuilder-linux-macos.zip",
+        "size": 34530007,
+        "download_url": "https://github.com/rikujoukoro/stardew-valley-enhanced-vita/releases/download/v1.0/StardewVitaBuilder-linux-macos.zip",
+        "content_type": "application/x-zip-compressed"
+      },
+      {
+        "name": "StardewVitaBuilder-windows.zip",
+        "size": 34502175,
+        "download_url": "https://github.com/rikujoukoro/stardew-valley-enhanced-vita/releases/download/v1.0/StardewVitaBuilder-windows.zip",
+        "content_type": "application/x-zip-compressed"
+      }
+    ],
+    "author": "rikujoukoro",
+    "homebrew_name": "Stardew Valley Enhanced",
+    "homebrew_icon": "https://archive.org/download/stardew-valley-enhanced-ps-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial PS Vita port of Stardew Valley 1.6",
+    "homebrew_long_description": "Unofficial PS Vita port of Stardew Valley 1.6",
+    "homebrew_id": "stardew-valley-enhanced",
+    "homebrew_authors": [
+      "rikujoukoro"
+    ],
+    "homebrew_version": "1.0",
+    "catalog_apps": [
+      {
+        "id": "stardew-valley-enhanced",
+        "name": "Stardew Valley Enhanced",
+        "icon": "https://archive.org/download/stardew-valley-enhanced-ps-vita/icon0.png",
+        "category": "ports",
+        "description": "Unofficial PS Vita port of Stardew Valley 1.6",
+        "long_description": "Unofficial PS Vita port of Stardew Valley 1.6",
+        "version": "1.0",
+        "version_date": "2026-10-31",
+        "author_ids": [
+          "rikujoukoro"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/stardew-valley-enhanced-ps-vita/stardew%20v1.0.vpk",
+            "size": 14994637,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/stardew-valley-enhanced-ps-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 660498022,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "StardewValley"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/rikujoukoro/stardew-valley-enhanced-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0",
+    "catalog_version": "1.0",
+    "archive_current_link": "https://archive.org/download/stardew-valley-enhanced-ps-vita/stardew%20v1.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "danicannt/dw-vita",
+    "release_id": "429940426",
+    "tag": "v0.1.0-test",
+    "name": "Digimon World PS Vita Test Build 0.1.",
+    "url": "https://github.com/danicannt/dw-vita/releases/tag/v0.1.0-test",
+    "published": "2026-10-31T13:00:04Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "First public playable test build for PS Vita.",
+    "assets": [
+      {
+        "name": "dw1-hd-backgrounds.dw1hd",
+        "size": 185425175,
+        "download_url": "https://github.com/danicannt/dw-vita/releases/download/v0.1.0-test/dw1-hd-backgrounds.dw1hd",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "dw1-hd-movies.dw1hd",
+        "size": 29538645,
+        "download_url": "https://github.com/danicannt/dw-vita/releases/download/v0.1.0-test/dw1-hd-movies.dw1hd",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "dw1-hd-objects.dw1hd",
+        "size": 24908724,
+        "download_url": "https://github.com/danicannt/dw-vita/releases/download/v0.1.0-test/dw1-hd-objects.dw1hd",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "dw1-hd-unlocker.zip",
+        "size": 8621,
+        "download_url": "https://github.com/danicannt/dw-vita/releases/download/v0.1.0-test/dw1-hd-unlocker.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "dw1-vita.vpk",
+        "size": 2823560,
+        "download_url": "https://github.com/danicannt/dw-vita/releases/download/v0.1.0-test/dw1-vita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "danicannt",
+    "no_stable_release": true,
+    "homebrew_name": "Digimon World",
+    "homebrew_icon": "https://archive.org/download/digimon-world-ps-vita-port/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Digimon World — PS Vita Port",
+    "homebrew_long_description": "A native port of Digimon World (PlayStation, 1999 — US version) for PS Vita and PS TV.",
+    "homebrew_id": "digimon-world",
+    "homebrew_authors": [
+      "danicannt"
+    ],
+    "homebrew_version": "0.1.0",
+    "catalog_apps": [
+      {
+        "id": "digimon-world",
+        "name": "Digimon World",
+        "icon": "https://archive.org/download/digimon-world-ps-vita-port/icon0.png",
+        "category": "ports",
+        "description": "Digimon World — PS Vita Port",
+        "long_description": "A native port of Digimon World (PlayStation, 1999 — US version) for PS Vita and PS TV.",
+        "version": "0.1.0",
+        "version_date": "2026-10-31",
+        "author_ids": [
+          "danicannt"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/digimon-world-ps-vita-port/dw1-vita%20v0.1.0.vpk",
+            "size": 2831155,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files USA",
+            "url": "https://archive.org/download/digimon-world-ps-vita-port/Game%20Files%20for%20PSVA.zip",
+            "size": 381786522,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "dw1"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/danicannt/dw-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.1.0",
+    "catalog_version": "0.1.0",
+    "archive_current_link": "https://archive.org/download/digimon-world-ps-vita-port/dw1-vita%20v0.1.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "Franckrst/D2Vita",
+    "release_id": "429885371",
+    "tag": "v0.2.3",
+    "name": "v0.2.3",
+    "url": "https://github.com/Franckrst/D2Vita/releases/tag/v0.2.3",
+    "published": "2026-10-31T11:11:01Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "\nStable release of the 0.2.2 and 0.2.3 betas (details in their entries\nbelow).\n\n- **More headroom in crowded fights**: the game's locks and clock reads are\n  3–4× cheaper on a real console (Act V patrol: 6 % less work per frame).\n- **No more sound crackle or dropouts** in crowded fights (output limiter,\n  audio thread moved off the graphics core).\n- **Short presses are no longer lost when the frame rate drops**, and a\n  quick tap of the aim button attacks/clicks once (reported fixed by a\n  player on console with 0.2.3-beta).\n- The app version shown by the Vita now follows the release (`APP_VER`\n  00.23 instead of 00.00).\n\n\nVersion française : [journal des versions](https://github.com/Franckrst/D2Vita/blob/main/docs-site/changelog.fr.md).\n\n\n**Full Changelog**: https://github.com/Franckrst/D2Vita/compare/v0.2.1...v0.2.3",
+    "assets": [
+      {
+        "name": "d2vita.vpk",
+        "size": 8083946,
+        "download_url": "https://github.com/Franckrst/D2Vita/releases/download/v0.2.3/d2vita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "D2Vita",
+    "homebrew_icon": "https://archive.org/download/D2Vita/newicon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Port of Diablo II: Lord of Destruction to the PlayStation Vita.",
+    "homebrew_long_description": "Port of Diablo II: Lord of Destruction to the PlayStation Vita.\n\nTarget: 960×544 · classic renderer.\nStrategy: run the genuine Diablo II: LoD 1.14d Game.exe through a Win32/x86 runtime (PE loader + import bridge + an x86→ARMv7 dynarec derived from Box86), shimming only the OS layer — run Diablo, don't rewrite Diablo. An earlier clean-room D2MOO+Ghidra-decompilation approach was abandoned before it shipped anything.\nStatus: boots and plays solo (Rogue Encampment) on real Vita hardware; online play (realm → character → game → act) proven end-to-end on console, including against official Battle.net. See ROADMAP.md for what's done and what's open.\n\n- PsVitaAlive -",
+    "homebrew_id": "d2vita",
+    "homebrew_authors": [
+      "franckrst"
+    ],
+    "homebrew_version": "0.2.3",
+    "catalog_apps": [
+      {
+        "id": "d2vita",
+        "name": "D2Vita",
+        "icon": "https://archive.org/download/D2Vita/newicon0.png",
+        "category": "ports",
+        "description": "Port of Diablo II: Lord of Destruction to the PlayStation Vita.",
+        "long_description": "Port of Diablo II: Lord of Destruction to the PlayStation Vita.\n\nTarget: 960×544 · classic renderer.\nStrategy: run the genuine Diablo II: LoD 1.14d Game.exe through a Win32/x86 runtime (PE loader + import bridge + an x86→ARMv7 dynarec derived from Box86), shimming only the OS layer — run Diablo, don't rewrite Diablo. An earlier clean-room D2MOO+Ghidra-decompilation approach was abandoned before it shipped anything.\nStatus: boots and plays solo (Rogue Encampment) on real Vita hardware; online play (realm → character → game → act) proven end-to-end on console, including against official Battle.net. See ROADMAP.md for what's done and what's open.\n\n- PsVitaAlive -",
+        "version": "0.2.3",
+        "version_date": "2026-10-31",
+        "author_ids": [
+          "franckrst"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/D2Vita/d2vita%20v0.2.3.vpk",
+            "size": 8074035,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files English",
+            "url": "https://archive.org/download/D2Vita/Game%20Files%20English.zip",
+            "size": 2018634629,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "d2vita"
+            ]
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files Spanish",
+            "url": "https://archive.org/download/D2Vita/Game%20Files%20Spanish.zip",
+            "size": 2190433321,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "d2vita"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Franckrst/D2Vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.2.3",
+    "catalog_version": "0.2.3",
+    "archive_current_link": "https://archive.org/download/D2Vita/d2vita%20v0.2.3.vpk",
+    "archive_media_item": "",
+    "backup_status": "matched",
+    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
+  },
+  {
+    "platform": "github",
+    "repo": "MDashK/rof-vita",
+    "release_id": "429707295",
+    "tag": "v1.0",
+    "name": "v1.0",
+    "url": "https://github.com/MDashK/rof-vita/releases/tag/v1.0",
+    "published": "2026-10-31T03:55:58Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "v1.0",
+    "assets": [
+      {
+        "name": "rof.vpk",
+        "size": 2862837,
+        "download_url": "https://github.com/MDashK/rof-vita/releases/download/v1.0/rof.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "MDashK",
+    "homebrew_name": "THE RHYTHM OF FIGHTERS",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-rof-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "THE RHYTHM OF FIGHTERS PSVita Port",
+    "homebrew_long_description": "A PS Vita port of the Android version (1.4.1) of SNK PLAYMORE's rhythm game THE RHYTHM OF FIGHTERS**.",
+    "homebrew_id": "rof-vita",
+    "homebrew_authors": [
+      "mdashk"
+    ],
+    "homebrew_version": "1.0",
+    "catalog_apps": [
+      {
+        "id": "rof-vita",
+        "name": "THE RHYTHM OF FIGHTERS",
+        "icon": "https://archive.org/download/psvitaalive-rof-vita/icon0.png",
+        "category": "ports",
+        "description": "THE RHYTHM OF FIGHTERS PSVita Port",
+        "long_description": "A PS Vita port of the Android version (1.4.1) of SNK PLAYMORE's rhythm game THE RHYTHM OF FIGHTERS**.",
+        "version": "1.0",
+        "version_date": "2026-10-31",
+        "author_ids": [
+          "mdashk"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/MDashK/rof-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-rof-vita/rof-vita%20v1.0.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0",
+    "catalog_version": "1.0",
+    "archive_current_link": "https://archive.org/download/psvitaalive-rof-vita/rof-vita%20v1.0.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
