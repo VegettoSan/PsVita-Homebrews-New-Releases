@@ -1,6 +1,1016 @@
 [
   {
     "platform": "github",
+    "repo": "Arfatnaik0/CLN-Pokemon-HGSS-PSvita",
+    "release_id": "505841440",
+    "tag": "v2.0.0",
+    "name": "v2.0.0 — HeartGold & SoulSilver v2.0.0 + Platinum v1.0.0 + Sacred Gold Plus v1.0.0",
+    "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/tag/v2.0.0",
+    "published": "2026-12-31T21:15:39Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "# Unified Gen 4 PS Vita Release — `v2.0.0`\n\n**Pokémon HeartGold (`v2.0.0`)** and **Pokémon SoulSilver (`v2.0.0`)** are joined by **Pokémon Platinum (`v1.0.0`, 5 languages)** and standalone **Pokémon Sacred Gold Plus 1.3.6 EN (`v1.0.0`)** — all running natively in single-screen **16:9 widescreen (`960×544`)** with hardware-accelerated `vitaGL` 3D, static AOT ARMv7-A recompilation, and full 4-core threading.\n\n| Platinum Twinleaf Town (16:9) | Platinum LiveArea + Languages |\n| :---: | :---: |\n| ![Platinum Twinleaf Town](https://raw.githubusercontent.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/main/images/Platinum-Twinleaf.png) | ![Platinum LiveArea](https://raw.githubusercontent.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/main/images/Platinum-LiveArea.png) |\n| **Platinum 5-Language Switcher (`EN`/`DE`/`FR`/`ES`/`IT`)** | **Platinum Fulldex Pause Menu** |\n| ![Platinum Languages](https://raw.githubusercontent.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/main/images/Platinum-Languages.png) | ![Platinum Menu](https://raw.githubusercontent.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/main/images/Platinum-Menu.png) |\n\n## Included Packages\n\n| Game | Title ID | App Version (`APP_VER`) | Languages / ROM | VPK File |\n| :--- | :---: | :---: | :--- | :--- |\n| **Pokémon HeartGold** | `PKMNHG001` | `v2.0.0` (`02.00`) | `EN` (`IPKE` EU rev 10), `ES` (`IPKS`), `FR` (`IPKF`) | `Pokemon-HeartGold-v2.0.0.vpk` |\n| **Pokémon SoulSilver** | `PKMNSS001` | `v2.0.0` (`02.00`) | `EN` (`IPGE` EU rev 10), `ES` (`IPGS`), `FR` (`IPGF`) | `Pokemon-SoulSilver-v2.0.0.vpk` |\n| **Pokémon Platinum** | `PKMNPT001` | `v1.0.0` (`01.00`) | `EN` (`CPUE` USA Rev 1), `DE` (`CPUD`), `FR` (`CPUF`), `ES` (`CPUS`), `IT` (`CPUI`) | `Pokemon-Platinum-v1.0.0.vpk` |\n| **Pokémon Sacred Gold Plus** | `PKMNSGP01` | `v1.0.0` (`01.00`) | `EN` (**Sacred Gold Plus 1.3.6 EN** only) | `Pokemon-SacredGoldPlus-EN-444MHz-v1.0.0.vpk` |\n\n## What's New\n\n### Pokémon Platinum (`PKMNPT001`, `v1.0.0` — PR #13)\n- Single-VPK 5-language support (**English**, **Deutsch**, **Français**, **Español**, **Italiano**) with auto-detection (`CPUE` Rev 1 for EN; `CPUP` is rejected so EU English ROMs never load on the USA AOT binary) and LiveArea **LANGUAGES** switcher.\n- Full Fulldex `3×2` glass pause menu (`Select + Start`), Action Replay cheats (`ux0:data/PKMNPT/cheats/`), RetroAchievements, Companion HUD (ROM-driven type names & matchups), and 96 MB demand-paged ROM cache.\n- Latest collected `game.log` metrics (Pass 46 hardware run @ 444/222/166 MHz, `underruns=0`): `167/174` windows `<= 17.5 ms` (median `16.716 ms`), overworld `94/95`, battles `56/58`, battle command/moves `9/9`.\n\n### Pokémon Sacred Gold Plus 1.3.6 EN (`PKMNSGP01`, `v1.0.0` — PR #15)\n- Standalone bubble with isolated saves (`ux0:data/PKMNSGP/saves/sacredgoldplus.sav`), preserving extra Bag items and Plus settings cleanly without touching retail HeartGold.\n- Full `129+` overlay static AOT support, Fairy-type battle matchups & Companion chips/moves, Plus Options & Field Guide layouts (`L1`/`Select` or hold `R1`), Portable Box, and EV/IV Summary.\n- Bespoke **Sacred Gold+ 1.3.6** crimson-gold LiveArea icon, background, and startup logo.\n\n### Cross-Game Fixes (HeartGold `v2.0.0`, SoulSilver `v2.0.0`, Platinum `v1.0.0`)\n- **Overworld black-dot pinholes & tree Z-fighting fixed:** Per-frame power-of-two clip `W` scaling, solid `color0Trans=1` seam dilation, 4×4 sub-tile opacity promotion, FP16-safe UV inset, DS-scaled seam dilation, and exact-plane XY-overlap coplanar depth ranking.\n- **Battle 3D blink fixed (pre-attack & post-move):** Atomic `vitaGL` ↔ DS SoftRenderer handoff prevents split-second Pokémon disappearance and 1-frame double-draw flashes during move animations.\n- **Battle UI flickering fixed:** 8 px HP-box shake tracking margin in `BattleWide`, exact `rc_vram2d_obj_seq` `ObjPrio` dirty tracking, and per-band `SDL_UpdateTexture` in `DrawLayeredFgOverlay` (fixes stale ring-slot rows from VitaSDK `GLES2_UnlockTexture`).\n- **Delete Save menu fixed (closes #11):** `UP + SELECT + B` on the title screen properly shows the Delete Save / Check Save prompt across HG/SS and Platinum.\n- **Proper LiveArea artwork & upgrade refresh:** All 4 VPKs now ship with full Sony-spec LiveArea art (`icon0.png`, `bg.png`, `startup.png`) and bumped `content-rev` so installed bubbles refresh automatically.\n\n## Install / Upgrade (No ROMs Included)\n1. Ensure **`libshacccg.suprx`** is installed (**[CapUnlocker](https://github.com/GrapheneCt/CapUnlocker)** recommended for Core 3 workers).\n2. Install the `.vpk` file(s) via **VitaShell**:\n   - **Upgrading HeartGold / SoulSilver from `v1.0.0`:** install directly over your existing bubble (`PKMNHG001` / `PKMNSS001`). Your ROMs, saves, cheats, and settings in `ux0:data/` are preserved.\n3. Place your legally dumped `.nds` ROMs into:\n   - **HeartGold:** `ux0:data/PKMNHG/roms/` *(EU `IPKE` rev 10, `IPKS`, `IPKF` — do **not** put USA `IPKE` or Sacred Gold+ here)*\n   - **SoulSilver:** `ux0:data/PKMNSS/roms/` *(EU `IPGE` rev 10, `IPGS`, `IPGF`)*\n   - **Platinum:** `ux0:data/PKMNPT/roms/` *(USA Rev 1 `CPUE`, `CPUD`, `CPUF`, `CPUS`, `CPUI`)*\n   - **Sacred Gold Plus:** `ux0:data/PKMNSGP/roms/` *(**Sacred Gold Plus 1.3.6 EN** only)*\n\nVerify downloads with the attached `SHA256SUMS.txt`.",
+    "assets": [
+      {
+        "name": "Pokemon-HeartGold-v2.0.0.vpk",
+        "size": 70840555,
+        "download_url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v2.0.0/Pokemon-HeartGold-v2.0.0.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Pokemon-Platinum-v1.0.0.vpk",
+        "size": 107975375,
+        "download_url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v2.0.0/Pokemon-Platinum-v1.0.0.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Pokemon-SacredGoldPlus-EN-444MHz-v1.0.0.vpk",
+        "size": 24432233,
+        "download_url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v2.0.0/Pokemon-SacredGoldPlus-EN-444MHz-v1.0.0.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Pokemon-SoulSilver-v2.0.0.vpk",
+        "size": 70865247,
+        "download_url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v2.0.0/Pokemon-SoulSilver-v2.0.0.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 395,
+        "download_url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita/releases/download/v2.0.0/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "Arfatnaik0",
+    "homebrew_name": "Pokemon HeartGold",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/media_808001f784b442c5db59a71e7c793d45c0828a1223d418209451cadc306c9685.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon HeartGold.",
+    "homebrew_long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon HeartGold (PKMNHG001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores, LiveArea dynamic language switching (EN/ES/FR), Fulldex pause menu, RetroAchievements, Action Replay cheats, Display filters, and 60 FPS Companion HUD.",
+    "homebrew_id": "pokemon-heartgold-vita",
+    "homebrew_authors": [
+      "arfatnaik0"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "pokemon-heartgold-vita",
+        "name": "Pokemon HeartGold",
+        "icon": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/media_808001f784b442c5db59a71e7c793d45c0828a1223d418209451cadc306c9685.png",
+        "category": "ports",
+        "description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon HeartGold.",
+        "long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon HeartGold (PKMNHG001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores, LiveArea dynamic language switching (EN/ES/FR), Fulldex pause menu, RetroAchievements, Action Replay cheats, Display filters, and 60 FPS Companion HUD.",
+        "version": "1.0.0",
+        "version_date": "2026-12-14",
+        "author_ids": [
+          "arfatnaik0"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/pokemon-heartgold-vita%20v1.0.0.vpk",
+            "size": 70856158,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/pokemon-soul-silver-data/PKMNHG-data-v1.0.0.zip",
+            "size": 182427247,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "PKMNHG"
+            ]
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Recommended)",
+            "url": "https://github.com/GrapheneCt/CapUnlocker/releases/download/v1.4/CapUnlocker.skprx",
+            "size": 5256,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": false
+          },
+          {
+            "type": "Repository",
+            "name": "Source",
+            "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita"
+          }
+        ]
+      },
+      {
+        "id": "pokemon-soulsilver-vita",
+        "name": "Pokemon SoulSilver",
+        "icon": "https://archive.org/download/psvitaalive-pokemon-soulsilver-vita/media_b7f299c39e5b5cc037c1f7481014d479febe6a232940165c5a609be7213aa344.png",
+        "category": "ports",
+        "description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon SoulSilver.",
+        "long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon SoulSilver (PKMNSS001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores, LiveArea dynamic language switching (EN/ES/FR), Fulldex pause menu, RetroAchievements, Action Replay cheats, Display filters, and 60 FPS Companion HUD.",
+        "version": "1.0.0",
+        "version_date": "2026-12-14",
+        "author_ids": [
+          "arfatnaik0"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-pokemon-soulsilver-vita/pokemon-soulsilver-vita%20v1.0.0.vpk",
+            "size": 70875840,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/pokemon-soul-silver-data/PKMNSS-data-v1.0.0.zip",
+            "size": 182430513,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "PKMNSS"
+            ]
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Recommended)",
+            "url": "https://github.com/GrapheneCt/CapUnlocker/releases/download/v1.4/CapUnlocker.skprx",
+            "size": 5256,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": false
+          },
+          {
+            "type": "Repository",
+            "name": "Source",
+            "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.0 → release v2.0.0 · Revisión manual: 4 VPK diferentes",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/pokemon-heartgold-vita%20v1.0.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "axelei/fjones",
+    "release_id": "505761505",
+    "tag": "0.8.0",
+    "name": "Frankie Jones 3D 0.8.0: PlayStation 2, Windows XP and a full play-through",
+    "url": "https://github.com/axelei/fjones/releases/tag/0.8.0",
+    "published": "2026-12-31T19:34:06Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**Frankie Jones 3D 0.8.0** comes to the PlayStation 2 and Windows XP, has been played through from level 1 to level 32 to get rid of the places where you could get stuck, and is brighter, with a meaner final boss.\n\n**[Play it in your browser](https://axelei.github.io/fjones/)**, get it from [itch.io](https://axelei.itch.io/fjones), or pick your system below.\n\n> **Network games:** the protocol changed, and host and guests must now have the same version of the game, so everyone needs 0.8.0.\n\n> **Windows XP, updated after the release:** `windows-xp.zip` was rebuilt to fix hardware rendering staying on the loading screen on newer Windows. Its source is [commit cacb3e1](https://github.com/axelei/fjones/commit/cacb3e1), not the 0.8.0 tag.\n\n## Highlights\n\n- **New systems:** Sony PlayStation 2, and Windows XP with an OpenGL 1.1 renderer for old machines and graphics cards (not tried on Windows XP itself yet).\n- **All 32 levels played through:** no more exits you can reach without their cards, pits with no way out or doors that shut you in.\n- **Map hints:** the map shows switches, keycards, teleporters and hurting floors you have seen, and the game says when a door is opened from somewhere else (Options > Game turns it off).\n- **Brighter maps:** light falls off with distance as in Doom.\n- **The final boss** fires more often, calls up monsters and has a much higher arena, with far more ammunition to fight it.\n\n## Also new\n\n- Optional controls, all off by default: USB keyboard and mouse, touch, motion and pointer aiming, depending on the console.\n- Music played by the consoles' own sound chips on PSP, PS2, 3DS, Dreamcast, GameCube and Wii.\n- PAL and NTSC modes on the consoles that have both.\n- An option to draw walls in one colour, faster on slow PCs (software renderer only).\n- See-through water and waste with hardware rendering.\n- Stronger enemies: tougher policemen, goblins, cyborgs and chargers (goblins aim worse, grenade turrets fire less often).\n- Longer power-ups: the asbestos boots and the berserker wait for their first use.\n- Faster plasma bolts, a new icon and one face for Frankie everywhere, and less grain in the art.\n\n## Fixes\n\n- Achievements unlock again.\n- A keycard is only taken by walking into it, not from below.\n- Melee blows and the knife only land on what is at about your height.\n- Sprites no longer disappear in crowded levels with hardware rendering.\n- Every floor that hurts now looks like it does: lava or toxic sludge.\n\n## Downloads\n\n| System | File |\n|---|---|\n| Windows | `windows.zip` |\n| Windows XP (32-bit) | `windows-xp.zip` |\n| Linux (x86-64 / ARM64) | `linux.AppImage` / `linux-arm64.AppImage` |\n| macOS (Apple Silicon) | `macos-arm64.tar.gz` ([how to open it](https://github.com/axelei/fjones#opening-it-on-macos)) |\n| FreeBSD | `freebsd.tar.gz` |\n| MS-DOS (486, Pentium, 386) | `dos-486dx.zip`, `dos-pentium.zip`, `dos-386.zip` |\n| Android | `android.apk` (sideload) |\n| Nintendo Switch | `switch.zip` |\n| Nintendo Wii / GameCube | `wii.zip` / `gamecube.zip` |\n| Nintendo 3DS | `3ds.zip` (Homebrew Launcher), `3ds-cia.zip` (installable) |\n| Sega Dreamcast | `dreamcast.zip` |\n| Sony PS2 | `ps2.zip` (a disc image) |\n| Sony PS4 (untested) | `ps4.pkg` |\n| Sony PS3 / PSP / PS Vita | `ps3.zip` / `psp.zip` / `vita.vpk` |\n| Web, to host yourself | `web.zip` |\n\n`glide-source.zip` is the source of the 3dfx drivers shipped with the DOS builds; you don't need it to play.\n\nInstallation notes are in the [README](https://github.com/axelei/fjones#download-and-play).\n\n## How well it has been tried\n\nFor this release, every level has been played through, and loaded and run on Windows and on an emulated 8 MB 486; most console versions were also run in emulators. The Switch and Android versions have been tried on real hardware, in earlier releases. The PS2, Wii, GameCube, Dreamcast, PS3, PSP, Vita and 3DS versions have only run in emulators, Windows XP has not been tried, and macOS and FreeBSD builds have not been run by anyone yet. **The PS4 version has never been run at all**, on a console or an emulator: it may not even start. Reports are very welcome in the [issues](https://github.com/axelei/fjones/issues).\n\n**Full changelog:** https://github.com/axelei/fjones/compare/0.7.1...0.8.0\n\n",
+    "assets": [
+      {
+        "name": "fjones-0.8.0-3ds-cia.zip",
+        "size": 11148577,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-3ds-cia.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-3ds.zip",
+        "size": 10829058,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-3ds.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-android.apk",
+        "size": 36222480,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-android.apk",
+        "content_type": "application/vnd.android.package-archive"
+      },
+      {
+        "name": "fjones-0.8.0-dos-386.zip",
+        "size": 10507917,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-dos-386.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-dos-486dx.zip",
+        "size": 10798542,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-dos-486dx.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-dos-pentium.zip",
+        "size": 10803427,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-dos-pentium.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-dreamcast.zip",
+        "size": 14040094,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-dreamcast.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-freebsd.tar.gz",
+        "size": 17337613,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-freebsd.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "fjones-0.8.0-gamecube.zip",
+        "size": 10674620,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-gamecube.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-glide-source.zip",
+        "size": 4961271,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-glide-source.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-linux-arm64.AppImage",
+        "size": 17857032,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-linux-arm64.AppImage",
+        "content_type": "application/vnd.appimage"
+      },
+      {
+        "name": "fjones-0.8.0-linux.AppImage",
+        "size": 18004472,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-linux.AppImage",
+        "content_type": "application/vnd.appimage"
+      },
+      {
+        "name": "fjones-0.8.0-macos-arm64.tar.gz",
+        "size": 17305690,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-macos-arm64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "fjones-0.8.0-ps2.zip",
+        "size": 12141373,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-ps2.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-ps3.zip",
+        "size": 27177487,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-ps3.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-ps4.pkg",
+        "size": 30801920,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-ps4.pkg",
+        "content_type": "application/x-xar"
+      },
+      {
+        "name": "fjones-0.8.0-psp.zip",
+        "size": 11306431,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-psp.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-switch.zip",
+        "size": 16149271,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-switch.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-vita.vpk",
+        "size": 17119001,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-vita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "fjones-0.8.0-web.zip",
+        "size": 16168167,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-web.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-wii.zip",
+        "size": 16283083,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-wii.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-windows-xp.zip",
+        "size": 17630812,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-windows-xp.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "fjones-0.8.0-windows.zip",
+        "size": 17155592,
+        "download_url": "https://github.com/axelei/fjones/releases/download/0.8.0/fjones-0.8.0-windows.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "Frankie Jones 3D",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/fjones/c71856eb79d28a3af74747ec842e7d5530e42de6943fe221db0f2926cdd73007.png",
+    "homebrew_category": "networking",
+    "homebrew_description": "Frankie Jones 3D",
+    "homebrew_long_description": "Frankie Jones 3D** is a first-person 3D game in 320x200 and 256 colors for MS-DOS, Windows, Linux (x86-64 and ARM64), macOS, FreeBSD, the web browser, Android, and the PSP, PS Vita and Nintendo 3DS, with a Doom-style BSP software renderer. The target machine is a 486DX with 8 MB of RAM and VLB graphics. In the code, files and executables it goes by the short name `fjones` (`FJONES.EXE` on DOS).",
+    "homebrew_id": "fjones",
+    "homebrew_authors": [
+      "axelei"
+    ],
+    "homebrew_version": "0.7.1",
+    "catalog_apps": [
+      {
+        "id": "fjones",
+        "name": "Frankie Jones 3D",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/fjones/c71856eb79d28a3af74747ec842e7d5530e42de6943fe221db0f2926cdd73007.png",
+        "category": "networking",
+        "description": "Frankie Jones 3D",
+        "long_description": "Frankie Jones 3D** is a first-person 3D game in 320x200 and 256 colors for MS-DOS, Windows, Linux (x86-64 and ARM64), macOS, FreeBSD, the web browser, Android, and the PSP, PS Vita and Nintendo 3DS, with a Doom-style BSP software renderer. The target machine is a 486DX with 8 MB of RAM and VLB graphics. In the code, files and executables it goes by the short name `fjones` (`FJONES.EXE` on DOS).",
+        "version": "0.7.1",
+        "version_date": "2026-12-25",
+        "author_ids": [
+          "axelei"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/axelei/fjones"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-vita.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.7.1 → release 0.8.0",
+    "catalog_version": "0.7.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "klNuno/spotivita",
+    "release_id": "505676102",
+    "tag": "v0.2.1",
+    "name": "Spotivita v0.2.1",
+    "url": "https://github.com/klNuno/spotivita/releases/tag/v0.2.1",
+    "published": "2026-12-31T17:56:10Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "- docs: premium warning, contributing, issue forms ([99fc4f4f](https://github.com/klNuno/spotivita/commit/99fc4f4fb1b351d5f05c445713f51c61ceac893e))\n- fix: current versions of the libraries that read the network \\(#11\\) ([b60dc4f2](https://github.com/klNuno/spotivita/commit/b60dc4f2b5caed14192bce9c5e669608678b8bda))\n- docs: every notice the libraries ask for, and what changed in cspot \\(#14\\) ([bd53ff98](https://github.com/klNuno/spotivita/commit/bd53ff98771effbb9c5d1e9343ae99f1c5920818))\n- build: current versions of the Python tools \\(#15\\) ([c8d31977](https://github.com/klNuno/spotivita/commit/c8d31977f634dd5aea38f2190a5a9af76802be37))\n- refactor: own code in place of bell \\(#16\\) ([d3569aed](https://github.com/klNuno/spotivita/commit/d3569aedc3d8e7010dd01e1e86eda5bd9023f2c1))\n- fix: a song starts without a hole in the sound \\(#17\\) ([668d7c74](https://github.com/klNuno/spotivita/commit/668d7c746a71d21831aed32c30181771d7aaee4f))\n- feat: tell when a newer version is out \\(#18\\) ([b80927b0](https://github.com/klNuno/spotivita/commit/b80927b0aeb070000d855389876d667b5b7b1717))\n- feat: equalizer, queue edits, likes on the account \\(#19\\) ([6b8cd780](https://github.com/klNuno/spotivita/commit/6b8cd7802788d36101f1bc108f79f57079da385f))\n- fix: one place for liked songs, the account \\(#20\\) ([bd6bac55](https://github.com/klNuno/spotivita/commit/bd6bac555a829a23099f56e7714388b10ccc5d7b))\n- chore: version 0.2.1 \\(#21\\) ([6c1487bc](https://github.com/klNuno/spotivita/commit/6c1487bc0b33b6663816f1f40093bb04e3b87b35))\n",
+    "assets": [
+      {
+        "name": "spotivita.vpk",
+        "size": 3033046,
+        "download_url": "https://github.com/klNuno/spotivita/releases/download/v0.2.1/spotivita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "Spotivita",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-spotivita-spotivita/icon0.png",
+    "homebrew_category": "emulators",
+    "homebrew_description": "Spotify player for the PS Vita: your playlists, search, playback and Spotify Connect. Fork of cspot_vita.",
+    "homebrew_long_description": "A Spotify player for the PS Vita. Open your playlists, search, browse artists and albums, and play it all on the console. Your phone can also pick the Vita as a speaker from the Spotify app.",
+    "homebrew_id": "spotivita",
+    "homebrew_authors": [
+      "klnuno"
+    ],
+    "homebrew_version": "0.2.0",
+    "catalog_apps": [
+      {
+        "id": "spotivita",
+        "name": "Spotivita",
+        "icon": "https://archive.org/download/psvitaalive-spotivita-spotivita/icon0.png",
+        "category": "emulators",
+        "description": "Spotify player for the PS Vita: your playlists, search, playback and Spotify Connect. Fork of cspot_vita.",
+        "long_description": "A Spotify player for the PS Vita. Open your playlists, search, browse artists and albums, and play it all on the console. Your phone can also pick the Vita as a speaker from the Spotify app.",
+        "version": "0.2.0",
+        "version_date": "2026-12-30",
+        "author_ids": [
+          "klnuno"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/klNuno/spotivita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-spotivita-spotivita/spotivita%20v0.2.0.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.2.0 → release v0.2.1",
+    "catalog_version": "0.2.0",
+    "archive_current_link": "https://archive.org/download/psvitaalive-spotivita-spotivita/spotivita%20v0.2.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "bytesilence/sw-racer-vita",
+    "release_id": "505635011",
+    "tag": "v0.9.0-beta.4",
+    "name": "0.9.0-beta.4",
+    "url": "https://github.com/bytesilence/sw-racer-vita/releases/tag/v0.9.0-beta.4",
+    "published": "2026-12-31T17:13:00Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "**Much faster races, fewer graphics bugs, and an easy build on Windows.**\n\n- **All 25 tracks average 48–58 fps**, and 95 % of the frames are at 39 fps or better (PS Vita 1000 at 500 MHz, one lap each). For\n  comparison, Spice Mine Run averaged 35 fps in beta.2 and now averages 51 fps.\n- **Less stutter** at the start of a race and during the camera flight before it. At most 60 fps, which keeps the menus calm.\n- **Graphics:** engines and engine glow, rope bridges, the light on your pod and on your opponents, shadows and the large creature in\n  the hangar, and the end of a race.\n- **Fire Mountain Rally** no longer stops in the middle of the race.\n- **The intro videos play while the game loads**, and you can skip each of them and the winner ceremony.\n- **Building on Windows with a double click:** download `Build-on-Windows.cmd` below. It sets up everything and builds the VPK from your\n  own copy of the game.\n\n**No game files and no ready-made VPK are included.** You need your own copy of the GOG version. See the\n[README](https://github.com/bytesilence/sw-racer-vita#readme) for requirements, building and known issues.\n\n**Updating:** build again with the same command or `Build-on-Windows.cmd`, then install only the new VPK. Your game data and progress\nstay on the Vita.\n",
+    "assets": [
+      {
+        "name": "Build-on-Windows.cmd",
+        "size": 9724,
+        "download_url": "https://github.com/bytesilence/sw-racer-vita/releases/download/v0.9.0-beta.4/Build-on-Windows.cmd",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "bytesilence",
+    "no_stable_release": true,
+    "homebrew_name": "Star Wars Episode I: Racer",
+    "homebrew_icon": "https://raw.githubusercontent.com/bytesilence/sw-racer-vita/main/release/artwork/icon-512.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial PS Vita port of the GOG PC version with full widescreen at 960x544 and usually 48-58 fps in races. No game files or VPK included; build the VPK yourself from your own copy.",
+    "homebrew_long_description": "Unofficial PS Vita port of the Windows PC version of Star Wars Episode I: Racer (1999). It runs the original game executable from your own GOG copy.\n\n- Fully playable single player with full widescreen at 960x544 and the full draw distance of the PC version.\n- 48-58 fps on average on all 25 tracks on a Vita at maximum clocks with PSVshell (500 MHz CPU), for example about 58 fps on Boonta Training Course and 51 fps on Spice Mine Run.\n- Not a source port: most of the game code is statically recompiled from x86 to ARM ahead of time, the rest runs in an x86 emulator (Unicorn), and the most expensive paths (transforms, lighting, clipping, collision, drawing) are rewritten natively for the Vita.\n- DirectDraw, Direct3D and DirectSound reimplemented on top of vitaGL. Game logic, 3D scene, rendering and helper work run on separate CPU cores.\n\nBETA (0.9.0-beta.4): some screens outside races are still slow and a few graphics bugs are known, see Known issues in the README. Multiplayer is not supported.\n\nNO GAME FILES OR VPK ARE INCLUDED. The VPK contains code translated from the game's executable, so it is not distributed. Build your own VPK from your own copy of the game with one command, release/build_all.sh (Docker on macOS, Linux or Windows with WSL 2). On Windows, a double click on Build-on-Windows.cmd from the release page sets up everything. It finds the game, builds the VPK and prepares the SW_RACER folder for ux0:data/. The listed size is the size of the built VPK; the game data needs about 500 MB more.\n\nMade with AI coding assistants (OpenAI Codex, then Claude by Anthropic). The maintainer directed the work and tested it on real PS Vita hardware.",
+    "homebrew_id": "sw-racer-vita",
+    "homebrew_authors": [
+      "bytesilence"
+    ],
+    "homebrew_version": "0.9.0-beta.4",
+    "catalog_apps": [
+      {
+        "id": "sw-racer-vita",
+        "name": "Star Wars Episode I: Racer",
+        "icon": "https://raw.githubusercontent.com/bytesilence/sw-racer-vita/main/release/artwork/icon-512.png",
+        "category": "ports",
+        "description": "Unofficial PS Vita port of the GOG PC version with full widescreen at 960x544 and usually 48-58 fps in races. No game files or VPK included; build the VPK yourself from your own copy.",
+        "long_description": "Unofficial PS Vita port of the Windows PC version of Star Wars Episode I: Racer (1999). It runs the original game executable from your own GOG copy.\n\n- Fully playable single player with full widescreen at 960x544 and the full draw distance of the PC version.\n- 48-58 fps on average on all 25 tracks on a Vita at maximum clocks with PSVshell (500 MHz CPU), for example about 58 fps on Boonta Training Course and 51 fps on Spice Mine Run.\n- Not a source port: most of the game code is statically recompiled from x86 to ARM ahead of time, the rest runs in an x86 emulator (Unicorn), and the most expensive paths (transforms, lighting, clipping, collision, drawing) are rewritten natively for the Vita.\n- DirectDraw, Direct3D and DirectSound reimplemented on top of vitaGL. Game logic, 3D scene, rendering and helper work run on separate CPU cores.\n\nBETA (0.9.0-beta.4): some screens outside races are still slow and a few graphics bugs are known, see Known issues in the README. Multiplayer is not supported.\n\nNO GAME FILES OR VPK ARE INCLUDED. The VPK contains code translated from the game's executable, so it is not distributed. Build your own VPK from your own copy of the game with one command, release/build_all.sh (Docker on macOS, Linux or Windows with WSL 2). On Windows, a double click on Build-on-Windows.cmd from the release page sets up everything. It finds the game, builds the VPK and prepares the SW_RACER folder for ux0:data/. The listed size is the size of the built VPK; the game data needs about 500 MB more.\n\nMade with AI coding assistants (OpenAI Codex, then Claude by Anthropic). The maintainer directed the work and tested it on real PS Vita hardware.",
+        "version": "0.9.0-beta.4",
+        "version_date": "2026-12-31",
+        "author_ids": [
+          "bytesilence"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/bytesilence/sw-racer-vita"
+          },
+          {
+            "type": "Official Website",
+            "name": "Release Page",
+            "url": "https://github.com/bytesilence/sw-racer-vita/releases/tag/v0.9.0-beta.4"
+          },
+          {
+            "type": "Documentation",
+            "name": "Build Guide",
+            "url": "https://github.com/bytesilence/sw-racer-vita#building-the-vpk"
+          },
+          {
+            "type": "Issues",
+            "name": "Issues",
+            "url": "https://github.com/bytesilence/sw-racer-vita/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 0.9.0-beta.4",
+    "catalog_version": "0.9.0-beta.4",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "No se puede identificar una única descarga principal"
+  },
+  {
+    "platform": "github",
+    "repo": "Anezium/MikuPan-PSVita",
+    "release_id": "505628118",
+    "tag": "v2.4.0",
+    "name": "Project Zero (Fatal Frame) for PS Vita — v2.4.0 (EU)",
+    "url": "https://github.com/Anezium/MikuPan-PSVita/releases/tag/v2.4.0",
+    "published": "2026-12-31T17:06:24Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "## PS Vita Changelog\n\n- Optional lossless compact data: ~2.03 GB EU / ~3.11 GB EU+JP (-44%).\n- 100% compatible with existing uncompressed v2.3.0 installs & saves.\n- Retired temporary 02.30 embedded ChineseText.bin seed from VPK.\n\n## Full Changelog\n\n### Project Zero EU 2.4.0\n\n- **Optional lossless compact game data (−44% to −49% storage, zero quality loss):**\n  - **EU base game:** ~3.95 GB → **~2.03 GB** (`1.89 GiB`, −48.6%)\n  - **EU + Japanese Undub + JP/CN text:** ~5.55 GB → **~3.11 GB** (`2.89 GiB`, −44.0%)\n  - Seekable 64 KiB Zstd disc archives (`MPBDZSTD`, `1.51 GB → 1.08 GB`) with chunk deduplication, CRC32 validation, zero-sector omission, lazy index/decoder initialization, and bounded Vita caching.\n  - Lossless `MPTX v5` P8 indexed + Zstd texture packs (`IMG_TEX_EU.BIN`: `211 MB → 35.2 MB`) and a base-referenced Japanese texture overlay (`IMG_TEX_EU_UNDUB.BIN`: `209 MB → 0.89 MB`, −99.6%).\n  - Lossless shared PSS cutscene container (`MOVIES.MPV` + `undub/MOVIES.MPV`, `3.62 GB → 1.99 GB`) with on-the-fly byte-exact MPEG-PS reconstruction, shared EU/JP video streams, shared staff-roll PCM audio, and automatic 60 Hz fallback when optional 50 Hz PAL movies are omitted (`--keep-pal` retains all 90 EU movies).\n  - Verified bit-for-bit across `4.37 GB` of logical game data (`85/85` movies + `4/4` archives/texture packs) and playtested on retail PS Vita hardware across legacy `v2.3.0` data, compact EU, Japanese Undub (`Search` + voices + Miku model + `29.97 FPS` FMVs), `JapaneseText.bin`, `ChineseText.bin`, Camera Obscura, Battle Mode, room/door transitions, and all 9 European Xbox costumes (`30.0 FPS` locked, `0` crashes, `0` new dumps).\n- **100% backward compatibility with `v2.3.0`:** existing uncompressed `ux0:data/MikuPan/` folders keep working without conversion or migration.\n- **Clean `v2.4.0` VPK:** the one-time `02.30` embedded `ChineseText.bin` transition installer has been retired (`embedded_chinese_text = false`), while preserving the exact `Project-Zero-EU-25th.vpk` filename and **102-file** inventory for `v1.1.0`–`v2.3.0` auto-updater compatibility (`611.6 KiB` VELF RX→RW headroom).\n\n### Updating\n\n- **From `v1.1.0`–`v2.3.0`:** accept the update from the title screen with the built-in auto-updater. Your existing uncompressed data, saves, photo albums, settings, Xbox costumes, `JapaneseText.bin`, and `ChineseText.bin` stay untouched.\n- **From `v1.00 Beta`:** install `Project-Zero-EU-25th.vpk` once over your existing bubble with VitaShell. Do not delete the bubble.\n\n### New or compacted installations\n\nPrepare compact data from your own European PS2 copy (`SLES-50821`) with `VitaDataKit-EU-v2.4.0.zip` using `prepare_data.py --compact`, or compact an existing prepared folder offline with `compact.py`. `INSTALL.md` has the steps in French and English.\n\nThe matching GNU AGPL-3.0 source is in `Project-Zero-EU-v2.4.0-Source.zip` (no disc text included). Check downloads against `SHA256SUMS.txt`.\n\nThanks to wagrenier and the Mikompilation team for [MikuPan](https://github.com/Mikompilation/MikuPan), **非高汉化团** for the **零zero[简][汉化测试版][非高汉化团]** PS2 Simplified Chinese fan translation, [kasumi-ko](https://github.com/kasumi-ko/MikuPan-SimplifiedChinese) for the AGPL-3.0 Simplified Chinese UI base, and the LXGW WenKai project for the SIL OFL 1.1 CJK font.\n",
+    "assets": [
+      {
+        "name": "INSTALL.md",
+        "size": 8921,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.0/INSTALL.md",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Project-Zero-EU-25th.vpk",
+        "size": 11907672,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.0/Project-Zero-EU-25th.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Project-Zero-EU-v2.4.0-Source.zip",
+        "size": 15915944,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.0/Project-Zero-EU-v2.4.0-Source.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 364,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.0/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "VitaDataKit-EU-v2.4.0.zip",
+        "size": 742127,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.0/VitaDataKit-EU-v2.4.0.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "Anezium",
+    "homebrew_name": "Project Zero (Fatal Frame)",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this native 960 × 544 PS Vita port of the European PS2 game.",
+    "homebrew_long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis native PS Vita port runs at 960 × 544 via a custom SCE GXM renderer (71 precompiled shaders) with full MikuPan v1.0.0+ parity, locked 30 FPS across all Story chapters and Battle Mode stages, runtime 3D resolution scaling, GPU-accelerated FMVs, optional gyro aiming, an experimental 60 FPS mode, and an in-game auto-updater.\n\nChoose English, French, German, Italian or Spanish at startup. With the full EU + JP data pack, you can also enable Japanese voices, Japanese cutscenes, and original PS2 Japanese game text while keeping menus or subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
+    "homebrew_id": "project-zero",
+    "homebrew_authors": [
+      "anezium"
+    ],
+    "homebrew_version": "2.3.0",
+    "catalog_apps": [
+      {
+        "id": "project-zero",
+        "name": "Project Zero (Fatal Frame)",
+        "icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
+        "category": "ports",
+        "description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this native 960 × 544 PS Vita port of the European PS2 game.",
+        "long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis native PS Vita port runs at 960 × 544 via a custom SCE GXM renderer (71 precompiled shaders) with full MikuPan v1.0.0+ parity, locked 30 FPS across all Story chapters and Battle Mode stages, runtime 3D resolution scaling, GPU-accelerated FMVs, optional gyro aiming, an experimental 60 FPS mode, and an in-game auto-updater.\n\nChoose English, French, German, Italian or Spanish at startup. With the full EU + JP data pack, you can also enable Japanese voices, Japanese cutscenes, and original PS2 Japanese game text while keeping menus or subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
+        "version": "2.3.0",
+        "version_date": "2026-12-30",
+        "author_ids": [
+          "anezium"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v2.3.0.vpk",
+            "size": 12177468,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "EU + JP + JP Text (ATM.rip)",
+            "url": "https://atm.rip/99495dd3ad09d583c449619eb9c9306e.zip",
+            "size": 4554159503,
+            "extract_path": "ux0:data/MikuPan/",
+            "installed_paths": [
+              "MikuPan"
+            ]
+          },
+          {
+            "type": "Game Files",
+            "name": "EU + JP + JP Text (Linx)",
+            "url": "https://linx.sny.sh/selif/psv-project-zero-data.zip",
+            "size": 4554159503,
+            "extract_path": "ux0:data/MikuPan/",
+            "installed_paths": [
+              "MikuPan"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Anezium/MikuPan-PSVita"
+          },
+          {
+            "type": "Documentation",
+            "name": "Installation guide",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/blob/v2.0.0/README.md#installation--updating"
+          },
+          {
+            "type": "Other",
+            "name": "VitaDataKit for PC and Mac",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.0.0/VitaDataKit-EU-v2.0.0.zip"
+          },
+          {
+            "type": "Issues",
+            "name": "Report a bug",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2.3.0 → release v2.4.0",
+    "catalog_version": "2.3.0",
+    "archive_current_link": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v2.3.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "sabaudaniel/Area51-vita",
+    "release_id": "505587329",
+    "tag": "v2.0",
+    "name": "Area51-vita v2.0",
+    "url": "https://github.com/sabaudaniel/Area51-vita/releases/tag/v2.0",
+    "published": "2026-12-31T16:25:37Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**Multiplayer is here: host and join matches over local Wi-Fi with up to 16 players.**\n\n**Multiplayer**\n- **Host or join a match** from the new Multiplayer line in the main menu. All players need to be on the same Wi-Fi network.\n- **Online play across different networks** is ready, but it's not part of v2.0. It needs a server that has to be paid for, and I'm not sure about the demand.\n- **Five modes:** Deathmatch, Team Deathmatch, Capture the Flag, Infection and Capture and Hold.\n- **Respawning:** you respawn by yourself 3 seconds after dying. In Capture the Flag, press fire after those 3 seconds to respawn.\n- **18 maps**, all from your own disc.\n- **Speed:** a full 16-player match on Blaze averaged 58 to 60 FPS on the hosting Vita, with 15 simulated players.\n- **Please help me test:** I only have one Vita, so I tested with simulated players from my PC. If you have two Vitas or a friend with one, please tell me how it works for you.\n\n**Fixes**\n- **Teleporters:** multiplayer teleporters now only pick destinations that exist on the map.\n- **Floating debris:** pieces from explosions no longer freeze in mid-air.\n- **Menu video:** the main menu background no longer stops after sleep mode.\n- **Databank pictures:** the pictures in the Databank no longer show up black.\n\n**Menus**\n- Port Settings now has its own line in the main menu.\n\n**Thank you**\n- **[HopefulRaspberry5596](https://www.reddit.com/user/HopefulRaspberry5596)** on Reddit, for sharing the network code from their own Area 51 Vita port. The multiplayer is based on it.\n\n**How to update**\n- **Install the new `Area51-Vita.vpk` over the old one.** That's all you need. Your game data and saves stay as they are.\n- Everyone in a match needs v2.0.\n- **Coming from v1.2 or older?** For fewer short pauses, also copy `data/area51/shadercache/pack.bin` from `Area51-Vita-Data.zip` to `ux0:data/area51/shadercache/` and replace the old file. It is the same file as in v1.3.\n\n| Download | What it is |\n|---|---|\n| `Area51-Vita.vpk` | The game program. Install it with VitaShell. |\n| `Area51-Vita-Data.zip` | The setup tool for your own disc image, the `data` folder and a prepared shader cache. |\n\n**No game files are included.** You need your own Xbox (USA) disc image of *Area 51*.\n\n**Required on the Vita:** CapUnlocker and `libshacccg.suprx`. PSVshell at 500 MHz is highly recommended.\n\nPlease follow [How to install](https://github.com/sabaudaniel/Area51-vita#how-to-install). If something goes wrong, open an [issue](https://github.com/sabaudaniel/Area51-vita/issues) and attach `ux0:data/area51/log.txt`.\n",
+    "assets": [
+      {
+        "name": "Area51-Vita-Data.zip",
+        "size": 96380,
+        "download_url": "https://github.com/sabaudaniel/Area51-vita/releases/download/v2.0/Area51-Vita-Data.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "Area51-Vita.vpk",
+        "size": 2707828,
+        "download_url": "https://github.com/sabaudaniel/Area51-vita/releases/download/v2.0/Area51-Vita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "sabaudaniel",
+    "homebrew_name": "Area 51",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-area-51-area51gam/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Native PS Vita port of Area 51 (Midway, 2005), the sci-fi shooter set inside the secret base. Needs your own Xbox (USA) disc image.",
+    "homebrew_long_description": "Native PS Vita port of Area 51 (Midway, 2005), based on the source code released by ProjectDreamland. The original game code runs natively on the Vita, with a new platform layer and renderer written for its hardware. It is not an emulator.\n\nYou are Ethan Cole, a HAZMAT specialist sent into Area 51 when a viral outbreak locks the base down.\n\nFeatures\n- New sceGxm renderer at the native 960x544.\n- 60 FPS, with an optional 30 FPS cap. Expect some slowdown in heavy fights.\n- The original Xbox effects: per-pixel lighting, reflections, dynamic shadows, fog, heat shimmer, glow and the mutant vision modes.\n- Full stereo sound, with music, speech and all cutscenes.\n- Remastered controls for the Vita and for controllers, with a toggle for the original button layout.\n- Campaign saves and a custom LiveArea.\n\nSetup\n1. Install CapUnlocker and libshacccg.suprx, then reboot.\n2. Install the VPK.\n3. On a PC, extract Area51-Vita-Data.zip and drag your own Xbox (USA) disc image onto setup\\setup.cmd. This prepares the game files and the cutscenes.\n4. Copy the data folder to ux0: and merge it with yours.\nThe full steps are in the README of the GitHub page.\n\nKnown issues\n- Heavy fights can drop below 60 FPS.\n- Split Screen and Online are not available yet.\n- There are no subtitles. The original game has no text for its speech.\n\nNo game files are included. This is an unofficial, non-commercial fan project, made with AI assistance and play-tested on a real Vita.\n\nCredits: Midway Studios Austin for the game, ProjectDreamland and its contributors for the source code, the VitaSDK contributors, GrapheneCt for CapUnlocker, and Ariel from the Vita Nuova Discord for the LiveArea artwork.",
+    "homebrew_id": "area-51",
+    "homebrew_authors": [
+      "sabaudaniel"
+    ],
+    "homebrew_version": "1.3",
+    "catalog_apps": [
+      {
+        "id": "area-51",
+        "name": "Area 51",
+        "icon": "https://archive.org/download/psvitaalive-area-51-area51gam/icon0.png",
+        "category": "ports",
+        "description": "Native PS Vita port of Area 51 (Midway, 2005), the sci-fi shooter set inside the secret base. Needs your own Xbox (USA) disc image.",
+        "long_description": "Native PS Vita port of Area 51 (Midway, 2005), based on the source code released by ProjectDreamland. The original game code runs natively on the Vita, with a new platform layer and renderer written for its hardware. It is not an emulator.\n\nYou are Ethan Cole, a HAZMAT specialist sent into Area 51 when a viral outbreak locks the base down.\n\nFeatures\n- New sceGxm renderer at the native 960x544.\n- 60 FPS, with an optional 30 FPS cap. Expect some slowdown in heavy fights.\n- The original Xbox effects: per-pixel lighting, reflections, dynamic shadows, fog, heat shimmer, glow and the mutant vision modes.\n- Full stereo sound, with music, speech and all cutscenes.\n- Remastered controls for the Vita and for controllers, with a toggle for the original button layout.\n- Campaign saves and a custom LiveArea.\n\nSetup\n1. Install CapUnlocker and libshacccg.suprx, then reboot.\n2. Install the VPK.\n3. On a PC, extract Area51-Vita-Data.zip and drag your own Xbox (USA) disc image onto setup\\setup.cmd. This prepares the game files and the cutscenes.\n4. Copy the data folder to ux0: and merge it with yours.\nThe full steps are in the README of the GitHub page.\n\nKnown issues\n- Heavy fights can drop below 60 FPS.\n- Split Screen and Online are not available yet.\n- There are no subtitles. The original game has no text for its speech.\n\nNo game files are included. This is an unofficial, non-commercial fan project, made with AI assistance and play-tested on a real Vita.\n\nCredits: Midway Studios Austin for the game, ProjectDreamland and its contributors for the source code, the VitaSDK contributors, GrapheneCt for CapUnlocker, and Ariel from the Vita Nuova Discord for the LiveArea artwork.",
+        "version": "1.3",
+        "version_date": "2026-12-27",
+        "author_ids": [
+          "sabaudaniel"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-area-51-area51gam/area-51%20v1.3.vpk",
+            "size": 2699109,
+            "recommended": true
+          },
+          {
+            "type": "Plugin",
+            "name": "CapUnlocker 1.4 (Required)",
+            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
+            "size": 5222,
+            "extract_path": "ur0:tai/",
+            "section": "*KERNEL",
+            "line": "ur0:tai/CapUnlocker.skprx",
+            "required": true
+          },
+          {
+            "type": "Other",
+            "name": "Setup tool and shader cache (extract on a PC)",
+            "url": "https://github.com/sabaudaniel/Area51-vita/releases/download/v1.3/Area51-Vita-Data.zip"
+          },
+          {
+            "type": "Documentation",
+            "name": "How to install",
+            "url": "https://github.com/sabaudaniel/Area51-vita#how-to-install"
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/sabaudaniel/Area51-vita"
+          },
+          {
+            "type": "Issues",
+            "name": "Report a problem",
+            "url": "https://github.com/sabaudaniel/Area51-vita/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.3 → release v2.0",
+    "catalog_version": "1.3",
+    "archive_current_link": "https://archive.org/download/psvitaalive-area-51-area51gam/area-51%20v1.3.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Buyukcaglar/nfspu",
+    "release_id": "505505283",
+    "tag": "v1.0.4",
+    "name": "NFSPU v1.0.4",
+    "url": "https://github.com/Buyukcaglar/nfspu/releases/tag/v1.0.4",
+    "published": "2026-12-31T15:09:42Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "A new version of the native port of **Need for Speed: Porsche Unleashed** (*Porsche 2000*) with\n**Verok's unofficial patch v1.0.6**, for Windows, PlayStation 3 and PS Vita. Verok is the patch's original\nauthor and owner. It installs over the earlier versions and keeps the game files and saves.\n\nThe release files contain no game data and none of the patch's files: you need your own copy of the game\n(a PC disc) and Verok's patch v1.0.6. The README of each file says how to make the game folder.\n\n## New\n\n- **4:3 picture** ([#8](https://github.com/Buyukcaglar/nfspu/issues/8), PS3): options > graphics > settings > screen size chooses 16:9 or 4:3, without\n  stretching. Not tried on a real 4:3 TV yet.\n- **H-pattern shifters** ([#11](https://github.com/Buyukcaglar/nfspu/issues/11), Windows): found by itself on a Logitech G29 or G923 (PlayStation version);\n  for others, `wheel_gears` in `USER\\port.txt` lists the shifter's buttons. The lever left between gears for a\n  second is neutral.\n- **Rev lights** ([#11](https://github.com/Buyukcaglar/nfspu/issues/11), Windows) on a Logitech G27, G29 or G923 (PlayStation version). `wheel_lights = 0`\n  leaves them off.\n\n## Fixed\n\n- **Stripes and dark wedges on the road at night** ([#10](https://github.com/Buyukcaglar/nfspu/issues/10), all platforms) with projected headlights.\n- **Film sound** ([#10](https://github.com/Buyukcaglar/nfspu/issues/10), all platforms): it has more reserve when the system is busy or slow. We could not\n  reproduce the reported stutter itself.\n- **Force feedback** ([#7](https://github.com/Buyukcaglar/nfspu/issues/7), wheels on Windows and PS3): road effects have half their strength and road grip twice\n  as much, so the first no longer drowns the other forces. Vibrations play in whole cycles.\n- **Firewall question at every start** (Windows): it now comes only when a network game is hosted or searched.\n- `wheel_rotation` (Windows) also works for wheels that Windows lists as joysticks.\n- PS3: menu pages open two to three times as fast. PS Vita: the small map in the race shows the road.\n\n## Tested\n\nOn Windows, a PS3 and a PS Vita. The wheel changes were tested with a simulated wheel, not with a real one.\n\n## Files\n\n| File | For |\n|---|---|\n| `NFSPU-v1.0.4-Windows-x64.zip` | Windows 10 or later, 64-bit, OpenGL 2.1 |\n| `NFSPU-v1.0.4-PS3-NFSPU0001-nodata.pkg` (+ `README-PS3.txt`) | PS3 with CFW or HEN |\n| `NFSPU-v1.0.4-PSVita-nodata.vpk` (+ `README-PSVita.txt`) | PS Vita or PS TV with HENkaku/Ensō |\n| `SHA256SUMS.txt` | checksums of the files above |\n\nFull list of features: [FEATURES.md](FEATURES.md).\n",
+    "assets": [
+      {
+        "name": "NFSPU-v1.0.4-PS3-NFSPU0001-nodata.pkg",
+        "size": 5170032,
+        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.4/NFSPU-v1.0.4-PS3-NFSPU0001-nodata.pkg",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFSPU-v1.0.4-PSVita-nodata.vpk",
+        "size": 5953454,
+        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.4/NFSPU-v1.0.4-PSVita-nodata.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFSPU-v1.0.4-Windows-x64.zip",
+        "size": 9551841,
+        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.4/NFSPU-v1.0.4-Windows-x64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "README-PS3.txt",
+        "size": 3497,
+        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.4/README-PS3.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "README-PSVita.txt",
+        "size": 2633,
+        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.4/README-PSVita.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 461,
+        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.4/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "Buyukcaglar",
+    "homebrew_name": "Need for Speed: Porsche Unleashed",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-nfspu-nfspu0001/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Need for Speed: Porsche Unleashed (with Verok's patch v1.0.6) native port for Windows, PS3 and PS Vita (static recompilation; bring your own game)",
+    "homebrew_long_description": "A native port of **Need for Speed: Porsche Unleashed** (2000, *Porsche 2000* in Europe) with Verok's unofficial patch v1.0.6**, for **Windows**, **PlayStation 3** and **PS Vita**. The game program, as Verok's patch makes it, is translated to C by this project's own static recompiler and runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
+    "homebrew_id": "nfspu",
+    "homebrew_authors": [
+      "buyukcaglar"
+    ],
+    "homebrew_version": "1.0.3",
+    "catalog_apps": [
+      {
+        "id": "nfspu",
+        "name": "Need for Speed: Porsche Unleashed",
+        "icon": "https://archive.org/download/psvitaalive-nfspu-nfspu0001/icon0.png",
+        "category": "ports",
+        "description": "Need for Speed: Porsche Unleashed (with Verok's patch v1.0.6) native port for Windows, PS3 and PS Vita (static recompilation; bring your own game)",
+        "long_description": "A native port of **Need for Speed: Porsche Unleashed** (2000, *Porsche 2000* in Europe) with Verok's unofficial patch v1.0.6**, for **Windows**, **PlayStation 3** and **PS Vita**. The game program, as Verok's patch makes it, is translated to C by this project's own static recompiler and runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
+        "version": "1.0.3",
+        "version_date": "2026-12-25",
+        "author_ids": [
+          "buyukcaglar"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Buyukcaglar/nfspu"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-nfspu-nfspu0001/nfspu%20v1.0.3.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.3 → release v1.0.4",
+    "catalog_version": "1.0.3",
+    "archive_current_link": "https://archive.org/download/psvitaalive-nfspu-nfspu0001/nfspu%20v1.0.3.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Buyukcaglar/nfs4",
+    "release_id": "505503543",
+    "tag": "v1.0.5",
+    "name": "NFS4 v1.0.5: 4:3 picture on PS3, force feedback fixes on Windows",
+    "url": "https://github.com/Buyukcaglar/nfs4/releases/tag/v1.0.5",
+    "published": "2026-12-31T15:08:00Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "v1.0.5 of the native port of **Need for Speed: High Stakes** (Road Challenge in Europe), with the Modern\nPatch v0.1.0, for **Windows, PlayStation 3 and PS Vita**. It installs over any earlier version and keeps the game files and\nsaves.\n\n**The downloads contain no game data. You need your own copy of the game** (a PC disc) and the free\nModern Patch v0.1.0 by VEG ([veg.by](https://veg.by)). Each release file comes with a guide to making the\ngame folder.\n\n## New and fixed\n\n- **4:3 picture** (PS3): Options > Graphics > Screen Size chooses 16:9 or 4:3. At 480 and 576 lines 4:3\n  fills the screen; at 720p and 1080p it stands in the middle. Not tried on a real 4:3 TV yet.\n- **Force feedback pulling to one side on rough ground** (Windows, [#7](https://github.com/Buyukcaglar/nfs4/issues/7)): the port kept sending the\n  vibration again while it played, which some wheels' drivers turn into a steady pull. It is now sent only\n  when it changes, in whole cycles.\n- **The cockpit's steering wheel** (Windows, [#7](https://github.com/Buyukcaglar/nfs4/issues/7)): `wheel_animation` in `USER\\port.txt` sets how far it\n  turns: `lock` as far as your own wheel, or a number of degrees lock to lock.\n- **Neutral with an H-shifter** (Windows, [#6](https://github.com/Buyukcaglar/nfs4/issues/6)): the lever left between gears for a second puts the car in\n  neutral; a quicker shift goes straight to the next gear.\n- **`wheel_rotation`** (Windows) also works for wheels that Windows lists as joysticks, such as the PXN V99.\n- The wheel changes were tested with a simulated wheel, not with a real one.\n\n## Files\n\n| Platform | File | Guide |\n|---|---|---|\n| Windows (10 or later, 64-bit) | `NFS4-v1.0.5-Windows-x64.zip` | `README.txt` inside |\n| PS3 (CFW or HEN) | `NFS4-v1.0.5-PS3-NFS400001-nodata.pkg` | `README-PS3.txt` |\n| PS Vita (HENkaku/Ensō) | `NFS4-v1.0.5-PSVita-nodata.vpk` | `README-PSVita.txt` |\n\n`SHA256SUMS.txt` has the checksums. Changes: [CHANGELOG.md](https://github.com/Buyukcaglar/nfs4/blob/main/CHANGELOG.md).\n\nNeed for Speed: High Stakes is © Electronic Arts. This project is unaffiliated with Electronic Arts.\n",
+    "assets": [
+      {
+        "name": "NFS4-v1.0.5-PS3-NFS400001-nodata.pkg",
+        "size": 4536784,
+        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.5/NFS4-v1.0.5-PS3-NFS400001-nodata.pkg",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFS4-v1.0.5-PSVita-nodata.vpk",
+        "size": 4592148,
+        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.5/NFS4-v1.0.5-PSVita-nodata.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFS4-v1.0.5-Windows-x64.zip",
+        "size": 7780614,
+        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.5/NFS4-v1.0.5-Windows-x64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "README-PS3.txt",
+        "size": 2900,
+        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.5/README-PS3.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "README-PSVita.txt",
+        "size": 2515,
+        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.5/README-PSVita.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 458,
+        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.5/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "Buyukcaglar",
+    "homebrew_name": "Need for Speed: High Stakes",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-nfs4-nfs400001/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Need for Speed: High Stakes native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
+    "homebrew_long_description": "A native port of **Need for Speed: High Stakes** (1999; Road Challenge in Europe) with the community Modern Patch v0.1.0**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
+    "homebrew_id": "nfs4",
+    "homebrew_authors": [
+      "buyukcaglar"
+    ],
+    "homebrew_version": "1.0.4",
+    "catalog_apps": [
+      {
+        "id": "nfs4",
+        "name": "Need for Speed: High Stakes",
+        "icon": "https://archive.org/download/psvitaalive-nfs4-nfs400001/icon0.png",
+        "category": "ports",
+        "description": "Need for Speed: High Stakes native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
+        "long_description": "A native port of **Need for Speed: High Stakes** (1999; Road Challenge in Europe) with the community Modern Patch v0.1.0**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
+        "version": "1.0.4",
+        "version_date": "2026-12-25",
+        "author_ids": [
+          "buyukcaglar"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Buyukcaglar/nfs4"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-nfs4-nfs400001/nfs4%20v1.0.4.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.4 → release v1.0.5",
+    "catalog_version": "1.0.4",
+    "archive_current_link": "https://archive.org/download/psvitaalive-nfs4-nfs400001/nfs4%20v1.0.4.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Buyukcaglar/NFS3",
+    "release_id": "505491952",
+    "tag": "v1.4.0",
+    "name": "NFS3 v1.4.0: 4:3 picture on PS3, wheel, joystick and full screen fixes on Windows",
+    "url": "https://github.com/Buyukcaglar/NFS3/releases/tag/v1.4.0",
+    "published": "2026-12-31T14:57:01Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "v1.4.0 of the native port of **Need for Speed III: Hot Pursuit**, with the Modern Patch v1.6.1, for\n**Windows, PlayStation 3 and PS Vita**. It installs over earlier versions and keeps the game files and saves.\n\n**The downloads contain no game data. You need your own copy of the game** (a PC disc) and the free\n[Modern Patch v1.6.1 by VEG](https://veg.by/en/projects/nfs3/). Each release file comes with a guide\nto making the game folder.\n\n## New\n\n- **4:3 picture** (PS3): Options > Graphics > Screen Size chooses 16:9 or 4:3. At 480 and 576 lines 4:3\n  fills the screen; at 720p and 1080p it stands in the middle. Not tried on a real 4:3 TV yet.\n- **The dashboard's steering wheel** ([#29](https://github.com/Buyukcaglar/NFS3/issues/29), Windows): `wheel_animation` in `USER\\port.txt` sets how\n  far it turns: `lock` as far as your own wheel, or a number of degrees lock to lock.\n- **Neutral with an H-shifter** (Windows): the lever left between gears for a second puts the car in neutral.\n- **All eight joystick axes** ([#22](https://github.com/Buyukcaglar/NFS3/issues/22), Windows): both sliders of a flight stick or HOTAS can be bound too.\n  The game's own screen only has the names X, Y and Z; `USER\\nfs3.log` shows the real axis.\n- **Start in full screen** ([#30](https://github.com/Buyukcaglar/NFS3/issues/30), Windows): `--fullscreen` or `--windowed` on the command line, or\n  `fullscreen` in `USER\\port.txt`.\n\n## Fixed\n\n- **Force feedback pulling to one side on rough ground** ([#29](https://github.com/Buyukcaglar/NFS3/issues/29), Windows): the port kept sending the\n  vibration again while it played, which some wheels' drivers turn into a steady pull. It is now sent only\n  when it changes, in whole cycles.\n- **Full screen errors** ([#30](https://github.com/Buyukcaglar/NFS3/issues/30), Windows): the options above were taken for the game folder, and a\n  `resolution` the display can't show ended the program. An error that ends the program now opens a message.\n- **`wheel_rotation`** (Windows) also works for wheels that Windows lists as joysticks, such as the PXN V99.\n\n## Known issues\n\n- **Freeze on entering a race** ([#20](https://github.com/Buyukcaglar/NFS3/issues/20), PS3): we could not reproduce it. If it happens, wait 40 seconds;\n  `USER/nfs3.log` then says what the game was waiting for.\n- **Online play through nfs3.xyz:** since 2026-12-04 the nfs3.xyz lobby admits only its own web page,\n  so this port can't join its rooms. LAN play between all ports works.\n- The wheel and joystick changes were tested with simulated devices, not with real ones.\n\n## Files\n\n| File | What it is |\n|---|---|\n| `NFS3-v1.4.0-Windows-x64.zip` | `NFS3/`: `nfs3.exe` with its DLLs, `README.txt`, `LICENSE.txt`, `THIRD_PARTY_NOTICES.md`, `LICENSES/`, `recomplauncher.json`, `import_disc.py` |\n| `NFS3-v1.4.0-PS3-NFS300001-nodata.pkg` | the PS3 package (title ID NFS300001) without the game files; installs over earlier versions. Guide: `README-PS3.txt` |\n| `NFS3-v1.4.0-PSVita-nodata.vpk` | the PS Vita package (title ID NFS300001) without the game files; installs over earlier versions. Guide: `README-PSVita.txt` |\n| `SHA256SUMS.txt` | SHA-256 of every file |\n\nFull feature list: [FEATURES.md](https://github.com/Buyukcaglar/NFS3/blob/main/docs/FEATURES.md). Changes: [CHANGELOG.md](https://github.com/Buyukcaglar/NFS3/blob/main/CHANGELOG.md).\n\nBy Onur BUYUKCAGLAR, with Anthropic Claude AI assistance.\n",
+    "assets": [
+      {
+        "name": "NFS3-v1.4.0-PS3-NFS300001-nodata.pkg",
+        "size": 3927552,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.4.0/NFS3-v1.4.0-PS3-NFS300001-nodata.pkg",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFS3-v1.4.0-PSVita-nodata.vpk",
+        "size": 5089854,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.4.0/NFS3-v1.4.0-PSVita-nodata.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "NFS3-v1.4.0-Windows-x64.zip",
+        "size": 7271120,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.4.0/NFS3-v1.4.0-Windows-x64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "README-PS3.txt",
+        "size": 3539,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.4.0/README-PS3.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "README-PSVita.txt",
+        "size": 2768,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.4.0/README-PSVita.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 458,
+        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.4.0/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "Buyukcaglar",
+    "homebrew_name": "Need for Speed III: Hot Pursuit",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-nfs3/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
+    "homebrew_long_description": "A native port of **Need for Speed III: Hot Pursuit** (1998) with the community **Modern Patch v1.6.1**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
+    "homebrew_id": "nfs3",
+    "homebrew_authors": [
+      "buyukcaglar"
+    ],
+    "homebrew_version": "1.3.9",
+    "catalog_apps": [
+      {
+        "id": "nfs3",
+        "name": "Need for Speed III: Hot Pursuit",
+        "icon": "https://archive.org/download/psvitaalive-nfs3/icon0.png",
+        "category": "ports",
+        "description": "Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
+        "long_description": "A native port of **Need for Speed III: Hot Pursuit** (1998) with the community **Modern Patch v1.6.1**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
+        "version": "1.3.9",
+        "version_date": "2026-12-25",
+        "author_ids": [
+          "buyukcaglar"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Buyukcaglar/NFS3"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-nfs3/nfs3%20v1.3.9.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.3.9 → release v1.4.0",
+    "catalog_version": "1.3.9",
+    "archive_current_link": "https://archive.org/download/psvitaalive-nfs3/nfs3%20v1.3.9.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
     "repo": "Gavwalsh15/Vita_Auto",
     "release_id": "505451342",
     "tag": "v0.2.3",
@@ -729,6 +1739,147 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 00.36",
     "catalog_version": "00.36",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "marcolaux/openfuel",
+    "release_id": "505194352",
+    "tag": "1.0.1",
+    "name": "OpenFUEL 1.0.1",
+    "url": "https://github.com/marcolaux/openfuel/releases/tag/1.0.1",
+    "published": "2026-12-31T10:39:31Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "**OpenFUEL 1.0.1** plays *FUEL*, the open-world off-road racing game of 2009, on a PlayStation Vita. It reads the files of your own copy of the PC game. **There are no game files in here: you need the PC game.**\n\n## New in 1.0.1\n\n- **The ramps of the first career race are solid.** In 1.0 the car drove straight through them and through much of the scenery beside them. Most other career races had a few objects like that, and they are solid now too. Thanks to the player who reported it.\n- **L + START changes the camera view,** and the picture of the console in the options now says so.\n\nNothing else has changed. **To update,** install the new VPK over the old one; the game files and your saved game stay as they are. Both were tested in the Vita3K emulator, not on a PS Vita yet.\n\n## What you need\n\n- Your own installed copy of FUEL for PC\n- A PS Vita with homebrew (HENkaku / Ensō) and VitaShell\n- About 4.5 GB free on the memory card (5.3 GB for the version with music)\n\n## Installing\n\n1. Copy everything in the folder of the installed PC game to `ux0:data/fuel` on the Vita.\n2. Install **one** of the two VPKs below with VitaShell.\n3. Start FUEL. If something is missing, the game says what and where it goes.\n\nThe guide, step by step: [Installing](https://github.com/marcolaux/openfuel/blob/main/docs/INSTALL.md)\n\n## Which file\n\n| File | What it is |\n|---|---|\n| `openfuel-vita-1.0.1.vpk` | the game, 10 MB |\n| `openfuel-vita-1.0.1-with-music.vpk` | the same program with the procedural music written for this port, 350 MB |\n| `freeride_proc.pack`, `race_motor.pack`, `race_diesel.pack`, `race_longroad.pack` | that music as single files, to add to the small version later: copy them to `ux0:data/fuel/MUSIC/` |\n| `ffmpeg-7.1.1.tar.xz` | the source of the FFmpeg parts in the VPKs, as their licence asks. Not needed to play |\n| `SHA256SUMS.txt` | the checksums of all these files |\n\nYou hear the original music of your PC copy unless you choose another under Options > Audio > MUSIC.\n\n## What to expect\n\n- Career races, challenges and free ride in the whole world of the game, with its menus, films and trophies. No online play.\n- The goal is 30 pictures a second. All 72 career races were measured on a console and reach 29.3 or more on average; heavy moments can be slower for a second.\n- What is missing or not right yet: [the list](https://github.com/marcolaux/openfuel/blob/main/docs/KNOWN_ISSUES.md)\n\nOnly one edition of the PC game has been tried.\n\n## Licences\n\nThe code is under the MIT licence. Compiled shader programs and the home screen pictures belong to the rights holders of FUEL. The procedural music is CC0. FFmpeg is under the LGPL 2.1 or later. Everything else that is in the package: [NOTICE](https://github.com/marcolaux/openfuel/blob/main/NOTICE)\n\nOpenFUEL is a fan project and is not affiliated with Asobo Studio or Codemasters. Please own the game.\n",
+    "assets": [
+      {
+        "name": "ffmpeg-7.1.1.tar.xz",
+        "size": 11019500,
+        "download_url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/ffmpeg-7.1.1.tar.xz",
+        "content_type": "application/x-xz"
+      },
+      {
+        "name": "freeride_proc.pack",
+        "size": 37489280,
+        "download_url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/freeride_proc.pack",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "openfuel-vita-1.0.1-with-music.vpk",
+        "size": 350560510,
+        "download_url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/openfuel-vita-1.0.1-with-music.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "openfuel-vita-1.0.1.vpk",
+        "size": 10069412,
+        "download_url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/openfuel-vita-1.0.1.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "race_diesel.pack",
+        "size": 144332800,
+        "download_url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/race_diesel.pack",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "race_longroad.pack",
+        "size": 105284096,
+        "download_url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/race_longroad.pack",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "race_motor.pack",
+        "size": 126050304,
+        "download_url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/race_motor.pack",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 612,
+        "download_url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "marcolaux",
+    "homebrew_name": "OpenFUEL",
+    "homebrew_icon": "https://raw.githubusercontent.com/marcolaux/openfuel/main/data/livearea/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Open-source native PS Vita reimplementation of FUEL (2009), the open-world off-road racing game.",
+    "homebrew_long_description": "OpenFUEL is an open-source native reimplementation of FUEL (Asobo Studio / Codemasters, 2009) for the PlayStation Vita.\n\nWHAT WORKS\n- The whole open world streamed from the PC game files, with day and night, rain, snow, storms and lightning\n- Career races, challenges and free ride against computer drivers, with the game's vehicles, handling and visible damage (no online play)\n- The game's menus, Bink intro/zone films, localised texts and trophies\n- Music: original PC music (default), procedural music written for this port (included in the larger VPK), or your own audio files (MP3, AAC, M4A, OGG, OPUS, FLAC, WAV)\n- Targets 30 FPS (29.8 FPS average across all 72 career races measured on a real PS Vita), with Quality and Performance display modes\n- Precompiled shader programs are bundled in the VPK so libshacccg.suprx is not needed for the tested PC edition\n\nTWO VPK OPTIONS\n- VPK (10 MB): everything except the optional procedural music\n- VPK (with procedural music) (350 MB): the same program plus the CC0 procedural free-ride and race music packs\n\nPLEASE KNOW\n- PC saves cannot be used; you start a new save on the Vita\n\nUnofficial fan project, not affiliated with Asobo Studio, Codemasters or Sony.",
+    "homebrew_id": "openfuel",
+    "homebrew_authors": [
+      "marcolaux"
+    ],
+    "homebrew_version": "1.0.1",
+    "catalog_apps": [
+      {
+        "id": "openfuel",
+        "name": "OpenFUEL",
+        "icon": "https://raw.githubusercontent.com/marcolaux/openfuel/main/data/livearea/icon0.png",
+        "category": "ports",
+        "description": "Open-source native PS Vita reimplementation of FUEL (2009), the open-world off-road racing game.",
+        "long_description": "OpenFUEL is an open-source native reimplementation of FUEL (Asobo Studio / Codemasters, 2009) for the PlayStation Vita.\n\nWHAT WORKS\n- The whole open world streamed from the PC game files, with day and night, rain, snow, storms and lightning\n- Career races, challenges and free ride against computer drivers, with the game's vehicles, handling and visible damage (no online play)\n- The game's menus, Bink intro/zone films, localised texts and trophies\n- Music: original PC music (default), procedural music written for this port (included in the larger VPK), or your own audio files (MP3, AAC, M4A, OGG, OPUS, FLAC, WAV)\n- Targets 30 FPS (29.8 FPS average across all 72 career races measured on a real PS Vita), with Quality and Performance display modes\n- Precompiled shader programs are bundled in the VPK so libshacccg.suprx is not needed for the tested PC edition\n\nTWO VPK OPTIONS\n- VPK (10 MB): everything except the optional procedural music\n- VPK (with procedural music) (350 MB): the same program plus the CC0 procedural free-ride and race music packs\n\nPLEASE KNOW\n- PC saves cannot be used; you start a new save on the Vita\n\nUnofficial fan project, not affiliated with Asobo Studio, Codemasters or Sony.",
+        "version": "1.0.1",
+        "version_date": "2026-12-31",
+        "author_ids": [
+          "marcolaux"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/openfuel-vita-1.0.1.vpk",
+            "size": 10069412,
+            "recommended": true
+          },
+          {
+            "type": "Download",
+            "name": "VPK (with procedural music)",
+            "url": "https://github.com/marcolaux/openfuel/releases/download/1.0.1/openfuel-vita-1.0.1-with-music.vpk",
+            "size": 350560510,
+            "recommended": false
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/fuel_2009/FUEL.zip",
+            "size": 3671804712,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "FUEL"
+            ]
+          },
+          {
+            "type": "Official Website",
+            "name": "Website",
+            "url": "https://marcolaux.github.io/openfuel/"
+          },
+          {
+            "type": "Documentation",
+            "name": "Installation guide",
+            "url": "https://github.com/marcolaux/openfuel/blob/main/docs/INSTALL.md"
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/marcolaux/openfuel"
+          },
+          {
+            "type": "Issues",
+            "name": "Report a bug",
+            "url": "https://github.com/marcolaux/openfuel/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive 1.0.1",
+    "catalog_version": "1.0.1",
     "archive_current_link": "",
     "archive_media_item": "",
     "backup_status": "missing",
@@ -2100,72 +3251,6 @@
   },
   {
     "platform": "github",
-    "repo": "klNuno/spotivita",
-    "release_id": "504560303",
-    "tag": "v0.2.0",
-    "name": "Spotivita v0.2.0",
-    "url": "https://github.com/klNuno/spotivita/releases/tag/v0.2.0",
-    "published": "2026-12-30T21:49:57Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- feat: add code sign-in, queue, lyrics and Aero on Vita ([e563f198](https://github.com/klNuno/spotivita/commit/e563f19873997854847b1d8f34b3f927e6de969a))\n- perf: draw less, stream reliably, sharper covers \\(#2\\) ([25dbdd45](https://github.com/klNuno/spotivita/commit/25dbdd45b4c32fef235075c08e1f2fae7da6afc8))\n- docs: new project page with a filmed tour \\(#3\\) ([5eea940e](https://github.com/klNuno/spotivita/commit/5eea940e745960a553269dc502d5322e31309a19))\n- feat: new Aero theme, rear touch pad and steadier songs \\(#5\\) ([b6273076](https://github.com/klNuno/spotivita/commit/b62730760a92a39b8f67668561f6256caafa3f25))\n- fix: stop a jump at the first lost chunk \\(#6\\) ([2af68250](https://github.com/klNuno/spotivita/commit/2af68250823b3305485a2cddef01d30e23ac1990))\n- test: accept the gxm error of newer Vita3K builds \\(#7\\) ([b2f96cbf](https://github.com/klNuno/spotivita/commit/b2f96cbf77f139463a7e9f950a63a432d45fb9a1))\n- feat: add to queue, play from a lyric line, light theme \\(#8\\) ([17565ed2](https://github.com/klNuno/spotivita/commit/17565ed216c76691b1a9c809a3bc0098d3398c66))\n- test: run a script on the console without a network \\(#9\\) ([a1982bc1](https://github.com/klNuno/spotivita/commit/a1982bc1125563f7516f09917a47478c5fc23650))\n- feat: a rear touch pad that is easier to trigger, and a new logo \\(#10\\) ([251c568c](https://github.com/klNuno/spotivita/commit/251c568c4f914118f3d7f90c4246a0e03dc8d7b6))\n- chore: version 0.2.0 \\(#4\\) ([362d365a](https://github.com/klNuno/spotivita/commit/362d365aa273c3be4ef37fc20e025eb94c8ebb17))\n",
-    "assets": [
-      {
-        "name": "spotivita.vpk",
-        "size": 3205045,
-        "download_url": "https://github.com/klNuno/spotivita/releases/download/v0.2.0/spotivita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "Spotivita",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-spotivita-spotivita/icon0.png",
-    "homebrew_category": "emulators",
-    "homebrew_description": "Spotify player for the PS Vita: your playlists, search, playback and Spotify Connect. Fork of cspot_vita.",
-    "homebrew_long_description": "A Spotify player for the PS Vita. Open your playlists, search, browse artists and albums, and play it all on the console. Your phone can also pick the Vita as a speaker from the Spotify app.",
-    "homebrew_id": "spotivita",
-    "homebrew_authors": [
-      "klnuno"
-    ],
-    "homebrew_version": "0.2.0",
-    "catalog_apps": [
-      {
-        "id": "spotivita",
-        "name": "Spotivita",
-        "icon": "https://archive.org/download/psvitaalive-spotivita-spotivita/icon0.png",
-        "category": "emulators",
-        "description": "Spotify player for the PS Vita: your playlists, search, playback and Spotify Connect. Fork of cspot_vita.",
-        "long_description": "A Spotify player for the PS Vita. Open your playlists, search, browse artists and albums, and play it all on the console. Your phone can also pick the Vita as a speaker from the Spotify app.",
-        "version": "0.2.0",
-        "version_date": "2026-12-30",
-        "author_ids": [
-          "klnuno"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/klNuno/spotivita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-spotivita-spotivita/spotivita%20v0.2.0.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.2.0",
-    "catalog_version": "0.2.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-spotivita-spotivita/spotivita%20v0.2.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "Tolstovku/recettear-vita",
     "release_id": "504445821",
     "tag": "v1.1",
@@ -3329,132 +4414,6 @@
   },
   {
     "platform": "github",
-    "repo": "Anezium/MikuPan-PSVita",
-    "release_id": "504199432",
-    "tag": "v2.3.0",
-    "name": "Project Zero (Fatal Frame) for PS Vita — v2.3.0 (EU)",
-    "url": "https://github.com/Anezium/MikuPan-PSVita/releases/tag/v2.3.0",
-    "published": "2026-12-30T16:26:03Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## Project Zero EU 2.3.0\n\n- **Real-time in-game cutscenes fixed at full 1.0× speed:** resolves the bug where real-time 3D cutscenes (`ev_wrk.movie_on == 4`) dropped to half-speed slow motion in both **30 FPS** and **60 FPS (Experimental)** modes. Cutscenes now run at full 60 simulation ticks/s with isolated pacing (`0x100`), disabled 30 FPS single-tick backoff during voiced scenes, cross-fade capture prediction, preserved mirror/cloth/MIME state on hidden ticks, and synchronized subtitles/audio. Verified on retail PS Vita hardware (Prologue scenes `0020` and `0022`: locked `30.0 FPS` × `2.00 ticks/frame`, `4.317 s` measured subtitle duration vs `4.333 s` theoretical, `work_avg = 10.7–12.0 ms`, `fs_backoff=0`, `0` crashes / `0` new dumps).\n- **Simplified Chinese UI & in-game text (`Settings → Special → Simplified Chinese`):**\n  - Port menus (title, options, save/load, save point, data setup, mode select) switch immediately to Simplified Chinese using an embedded AGPL-3.0 translation catalog (`zh-Hans.po`, based on [kasumi-ko/MikuPan-SimplifiedChinese](https://github.com/kasumi-ko/MikuPan-SimplifiedChinese)) and a subsetted SIL OFL 1.1 CJK fallback font (`LXGW WenKai Medium`).\n  - In-game dialogue, documents, item names/descriptions, maps, control-strip captions, aligned Yes/No choice dialogs (`是` / `不是`), and puzzle prompts render in crisp 20×20 Hanzi glyphs from `ChineseText.bin` (**零zero[简][汉化测试版][非高汉化团]** `SLPS-25074` fan translation) after restarting. Voices and timed subtitles remain unchanged; enabling Simplified Chinese automatically disables Japanese Text and vice versa.\n- **Automatic first-launch `ChineseText.bin` install (one-time `02.30` delivery):** `Project-Zero-EU-25th.vpk` embeds `ChineseText.bin` (`642 943` bytes) inside `eboot.bin` and atomically writes + SHA-256 verifies `ux0:data/MikuPan/ChineseText.bin` on first launch if missing, leaving any existing player files untouched and never switching language automatically. Future releases (`02.31+`) retire the embedded installer while preserving the installed file.\n- **Full `v1.1.0`–`v2.2.0` OTA compatibility preserved:** the release VPK keeps the exact `Project-Zero-EU-25th.vpk` filename and **102-file** inventory (`zh-Hans.po`, `LXGWWenKai-Medium-Subset.ttf`, and the `02.30` `ChineseText.bin` seed are compressed inside `eboot.bin`, with `MIKUPAN_RW_PIN=0x819C0000`).\n\n## Updating\n\n- **From `v1.1.0`–`v2.2.0`:** accept the update from the title screen with the built-in auto-updater. Launch once so `ChineseText.bin` is installed automatically; saves, photo albums, settings, Xbox costumes, and `JapaneseText.bin` are kept untouched. To use Simplified Chinese, enable **Settings → Special → Simplified Chinese**, leave Settings, and restart.\n- **From `v1.00 Beta`:** install `Project-Zero-EU-25th.vpk` once over your existing bubble with VitaShell. Do not delete the bubble.\n\n## New installations\n\nPrepare the data from your own European PS2 copy (`SLES-50821`) with `VitaDataKit-EU-v2.3.0.zip` (which now also includes `make_chinese_text.py` and `--chinese` / `--chinese-text-only`). `INSTALL.md` has the steps in French and English.\n\nThe matching GNU AGPL-3.0 source is in `Project-Zero-EU-v2.3.0-Source.zip` (no disc text included). Check downloads against `SHA256SUMS.txt`.\n\nThanks to wagrenier and the Mikompilation team for [MikuPan](https://github.com/Mikompilation/MikuPan), **非高汉化团** for the **零zero[简][汉化测试版][非高汉化团]** PS2 Simplified Chinese fan translation, [kasumi-ko](https://github.com/kasumi-ko/MikuPan-SimplifiedChinese) for the AGPL-3.0 Simplified Chinese UI base, and the LXGW WenKai project for the SIL OFL 1.1 CJK font.\n",
-    "assets": [
-      {
-        "name": "INSTALL.md",
-        "size": 8114,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.3.0/INSTALL.md",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "Project-Zero-EU-25th.vpk",
-        "size": 12177468,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.3.0/Project-Zero-EU-25th.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "Project-Zero-EU-v2.3.0-Source.zip",
-        "size": 15734199,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.3.0/Project-Zero-EU-v2.3.0-Source.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 360,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.3.0/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "VitaDataKit-EU-v2.3.0.zip",
-        "size": 724901,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.3.0/VitaDataKit-EU-v2.3.0.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "Anezium",
-    "homebrew_name": "Project Zero (Fatal Frame)",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this native 960 × 544 PS Vita port of the European PS2 game.",
-    "homebrew_long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis native PS Vita port runs at 960 × 544 via a custom SCE GXM renderer (71 precompiled shaders) with full MikuPan v1.0.0+ parity, locked 30 FPS across all Story chapters and Battle Mode stages, runtime 3D resolution scaling, GPU-accelerated FMVs, optional gyro aiming, an experimental 60 FPS mode, and an in-game auto-updater.\n\nChoose English, French, German, Italian or Spanish at startup. With the full EU + JP data pack, you can also enable Japanese voices, Japanese cutscenes, and original PS2 Japanese game text while keeping menus or subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
-    "homebrew_id": "project-zero",
-    "homebrew_authors": [
-      "anezium"
-    ],
-    "homebrew_version": "2.3.0",
-    "catalog_apps": [
-      {
-        "id": "project-zero",
-        "name": "Project Zero (Fatal Frame)",
-        "icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
-        "category": "ports",
-        "description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this native 960 × 544 PS Vita port of the European PS2 game.",
-        "long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis native PS Vita port runs at 960 × 544 via a custom SCE GXM renderer (71 precompiled shaders) with full MikuPan v1.0.0+ parity, locked 30 FPS across all Story chapters and Battle Mode stages, runtime 3D resolution scaling, GPU-accelerated FMVs, optional gyro aiming, an experimental 60 FPS mode, and an in-game auto-updater.\n\nChoose English, French, German, Italian or Spanish at startup. With the full EU + JP data pack, you can also enable Japanese voices, Japanese cutscenes, and original PS2 Japanese game text while keeping menus or subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
-        "version": "2.3.0",
-        "version_date": "2026-12-30",
-        "author_ids": [
-          "anezium"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v2.3.0.vpk",
-            "size": 12177468,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "EU + JP + JP Text (ATM.rip)",
-            "url": "https://atm.rip/99495dd3ad09d583c449619eb9c9306e.zip",
-            "size": 4554159503,
-            "extract_path": "ux0:data/MikuPan/",
-            "installed_paths": [
-              "MikuPan"
-            ]
-          },
-          {
-            "type": "Game Files",
-            "name": "EU + JP + JP Text (Linx)",
-            "url": "https://linx.sny.sh/selif/psv-project-zero-data.zip",
-            "size": 4554159503,
-            "extract_path": "ux0:data/MikuPan/",
-            "installed_paths": [
-              "MikuPan"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Anezium/MikuPan-PSVita"
-          },
-          {
-            "type": "Documentation",
-            "name": "Installation guide",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/blob/v2.0.0/README.md#installation--updating"
-          },
-          {
-            "type": "Other",
-            "name": "VitaDataKit for PC and Mac",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.0.0/VitaDataKit-EU-v2.0.0.zip"
-          },
-          {
-            "type": "Issues",
-            "name": "Report a bug",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/issues"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 2.3.0",
-    "catalog_version": "2.3.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v2.3.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "LeZergan/mcsm-vita",
     "release_id": "504190692",
     "tag": "v2.0",
@@ -4583,140 +5542,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "GrapheneCt/CapUnlocker",
-    "release_id": "503342251",
-    "tag": "v1.5",
-    "name": "v1.5",
-    "url": "https://github.com/GrapheneCt/CapUnlocker/releases/tag/v1.5",
-    "published": "2026-12-30T02:49:54Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Added DMR and GPU limit removal",
-    "assets": [
-      {
-        "name": "CapUnlocker.skprx",
-        "size": 7370,
-        "download_url": "https://github.com/GrapheneCt/CapUnlocker/releases/download/v1.5/CapUnlocker.skprx",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "GrapheneCt",
-    "homebrew_name": "Pokemon HeartGold",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/media_808001f784b442c5db59a71e7c793d45c0828a1223d418209451cadc306c9685.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon HeartGold.",
-    "homebrew_long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon HeartGold (PKMNHG001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores, LiveArea dynamic language switching (EN/ES/FR), Fulldex pause menu, RetroAchievements, Action Replay cheats, Display filters, and 60 FPS Companion HUD.",
-    "homebrew_id": "pokemon-heartgold-vita",
-    "homebrew_authors": [
-      "arfatnaik0"
-    ],
-    "homebrew_version": "1.0.0",
-    "catalog_apps": [
-      {
-        "id": "pokemon-heartgold-vita",
-        "name": "Pokemon HeartGold",
-        "icon": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/media_808001f784b442c5db59a71e7c793d45c0828a1223d418209451cadc306c9685.png",
-        "category": "ports",
-        "description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon HeartGold.",
-        "long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon HeartGold (PKMNHG001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores, LiveArea dynamic language switching (EN/ES/FR), Fulldex pause menu, RetroAchievements, Action Replay cheats, Display filters, and 60 FPS Companion HUD.",
-        "version": "1.0.0",
-        "version_date": "2026-12-14",
-        "author_ids": [
-          "arfatnaik0"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/pokemon-heartgold-vita%20v1.0.0.vpk",
-            "size": 70856158,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/pokemon-soul-silver-data/PKMNHG-data-v1.0.0.zip",
-            "size": 182427247,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "PKMNHG"
-            ]
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Recommended)",
-            "url": "https://github.com/GrapheneCt/CapUnlocker/releases/download/v1.4/CapUnlocker.skprx",
-            "size": 5256,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": false
-          },
-          {
-            "type": "Repository",
-            "name": "Source",
-            "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita"
-          }
-        ]
-      },
-      {
-        "id": "pokemon-soulsilver-vita",
-        "name": "Pokemon SoulSilver",
-        "icon": "https://archive.org/download/psvitaalive-pokemon-soulsilver-vita/media_b7f299c39e5b5cc037c1f7481014d479febe6a232940165c5a609be7213aa344.png",
-        "category": "ports",
-        "description": "Native single-screen 16:9 widescreen PS Vita port of Pokemon SoulSilver.",
-        "long_description": "Native-speed single-screen 16:9 widescreen (960x544) PlayStation Vita port of Pokemon SoulSilver (PKMNSS001), powered by static AOT ARMv5->ARMv7-A recompilation, native ARM7 HLE, PlayStation button prompts, hardware-accelerated vitaGL (SGX543MP4+) 3D rendering across all 4 Vita CPU cores, LiveArea dynamic language switching (EN/ES/FR), Fulldex pause menu, RetroAchievements, Action Replay cheats, Display filters, and 60 FPS Companion HUD.",
-        "version": "1.0.0",
-        "version_date": "2026-12-14",
-        "author_ids": [
-          "arfatnaik0"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-pokemon-soulsilver-vita/pokemon-soulsilver-vita%20v1.0.0.vpk",
-            "size": 70875840,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/pokemon-soul-silver-data/PKMNSS-data-v1.0.0.zip",
-            "size": 182430513,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "PKMNSS"
-            ]
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Recommended)",
-            "url": "https://github.com/GrapheneCt/CapUnlocker/releases/download/v1.4/CapUnlocker.skprx",
-            "size": 5256,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": false
-          },
-          {
-            "type": "Repository",
-            "name": "Source",
-            "url": "https://github.com/Arfatnaik0/CLN-Pokemon-HGSS-PSvita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 1.0.0 → release v1.5 · Revisión manual: release sin VPK",
-    "catalog_version": "1.0.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-pokemon-heartgold-vita/pokemon-heartgold-vita%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "outdated",
-    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
   },
   {
     "platform": "github",
@@ -6476,7 +7301,7 @@
           {
             "type": "Game Files",
             "name": "Game Files",
-            "url": "https://archive.org/download/extreme-racers_202612/extreme_racers.exe",
+            "url": "https://archive.org/download/extreme_racers_202612/extreme_racers.zip",
             "size": 41751216,
             "extract_path": "ux0:data/ExtremeRacers/",
             "installed_paths": [
@@ -6732,75 +7557,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "bytesilence/sw-racer-vita",
-    "release_id": "500983023",
-    "tag": "v0.9.0-beta.3",
-    "name": "0.9.0-beta.3",
-    "url": "https://github.com/bytesilence/sw-racer-vita/releases/tag/v0.9.0-beta.3",
-    "published": "2026-12-28T14:21:25Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "Third public beta of the unofficial PS Vita port of *Star Wars Episode I: Racer* (GOG PC version).\n\n**This version fixes a crash at the start of a race.** It was rare and depended on chance at the start of the game, so a\nrestart usually helped. beta.1 and beta.2 have it too, please update.\n\n**No game files and no ready-made VPK are included.** One command builds the VPK from your own copy of the game, see\n[Building the VPK](https://github.com/bytesilence/sw-racer-vita#building-the-vpk).\n\n**Updating:** run `git pull` and `sh release/build_all.sh`, then install the new VPK over the old one. Game data and\nsaves stay on the Vita. Details are in [Updating](https://github.com/bytesilence/sw-racer-vita#updating).\n\nEverything else is the same as in\n[0.9.0-beta.2](https://github.com/bytesilence/sw-racer-vita/releases/tag/v0.9.0-beta.2), which made loading, menus and races\nmuch faster and brought the one-command build.\n\n**Known issues** and the next **milestones** are in the\n[README](https://github.com/bytesilence/sw-racer-vita#known-issues). Multiplayer is not supported yet.\n\n**Made with AI.** The code, the tools and the documentation were written with AI coding assistants (OpenAI Codex, then\nClaude by Anthropic). The maintainer directed the work and tested it on real PS Vita hardware.\n\nBug reports are welcome: please attach the newest log from `ux0:data/SW_RACER/logs/`.\n\nThis is a fan project. It is not affiliated with or endorsed by Lucasfilm, LucasArts, Disney, Aspyr or GOG.\n",
-    "assets": [],
-    "author": "bytesilence",
-    "no_stable_release": true,
-    "homebrew_name": "Star Wars Episode I: Racer",
-    "homebrew_icon": "https://raw.githubusercontent.com/bytesilence/sw-racer-vita/main/release/artwork/icon-512.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Unofficial PS Vita port of the GOG PC version with full widescreen at 960x544 and about 30-40 fps in races. No game files or VPK included; build the VPK yourself from your own copy.",
-    "homebrew_long_description": "Unofficial PS Vita port of the Windows PC version of Star Wars Episode I: Racer (1999). It runs the original game executable from your own GOG copy.\n\n- Fully playable single player with full widescreen at 960x544 and the full draw distance of the PC version.\n- About 30-40 fps in races on a Vita at maximum clocks with PSVshell (500 MHz CPU), for example about 42 fps on Boonta Training Course and 35 fps on Spice Mine Run.\n- Not a source port: most of the game code is statically recompiled from x86 to ARM ahead of time, the rest runs in an x86 emulator (Unicorn), and the most expensive paths (transforms, lighting, clipping, collision, drawing) are rewritten natively for the Vita.\n- DirectDraw, Direct3D and DirectSound reimplemented on top of vitaGL. Game logic, 3D scene, rendering and helper work run on separate CPU cores.\n\nBETA (0.9.0-beta.3): some screens outside races are still slow and a few graphics bugs are known, see Known issues in the README. Multiplayer is not supported.\n\nNO GAME FILES OR VPK ARE INCLUDED. The VPK contains code translated from the game's executable, so it is not distributed. Build your own VPK from your own copy of the game with one command, release/build_all.sh (Docker on macOS, Linux or Windows with WSL 2). It finds the game, builds the VPK and prepares the SW_RACER folder for ux0:data/. The listed size is the size of the built VPK; the game data needs about 500 MB more.\n\nMade with AI coding assistants (OpenAI Codex, then Claude by Anthropic). The maintainer directed the work and tested it on real PS Vita hardware.",
-    "homebrew_id": "sw-racer-vita",
-    "homebrew_authors": [
-      "bytesilence"
-    ],
-    "homebrew_version": "0.9.0-beta.3",
-    "catalog_apps": [
-      {
-        "id": "sw-racer-vita",
-        "name": "Star Wars Episode I: Racer",
-        "icon": "https://raw.githubusercontent.com/bytesilence/sw-racer-vita/main/release/artwork/icon-512.png",
-        "category": "ports",
-        "description": "Unofficial PS Vita port of the GOG PC version with full widescreen at 960x544 and about 30-40 fps in races. No game files or VPK included; build the VPK yourself from your own copy.",
-        "long_description": "Unofficial PS Vita port of the Windows PC version of Star Wars Episode I: Racer (1999). It runs the original game executable from your own GOG copy.\n\n- Fully playable single player with full widescreen at 960x544 and the full draw distance of the PC version.\n- About 30-40 fps in races on a Vita at maximum clocks with PSVshell (500 MHz CPU), for example about 42 fps on Boonta Training Course and 35 fps on Spice Mine Run.\n- Not a source port: most of the game code is statically recompiled from x86 to ARM ahead of time, the rest runs in an x86 emulator (Unicorn), and the most expensive paths (transforms, lighting, clipping, collision, drawing) are rewritten natively for the Vita.\n- DirectDraw, Direct3D and DirectSound reimplemented on top of vitaGL. Game logic, 3D scene, rendering and helper work run on separate CPU cores.\n\nBETA (0.9.0-beta.3): some screens outside races are still slow and a few graphics bugs are known, see Known issues in the README. Multiplayer is not supported.\n\nNO GAME FILES OR VPK ARE INCLUDED. The VPK contains code translated from the game's executable, so it is not distributed. Build your own VPK from your own copy of the game with one command, release/build_all.sh (Docker on macOS, Linux or Windows with WSL 2). It finds the game, builds the VPK and prepares the SW_RACER folder for ux0:data/. The listed size is the size of the built VPK; the game data needs about 500 MB more.\n\nMade with AI coding assistants (OpenAI Codex, then Claude by Anthropic). The maintainer directed the work and tested it on real PS Vita hardware.",
-        "version": "0.9.0-beta.3",
-        "version_date": "2026-12-28",
-        "author_ids": [
-          "bytesilence"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/bytesilence/sw-racer-vita"
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/bytesilence/sw-racer-vita/releases/tag/v0.9.0-beta.3"
-          },
-          {
-            "type": "Documentation",
-            "name": "Build Guide",
-            "url": "https://github.com/bytesilence/sw-racer-vita#building-the-vpk"
-          },
-          {
-            "type": "Issues",
-            "name": "Issues",
-            "url": "https://github.com/bytesilence/sw-racer-vita/issues"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.9.0-beta.3",
-    "catalog_version": "0.9.0-beta.3",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "No se puede identificar una única descarga principal"
   },
   {
     "platform": "github",
@@ -8162,104 +8918,6 @@
     "archive_media_item": "",
     "backup_status": "review",
     "backup_detail": "No se puede identificar una única descarga principal"
-  },
-  {
-    "platform": "github",
-    "repo": "sabaudaniel/Area51-vita",
-    "release_id": "499702428",
-    "tag": "v1.3",
-    "name": "Area51-vita v1.3",
-    "url": "https://github.com/sabaudaniel/Area51-vita/releases/tag/v1.3",
-    "published": "2026-12-27T15:33:06Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**No more invisible enemies or black walls, steadier controls and controller vibration.**\r\n\r\n**Picture**\r\n- **Invisible enemies:** in long sessions, enemies and other objects could stop being drawn, most often after turning into a mutant. The memory for shaders was full. It is now four times as large.\r\n- **Black walls:** walls no longer turn black or disappear when shots explode near them, such as the ricochets of the BBG-11 Meson Autorifle.\r\n\r\n**Controls**\r\n- **Stray grenades:** the rear touchpad no longer does anything, and touches along the very top edge of the screen are ignored. On the Vita, grenades are thrown only from the top right corner of the screen. The touch corners keep their size.\r\n- **Aiming:** holding L, or L2 on a controller, now counts as one press. The sights no longer spam aim down sight inputs on toggle aim mode. \r\n- **DualShock 4 on a Vita (ds4vita):** the touch corners are now off while you use the controller, so the controllers touchpad no longer throws grenades. Press L or R on the Vita to swap back to vita controls with touch functionality restored. \r\n\r\n**Controller vibration**\r\n- Vibration is now enabled on DualShock 3 and DualShock 4 controllers for **PS TV players**. It follows the xbox original rumble values. I could not test it on a PS TV, so please tell me how it works for you.\r\n- Vibration does not work through ds4vita or ds3vita plugins, as these plugins do not pass the controllers vibration values onto the vita.\r\n\r\n**Fewer short pauses**\r\n- **Fuller shader cache:** the prepared cache in `Area51-Vita-Data.zip` has over 30 more shaders that come up during play, and the outdated ones are gone.\r\n- Shaders made while you play are now saved straight away, so the same one is not made again next time.\r\n\r\n**Readme**\r\n- The controls table now lists weapon switching, the mutant form and its attacks, and the objective.\r\n\r\n**How to update**\r\n- **Install the new `Area51-Vita.vpk` over the old one.** That's all you need. Your game data and saves stay as they are.\r\n- **Optional, But Highly Recommended:** for fewer short pauses, copy `data/area51/shadercache/pack.bin` from `Area51-Vita-Data.zip` to `ux0:data/area51/shadercache/` and replace the old file. Skip this if you have already played a lot.\r\n\r\n| Download | What it is |\r\n|---|---|\r\n| `Area51-Vita.vpk` | The game program. Install it with VitaShell. |\r\n| `Area51-Vita-Data.zip` | The setup tool for your own disc image, the `data` folder and a prepared shader cache. |\r\n\r\n**No game files are included.** You need your own Xbox (USA) disc image of *Area 51*.\r\n\r\n**Required on the Vita:** CapUnlocker and `libshacccg.suprx`. PSVshell at 500 MHz is highly recommended.\r\n\r\nPlease follow [How to install](https://github.com/sabaudaniel/Area51-vita#how-to-install). If something goes wrong, open an [issue](https://github.com/sabaudaniel/Area51-vita/issues) and attach `ux0:data/area51/log.txt`.\r\n\r\n",
-    "assets": [
-      {
-        "name": "Area51-Vita-Data.zip",
-        "size": 96270,
-        "download_url": "https://github.com/sabaudaniel/Area51-vita/releases/download/v1.3/Area51-Vita-Data.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "Area51-Vita.vpk",
-        "size": 2699109,
-        "download_url": "https://github.com/sabaudaniel/Area51-vita/releases/download/v1.3/Area51-Vita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "sabaudaniel",
-    "homebrew_name": "Area 51",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-area-51-area51gam/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Native PS Vita port of Area 51 (Midway, 2005), the sci-fi shooter set inside the secret base. Needs your own Xbox (USA) disc image.",
-    "homebrew_long_description": "Native PS Vita port of Area 51 (Midway, 2005), based on the source code released by ProjectDreamland. The original game code runs natively on the Vita, with a new platform layer and renderer written for its hardware. It is not an emulator.\n\nYou are Ethan Cole, a HAZMAT specialist sent into Area 51 when a viral outbreak locks the base down.\n\nFeatures\n- New sceGxm renderer at the native 960x544.\n- 60 FPS, with an optional 30 FPS cap. Expect some slowdown in heavy fights.\n- The original Xbox effects: per-pixel lighting, reflections, dynamic shadows, fog, heat shimmer, glow and the mutant vision modes.\n- Full stereo sound, with music, speech and all cutscenes.\n- Remastered controls for the Vita and for controllers, with a toggle for the original button layout.\n- Campaign saves and a custom LiveArea.\n\nSetup\n1. Install CapUnlocker and libshacccg.suprx, then reboot.\n2. Install the VPK.\n3. On a PC, extract Area51-Vita-Data.zip and drag your own Xbox (USA) disc image onto setup\\setup.cmd. This prepares the game files and the cutscenes.\n4. Copy the data folder to ux0: and merge it with yours.\nThe full steps are in the README of the GitHub page.\n\nKnown issues\n- Heavy fights can drop below 60 FPS.\n- Split Screen and Online are not available yet.\n- There are no subtitles. The original game has no text for its speech.\n\nNo game files are included. This is an unofficial, non-commercial fan project, made with AI assistance and play-tested on a real Vita.\n\nCredits: Midway Studios Austin for the game, ProjectDreamland and its contributors for the source code, the VitaSDK contributors, GrapheneCt for CapUnlocker, and Ariel from the Vita Nuova Discord for the LiveArea artwork.",
-    "homebrew_id": "area-51",
-    "homebrew_authors": [
-      "sabaudaniel"
-    ],
-    "homebrew_version": "1.3",
-    "catalog_apps": [
-      {
-        "id": "area-51",
-        "name": "Area 51",
-        "icon": "https://archive.org/download/psvitaalive-area-51-area51gam/icon0.png",
-        "category": "ports",
-        "description": "Native PS Vita port of Area 51 (Midway, 2005), the sci-fi shooter set inside the secret base. Needs your own Xbox (USA) disc image.",
-        "long_description": "Native PS Vita port of Area 51 (Midway, 2005), based on the source code released by ProjectDreamland. The original game code runs natively on the Vita, with a new platform layer and renderer written for its hardware. It is not an emulator.\n\nYou are Ethan Cole, a HAZMAT specialist sent into Area 51 when a viral outbreak locks the base down.\n\nFeatures\n- New sceGxm renderer at the native 960x544.\n- 60 FPS, with an optional 30 FPS cap. Expect some slowdown in heavy fights.\n- The original Xbox effects: per-pixel lighting, reflections, dynamic shadows, fog, heat shimmer, glow and the mutant vision modes.\n- Full stereo sound, with music, speech and all cutscenes.\n- Remastered controls for the Vita and for controllers, with a toggle for the original button layout.\n- Campaign saves and a custom LiveArea.\n\nSetup\n1. Install CapUnlocker and libshacccg.suprx, then reboot.\n2. Install the VPK.\n3. On a PC, extract Area51-Vita-Data.zip and drag your own Xbox (USA) disc image onto setup\\setup.cmd. This prepares the game files and the cutscenes.\n4. Copy the data folder to ux0: and merge it with yours.\nThe full steps are in the README of the GitHub page.\n\nKnown issues\n- Heavy fights can drop below 60 FPS.\n- Split Screen and Online are not available yet.\n- There are no subtitles. The original game has no text for its speech.\n\nNo game files are included. This is an unofficial, non-commercial fan project, made with AI assistance and play-tested on a real Vita.\n\nCredits: Midway Studios Austin for the game, ProjectDreamland and its contributors for the source code, the VitaSDK contributors, GrapheneCt for CapUnlocker, and Ariel from the Vita Nuova Discord for the LiveArea artwork.",
-        "version": "1.3",
-        "version_date": "2026-12-27",
-        "author_ids": [
-          "sabaudaniel"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-area-51-area51gam/area-51%20v1.3.vpk",
-            "size": 2699109,
-            "recommended": true
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Required)",
-            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
-            "size": 5222,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": true
-          },
-          {
-            "type": "Other",
-            "name": "Setup tool and shader cache (extract on a PC)",
-            "url": "https://github.com/sabaudaniel/Area51-vita/releases/download/v1.3/Area51-Vita-Data.zip"
-          },
-          {
-            "type": "Documentation",
-            "name": "How to install",
-            "url": "https://github.com/sabaudaniel/Area51-vita#how-to-install"
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/sabaudaniel/Area51-vita"
-          },
-          {
-            "type": "Issues",
-            "name": "Report a problem",
-            "url": "https://github.com/sabaudaniel/Area51-vita/issues"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.3",
-    "catalog_version": "1.3",
-    "archive_current_link": "https://archive.org/download/psvitaalive-area-51-area51gam/area-51%20v1.3.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -11349,102 +12007,6 @@
   },
   {
     "platform": "github",
-    "repo": "Buyukcaglar/NFS3",
-    "release_id": "497537085",
-    "tag": "v1.3.9",
-    "name": "NFS3 v1.3.9: rev lights, Controllers screen with a shifter",
-    "url": "https://github.com/Buyukcaglar/NFS3/releases/tag/v1.3.9",
-    "published": "2026-12-25T17:06:00Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# NFS3 v1.3.9: rev lights, Controllers screen with a shifter\n\nv1.3.9 of the native port of **Need for Speed III: Hot Pursuit**, with the Modern Patch v1.6.1, for\n**Windows, PlayStation 3 and PS Vita**. It installs over earlier versions and keeps the game files and saves.\n\n**The downloads contain no game data. You need your own copy of the game** (a PC disc) and the free\n[Modern Patch v1.6.1 by VEG](https://veg.by/en/projects/nfs3/). Each release file comes with a guide\nto making the game folder.\n\n## New\n\n- **Rev lights** ([#26](https://github.com/Buyukcaglar/NFS3/issues/26), Windows): the rev lights of a\n  Logitech G27, G29 or G923 (PlayStation version) follow the engine speed. They come on one after the\n  other; the last one lights where the game's own digital rev counter changes colour, its hint to shift\n  up, and near the limiter they all flash. They work with a manual or automatic gearbox and go out in the\n  pause menu. `wheel_lights = 0` in `USER\\port.txt` leaves them off. The G923's Xbox version uses another\n  protocol and isn't supported. Tested with a simulated wheel, not yet with a real one.\n\n## Fixed\n\n- **Controllers screen with a shifter** ([#28](https://github.com/Buyukcaglar/NFS3/issues/28), Windows):\n  the screen no longer hangs when it is opened with an H-shifter's lever in gear, or with any other wheel\n  or joystick button held. \"Enter new control\" ignores the gear the lever is already in and takes the one\n  it is moved to.\n\nThe changes are for Windows; the PS3 and PS Vita versions are released to keep the versions\ntogether.\n\n## Known issue\n\n- **Online play through nfs3.xyz:** since 2026-12-04 the nfs3.xyz lobby admits only its own web page,\n  so this port can't join its rooms. LAN play between all ports works.\n\n## Files\n\n| File | What it is |\n|---|---|\n| `NFS3-v1.3.9-Windows-x64.zip` | `NFS3/`: `nfs3.exe` with its DLLs, `README.txt`, `LICENSE.txt`, `THIRD_PARTY_NOTICES.md`, `LICENSES/`, `recomplauncher.json`, `import_disc.py` |\n| `NFS3-v1.3.9-PS3-NFS300001-nodata.pkg` | the PS3 package (title ID NFS300001) without the game files; installs over earlier versions. Guide: `README-PS3.txt` |\n| `NFS3-v1.3.9-PSVita-nodata.vpk` | the PS Vita package (title ID NFS300001) without the game files; installs over earlier versions. Guide: `README-PSVita.txt` |\n| `SHA256SUMS.txt` | SHA-256 of every file |\n\nFull feature list: [FEATURES.md](https://github.com/Buyukcaglar/NFS3/blob/main/docs/FEATURES.md). Changes: [CHANGELOG.md](https://github.com/Buyukcaglar/NFS3/blob/main/CHANGELOG.md).\n\nBy Onur BUYUKCAGLAR, with Anthropic Claude AI assistance.\n",
-    "assets": [
-      {
-        "name": "NFS3-v1.3.9-PS3-NFS300001-nodata.pkg",
-        "size": 3924864,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.9/NFS3-v1.3.9-PS3-NFS300001-nodata.pkg",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFS3-v1.3.9-PSVita-nodata.vpk",
-        "size": 5086675,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.9/NFS3-v1.3.9-PSVita-nodata.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFS3-v1.3.9-Windows-x64.zip",
-        "size": 7264772,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.9/NFS3-v1.3.9-Windows-x64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "README-PS3.txt",
-        "size": 3259,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.9/README-PS3.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "README-PSVita.txt",
-        "size": 2768,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.9/README-PSVita.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 458,
-        "download_url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.9/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ],
-    "author": "Buyukcaglar",
-    "homebrew_name": "Need for Speed III: Hot Pursuit",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-nfs3/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
-    "homebrew_long_description": "A native port of **Need for Speed III: Hot Pursuit** (1998) with the community **Modern Patch v1.6.1**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
-    "homebrew_id": "nfs3",
-    "homebrew_authors": [
-      "buyukcaglar"
-    ],
-    "homebrew_version": "1.3.9",
-    "catalog_apps": [
-      {
-        "id": "nfs3",
-        "name": "Need for Speed III: Hot Pursuit",
-        "icon": "https://archive.org/download/psvitaalive-nfs3/icon0.png",
-        "category": "ports",
-        "description": "Need for Speed III: Hot Pursuit native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
-        "long_description": "A native port of **Need for Speed III: Hot Pursuit** (1998) with the community **Modern Patch v1.6.1**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
-        "version": "1.3.9",
-        "version_date": "2026-12-25",
-        "author_ids": [
-          "buyukcaglar"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Buyukcaglar/NFS3"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-nfs3/nfs3%20v1.3.9.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.3.9",
-    "catalog_version": "1.3.9",
-    "archive_current_link": "https://archive.org/download/psvitaalive-nfs3/nfs3%20v1.3.9.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "Paxrisen/z-vita",
     "release_id": "497529510",
     "tag": "1.0",
@@ -11514,102 +12076,6 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "Buyukcaglar/nfs4",
-    "release_id": "497480127",
-    "tag": "v1.0.4",
-    "name": "NFS4 v1.0.4: H-shifters on Windows",
-    "url": "https://github.com/Buyukcaglar/nfs4/releases/tag/v1.0.4",
-    "published": "2026-12-25T15:59:12Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# NFS4 v1.0.4: H-shifters on Windows\n\nv1.0.4 of the native port of **Need for Speed: High Stakes** (Road Challenge in Europe), with the Modern\nPatch v0.1.0, for **Windows, PlayStation 3 and PS Vita**. It installs over any earlier version and keeps the game files and\nsaves.\n\n**The downloads contain no game data. You need your own copy of the game** (a PC disc) and the free\nModern Patch v0.1.0 by VEG ([veg.by](https://veg.by)). Each release file comes with a guide to making the\ngame folder.\n\n## New and fixed\n\n- **H-shifters** (Windows, [#6](https://github.com/Buyukcaglar/nfs4/issues/6)): with Transmission on Manual\n  the car follows the shifter's lever, reverse included. Logitech's shifter on a G29 or G923 (PlayStation\n  version) is found by itself; for others, list the shifter's buttons as `wheel_gears` in `USER\\port.txt`\n  (see `README.txt`). Tested with a simulated wheel so far, not yet with a real shifter.\n- **Controllers screen** (Windows): it no longer hangs when opened with a shifter in gear or another button of\n  a wheel or joystick held down, and a new control can be chosen meanwhile.\n- The PS3 and PS Vita programs play the same as in v1.0.3; only the version number is new.\n\n## Files\n\n| Platform | File | Guide |\n|---|---|---|\n| Windows (10 or later, 64-bit) | `NFS4-v1.0.4-Windows-x64.zip` | `README.txt` inside |\n| PS3 (CFW or HEN) | `NFS4-v1.0.4-PS3-NFS400001-nodata.pkg` | `README-PS3.txt` |\n| PS Vita (HENkaku/Ensō) | `NFS4-v1.0.4-PSVita-nodata.vpk` | `README-PSVita.txt` |\n\n`SHA256SUMS.txt` has the checksums. Changes: [CHANGELOG.md](https://github.com/Buyukcaglar/nfs4/blob/main/CHANGELOG.md).\n\nNeed for Speed: High Stakes is © Electronic Arts. This project is unaffiliated with Electronic Arts.\n",
-    "assets": [
-      {
-        "name": "NFS4-v1.0.4-PS3-NFS400001-nodata.pkg",
-        "size": 4534160,
-        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.4/NFS4-v1.0.4-PS3-NFS400001-nodata.pkg",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFS4-v1.0.4-PSVita-nodata.vpk",
-        "size": 4589616,
-        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.4/NFS4-v1.0.4-PSVita-nodata.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFS4-v1.0.4-Windows-x64.zip",
-        "size": 7776988,
-        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.4/NFS4-v1.0.4-Windows-x64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "README-PS3.txt",
-        "size": 2620,
-        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.4/README-PS3.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "README-PSVita.txt",
-        "size": 2515,
-        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.4/README-PSVita.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 458,
-        "download_url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.4/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ],
-    "author": "Buyukcaglar",
-    "homebrew_name": "Need for Speed: High Stakes",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-nfs4-nfs400001/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Need for Speed: High Stakes native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
-    "homebrew_long_description": "A native port of **Need for Speed: High Stakes** (1999; Road Challenge in Europe) with the community Modern Patch v0.1.0**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
-    "homebrew_id": "nfs4",
-    "homebrew_authors": [
-      "buyukcaglar"
-    ],
-    "homebrew_version": "1.0.4",
-    "catalog_apps": [
-      {
-        "id": "nfs4",
-        "name": "Need for Speed: High Stakes",
-        "icon": "https://archive.org/download/psvitaalive-nfs4-nfs400001/icon0.png",
-        "category": "ports",
-        "description": "Need for Speed: High Stakes native port for PS3, PS Vita and Windows (static recompilation; bring your own game)",
-        "long_description": "A native port of **Need for Speed: High Stakes** (1999; Road Challenge in Europe) with the community Modern Patch v0.1.0**, for **PlayStation 3**, **PS Vita** and **Windows**. The game program is translated to C by this project's own static recompiler. It runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
-        "version": "1.0.4",
-        "version_date": "2026-12-25",
-        "author_ids": [
-          "buyukcaglar"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Buyukcaglar/nfs4"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-nfs4-nfs400001/nfs4%20v1.0.4.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.4",
-    "catalog_version": "1.0.4",
-    "archive_current_link": "https://archive.org/download/psvitaalive-nfs4-nfs400001/nfs4%20v1.0.4.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -11823,102 +12289,6 @@
     "catalog_update_detail": "PSVitaAlive 1.2.4",
     "catalog_version": "1.2.4",
     "archive_current_link": "https://archive.org/download/psvitaalive-chaos-legion-vita-port/chaos-legion-vita-port%20v1.2.4.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Buyukcaglar/nfspu",
-    "release_id": "497351845",
-    "tag": "v1.0.3",
-    "name": "NFSPU v1.0.3: wheels and controllers stay in the list after a race",
-    "url": "https://github.com/Buyukcaglar/nfspu/releases/tag/v1.0.3",
-    "published": "2026-12-25T13:27:57Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# NFSPU v1.0.3 — release notes (2026-12-25)\n\nA fix release of the native port of **Need for Speed: Porsche Unleashed** (*Porsche 2000*) with\n**Verok's unofficial patch v1.0.6**, for Windows, PlayStation 3 and PS Vita. Verok is the patch's original\nauthor and owner. It installs over the earlier versions and keeps the game files and saves.\n\nThe release files contain no game data and none of the patch's files: you need your own copy of the game\n(a PC disc) and Verok's patch v1.0.6. The README of each file says how to make the game folder.\n\n## Fixed\n\n- **Wheel or controller missing after a race** ([#7](https://github.com/Buyukcaglar/nfspu/issues/7), all platforms):\n  after a race the wheel or controller was gone from the list in the Controllers menu, and on Windows\n  \"Keyboard\" was selected instead. It now stays in the list, with its controls.\n- **Clicks lost in the menus** ([#7](https://github.com/Buyukcaglar/nfspu/issues/7), Windows): some mouse clicks did nothing, so\n  changing a control could take several clicks.\n\n## Changed\n\n- **Force feedback in a crash** ([#7](https://github.com/Buyukcaglar/nfspu/issues/7), wheels on Windows and PS3): a hit from the side now\n  pushes the wheel to one side, as the game asks. Before, it was a short vibration.\n- The log file now shows the game's force feedback levels and, on Windows, any force the wheel refuses.\n\n## Known\n\n- **Windows:** on a Logitech G923, the road grip and engine forces were reported missing\n  ([#7](https://github.com/Buyukcaglar/nfspu/issues/7)). The cause is not found yet. The game's force feedback page starts at 50% for\n  the total strength and for each force, so a quarter arrives: higher levels there make them stronger.\n- **PS3:** opening some menu pages (options, controllers) can stop the picture for up to about 2 seconds.\n- **PS Vita:** the small map in the race shows the car but not the road, as in the earlier versions.\n\n## Tested\n\nOn Windows (with a simulated wheel), a PS3 and a PS Vita: the Controllers menu after a race. On both\nconsoles also two races in a row. The changed force feedback was not tried on a real wheel.\n\n## Files\n\n| File | For |\n|---|---|\n| `NFSPU-v1.0.3-Windows-x64.zip` | Windows 10 or later, 64-bit, OpenGL 2.1 |\n| `NFSPU-v1.0.3-PS3-NFSPU0001-nodata.pkg` (+ `README-PS3.txt`) | PS3 with CFW or HEN |\n| `NFSPU-v1.0.3-PSVita-nodata.vpk` (+ `README-PSVita.txt`) | PS Vita or PS TV with HENkaku/Ensō |\n| `SHA256SUMS.txt` | checksums of the files above |\n\nFull list of features: [FEATURES.md](https://github.com/Buyukcaglar/nfspu/blob/main/docs/FEATURES.md).\n",
-    "assets": [
-      {
-        "name": "NFSPU-v1.0.3-PS3-NFSPU0001-nodata.pkg",
-        "size": 5163312,
-        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.3/NFSPU-v1.0.3-PS3-NFSPU0001-nodata.pkg",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFSPU-v1.0.3-PSVita-nodata.vpk",
-        "size": 5926355,
-        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.3/NFSPU-v1.0.3-PSVita-nodata.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "NFSPU-v1.0.3-Windows-x64.zip",
-        "size": 9524726,
-        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.3/NFSPU-v1.0.3-Windows-x64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "README-PS3.txt",
-        "size": 3321,
-        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.3/README-PS3.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "README-PSVita.txt",
-        "size": 2633,
-        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.3/README-PSVita.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 461,
-        "download_url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.3/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ],
-    "author": "Buyukcaglar",
-    "homebrew_name": "Need for Speed: Porsche Unleashed",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-nfspu-nfspu0001/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Need for Speed: Porsche Unleashed (with Verok's patch v1.0.6) native port for Windows, PS3 and PS Vita (static recompilation; bring your own game)",
-    "homebrew_long_description": "A native port of **Need for Speed: Porsche Unleashed** (2000, *Porsche 2000* in Europe) with Verok's unofficial patch v1.0.6**, for **Windows**, **PlayStation 3** and **PS Vita**. The game program, as Verok's patch makes it, is translated to C by this project's own static recompiler and runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
-    "homebrew_id": "nfspu",
-    "homebrew_authors": [
-      "buyukcaglar"
-    ],
-    "homebrew_version": "1.0.3",
-    "catalog_apps": [
-      {
-        "id": "nfspu",
-        "name": "Need for Speed: Porsche Unleashed",
-        "icon": "https://archive.org/download/psvitaalive-nfspu-nfspu0001/icon0.png",
-        "category": "ports",
-        "description": "Need for Speed: Porsche Unleashed (with Verok's patch v1.0.6) native port for Windows, PS3 and PS Vita (static recompilation; bring your own game)",
-        "long_description": "A native port of **Need for Speed: Porsche Unleashed** (2000, *Porsche 2000* in Europe) with Verok's unofficial patch v1.0.6**, for **Windows**, **PlayStation 3** and **PS Vita**. The game program, as Verok's patch makes it, is translated to C by this project's own static recompiler and runs natively with its own renderer, sound and controls. There is no emulator and no Windows compatibility layer.",
-        "version": "1.0.3",
-        "version_date": "2026-12-25",
-        "author_ids": [
-          "buyukcaglar"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Buyukcaglar/nfspu"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-nfspu-nfspu0001/nfspu%20v1.0.3.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.3",
-    "catalog_version": "1.0.3",
-    "archive_current_link": "https://archive.org/download/psvitaalive-nfspu-nfspu0001/nfspu%20v1.0.3.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -12427,192 +12797,6 @@
     "archive_media_item": "",
     "backup_status": "outdated",
     "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
-  },
-  {
-    "platform": "github",
-    "repo": "axelei/fjones",
-    "release_id": "497177202",
-    "tag": "0.7.1",
-    "name": "Frankie Jones 3D 0.7.1: visible switches and better bots",
-    "url": "https://github.com/axelei/fjones/releases/tag/0.7.1",
-    "published": "2026-12-25T09:54:53Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "**Frankie Jones 3D 0.7.1** fixes what players ran into first: levers you couldn't see, a yellow card you couldn't get, and bots that got in the way of lifts.\n\n**[Play it in your browser](https://axelei.github.io/fjones/)**, get it from [itch.io](https://axelei.itch.io/fjones), or pick your system below.\n\n> **Network games:** the protocol changed, so everyone in a game needs 0.7.1.\n\n## Fixes\n\n- **Switches you can see:** many levers and buttons sat on ledges too low to show them. They are raised or moved, on 18 maps.\n- **Level 4:** the yellow card can be had again (the lever on the way to it was invisible).\n- **Co-op bots** follow you through doors and lifts, and no longer hold a lift up by standing in it.\n- **Frankie's lines** are now heard by guests in network games, not only by the host.\n\n## Downloads\n\n| System | File |\n|---|---|\n| Windows | `windows.zip` |\n| Linux (x86-64 / ARM64) | `linux.AppImage` / `linux-arm64.AppImage` |\n| macOS (Apple Silicon) | `macos-arm64.tar.gz` ([how to open it](https://github.com/axelei/fjones#opening-it-on-macos)) |\n| FreeBSD | `freebsd.tar.gz` |\n| MS-DOS (486, Pentium, 386) | `dos-486dx.zip`, `dos-pentium.zip`, `dos-386.zip` |\n| Android | `android.apk` (sideload) |\n| Nintendo Switch | `switch.zip` |\n| Nintendo Wii / GameCube | `wii.zip` / `gamecube.zip` |\n| Nintendo 3DS | `3ds.zip` (Homebrew Launcher), `3ds-cia.zip` (installable) |\n| Sega Dreamcast | `dreamcast.zip` |\n| Sony PS4 (untested) | `ps4.pkg` |\n| Sony PS3 / PSP / PS Vita | `ps3.zip` / `psp.zip` / `vita.vpk` |\n| Web, to host yourself | `web.zip` |\n\n`glide-source.zip` is the source of the 3dfx drivers shipped with the DOS builds; you don't need it to play.\n\nInstallation notes are in the [README](https://github.com/axelei/fjones#download-and-play).\n\n## How well it has been tried\n\nFor this release, every level was loaded and run on Windows and on an emulated 8 MB 486. The Switch and Android versions have been tried on real hardware, in earlier releases. The Wii, GameCube, Dreamcast, PS3, PSP, Vita and 3DS versions have only run in emulators, and macOS and FreeBSD builds have not been run by anyone yet. **The PS4 version has never been run at all**, on a console or an emulator: it may not even start. Reports are very welcome in the [issues](https://github.com/axelei/fjones/issues).\n\n**Full changelog:** https://github.com/axelei/fjones/compare/0.7.0...0.7.1\n",
-    "assets": [
-      {
-        "name": "fjones-0.7.1-3ds-cia.zip",
-        "size": 11187618,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-3ds-cia.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-3ds.zip",
-        "size": 10848009,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-3ds.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-android.apk",
-        "size": 35829063,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-android.apk",
-        "content_type": "application/vnd.android.package-archive"
-      },
-      {
-        "name": "fjones-0.7.1-dos-386.zip",
-        "size": 10568797,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-dos-386.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-dos-486dx.zip",
-        "size": 10859364,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-dos-486dx.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-dos-pentium.zip",
-        "size": 10863264,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-dos-pentium.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-dreamcast.zip",
-        "size": 14036588,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-dreamcast.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-freebsd.tar.gz",
-        "size": 17393887,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-freebsd.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "fjones-0.7.1-gamecube.zip",
-        "size": 10700163,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-gamecube.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-glide-source.zip",
-        "size": 4961271,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-glide-source.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-linux-arm64.AppImage",
-        "size": 17926664,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-linux-arm64.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "fjones-0.7.1-linux.AppImage",
-        "size": 18082296,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-linux.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "fjones-0.7.1-macos-arm64.tar.gz",
-        "size": 17280677,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-macos-arm64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "fjones-0.7.1-ps3.zip",
-        "size": 26932555,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-ps3.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-ps4.pkg",
-        "size": 30277632,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-ps4.pkg",
-        "content_type": "application/x-xar"
-      },
-      {
-        "name": "fjones-0.7.1-psp.zip",
-        "size": 11316738,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-psp.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-switch.zip",
-        "size": 16185734,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-switch.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-vita.vpk",
-        "size": 17063588,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-vita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "fjones-0.7.1-web.zip",
-        "size": 16219253,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-web.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-wii.zip",
-        "size": 16301712,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-wii.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "fjones-0.7.1-windows.zip",
-        "size": 17194150,
-        "download_url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-windows.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "Frankie Jones 3D",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/fjones/c71856eb79d28a3af74747ec842e7d5530e42de6943fe221db0f2926cdd73007.png",
-    "homebrew_category": "networking",
-    "homebrew_description": "Frankie Jones 3D",
-    "homebrew_long_description": "Frankie Jones 3D** is a first-person 3D game in 320x200 and 256 colors for MS-DOS, Windows, Linux (x86-64 and ARM64), macOS, FreeBSD, the web browser, Android, and the PSP, PS Vita and Nintendo 3DS, with a Doom-style BSP software renderer. The target machine is a 486DX with 8 MB of RAM and VLB graphics. In the code, files and executables it goes by the short name `fjones` (`FJONES.EXE` on DOS).",
-    "homebrew_id": "fjones",
-    "homebrew_authors": [
-      "axelei"
-    ],
-    "homebrew_version": "0.7.1",
-    "catalog_apps": [
-      {
-        "id": "fjones",
-        "name": "Frankie Jones 3D",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/fjones/c71856eb79d28a3af74747ec842e7d5530e42de6943fe221db0f2926cdd73007.png",
-        "category": "networking",
-        "description": "Frankie Jones 3D",
-        "long_description": "Frankie Jones 3D** is a first-person 3D game in 320x200 and 256 colors for MS-DOS, Windows, Linux (x86-64 and ARM64), macOS, FreeBSD, the web browser, Android, and the PSP, PS Vita and Nintendo 3DS, with a Doom-style BSP software renderer. The target machine is a 486DX with 8 MB of RAM and VLB graphics. In the code, files and executables it goes by the short name `fjones` (`FJONES.EXE` on DOS).",
-        "version": "0.7.1",
-        "version_date": "2026-12-25",
-        "author_ids": [
-          "axelei"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/axelei/fjones"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/axelei/fjones/releases/download/0.7.1/fjones-0.7.1-vita.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.7.1",
-    "catalog_version": "0.7.1",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -43862,294 +44046,6 @@
     "catalog_update_detail": "PSVitaAlive 1.0.0",
     "catalog_version": "1.0.0",
     "archive_current_link": "https://archive.org/download/psvitaalive-real-soccer-2010-vita/real-soccer-2010-vita%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "MetalSyntax/Real-Soccer-2009-vita",
-    "release_id": "440614705",
-    "tag": "v1.0.0",
-    "name": "Real Soccer 2009 (PS Vita) — Beta Release v1.0",
-    "url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/tag/v1.0.0",
-    "published": "2026-11-10T16:28:31Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Real Soccer 2009 (PS Vita) — Beta Release v1.0\n\nFirst public release of the native iOS **Mach-O loader** port of *Real Soccer 2009* (Gameloft, iPhone) for the PlayStation Vita. On real hardware the game boots to the menus and matches can be played (~25 fps in a match), with music, sound effects and physical controls.\n\n---\n\n## 📦 Release Package Contents\n\n1. **`realsoccer09.vpk`** (v01.00): PlayStation Vita application package with the Mach-O loader, Objective-C runtime, vitaGL renderer, OpenAL/AudioQueue audio layer and physical input handling.\n2. **`rebase.bin`**: the **13,219** absolute pointers of the executable that must be moved to the load address.\n3. **`binds.bin`**: the **835** import slots (305 symbols) of the executable and the Apple framework symbol each one calls.\n4. **`nib.txt`**: `MainWindow.nib` precompiled to text (class and outlet names only).\n5. **`controls.txt`**: button → touch mapping, editable over FTP.\n\nNone of these files contain game code or assets.\n\n---\n\n## 🛠️ What are rebase.bin and binds.bin?\n\n`RF09` is a non-PIE armv6 executable linked at a fixed address and without relocations. The loader maps it at `0x98000000`; `rebase.bin` lists the words that hold absolute addresses and must be moved to the new base, and `binds.bin` maps each import slot to the loader's native implementation. Both are generated from your own executable with `tools/ios_prep.py` (run by `tools/stage_data.sh`) and only match **Real Soccer 2009 1.5.7**.\n\n---\n\n## 🚀 Player Installation Guide\n\n1. **PS Vita requirements**:\n   - Custom Firmware (**Enso 3.60 / 3.65** recommended).\n   - `kubridge.skprx` under `*KERNEL` in `ur0:tai/config.txt`.\n   - `libshacccg.suprx` in `ur0:data/` (obtainable via **ShaRKBR33D**).\n\n2. **Game assets**:\n   - Extract `Payload/RF09.app/` from your decrypted iOS **1.5.7** `.ipa` (FairPlay `cryptid 0`).\n   - Convert its seven `.m4a` music tracks to `.ogg` with the same name (otherwise there is no music):\n     ```bash\n     for f in RF09.app/*.m4a; do ffmpeg -i \"$f\" -vn -ac 2 -c:a vorbis -strict -2 -q:a 5 \"${f%.*}.ogg\"; done\n     ```\n   - Layout:\n     ```text\n     ux0:data/realsoccer09/\n     ├── game_app/      (contents of RF09.app + the .ogg files)\n     ├── rebase.bin     (from this release)\n     ├── binds.bin      (from this release)\n     ├── nib.txt        (from this release)\n     ├── controls.txt   (from this release)\n     ├── Documents/     (created on first launch, save games)\n     └── logs/          (created on first launch)\n     ```\n\n3. **Install the VPK**: transfer and install `realsoccer09.vpk` with VitaShell.\n\n---\n\n## 🎮 Controls\n\n| PS Vita Input | Action |\n| :--- | :--- |\n| **Front Touchscreen** | iPhone touch screen (menus, HUD) |\n| **Left Stick / D-Pad** | Move the player (virtual pad) and phone tilt |\n| **Cross (✖)** | B — shoot |\n| **Square (◼)** | A — pass |\n| **Circle (●)** | Back |\n| **Triangle (▲)** | Top-right match button |\n| **Start** | Tap the screen center |\n| **Select + Start (hold 2 s)** | Rotate the picture |\n\nTouch points can be edited in `ux0:data/realsoccer09/controls.txt`.\n\n---\n\n## 📋 Changelog (v1.0)\n\n- **Loader**: Mach-O loader + Objective-C runtime shared with the other iOS ports → **13,219** rebase words, **835** import slots, all resolved.\n- **Rebase**: 12-byte symbol stubs, allocation sizes, GL enums and zlib tables were rebased as pointers (crash in the first constructor, `bad_alloc` in `GameInit`, `inflate` failures, white textures) → `ios_prep.py` classifies literals by use.\n- **Matches**: black screen when entering a match → own 128-level matrix stacks and fixed `AudioFileStream` for `m_match_intro`.\n- **Audio**: sound effects reloaded endlessly (`alGetError` without a context) and errors when pausing → fixed; OGG music with a 64 KB read buffer.\n- **Controls**: virtual pad on the left stick with a 0.35 radial dead zone (stick drift was blocking real touches).\n\n---\n\n## ⚠️ Known Issues\n\n- Short hitch when entering the pause menu (audio fix included in this build, not yet confirmed on console).\n- Some match scenes drop below 25 fps.\n- GameKit multiplayer, \"More games\" and Gameloft Live are disabled.\n- No trophies yet.\n",
-    "assets": [
-      {
-        "name": "binds.bin",
-        "size": 30065,
-        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/binds.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "controls.txt",
-        "size": 584,
-        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/controls.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "nib.txt",
-        "size": 152,
-        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/nib.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "realsoccer09.vpk",
-        "size": 1724096,
-        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/realsoccer09.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "rebase.bin",
-        "size": 52884,
-        "download_url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita/releases/download/v1.0.0/rebase.bin",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "MetalSyntax",
-    "homebrew_name": "Real Soccer 2009",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-real-soccer-2009-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "iOS to PS Vita port of Real Soccer 2009",
-    "homebrew_long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Real Soccer 2009* (iOS v1.5.7, originally developed by",
-    "homebrew_id": "real-soccer-2009-vita",
-    "homebrew_authors": [
-      "metalsyntax"
-    ],
-    "homebrew_version": "1.0.0",
-    "catalog_apps": [
-      {
-        "id": "real-soccer-2009-vita",
-        "name": "Real Soccer 2009",
-        "icon": "https://archive.org/download/psvitaalive-real-soccer-2009-vita/icon0.png",
-        "category": "ports",
-        "description": "iOS to PS Vita port of Real Soccer 2009",
-        "long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Real Soccer 2009* (iOS v1.5.7, originally developed by",
-        "version": "1.0.0",
-        "version_date": "2026-11-10",
-        "author_ids": [
-          "metalsyntax"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/MetalSyntax/Real-Soccer-2009-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-real-soccer-2009-vita/real-soccer-2009-vita%20v1.0.0.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/psvitaalive-real-soccer-2009-vita/23%20-%20Real-Soccer-2009%201.5.7%20-%20Game%20Files%20for%20PSVA.zip",
-            "size": 87183628,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "realsoccer09"
-            ]
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.0",
-    "catalog_version": "1.0.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-real-soccer-2009-vita/real-soccer-2009-vita%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "MetalSyntax/Ferrari-GT-Evolution-vita",
-    "release_id": "440614607",
-    "tag": "v1.0.0",
-    "name": "Ferrari GT: Evolution (PS Vita) — Beta Release v1.0",
-    "url": "https://github.com/MetalSyntax/Ferrari-GT-Evolution-vita/releases/tag/v1.0.0",
-    "published": "2026-11-10T16:28:25Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Ferrari GT: Evolution (PS Vita) — Beta Release v1.0\n\nFirst public release of the native iOS **Mach-O loader** port of *Ferrari GT: Evolution* (Gameloft, iPhone) for the PlayStation Vita. On real hardware the game boots, goes through the menus and profile creation, and races can be played at ~30 fps, with music, sound effects and touch/button input.\n\n---\n\n## 📦 Release Package Contents\n\n1. **`ferrarigt.vpk`** (v01.00): PlayStation Vita application package with the Mach-O loader, Objective-C/UIKit runtime, vitaGL renderer, OpenAL/AudioQueue audio layer and touch/button input.\n2. **`rebase.bin`**: the **20,448** absolute pointers of the executable that must be moved to the load address.\n3. **`binds.bin`**: the **665** import slots (345 symbols) of the executable and the Apple framework symbol each one calls.\n4. **`controls.txt`**: button → touch mapping, editable over FTP.\n\nNone of these files contain game code or assets.\n\n---\n\n## 🛠️ What are rebase.bin and binds.bin?\n\n`Ferrari` is a non-PIE armv6 executable linked at a fixed address and without relocations. The loader maps it at `0x98000000`; `rebase.bin` lists the words that hold absolute addresses and must be moved to the new base, and `binds.bin` maps each import slot to the loader's native implementation. Both are generated from your own executable with `tools/ios_prep.py` (run by `tools/stage_data.sh`) and only match **Ferrari GT: Evolution 1.3.4**.\n\n---\n\n## 🚀 Player Installation Guide\n\n1. **PS Vita requirements**:\n   - Custom Firmware (**Enso 3.60 / 3.65** recommended).\n   - `kubridge.skprx` under `*KERNEL` in `ur0:tai/config.txt`.\n   - `libshacccg.suprx` in `ur0:data/` (obtainable via **ShaRKBR33D**).\n\n2. **Game assets**:\n   - Extract `Payload/Ferrari.app/` from your decrypted iOS **1.3.4** `.ipa` (FairPlay `cryptid 0`).\n   - Convert its `.m4a` music tracks to `.ogg` with the same name (otherwise there is no music):\n     ```bash\n     for f in Ferrari.app/*.m4a; do ffmpeg -i \"$f\" -vn -ac 2 -c:a vorbis -strict -2 -q:a 5 \"${f%.*}.ogg\"; done\n     ```\n   - Layout:\n     ```text\n     ux0:data/ferrarigt/\n     ├── game_app/      (contents of Ferrari.app + the .ogg files)\n     ├── rebase.bin     (from this release)\n     ├── binds.bin      (from this release)\n     ├── controls.txt   (from this release)\n     ├── Documents/     (created on first launch, save games)\n     └── logs/          (created on first launch)\n     ```\n\n3. **Install the VPK**: transfer and install `ferrarigt.vpk` with VitaShell.\n\n---\n\n## 🎮 Controls\n\n| PS Vita Input | Action |\n| :--- | :--- |\n| **Front Touchscreen** | iPhone touch screen (menus, HUD) |\n| **Left Stick** | Phone tilt (steering) |\n| **Cross (✖)** | Left softkey / \"Yes\" |\n| **Circle (●)** | Right softkey / \"No\" |\n| **Square (◼)** | Top-right button |\n| **Start** | Tap the screen center |\n| **Select + Start (hold 2 s)** | Rotate the picture |\n\nTouch points can be edited in `ux0:data/ferrarigt/controls.txt`. Profile names are typed with the system keyboard (tap the text field).\n\n---\n\n## 📋 Changelog (v1.0)\n\n- **Loader**: Mach-O loader + Objective-C/UIKit runtime shared with the other iOS ports → **20,448** rebase words, **665** import slots, all resolved.\n- **Rebase**: zlib tables, `usleep` values, GL enums (`GL_VERTEX_ARRAY`) and `__TEXT,__const` tables (sine/sqrt tables, animations) were rebased as pointers (black/white screen, frozen AI, broken camera) → `ios_prep.py` classifies literals by use.\n- **CPU**: \"Undefined instruction\" in `CMatrix::RotateZ` (VFP short vectors) → handled.\n- **Intro**: deadlock in the intro video flow → video skipped, game continues to the menus.\n- **Input**: touch release reported at (-1,-1) and text fields swallowing all touches → fixed; profile screen shown upright with `sceImeDialog` keyboard.\n- **Performance**: `GL_FIXED` conversion took 98 % of a race frame (1.6 fps) → optimized; the game's 46 ms frame limiter lowered to 32 ms → ~30 fps in races.\n\n---\n\n## ⚠️ Known Issues\n\n- About once a minute the race drops to 11–15 fps for ~5 s (game CPU, not rendering).\n- The frame limiter was lowered for 30 fps; if races feel too fast, please report it.\n- Debug logging is still enabled in this build.\n- Intro video is skipped.\n- \"More games\" and Gameloft Live are disabled.\n- No trophies yet.\n",
-    "assets": [
-      {
-        "name": "binds.bin",
-        "size": 20296,
-        "download_url": "https://github.com/MetalSyntax/Ferrari-GT-Evolution-vita/releases/download/v1.0.0/binds.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "controls.txt",
-        "size": 446,
-        "download_url": "https://github.com/MetalSyntax/Ferrari-GT-Evolution-vita/releases/download/v1.0.0/controls.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "ferrarigt.vpk",
-        "size": 1697324,
-        "download_url": "https://github.com/MetalSyntax/Ferrari-GT-Evolution-vita/releases/download/v1.0.0/ferrarigt.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "rebase.bin",
-        "size": 81800,
-        "download_url": "https://github.com/MetalSyntax/Ferrari-GT-Evolution-vita/releases/download/v1.0.0/rebase.bin",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "MetalSyntax",
-    "homebrew_name": "Ferrari GT Evolution",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-ferrari-gt-evolution-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "iOS to PS Vita port of Ferrari GT Evolution",
-    "homebrew_long_description": "Ferrari GT Evolution · PS Vita Port",
-    "homebrew_id": "ferrari-gt-evolution-vita",
-    "homebrew_authors": [
-      "metalsyntax"
-    ],
-    "homebrew_version": "1.0.0",
-    "catalog_apps": [
-      {
-        "id": "ferrari-gt-evolution-vita",
-        "name": "Ferrari GT Evolution",
-        "icon": "https://archive.org/download/psvitaalive-ferrari-gt-evolution-vita/icon0.png",
-        "category": "ports",
-        "description": "iOS to PS Vita port of Ferrari GT Evolution",
-        "long_description": "Ferrari GT Evolution · PS Vita Port",
-        "version": "1.0.0",
-        "version_date": "2026-11-10",
-        "author_ids": [
-          "metalsyntax"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/MetalSyntax/Ferrari-GT-Evolution-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-ferrari-gt-evolution-vita/ferrari-gt-evolution-vita%20v1.0.0.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/psvitaalive-ferrari-gt-evolution-vita/22%20-%20Ferrari-GT-Evolution%201.3.4%20-%20Game%20Files%20for%20PSVA.zip",
-            "size": 108102901,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "ferrarigt"
-            ]
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.0",
-    "catalog_version": "1.0.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-ferrari-gt-evolution-vita/ferrari-gt-evolution-vita%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "MetalSyntax/Shrek-Kart-vita",
-    "release_id": "440589216",
-    "tag": "v1.0",
-    "name": "Shrek Kart (PS Vita) — Release v1.0",
-    "url": "https://github.com/MetalSyntax/Shrek-Kart-vita/releases/tag/v1.0",
-    "published": "2026-11-10T16:06:59Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Shrek Kart (PS Vita) — Release v1.0\n\nFirst public release of the native iOS **Mach-O loader** port of *Shrek Kart* (Gameloft) for the PlayStation Vita. On real hardware the game boots through the menus into races, which run at a stable 25 fps (the game's own cap), with touch input and analog steering.\n\n---\n\n## 📦 Release Package Contents\n\n1. **`shrekkart.vpk`** (v01.00): PlayStation Vita application package with the Mach-O loader, Objective-C runtime, vitaGL renderer, OpenAL audio layer and physical input handling.\n2. **`rebase.bin`**: **21,977** rebase words for the 1.1.0 executable (offsets only, no game code).\n3. **`binds.bin`**: **855** import slots mapping the executable's Apple framework imports to the loader (symbol names only, no game code).\n4. **`controls.txt`**: default button-to-touch mapping.\n\n---\n\n## 🛠️ What are rebase.bin and binds.bin?\n\n`ShrekKarting` is a non-PIE armv6 executable linked at a fixed address without relocations. The loader maps it at `0x98000000`; `rebase.bin` lists the absolute 32-bit pointers in its code and data that must be moved to the new base, and `binds.bin` lists the import slots to fill with native implementations. Both are generated from your own executable with:\n\n```bash\npython3 -I tools/ios_prep.py game_app/ShrekKarting ux0_data/shrekkart   # run by tools/stage_data.sh\n```\n\nLayout: `rebase.bin` = `'RBS1'`, count, count × vmaddr. `binds.bin` = `'BND1'`, count, {u32 vmaddr, u32 addend, u8 lazy, char name[]}. They only match the **1.1.0** executable.\n\n---\n\n## 🚀 Player Installation Guide\n\n1. **PS Vita requirements**:\n   - Custom Firmware (**Enso 3.60 / 3.65** recommended).\n   - `kubridge.skprx` under `*KERNEL` in `ur0:tai/config.txt`.\n   - `libshacccg.suprx` in `ur0:data/` (obtainable via **ShaRKBR33D**).\n\n2. **Game assets**:\n   - Extract `Payload/ShrekKarting.app/` from your decrypted iOS **1.1.0** `.ipa` (FairPlay `cryptid 0`).\n   - Copy its contents to `ux0:data/shrekkart/game_app/`, and the three release files next to it.\n   - Layout:\n     ```text\n     ux0:data/shrekkart/\n     ├── game_app/      (contents of ShrekKarting.app: ShrekKarting, *.bar, *.adp, Info.plist, ...)\n     ├── rebase.bin     (from this release)\n     ├── binds.bin      (from this release)\n     ├── controls.txt   (from this release)\n     ├── Documents/     (created on first launch, save games)\n     ├── Library/       (created on first launch, settings)\n     └── logs/          (created on first launch, one log per run)\n     ```\n\n3. **Install the VPK**: transfer and install `shrekkart.vpk` with VitaShell.\n\n---\n\n## 🎮 Controls\n\n| PS Vita Input | Action |\n| :--- | :--- |\n| **Front Touchscreen** | iPhone touch screen (menus, HUD) |\n| **Left Stick** | Steering (sent as phone tilt) |\n| **Cross (✖)** | Taps bottom-right (430, 270) |\n| **Circle (●)** | Taps bottom-left (50, 270) |\n| **Square (◼)** | Taps top-right (430, 50) |\n| **Start** | Taps center (240, 160) |\n| **Select + Start (hold 2 s)** | Cycle picture rotation |\n\nTouch points can be edited in `ux0:data/shrekkart/controls.txt` (`BUTTON X Y`, 480×320 landscape coordinates).\n\n---\n\n## 📋 Changelog (v1.0)\n\n- **Loader**: armv6 Mach-O runtime with a new shared ObjC runtime → **21,977** rebase words, **855** import slots, 0 unimplemented, 7 global constructors.\n- **Paths**: the game builds paths from `getcwd` (`ux0:/data/.../ShrekKarting.app/`), which bypassed the bundle mapping (black screen) → `.app/` is mapped to `game_app/` first.\n- **Rebase**: `sizeof(inflate_state)` (0x2530) in `inflateInit2_` was rebased as a pointer (`operator new(2550146352)`) → restored in `patch.c`.\n- **Rebase**: zlib `short` tables in `__TEXT,__const` were rebased (endless `Z_DATA_ERROR` in `LZMAFile::readInt`) → `numeric_table` rule in `ios_prep.py`.\n- **Rebase**: Musepack Huffman/quantization tables in `__TEXT,__const` were rebased (music played as noise) → only pointers to cstrings are rebased there.\n- **CPU**: VFPv2 short vectors (ARMv6) in 9 `CMatrix` routines raised Undefined Instruction on the Cortex-A9 → rewritten to NEON at load time.\n- **Graphics**: CPU emulation of `GL_OES_matrix_palette` took 47–108 ms per frame (8–17 fps) → skins only the used vertex range and converts attributes once per draw: 3–5 ms, 25 fps.\n- **Graphics**: the Gameloft logo screen was black → the game's clear color is restored after each present.\n- **Audio**: choppy sound → openal-soft mixer thread on its own core (priority 64).\n\n---\n\n## ⚠️ Known Issues\n\n- **Music**: the Musepack table fix is in this release's `rebase.bin` but has not been checked on console yet.\n- **Button mapping**: the default `controls.txt` touch points are not calibrated for the in-game buttons yet; use the touchscreen.\n- **Short stalls in menus** while `.bar` resources load.\n- **Saves**: persistence across restarts has not been verified yet.\n- **Online features disabled**: Game Center, WLAN multiplayer and the iPod music picker are bypassed.\n- **Trophies**: not implemented.\n\nInstallation and build instructions: see [README.md](README.md).\n",
-    "assets": [
-      {
-        "name": "binds.bin",
-        "size": 27191,
-        "download_url": "https://github.com/MetalSyntax/Shrek-Kart-vita/releases/download/v1.0/binds.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "controls.txt",
-        "size": 446,
-        "download_url": "https://github.com/MetalSyntax/Shrek-Kart-vita/releases/download/v1.0/controls.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "rebase.bin",
-        "size": 87916,
-        "download_url": "https://github.com/MetalSyntax/Shrek-Kart-vita/releases/download/v1.0/rebase.bin",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "shrekkart.vpk",
-        "size": 2041622,
-        "download_url": "https://github.com/MetalSyntax/Shrek-Kart-vita/releases/download/v1.0/shrekkart.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "MetalSyntax",
-    "homebrew_name": "Shrek Kart",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-shrek-kart-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "iOS to PS Vita port of Shrek Kart",
-    "homebrew_long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Shrek Kart* (originally developed by **Gameloft**, iPhone).",
-    "homebrew_id": "shrek-kart-vita",
-    "homebrew_authors": [
-      "metalsyntax"
-    ],
-    "homebrew_version": "1.0",
-    "catalog_apps": [
-      {
-        "id": "shrek-kart-vita",
-        "name": "Shrek Kart",
-        "icon": "https://archive.org/download/psvitaalive-shrek-kart-vita/icon0.png",
-        "category": "ports",
-        "description": "iOS to PS Vita port of Shrek Kart",
-        "long_description": "An unofficial, native **iOS-to-PS Vita wrapper port** of *Shrek Kart* (originally developed by **Gameloft**, iPhone).",
-        "version": "1.0",
-        "version_date": "2026-11-10",
-        "author_ids": [
-          "metalsyntax"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/MetalSyntax/Shrek-Kart-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-shrek-kart-vita/shrek-kart-vita%20v1.0.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/psvitaalive-shrek-kart-vita/25%20-%20Shrek-Kart%201.1.0%20-%20Game%20Files%20for%20PSVA.zip",
-            "size": 116553469,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "shrekkart"
-            ]
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0",
-    "catalog_version": "1.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-shrek-kart-vita/shrek-kart-vita%20v1.0.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
