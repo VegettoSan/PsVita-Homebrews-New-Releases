@@ -1,6 +1,981 @@
 [
   {
     "platform": "github",
+    "repo": "hypnomalice/Pokemon-Channel-Vita",
+    "release_id": "507630888",
+    "tag": "v1.0.2",
+    "name": "Pokemon Channel Vita v1.0.2",
+    "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/releases/tag/v1.0.2",
+    "published": "2027-01-02T13:11:40Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "## What's Fixed in v1.0.2\n\n- **Smeargle Paint accurate wall painting colors:** Synchronously drain pending EFB `GXCopyTex` writebacks on `GXDrawDone` while Smeargle Paint is active (`gcn-recomp/runtime/gx/fifo.cpp`, `xf.cpp`, `render_vitagxm.cpp`), so the finished painting saved to RAM and hung on the bedroom wall reads the true `RGB565` colors instead of stale `RGB5A3` paint-buffer data.\n- **Nice Card Binder true 16:9 widescreen:** Extended the right-hand edge of the yellow binder panel (`t_nicecard_menu.dat`) and hovered selection bar (`t_nicecard_menu_sentaku.dat`) cleanly to the 960px right screen edge without stretching rounded left caps, text, or cursor hitboxes, and tightened cursor-badge matching so hovered rows no longer poke past the binder edge.\n- **Nice Card hover performance:** Added a bit-exact native C++ HLE (`hle_fn_800A4388`) for the per-frame 3D Nice Card lenticular scanline interleave loop, removing 9,408 × 16 byte-swapped guest loads/stores per frame on Core 0.\n\n## Installation\n\n1. Install `Pokemon.Channel.vpk` via VitaShell (`APP_VER 01.02`, Title ID `PKCH00001`).\n2. Ensure `ur0:data/libshacccg.suprx` is installed.\n3. Place your own legally dumped **Pokémon Channel (USA `GPAE01`)** disc image at `ux0:data/pokechan/GPAE01.iso` (also accepts `GPAE01.ciso`, `game.iso`, or `game.ciso`).\n\n## Checksum\n\n- `Pokemon.Channel.vpk` (`3,974,613` bytes) — SHA-256: `69c542c178d26426c41171f47218ae054edfec3ea4e244336be810a9ac7b041b`\n",
+    "assets": [
+      {
+        "name": "Pokemon.Channel.vpk",
+        "size": 3974613,
+        "download_url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/releases/download/v1.0.2/Pokemon.Channel.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "hypnomalice",
+    "homebrew_name": "Pokemon Channel",
+    "homebrew_icon": "https://raw.githubusercontent.com/hypnomalice/Pokemon-Channel-Vita/v1.0/packaging/sce_sys/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial native PS Vita static recompilation port of Pokemon Channel (GameCube) with 16:9 widescreen, 60 FPS gameplay, Pichu Bros. anime, and playable Pokemon Mini.",
+    "homebrew_long_description": "Unofficial native ARMv7 PS Vita static recompilation port of Pokemon Channel (GameCube, USA GPAE01), built on gcn-recomp with a custom VitaGXM (sceGxm + vitaShaRK) renderer, VitaInput, and freestanding GCC 15.2 Vita PGO.\n\nRuns at locked 60 FPS at stock 444 MHz across the Bedroom (including live zoomed-out TV channels), all 6 outdoor stages (including Cobalt Coast), Nice Cards Album, and Pokemon Mini. Features native 16:9 Hor+ widescreen (960 x 544) with proper 4:3 UI/TV framing, custom NEON HVQM4 playback for the full Pichu Bros. anime (locked 30 FPS fullscreen and 60 FPS bedroom with synced 30 FPS TV when zoomed out), and a full-speed C++ S1C88 Pokemon Mini HLE with ergonomic Vita controls.\n\nIncludes custom anti-aliased PS Vita button glyphs across HUD and dialogue text, front touchscreen cursor and tap/two-finger tap support, an in-game Vita Settings Menu (L + R + SELECT) for cursor sensitivity (40%-150%) and optional Performance HUD, Vita RTC clock sync, persistent Memory Card A saves (ux0:data/pokechan/memcard_a.raw), and 203 precompiled GXP shaders bundled in the VPK.\n\nGBA Link Cable / Jirachi transfer is not implemented. Heavy Cobalt Coast fishing camera angles can briefly dip to ~56-59 FPS at stock 444 MHz.\n\nCredits to Ethan Nicholas (gcn-recomp), Pokemon-Channel-Decomp, PokemonChannelGCNRecomp, Rinnegatamante (vitaShaRK, math-neon), bythos14 (SceShaccCgExt), VitaSDK, and Dolphin Emulator.",
+    "homebrew_id": "pokemon-channel",
+    "homebrew_authors": [
+      "hypnomalice"
+    ],
+    "homebrew_version": "1.0.1",
+    "catalog_apps": [
+      {
+        "id": "pokemon-channel",
+        "name": "Pokemon Channel",
+        "icon": "https://raw.githubusercontent.com/hypnomalice/Pokemon-Channel-Vita/v1.0/packaging/sce_sys/icon0.png",
+        "category": "ports",
+        "description": "Unofficial native PS Vita static recompilation port of Pokemon Channel (GameCube) with 16:9 widescreen, 60 FPS gameplay, Pichu Bros. anime, and playable Pokemon Mini.",
+        "long_description": "Unofficial native ARMv7 PS Vita static recompilation port of Pokemon Channel (GameCube, USA GPAE01), built on gcn-recomp with a custom VitaGXM (sceGxm + vitaShaRK) renderer, VitaInput, and freestanding GCC 15.2 Vita PGO.\n\nRuns at locked 60 FPS at stock 444 MHz across the Bedroom (including live zoomed-out TV channels), all 6 outdoor stages (including Cobalt Coast), Nice Cards Album, and Pokemon Mini. Features native 16:9 Hor+ widescreen (960 x 544) with proper 4:3 UI/TV framing, custom NEON HVQM4 playback for the full Pichu Bros. anime (locked 30 FPS fullscreen and 60 FPS bedroom with synced 30 FPS TV when zoomed out), and a full-speed C++ S1C88 Pokemon Mini HLE with ergonomic Vita controls.\n\nIncludes custom anti-aliased PS Vita button glyphs across HUD and dialogue text, front touchscreen cursor and tap/two-finger tap support, an in-game Vita Settings Menu (L + R + SELECT) for cursor sensitivity (40%-150%) and optional Performance HUD, Vita RTC clock sync, persistent Memory Card A saves (ux0:data/pokechan/memcard_a.raw), and 203 precompiled GXP shaders bundled in the VPK.\n\nGBA Link Cable / Jirachi transfer is not implemented. Heavy Cobalt Coast fishing camera angles can briefly dip to ~56-59 FPS at stock 444 MHz.\n\nCredits to Ethan Nicholas (gcn-recomp), Pokemon-Channel-Decomp, PokemonChannelGCNRecomp, Rinnegatamante (vitaShaRK, math-neon), bythos14 (SceShaccCgExt), VitaSDK, and Dolphin Emulator.",
+        "version": "1.0.1",
+        "version_date": "2027-01-02",
+        "author_ids": [
+          "hypnomalice"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/releases/download/v1.0.1/Pokemon.Channel.vpk",
+            "size": 3972950,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Data Files",
+            "url": "https://archive.org/download/pkch00001/pokechan.zip",
+            "size": 918214253,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "pokechan"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita"
+          },
+          {
+            "type": "Documentation",
+            "name": "Installation guide",
+            "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/blob/v1.0/README.md#installation-v10"
+          },
+          {
+            "type": "Issues",
+            "name": "Report a bug",
+            "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.1 → release v1.0.2",
+    "catalog_version": "1.0.1",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "ShayVD/kh1-vita",
+    "release_id": "507623050",
+    "tag": "v0.4.7",
+    "name": "kh1-vita-remix v0.4.7",
+    "url": "https://github.com/ShayVD/kh1-vita/releases/tag/v0.4.7",
+    "published": "2027-01-02T13:11:19Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "# KH1 Vita Remix v0.4.7\r\n\r\n## Changes since v0.4.6\r\n\r\n- **Halloween Town** — A jump lasting zero frames could corrupt Chimera’s position, then break the camera when you locked on. The port now handles this calculation like the PS2. Chimera appeared and combat continued after R1 in the Vita test (#587).\r\n- **Character models** — A bad value in a skeleton could make a character’s arm, leg or waist disappear. This was reproduced in Monstro (#569).\r\n- **Darkside** — After skipping the scene before the first fight, Darkside faces you and waits before its first strike (#565).\r\n- **Music** — Fixed cases where the music stopped after skipping a scene or opening the port menu (#562).\r\n- **Widescreen** — Fixed a sampling offset that softened the whole picture (#546).\r\n- **Gummi ship** — Corrected portrait brightness and overlapping facial features in conversations. The game also avoids copying the whole screen for each portrait (#563, #564).\r\n- **Room loading and rendering** — Reduced work when preparing texture transfers and drawing translucent scenery in areas such as Atlantica (#547, #548).\r\n\r\n## Testing\r\n\r\n- On a physical Vita, Chimera was visible after lock-on, its HP decreased, and combat continued through frame 12,000.\r\n  The replay used a copied save and accelerated the preceding enemy wave. All 556 sampled player positions matched\r\n  Vita3K. The test stopped during combat, so it does not establish that the entire encounter can be completed.\r\n- The Vita3K replay reached frame 16,000. All 799 position samples and 14 logged events matched the diagnostic\r\n  build. Neither replay reported an invalid position. The emulator logged 648 memory-access warnings, compared\r\n  with 650 in the diagnostic replay.\r\n- Startup with sound reached frame 400 in Vita3K with crash reporting both enabled and disabled. The physical Vita\r\n  ran with reporting enabled. Neither environment reproduced the affected installation’s boot crash.\r\n- The macOS host suite passed, including six jump cases and nine startup cases. Some 32-bit tests were skipped on\r\n  macOS. The Linux compile and link check built all 255 targets without executing them.\r\n- The release package contains the same executable tested on the Vita. Vita3K installed all 248 bundled shaders\r\n  into an empty cache without errors and reached frame 400 with sound enabled. The Gummi test reached flight\r\n  and ran for 9,000 frames.\r\n\r\n## Still under investigation\r\n\r\nSome players report a crash immediately after the game reads its settings (#586). If this happens, keep a copy of\r\n`ux0:data/kh1/kh1.log`, `config.txt` and any `crash.txt` before restarting. For a comparison, set `crashrep=0`\r\nin `config.txt` and restart. This disables the game's own crash reports. Restore your original configuration after\r\ntesting. Please report whether startup progressed and include both logs.\r\n\r\n## Updating\r\n\r\nInstall over the existing version. Keep your saves and settings in `ux0:data/kh1`. The game copies missing\r\nshaders on first launch. Performance changes still need measurement on a physical Vita.\r\n",
+    "assets": [
+      {
+        "name": "KH_VITA_REMIX_v0.4.7.vpk",
+        "size": 4616428,
+        "download_url": "https://github.com/ShayVD/kh1-vita/releases/download/v0.4.7/KH_VITA_REMIX_v0.4.7.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "ShayVD",
+    "no_stable_release": true,
+    "homebrew_name": "Kingdom Hearts - VITA REMIX",
+    "homebrew_icon": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2)",
+    "homebrew_long_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2), built from the kh1-decomp matching decompilation.",
+    "homebrew_id": "kingdom-hearts-vita-remix",
+    "homebrew_authors": [
+      "ggdrn",
+      "shayvd"
+    ],
+    "homebrew_version": "0.4.6",
+    "catalog_apps": [
+      {
+        "id": "kingdom-hearts-vita-remix",
+        "name": "Kingdom Hearts - VITA REMIX",
+        "icon": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/icon0.png",
+        "category": "ports",
+        "description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2)",
+        "long_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2), built from the kh1-decomp matching decompilation.",
+        "version": "0.4.6",
+        "version_date": "2026-12-28",
+        "author_ids": [
+          "ggdrn",
+          "shayvd"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/kingdom-hearts-vita-remix%20v0.4.6.vpk",
+            "size": 4599266,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Game Files",
+            "url": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/Game%20Files%20for%20PSVA.zip",
+            "size": 3543348019,
+            "extract_path": "ux0:data/",
+            "installed_paths": [
+              "kh1"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "Github",
+            "url": "https://github.com/ShayVD/kh1-vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.4.6 → release v0.4.7",
+    "catalog_version": "0.4.6",
+    "archive_current_link": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/kingdom-hearts-vita-remix%20v0.4.6.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "theheroGAC/AmigaNexus",
+    "release_id": "507616249",
+    "tag": "1.07",
+    "name": "1.07",
+    "url": "https://github.com/theheroGAC/AmigaNexus/releases/tag/1.07",
+    "published": "2027-01-02T12:56:06Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "- Added support for Openkick ROMs\r\n- Added simpler support for keyboard key remapping\r\n- Added further stability fixes",
+    "assets": [
+      {
+        "name": "AmigaNexus.vpk",
+        "size": 7577064,
+        "download_url": "https://github.com/theheroGAC/AmigaNexus/releases/download/1.07/AmigaNexus.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "theheroGAC",
+    "homebrew_name": "AmigaNexus",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-amiganexus-amgnxs001/icon0.png",
+    "homebrew_category": "emulators",
+    "homebrew_description": "AmigaNexus is an exclusive PlayStation Vita Amiga emulator and game launcher featuring an **Amiga Vision-inspired dual-pane interface without tabs",
+    "homebrew_long_description": "AmigaNexus** is an exclusive PlayStation Vita Amiga emulator and game launcher featuring an **Amiga Vision-inspired dual-pane interface without tabs**, built on the UAE4ALL2 HD Vita core.",
+    "homebrew_id": "amiganexus",
+    "homebrew_authors": [
+      "theherogac"
+    ],
+    "homebrew_version": "1.06",
+    "catalog_apps": [
+      {
+        "id": "amiganexus",
+        "name": "AmigaNexus",
+        "icon": "https://archive.org/download/psvitaalive-amiganexus-amgnxs001/icon0.png",
+        "category": "emulators",
+        "description": "AmigaNexus is an exclusive PlayStation Vita Amiga emulator and game launcher featuring an **Amiga Vision-inspired dual-pane interface without tabs",
+        "long_description": "AmigaNexus** is an exclusive PlayStation Vita Amiga emulator and game launcher featuring an **Amiga Vision-inspired dual-pane interface without tabs**, built on the UAE4ALL2 HD Vita core.",
+        "version": "1.06",
+        "version_date": "2026-12-29",
+        "author_ids": [
+          "theherogac"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/theheroGAC/AmigaNexus"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-amiganexus-amgnxs001/amiganexus%20v1.06.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.06 → release 1.07",
+    "catalog_version": "1.06",
+    "archive_current_link": "https://archive.org/download/psvitaalive-amiganexus-amgnxs001/amiganexus%20v1.06.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "Anezium/MikuPan-PSVita",
+    "release_id": "507571736",
+    "tag": "v2.5.0",
+    "name": "Project Zero (Fatal Frame) for PS Vita — v2.5.0 (EU)",
+    "url": "https://github.com/Anezium/MikuPan-PSVita/releases/tag/v2.5.0",
+    "published": "2027-01-02T12:05:14Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "## PS Vita Changelog\n\n- Faster hall, viewfinder and mirror scenes in 60 FPS (Experimental) mode.\n- Lower memory use and better startup checks.\n- Keep your saves and photos. No data conversion needed.\n\n## Full Changelog\n\n### Project Zero EU v2.5.0\n\n**60 FPS (Experimental)** runs faster at the default 960 × 544 resolution. During development, measurements on PS Vita at fixed camera positions showed these changes.\n\n| Scene | Earlier build | Optimized build |\n| --- | ---: | ---: |\n| Entrance hall | 46.95 FPS | 59.54 FPS |\n| Camera Obscura viewfinder | 49.40 FPS | 59.94 FPS |\n| Close-up mirror view | 49.40 FPS | 57.09 FPS |\n| Ghost appearance | 50.53 FPS | 55.77 FPS |\n\nThe doorway, corridor and two other mirror views held 59.94–60.00 FPS. Frame rate varies by scene. The close-up mirror and ghost measurements use a later baseline than the hall and viewfinder. On the `v2.5.0` codebase, Battle Mode combat checks measured 45.2 FPS in Stage 0 and 45.8 FPS in Stage 14 (`R023_IKESU`, 59.9 FPS before combat contact) at native 960 × 544 (53.1–53.2 FPS at 768 × 448), and the final Release VPK was verified on Vita hardware at the title screen (`v2.5.0`).\n\n- The renderer skips work hidden behind the viewfinder mask, reuses lighting and mesh state, and reduces the number of passes for film grain and blur where possible.\n- Static memory use fell by 1.20 MiB to 43.24 MiB. The game checks graphics resources and GPU clock changes at startup and validates file sizes when reopening files after the console wakes from sleep.\n- Heat distortion keeps all six modes and uses one texture read in mode 5. The ghost distortion shader is unchanged from v2.4.1.\n- The VPK keeps the 102-file layout for older updaters. It contains 60 separate shader files and 20 more programs in `eboot.bin`.\n\n### Updating\n\nBack up `ux0:data/MikuPan/`. From v1.1.0 through v2.4.1, accept the update at the title screen or install [Project-Zero-EU-25th.vpk](https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/Project-Zero-EU-25th.vpk) over the existing bubble with VitaShell. From v1.00 Beta, use VitaShell for this update. Leave the existing bubble and data folder in place.\n\nCompact and uncompressed installations need no conversion or recooking. Your saves, photo albums, settings and Xbox costumes stay in place. Keep any existing `ChineseText.bin` and `JapaneseText.bin` files. The VPK does not install these optional text packs. If you need one, use the data kit with the appropriate disc.\n\n### First installation\n\nUse your own European PS2 disc (SLES-50821). Follow the [installation guide](https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/INSTALL.md) to prepare your files with [VitaDataKit-EU-v2.5.0.zip](https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/VitaDataKit-EU-v2.5.0.zip), then install the VPK. Game data is not included.\n\n[Matching source (AGPL-3.0)](https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/Project-Zero-EU-v2.5.0-Source.zip) · [SHA256SUMS.txt](https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/SHA256SUMS.txt)\n\n### Credits\n\nPS Vita port by Anezium. Thanks to wagrenier and the Mikompilation team for [MikuPan](https://github.com/Mikompilation/MikuPan) and [Himuro](https://github.com/Mikompilation/Himuro), [kasumi-ko](https://github.com/kasumi-ko/MikuPan-SimplifiedChinese) for the Simplified Chinese voice captions and UI base, 非高汉化团 for the PS2 fan translation, and the LXGW WenKai project for the Chinese UI font.\n",
+    "assets": [
+      {
+        "name": "INSTALL.md",
+        "size": 8916,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/INSTALL.md",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Project-Zero-EU-25th.vpk",
+        "size": 11950342,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/Project-Zero-EU-25th.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "Project-Zero-EU-v2.5.0-Source.zip",
+        "size": 17422885,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/Project-Zero-EU-v2.5.0-Source.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 360,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      },
+      {
+        "name": "VitaDataKit-EU-v2.5.0.zip",
+        "size": 741618,
+        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.5.0/VitaDataKit-EU-v2.5.0.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "Anezium",
+    "homebrew_name": "Project Zero (Fatal Frame)",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this native 960 × 544 PS Vita port of the European PS2 game.",
+    "homebrew_long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis native PS Vita port runs at 960 × 544 via a custom SCE GXM renderer (71 precompiled shaders) with full MikuPan v1.0.0+ parity, locked 30 FPS across all Story chapters and Battle Mode stages, runtime 3D resolution scaling, GPU-accelerated FMVs, optional gyro aiming, an experimental 60 FPS mode, and an in-game auto-updater.\n\nChoose English, French, German, Italian or Spanish at startup. With the full EU + JP data pack, you can also enable Japanese voices, Japanese cutscenes, and original PS2 Japanese game text while keeping menus or subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
+    "homebrew_id": "project-zero",
+    "homebrew_authors": [
+      "anezium"
+    ],
+    "homebrew_version": "2.4.1",
+    "catalog_apps": [
+      {
+        "id": "project-zero",
+        "name": "Project Zero (Fatal Frame)",
+        "icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
+        "category": "ports",
+        "description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this native 960 × 544 PS Vita port of the European PS2 game.",
+        "long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis native PS Vita port runs at 960 × 544 via a custom SCE GXM renderer (71 precompiled shaders) with full MikuPan v1.0.0+ parity, locked 30 FPS across all Story chapters and Battle Mode stages, runtime 3D resolution scaling, GPU-accelerated FMVs, optional gyro aiming, an experimental 60 FPS mode, and an in-game auto-updater.\n\nChoose English, French, German, Italian or Spanish at startup. With the full EU + JP data pack, you can also enable Japanese voices, Japanese cutscenes, and original PS2 Japanese game text while keeping menus or subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
+        "version": "2.4.1",
+        "version_date": "2027-01-01",
+        "author_ids": [
+          "anezium"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v2.4.1.vpk",
+            "size": 11911713,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "EU + JP + JP Text (ATM.rip)",
+            "url": "https://atm.rip/99495dd3ad09d583c449619eb9c9306e.zip",
+            "size": 4554159503,
+            "extract_path": "ux0:data/MikuPan/",
+            "installed_paths": [
+              "MikuPan"
+            ]
+          },
+          {
+            "type": "Game Files",
+            "name": "EU + JP + JP Text (Linx)",
+            "url": "https://linx.sny.sh/selif/psv-project-zero-data.zip",
+            "size": 4554159503,
+            "extract_path": "ux0:data/MikuPan/",
+            "installed_paths": [
+              "MikuPan"
+            ]
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/Anezium/MikuPan-PSVita"
+          },
+          {
+            "type": "Documentation",
+            "name": "Installation guide",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/blob/v2.0.0/README.md#installation--updating"
+          },
+          {
+            "type": "Other",
+            "name": "VitaDataKit for PC and Mac",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.0.0/VitaDataKit-EU-v2.0.0.zip"
+          },
+          {
+            "type": "Issues",
+            "name": "Report a bug",
+            "url": "https://github.com/Anezium/MikuPan-PSVita/issues"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2.4.1 → release v2.5.0",
+    "catalog_version": "2.4.1",
+    "archive_current_link": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v2.4.1.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "xmoezzz/ethornell-rs",
+    "release_id": "507543909",
+    "tag": "pre-release",
+    "name": "ethornell rolling (a46c3e6)",
+    "url": "https://github.com/xmoezzz/ethornell-rs/releases/tag/pre-release",
+    "published": "2027-01-02T11:32:37Z",
+    "prerelease": true,
+    "draft": false,
+    "body": "Rolling build from commit a46c3e6e9d8f3fc5d3462cd02ce780b9ae179448.",
+    "assets": [
+      {
+        "name": "ethornell-android.apk",
+        "size": 79230639,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-android.apk",
+        "content_type": "application/vnd.android.package-archive"
+      },
+      {
+        "name": "ethornell-ios-unsigned.ipa",
+        "size": 11227474,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-ios-unsigned.ipa",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "ethornell-linux-aarch64.tar.gz",
+        "size": 16608191,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-aarch64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "ethornell-linux-x86_64.tar.gz",
+        "size": 16637059,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-x86_64.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "ethornell-macos-universal.tar.gz",
+        "size": 27408230,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.tar.gz",
+        "content_type": "application/x-gtar"
+      },
+      {
+        "name": "ethornell-macos-universal.zip",
+        "size": 27410581,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "ethornell-psvita.vpk",
+        "size": 7304319,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-psvita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "ethornell-switch.nro",
+        "size": 10139376,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-switch.nro",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "ethornell-web.zip",
+        "size": 7736183,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-web.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "ethornell-windows-x86_64.zip",
+        "size": 14071837,
+        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-windows-x86_64.zip",
+        "content_type": "application/zip"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "no_stable_release": true,
+    "homebrew_name": "Ethornell",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
+    "homebrew_category": "games",
+    "homebrew_description": "ethornell-rs is a reimplementation of the Ethornell / BURIKO General Interpreter (a.k.a. \"BGI\") visual novel engine.",
+    "homebrew_long_description": "The runtime detects the native game identifier from the comparison in `system.arc:ipl._bp`. If detection is unavailable, the identifier falls back to `Tayutama2TV`. For example:",
+    "homebrew_id": "ethornell-rs",
+    "homebrew_authors": [
+      "xmoezzz"
+    ],
+    "homebrew_version": "pre-release",
+    "catalog_apps": [
+      {
+        "id": "ethornell-rs",
+        "name": "Ethornell",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
+        "category": "games",
+        "description": "ethornell-rs is a reimplementation of the Ethornell / BURIKO General Interpreter (a.k.a. \"BGI\") visual novel engine.",
+        "long_description": "The runtime detects the native game identifier from the comparison in `system.arc:ipl._bp`. If detection is unavailable, the identifier falls back to `Tayutama2TV`. For example:",
+        "version": "pre-release",
+        "version_date": "2026-12-02",
+        "author_ids": [
+          "xmoezzz"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/xmoezzz/ethornell-rs"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-ethornell-rs/ethornell-rs%20pre-release--edb240e72ac9293bdfd0459a.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "uptodate",
+    "catalog_update_detail": "PSVitaAlive pre-release",
+    "catalog_version": "pre-release",
+    "archive_current_link": "https://archive.org/download/psvitaalive-ethornell-rs/ethornell-rs%20pre-release--edb240e72ac9293bdfd0459a.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "kygol304/broforce-vita",
+    "release_id": "507488300",
+    "tag": "v1.0.3",
+    "name": "Broforce for PS Vita v1.0.3",
+    "url": "https://github.com/kygol304/broforce-vita/releases/tag/v1.0.3",
+    "published": "2027-01-02T10:25:01Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "The unofficial Broforce port for PS Vita and PS TV.\n\n**New in 1.0.3:** fixes a freeze that could happen at any time, for example at the end of a level: the picture stopped and the game had to be closed. To update, **just install the new `broforce.vpk`**: no need to convert the game again.\n\n*New in 1.0.2: the ground and the walls no longer disappear after \"Restart level\". The converter leaves out `Compat.browser`, which the game does not use.*\n\n*New in 1.0.1: the Windows converter works with nothing to install.*\n\n[![Trailer](https://raw.githubusercontent.com/kygol304/broforce-vita/main/docs/images/cover.jpg)](https://www.youtube.com/watch?v=o9kAfuu79Ug)\n\n## Download\n\n| Your PC | File |\n|---|---|\n| **Windows** | `broforce-vita-windows.zip` |\n| **Linux** | `broforce-vita-linux.zip` |\n\nEach zip contains the converter **and** the VPK. `broforce.vpk` is also available alone, if your game is already converted.\n\n## Install\n\n1. Extract the zip, then double-click `convert.bat` (Windows) or run `sh convert.sh` (Linux).\n2. Copy `output/ux0/data/broforce` to `ux0:data/` on the console.\n3. Install `broforce.vpk` with VitaShell.\n\nYou need `kubridge.skprx` and `libshacccg.suprx` on the console, and Python 3.11 to 3.14 on Linux (nothing to install on Windows): see the [full guide](https://github.com/kygol304/broforce-vita#installation).\n\n**You need your own copy of Broforce, in its Linux version.** On Windows, [here is how to get it](https://github.com/kygol304/broforce-vita#on-windows-get-the-linux-version-of-the-game).\n\n## Good to know\n\n- The game runs on a real PS TV. A player runs it on a handheld PS Vita 2000, and reported the freezes that this version works on.\n- The freeze was found in a player's log. The new version runs in the Vita3K emulator, but this freeze cannot happen there, so the fix still has to be confirmed on a console.\n- 30 FPS is not stable yet: heavy fights slow down.\n- No online play.\n\nSomething wrong? Open an issue and attach `ux0:data/broforce/log.txt`.\n\n",
+    "assets": [
+      {
+        "name": "broforce-vita-linux.zip",
+        "size": 35267238,
+        "download_url": "https://github.com/kygol304/broforce-vita/releases/download/v1.0.3/broforce-vita-linux.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "broforce-vita-windows.zip",
+        "size": 35573456,
+        "download_url": "https://github.com/kygol304/broforce-vita/releases/download/v1.0.3/broforce-vita-windows.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "broforce.vpk",
+        "size": 4126338,
+        "download_url": "https://github.com/kygol304/broforce-vita/releases/download/v1.0.3/broforce.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "kygol304",
+    "homebrew_name": "Broforce",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-broforce-vita-brof00001/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Unofficial native port of Broforce for PS Vita and PS TV. Bring your own copy of the game.",
+    "homebrew_long_description": "They said the Vita was dead. Nobody told the bros.",
+    "homebrew_id": "broforce-vita",
+    "homebrew_authors": [
+      "kygol304"
+    ],
+    "homebrew_version": "1.0.2",
+    "catalog_apps": [
+      {
+        "id": "broforce-vita",
+        "name": "Broforce",
+        "icon": "https://archive.org/download/psvitaalive-broforce-vita-brof00001/icon0.png",
+        "category": "ports",
+        "description": "Unofficial native port of Broforce for PS Vita and PS TV. Bring your own copy of the game.",
+        "long_description": "They said the Vita was dead. Nobody told the bros.",
+        "version": "1.0.2",
+        "version_date": "2027-01-01",
+        "author_ids": [
+          "kygol304"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/kygol304/broforce-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-broforce-vita-brof00001/broforce-vita%20v1.0.2.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.2 → release v1.0.3",
+    "catalog_version": "1.0.2",
+    "archive_current_link": "https://archive.org/download/psvitaalive-broforce-vita-brof00001/broforce-vita%20v1.0.2.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "sadports102/aniwatch-vita",
+    "release_id": "507483234",
+    "tag": "V0.2.2",
+    "name": "V0.2.2",
+    "url": "https://github.com/sadports102/aniwatch-vita/releases/tag/V0.2.2",
+    "published": "2027-01-02T10:19:00Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Aniwatch 0.2.2 for PS Vita and PS TV\r\nChoose your subtitle language once in Settings → Subtitles. Aniwatch will look for a matching track when you open an episode. If a track fails, it tries other matches in the same language before using your backup.\r\nWhat's new\r\n- Choose from 57 language and regional options, including Spanish for Latin America and Spain. Leave Preferred language on Player default to keep the usual player behaviour.\r\n- Find subtitles from The Subtitle DB, MySubs and AnimeSub.info alongside the video source. No account or API key is needed for these three services.\r\n- Adjust text size, position and background opacity. Avoid double English uses the English already visible on AnimeGG SUB. With Position set to Auto, an additional language appears above it.\r\n- Choose which subtitles to save with new Aniwaves downloads, including queued seasons. Save all available tracks, your preferred language, your preferred and backup languages, or none.\r\n- Use matching saved tracks offline. For local MP4 and MKV episodes, press START to find, preview and save additional subtitles while connected.\r\nUpdate from 0.2.1\r\n1. Pause downloads, close Aniwatch and back up ux0:data/aniwatch/ and your savedata.\r\n2. Copy Aniwatch-0.2.2.vpk to the Vita and install it with VitaShell over the original Aniwatch bubble. You can leave the existing app and data in place.\r\n3. Launch Aniwatch and check for v0.2.2. Open Settings → Subtitles, choose your languages and press Circle to save. Open an episode to apply the changes.\r\nThe release uses the original title ID AVWA00001 and Vita version 00.22. If you tested R28, launch the regular Aniwatch bubble. Both builds share the same library and subtitle preferences.\r\nPlayback tips\r\nHold SELECT during streaming to pick a track manually. Tap SELECT to toggle the app's subtitles. Text embedded in the video stays visible. During downloaded HLS playback, tap SELECT to cycle through saved tracks and Off.\r\n\r\nThe language list shows preferences. Availability, timing and font coverage vary by episode and source. External lookups share title or catalogue information and episode numbers with subtitle services. Existing HLS downloads keep their saved tracks. The new download options apply to future downloads.",
+    "assets": [
+      {
+        "name": "Aniwatch-0.2.2.vpk",
+        "size": 21418434,
+        "download_url": "https://github.com/sadports102/aniwatch-vita/releases/download/V0.2.2/Aniwatch-0.2.2.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "sadports102",
+    "homebrew_name": "Aniwatch",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-aniwatch-vita/media_b184bfa93e455ee3554fcbd0b99c90a4b3d4d90f2ca8ab9d98b930cc625b6cf1.png",
+    "homebrew_category": "media",
+    "homebrew_description": "Video player for watching anime, TV and movies on PS Vita.",
+    "homebrew_long_description": "Play your local video library with subtitles, resume, intro and outro skipping, and automatic next episode. This version adds improved H.264 playback, expanded subtitle support and online viewing through supported services.",
+    "homebrew_id": "aniwatch-vita",
+    "homebrew_authors": [
+      "sadports102"
+    ],
+    "homebrew_version": "0.2.1",
+    "catalog_apps": [
+      {
+        "id": "aniwatch-vita",
+        "name": "Aniwatch",
+        "icon": "https://archive.org/download/psvitaalive-aniwatch-vita/media_b184bfa93e455ee3554fcbd0b99c90a4b3d4d90f2ca8ab9d98b930cc625b6cf1.png",
+        "category": "media",
+        "description": "Video player for watching anime, TV and movies on PS Vita.",
+        "long_description": "Play your local video library with subtitles, resume, intro and outro skipping, and automatic next episode. This version adds improved H.264 playback, expanded subtitle support and online viewing through supported services.",
+        "version": "0.2.1",
+        "version_date": "2027-01-02",
+        "author_ids": [
+          "sadports102"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-aniwatch-vita/aniwatch-vita%20v0.2.1.vpk",
+            "size": 21384133,
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.2.1 → release V0.2.2",
+    "catalog_version": "0.2.1",
+    "archive_current_link": "https://archive.org/download/psvitaalive-aniwatch-vita/aniwatch-vita%20v0.2.1.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
+    "repo": "TomorrowX6/AliceHub",
+    "release_id": "507449409",
+    "tag": "007d517",
+    "name": "AliceHub 007d517",
+    "url": "https://github.com/TomorrowX6/AliceHub/releases/tag/007d517",
+    "published": "2027-01-02T09:37:00Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "### 更新内容\n\n- 《兰斯 10》新增全平台「部队点数」修改，并在修改部队等级时自动同步点数及实时刷新部队加成界面（#527）\n- 为《妈妈托托》（Mamatoto）新增全平台修改器支持（#514）\n- 修复 8 款游戏修改器脚本审计缺陷，涵盖 Galzoo、斗神都市 3、帕斯蒂尔钟声 3 / Continue / ++、母烂漫、超昂忍法帖、妻みぐい、学园王（#526）\n- 修复多款 System 4 游戏修改器上限与战斗同步、CG 空名断言及半汉化日文名乱码（#516）\n- 优化 PS Vita 端 xsystem4 渲染性能、显存占用与着色器缓存懒加载（#525）\n- 修复 PartsEngine v2 子部件渲染层级，解决《夜が来る！》对话框等遮挡问题（#520）\n- 新增《大帝国》《夜が来る！》修改器局内 HUD 实时刷新，完善 ReignEngine Fresnel/tex11 渲染与 AliceLogo.Run（#524）\n- 实现 KiwiSoundEngine EX 音效滤波器，修复《夏娃年代记 2》与《夜が来る！》音效处理（#523）\n- 持久化《兰斯 4.1 / 4.2》扩展变量 VAR999，同时保持与 PC 版 9510 字节存档完全互通（#522）\n- 修复《兰斯 01》设置页示例文字乱码、pl_mpeg 未定义行为及 iOS / macOS 本地化缺失词条（#515、#521）\n- 修复 Web 修改器动作序列化 / 主播模式反选 / BGM 静音、Android 应用锁死循环 / JNI 异常中止及 Windows 解包与云同步等多项稳定性缺陷（#517、#518、#519）\n\n### 附件\n\n- `AliceHub-007d517-arm64-v8a.apk`：Android\n- `AliceHub-007d517-ios-unsigned.ipa`：iOS（未签名）\n- `AliceHub-007d517-ohos-unsigned.hap`：HarmonyOS NEXT（未签名，需开发者模式或自签名安装）\n- `AliceHub-007d517-macos-arm64.zip`：macOS（Apple Silicon，macOS 13+）\n- `AliceHub-007d517-macos-x86_64.zip`：macOS（Intel，macOS 13+）\n- `AliceHub-007d517-switch.zip`：Switch\n- `AliceHub-007d517-psvita.vpk`：PlayStation Vita（单包多 SELF .vpk；System 4 需安装 libshacccg.suprx）\n- `AliceHub-007d517-steamdeck-x86_64.AppImage`：Steam Deck（SDL / 手柄版 AppImage）\n- `AliceHub-007d517-linux-x86_64.flatpak`：Linux 桌面版（KDE，Flatpak）\n- `AliceHub-007d517-windows-x86_64-setup.exe`：Windows 安装版（Windows 10 19041+ / 11，x64）\n- `AliceHub-007d517-web-wasm.zip`：Web / 浏览器版（WASM 离线包，支持 System 1–4）\n- `SHA256SUMS.txt`：SHA-256 校验和（sha256sum -c SHA256SUMS.txt）\n",
+    "assets": [
+      {
+        "name": "AliceHub-007d517-arm64-v8a.apk",
+        "size": 36209944,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-arm64-v8a.apk",
+        "content_type": "application/vnd.android.package-archive"
+      },
+      {
+        "name": "AliceHub-007d517-ios-unsigned.ipa",
+        "size": 33895923,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-ios-unsigned.ipa",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "AliceHub-007d517-linux-x86_64.flatpak",
+        "size": 28694984,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-linux-x86_64.flatpak",
+        "content_type": "application/vnd.flatpak"
+      },
+      {
+        "name": "AliceHub-007d517-macos-arm64.zip",
+        "size": 36569779,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-macos-arm64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "AliceHub-007d517-macos-x86_64.zip",
+        "size": 37569450,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-macos-x86_64.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "AliceHub-007d517-ohos-unsigned.hap",
+        "size": 41097124,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-ohos-unsigned.hap",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "AliceHub-007d517-psvita.vpk",
+        "size": 39718637,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-psvita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "AliceHub-007d517-steamdeck-x86_64.AppImage",
+        "size": 31758840,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-steamdeck-x86_64.AppImage",
+        "content_type": "application/vnd.appimage"
+      },
+      {
+        "name": "AliceHub-007d517-switch.zip",
+        "size": 44352665,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-switch.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "AliceHub-007d517-web-wasm.zip",
+        "size": 25488150,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-web-wasm.zip",
+        "content_type": "application/zip"
+      },
+      {
+        "name": "AliceHub-007d517-windows-x86_64-setup.exe",
+        "size": 82900466,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/AliceHub-007d517-windows-x86_64-setup.exe",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 1102,
+        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/007d517/SHA256SUMS.txt",
+        "content_type": "text/plain; charset=utf-8"
+      }
+    ],
+    "author": "github-actions[bot]",
+    "homebrew_name": "AliceHub",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-alicehub-alhb00001/icon0.png",
+    "homebrew_category": "utilities",
+    "homebrew_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
+    "homebrew_long_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
+    "homebrew_id": "alicehub",
+    "homebrew_authors": [
+      "tomorrowx6"
+    ],
+    "homebrew_version": "2cfff7c",
+    "catalog_apps": [
+      {
+        "id": "alicehub",
+        "name": "AliceHub",
+        "icon": "https://archive.org/download/psvitaalive-alicehub-alhb00001/icon0.png",
+        "category": "utilities",
+        "description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
+        "long_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
+        "version": "2cfff7c",
+        "version_date": "2026-12-18",
+        "author_ids": [
+          "tomorrowx6"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/TomorrowX6/AliceHub"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-alicehub-alhb00001/alicehub%202cfff7c--021922fa910fb8d975d0c7df.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 2cfff7c → release 007d517",
+    "catalog_version": "2cfff7c",
+    "archive_current_link": "https://archive.org/download/psvitaalive-alicehub-alhb00001/alicehub%202cfff7c--021922fa910fb8d975d0c7df.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita",
+    "release_id": "507409258",
+    "tag": "Pre-release-1.1",
+    "name": "Pre-release 1.1 (Build 26)",
+    "url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita/releases/tag/Pre-release-1.1",
+    "published": "2027-01-02T08:51:26Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "## What's Changed (Build 26)\r\n\r\n### Crash & Memory Fixes\r\n- **Fixed instant `C2-12828-1` crash on non-English / non-Russian languages (#1):** Fixed a null-reference bug in background prefetching (`bgCtrl.PrefetchBackground`) that crashed French, German, Japanese, Korean, Simplified/Traditional Chinese, Portuguese (BR), and Spanish (LATAM).\r\n- **Freed ~18.5 MB of permanent PS Vita RAM (Lazy CJK Font Loading):** Moved Korean, Simplified Chinese, and Traditional Chinese fonts out of `sharedassets0.assets` (shrunk from 18.76 MB to 0.22 MB) into `Resources/Fonts/` so they are loaded only when needed and unloaded when unused.\r\n- **Fixed Episode 5 (*Rise from the Ashes*) opening cutscene & heavy-scene OOM crashes (#4):** Reduced Court Record preload heap cap (`96 MB → 64 MB`) and resident animation sprite cut cache (`28 → 22`).\r\n- **Fixed crashes after ~10+ minutes of idling:** Eliminated per-frame allocations in `AnimationSystem`/`AnimationCameraManager`, stopped unnecessary joystick polling and idle 60 Hz trophy P/Invoke calls, prevented inactive `SpriteMask` churn, and guarded `PostEffectObject` RenderTexture release on Vita.\r\n\r\n### Gameplay & UI Fixes\r\n- **Fixed invisible Court Record UI (only text appearing):** Added automatic UI sprite reload guard on language changes or missing sprites.\r\n- **Fixed dialogue getting stuck auto-skipping:** Properly reset touch-skip state when touch input ends or the message box closes.\r\n\r\n### Converter (`PWAATVitaConverter` Build 26)\r\n- Made `build24-core.pwaatpatch` standalone (no dependency on unmodified Steam DLLs or `sharedassets0.assets`) and relaxed strict SHA-256 checks on unchanged text/scenario files (fixing `Unsupported file version` errors).\r\n- Bundled the updated Build 26 core patch and layout recipe.\r\n\r\n---\r\n\r\n## Installation / Updating\r\n\r\n1. Download **`pwaatvita.vpk`** and install it on your PS Vita via VitaShell.\r\n2. Download **`PWAATVitaConverter-Windows.zip`** (or **`PWAATVitaConverter-macOS-Linux.zip`** for macOS/Linux) and follow the [Instructions](https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita#installation).\r\n3. **Updating from Pre-release 1.0:** Re-install `pwaatvita.vpk` AND re-run the new converter pointing to your existing output folder — already-converted `StreamingAssets` will be verified and reused automatically, and only the updated Build 26 core files (`Media/` root, `Modules/`, `Metadata/`) will be updated. Copy the updated `Media` folder to `ux0:app/OBJECTION/Media`.",
+    "assets": [
+      {
+        "name": "pwaatvita.vpk",
+        "size": 19685264,
+        "download_url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita/releases/download/Pre-release-1.1/pwaatvita.vpk",
+        "content_type": "application/octet-stream"
+      },
+      {
+        "name": "PWAATVitaConverter-macOS-Linux.zip",
+        "size": 41962435,
+        "download_url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita/releases/download/Pre-release-1.1/PWAATVitaConverter-macOS-Linux.zip",
+        "content_type": "application/x-zip-compressed"
+      },
+      {
+        "name": "PWAATVitaConverter-Windows.zip",
+        "size": 120887835,
+        "download_url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita/releases/download/Pre-release-1.1/PWAATVitaConverter-Windows.zip",
+        "content_type": "application/x-zip-compressed"
+      }
+    ],
+    "author": "BekaLife08",
+    "homebrew_name": "Phoenix Wright: Ace Attorney Trilogy",
+    "homebrew_icon": "https://archive.org/download/pwace-attorney-ps-vita/icon0.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "Decompilation of the PC remake of the game.",
+    "homebrew_long_description": "Phoenix Wright: Ace Attorney is a visual novel adventure game developed by Capcom where you play as defense attorney Phoenix Wright, investigating crime scenes and defending clients in court. Originally released in Japan in 2001 for the Game Boy Advance, the game reached global audiences with its 2005 Nintendo DS port and later modern remasters like Phoenix Wright: Ace Attorney Trilogy.",
+    "homebrew_id": "phoenix-wright-ace-attorney-trilogy",
+    "homebrew_authors": [
+      "bekalife08"
+    ],
+    "homebrew_version": "1.0.0",
+    "catalog_apps": [
+      {
+        "id": "phoenix-wright-ace-attorney-trilogy",
+        "name": "Phoenix Wright: Ace Attorney Trilogy",
+        "icon": "https://archive.org/download/pwace-attorney-ps-vita/icon0.png",
+        "category": "ports",
+        "description": "Decompilation of the PC remake of the game.",
+        "long_description": "Phoenix Wright: Ace Attorney is a visual novel adventure game developed by Capcom where you play as defense attorney Phoenix Wright, investigating crime scenes and defending clients in court. Originally released in Japan in 2001 for the Game Boy Advance, the game reached global audiences with its 2005 Nintendo DS port and later modern remasters like Phoenix Wright: Ace Attorney Trilogy.",
+        "version": "1.0.0",
+        "version_date": "2026-11-15",
+        "author_ids": [
+          "bekalife08"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/pwace-attorney-ps-vita/phoenix-wright-ace-attorney-trilogy%20v1.0.0.vpk",
+            "size": 20971520,
+            "recommended": true
+          },
+          {
+            "type": "Game Files",
+            "name": "Media Folder",
+            "url": "https://archive.org/download/media_20261127/Media.zip",
+            "size": 1610612736,
+            "extract_path": "ux0:app/OBJECTION/"
+          },
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.0.0 → release Pre-release-1.1",
+    "catalog_version": "1.0.0",
+    "archive_current_link": "https://archive.org/download/pwace-attorney-ps-vita/phoenix-wright-ace-attorney-trilogy%20v1.0.0.vpk",
+    "archive_media_item": "",
+    "backup_status": "review",
+    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "samicocm12/pukey-vita",
+    "release_id": "507386837",
+    "tag": "v1.08",
+    "name": "PukeyVita 1.08",
+    "url": "https://github.com/samicocm12/pukey-vita/releases/tag/v1.08",
+    "published": "2027-01-02T08:13:31Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "Update of the port: one fix, and a movie to check.\r\n\r\n**If you installed 1.00 to 1.07:** install this VPK over it. Your saves, settings and `data` folder are kept: you do not need new data. The first start may take a little longer.\r\n\r\n**Fixed**\r\n\r\n- When your hand is over the limit, the dark shade on a card you choose to discard now tilts with the card. The check mark also moves to the card's top right corner, as in the game's own code.\r\n\r\n**To check**\r\n\r\n- The kiss card movie was never shown in older versions. The fix in 1.07 for the praying hands movie should cover it too. If either one is still missing for you, please tell me.\r\n\r\nThanks to the player who reported these problems.\r\n\r\n**PukeyVita.vpk** is the port only. It does not work without files made from your own copy of the game, and the tool that makes them is not available yet.\r\n\r\nSHA-256: `AA8FA2BE816AD5DFD68B54BEA195E58BE453DF3BA1DB3EB200C60ED123EA729D`",
+    "assets": [
+      {
+        "name": "PukeyVita.vpk",
+        "size": 2681659,
+        "download_url": "https://github.com/samicocm12/pukey-vita/releases/download/v1.08/PukeyVita.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "samicocm12",
+    "homebrew_name": "PUKEY GODDESS SHOT TRICK",
+    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/pukey-vita/a9ff663a57b62de1c8634d2fe1d6ac4c703873d831740f23b072a0cb35e1a8c9.png",
+    "homebrew_category": "ports",
+    "homebrew_description": "PUKEY GODDESS SHOT TRICK port for PS Vita (port only, game files not included).",
+    "homebrew_long_description": "An unofficial PS Vita port of **PUKEY GODDESS SHOT TRICK** by **Alliance Arts** and **WHO YOU** (*Drunken Goddess Reflux* on the English Steam page). The program is new, written for the console: it runs the game's own scripts and draws the game with vitaGL.",
+    "homebrew_id": "pukey-vita",
+    "homebrew_authors": [
+      "samicocm12"
+    ],
+    "homebrew_version": "1.07",
+    "catalog_apps": [
+      {
+        "id": "pukey-vita",
+        "name": "PUKEY GODDESS SHOT TRICK",
+        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/pukey-vita/a9ff663a57b62de1c8634d2fe1d6ac4c703873d831740f23b072a0cb35e1a8c9.png",
+        "category": "ports",
+        "description": "PUKEY GODDESS SHOT TRICK port for PS Vita (port only, game files not included).",
+        "long_description": "An unofficial PS Vita port of **PUKEY GODDESS SHOT TRICK** by **Alliance Arts** and **WHO YOU** (*Drunken Goddess Reflux* on the English Steam page). The program is new, written for the console: it runs the game's own scripts and draws the game with vitaGL.",
+        "version": "1.07",
+        "version_date": "2027-01-01",
+        "author_ids": [
+          "samicocm12"
+        ],
+        "links": [
+          {
+            "type": "Repository",
+            "name": "GitHub",
+            "url": "https://github.com/samicocm12/pukey-vita"
+          },
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://github.com/samicocm12/pukey-vita/releases/download/v1.07/PukeyVita.vpk",
+            "recommended": true
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 1.07 → release v1.08",
+    "catalog_version": "1.07",
+    "archive_current_link": "",
+    "archive_media_item": "",
+    "backup_status": "missing",
+    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
+  },
+  {
+    "platform": "github",
+    "repo": "Eurycake/Modernflow",
+    "release_id": "507341789",
+    "tag": "v0.6.9",
+    "name": "ModernFlow v0.6.9",
+    "url": "https://github.com/Eurycake/Modernflow/releases/tag/v0.6.9",
+    "published": "2027-01-02T07:08:27Z",
+    "prerelease": false,
+    "draft": false,
+    "body": "## v0.6.9 - 2027-01-02\n\n### What's New\n- **Adrenaline 8.1.0 support (#23):** Auto-detects and updates modules for Adrenaline v7, 8.0.2, and 8.1.0 (credits: [RetroFlow Adrenaline Launcher](https://github.com/jimbob4000/RetroFlow-Launcher) by jimbob4000, [AdrenalineBubbleManager](https://github.com/ONElua/AdrenalineBubbleManager) by ONElua & [shoui520](https://github.com/shoui520), and Adrenaline by [TheOfficialFloW](https://github.com/TheOfficialFloW/Adrenaline) & [isage](https://github.com/isage/Adrenaline)).\n- **Theme UI sounds:** Custom navigation and select sounds (AI-made) for PSish, DECKish, Flixish, Xish, and NSWish, with a toggle and volume slider in **Settings > Audio**.\n- **Clean layout & dynamic logos (#24):** Hide Recently Played, button hints, or game counter in PSish and Xish (**Settings > Theme & Layout**) to show more background; PSish logos now scale to fill the extra space.\n\n### Fixes & Improvements\n- **NSWish:** Switch-style icons, solid highlight ring, better circle scrolling.\n- **Covers (#15):** Fixed custom collection covers and PSish Grid cover/crop updates.\n- **Cartridge:** Fixed playtime and Game Gear cart size.\n- **UI & Stability:** Fixed Details D-pad navigation, updated Guide, better sleep/GPU stability.\n",
+    "assets": [
+      {
+        "name": "modernflow_v0.6.9.vpk",
+        "size": 15063966,
+        "download_url": "https://github.com/Eurycake/Modernflow/releases/download/v0.6.9/modernflow_v0.6.9.vpk",
+        "content_type": "application/octet-stream"
+      }
+    ],
+    "author": "Eurycake",
+    "homebrew_name": "ModernFlow",
+    "homebrew_icon": "https://archive.org/download/psvitaalive-modernflow/icon0.png",
+    "homebrew_category": "utilities",
+    "homebrew_description": "Native C PS Vita game launcher with PSish, DECKish, Flixish, Cartridge, Xish, and NSWish views.",
+    "homebrew_long_description": "ModernFlow is a native C game launcher for PlayStation Vita with six customizable view styles (PSish, DECKish, Flixish, Cartridge, Xish, and NSWish), custom-made 3D cartridges and discs, Hidden Games category with 4-digit PIN lock, direct Vita/emulator/Adrenaline launching, Visual Artwork Picker (Libretro, local RetroArch thumbnails, RetroFlow, HexFlow, LaunchBox, and SteamGridDB with QR phone key setup), Easy RetroFlow Migration, Crop & Adjust, and built-in plugin management.",
+    "homebrew_id": "modernflow",
+    "homebrew_authors": [
+      "eurycake"
+    ],
+    "homebrew_version": "0.6.8",
+    "catalog_apps": [
+      {
+        "id": "modernflow",
+        "name": "ModernFlow",
+        "icon": "https://archive.org/download/psvitaalive-modernflow/icon0.png",
+        "category": "utilities",
+        "description": "Native C PS Vita game launcher with PSish, DECKish, Flixish, Cartridge, Xish, and NSWish views.",
+        "long_description": "ModernFlow is a native C game launcher for PlayStation Vita with six customizable view styles (PSish, DECKish, Flixish, Cartridge, Xish, and NSWish), custom-made 3D cartridges and discs, Hidden Games category with 4-digit PIN lock, direct Vita/emulator/Adrenaline launching, Visual Artwork Picker (Libretro, local RetroArch thumbnails, RetroFlow, HexFlow, LaunchBox, and SteamGridDB with QR phone key setup), Easy RetroFlow Migration, Crop & Adjust, and built-in plugin management.",
+        "version": "0.6.8",
+        "version_date": "2026-12-30",
+        "author_ids": [
+          "eurycake"
+        ],
+        "links": [
+          {
+            "type": "Download",
+            "name": "VPK",
+            "url": "https://archive.org/download/psvitaalive-modernflow/modernflow%20v0.6.8.vpk",
+            "recommended": true
+          },
+          {
+            "type": "Official Website",
+            "name": "Release Page",
+            "url": "https://github.com/Eurycake/Modernflow/releases/tag/v0.6.6"
+          },
+          {
+            "type": "Repository",
+            "name": "Repository",
+            "url": "https://github.com/Eurycake/Modernflow"
+          }
+        ]
+      }
+    ],
+    "catalog_update_status": "pending",
+    "catalog_update_detail": "PSVitaAlive 0.6.8 → release v0.6.9",
+    "catalog_version": "0.6.8",
+    "archive_current_link": "https://archive.org/download/psvitaalive-modernflow/modernflow%20v0.6.8.vpk",
+    "archive_media_item": "",
+    "backup_status": "outdated",
+    "backup_detail": "Archive.org enlaza la versión del catálogo, pero ya hay otra versión más reciente"
+  },
+  {
+    "platform": "github",
     "repo": "kion-dgl/psz-decomp",
     "release_id": "507293671",
     "tag": "v0.10.1",
@@ -84,155 +1059,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "sadports102/aniwatch-vita",
-    "release_id": "507194006",
-    "tag": "V0.2.1",
-    "name": "V0.2.1",
-    "url": "https://github.com/sadports102/aniwatch-vita/releases/tag/V0.2.1",
-    "published": "2027-01-02T03:27:52Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Aniwatch 0.2.1 for PS Vita and PS TV\r\nSave shows to a watchlist, pick up where you left off and download a whole season for offline viewing. Aniwaves replaces AniLight as the main streaming source, with AnimeGG available for matching seasons.\r\nWatchlist and resume\r\n- Press START on a show to add or remove it. Press START on the Online home screen to open your watchlist.\r\n- Episode rows now show your progress, time watched and total runtime when known. At the quality picker, press X to resume or Square to start over when offered.\r\nOffline downloads\r\n- At the Aniwaves quality picker, press Triangle to download one episode, SELECT to pick several or START to queue the available season for your chosen audio.\r\n- Open the queue with R and press X to start, pause or resume. Downloads continue while you browse or watch in Aniwatch.\r\n- Completed episodes and available subtitles go into your offline library. Closing the app or entering standby pauses transfers. Reopen the queue and press X to resume.\r\nStreaming and playback\r\n- Press SELECT on the episode list to switch servers. Use L/R to choose SUB or DUB. The quality picker shows available resolutions for that selection.\r\n- Aniwaves can retry at a lower quality near your current position after certain playback errors. AnimeGG can switch back to Aniwaves on some startup failures.\r\n- Online intro and outro skipping uses your existing Auto, Button or Off setting. Dashed markers indicate approximate timings and require confirmation.\r\n- Hold SELECT during online playback to choose a subtitle track, adjust subtitle timing or fine-tune audio sync in 10 ms steps.\r\n- The offline subtitle manager can fetch missing tracks from Aniwaves or import local files. WebVTT, SRT and plain dialogue from ASS and SSA are supported.\r\nKnown limitations\r\n1080p remains limited by the episode, encoding and connection. AnimeGG supports streaming only. SUB, DUB, subtitles and skip timings vary by episode. If a server fails to load, try the other one with SELECT.\r\nUpdating from 0.2.0\r\nBack up ux0:data/aniwatch/ and your Aniwatch savedata. Close Aniwatch and install the VPK over the existing bubble using VitaShell. Keep the original app installed.",
-    "assets": [
-      {
-        "name": "Aniwatch-0.2.1.vpk",
-        "size": 21384133,
-        "download_url": "https://github.com/sadports102/aniwatch-vita/releases/download/V0.2.1/Aniwatch-0.2.1.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "sadports102",
-    "homebrew_name": "Aniwatch",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-aniwatch-vita/media_b184bfa93e455ee3554fcbd0b99c90a4b3d4d90f2ca8ab9d98b930cc625b6cf1.png",
-    "homebrew_category": "media",
-    "homebrew_description": "Video player for watching anime, TV and movies on PS Vita.",
-    "homebrew_long_description": "Play your local video library with subtitles, resume, intro and outro skipping, and automatic next episode. This version adds improved H.264 playback, expanded subtitle support and online viewing through supported services.",
-    "homebrew_id": "aniwatch-vita",
-    "homebrew_authors": [
-      "sadports102"
-    ],
-    "homebrew_version": "0.2.1",
-    "catalog_apps": [
-      {
-        "id": "aniwatch-vita",
-        "name": "Aniwatch",
-        "icon": "https://archive.org/download/psvitaalive-aniwatch-vita/media_b184bfa93e455ee3554fcbd0b99c90a4b3d4d90f2ca8ab9d98b930cc625b6cf1.png",
-        "category": "media",
-        "description": "Video player for watching anime, TV and movies on PS Vita.",
-        "long_description": "Play your local video library with subtitles, resume, intro and outro skipping, and automatic next episode. This version adds improved H.264 playback, expanded subtitle support and online viewing through supported services.",
-        "version": "0.2.1",
-        "version_date": "2027-01-02",
-        "author_ids": [
-          "sadports102"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-aniwatch-vita/aniwatch-vita%20v0.2.1.vpk",
-            "size": 21384133,
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.2.1",
-    "catalog_version": "0.2.1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-aniwatch-vita/aniwatch-vita%20v0.2.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "hypnomalice/Pokemon-Channel-Vita",
-    "release_id": "507162409",
-    "tag": "v1.0.1",
-    "name": "Pokemon Channel Vita v1.0.1",
-    "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/releases/tag/v1.0.1",
-    "published": "2027-01-02T02:41:22Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## Pokémon Channel Vita `v1.0.1` (`PKCH00001`, `APP_VER 01.01`)\n\nFixes **Smeargle Paint (Smeargle 2)** black-screen lockup/crash and brings full real-time outline capture and painting to PS Vita.\n\n### Fixes & Improvements\n- **Fixed Smeargle Paint lockup & crash (`src/hle_gx.cpp`):**\n  - Fixed an oversized `80`-byte clear of `HSD_PObjClearMtxMark` (`0x8031D2C0`, actually `16` bytes) in `stree_post_replay_sync` that was zeroing `zlist_alloc_data` (`0x8031D2D0`), causing a divide-by-zero / `536M`-iteration freeze per frame when Smeargle Paint enabled `ZSortMode = 1`.\n  - Guarded `hle_fn_80036D88` while Smeargle Paint is initializing (`DoNurieFlag > 2`) so the pre-canvas loop cannot spin into `std::bad_alloc` without flushing batches.\n- **Black-and-white outline generation (`src/render_vitagxm.cpp`, `gcn-recomp/runtime/gx/xf.cpp`, `src/vita_main.cpp`):**\n  - Implemented `GXCopyTex` GPU-to-guest-RAM CPU writeback for Smeargle Paint's `640×480` RGB565 EFB capture, with cache invalidation so the game's subsequent buffer clear never reuses a stale texture.\n  - Added clean centered `4:3` cropping on widescreen EFB captures so Smeargle Paint runs in crisp centered `4:3` (`726×544`) with un-squished outlines and un-stretched brushes, stamps, and UI.\n- **Real-time live painting & instant canvas load (`gcn-recomp/runtime/gx/texture.cpp`, `src/hle_gx.cpp`, `recomp/hle.txt`):**\n  - Bypassed the sparse 5-sentinel texture hash shortcut while Smeargle Paint is active so every brush stroke and flood-fill updates immediately at 60 FPS.\n  - Added a bit-exact native C++ HLE for `fn_8000A424` (the 3×3 Sobel outline pass), reducing canvas entry time from ~3.5 seconds to ~15 ms.\n- **Bundled shader cache:** Added the Smeargle Paint fragment shader (`f_49be77031addde77.gxp`, `204` precompiled GXP shaders total in `app0:vgxm_cache/`).\n\n### Asset\n- `Pokemon.Channel.vpk` — `3,972,950` bytes (`SHA-256: b7424d274f3b6c718b26404f63116b485213659e3384ca08133e45d90992efc8`)\n- Built with `POKECHAN_DEV_TOOLS=OFF`, `POKECHAN_USE_VITAGXM=ON`, and Vita PGO (`POKECHAN_PGO=USE`).\n",
-    "assets": [
-      {
-        "name": "Pokemon.Channel.vpk",
-        "size": 3972950,
-        "download_url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/releases/download/v1.0.1/Pokemon.Channel.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "hypnomalice",
-    "homebrew_name": "Pokemon Channel",
-    "homebrew_icon": "https://raw.githubusercontent.com/hypnomalice/Pokemon-Channel-Vita/v1.0/packaging/sce_sys/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Unofficial native PS Vita static recompilation port of Pokemon Channel (GameCube) with 16:9 widescreen, 60 FPS gameplay, Pichu Bros. anime, and playable Pokemon Mini.",
-    "homebrew_long_description": "Unofficial native ARMv7 PS Vita static recompilation port of Pokemon Channel (GameCube, USA GPAE01), built on gcn-recomp with a custom VitaGXM (sceGxm + vitaShaRK) renderer, VitaInput, and freestanding GCC 15.2 Vita PGO.\n\nRuns at locked 60 FPS at stock 444 MHz across the Bedroom (including live zoomed-out TV channels), all 6 outdoor stages (including Cobalt Coast), Nice Cards Album, and Pokemon Mini. Features native 16:9 Hor+ widescreen (960 x 544) with proper 4:3 UI/TV framing, custom NEON HVQM4 playback for the full Pichu Bros. anime (locked 30 FPS fullscreen and 60 FPS bedroom with synced 30 FPS TV when zoomed out), and a full-speed C++ S1C88 Pokemon Mini HLE with ergonomic Vita controls.\n\nIncludes custom anti-aliased PS Vita button glyphs across HUD and dialogue text, front touchscreen cursor and tap/two-finger tap support, an in-game Vita Settings Menu (L + R + SELECT) for cursor sensitivity (40%-150%) and optional Performance HUD, Vita RTC clock sync, persistent Memory Card A saves (ux0:data/pokechan/memcard_a.raw), and 203 precompiled GXP shaders bundled in the VPK.\n\nGBA Link Cable / Jirachi transfer is not implemented. Heavy Cobalt Coast fishing camera angles can briefly dip to ~56-59 FPS at stock 444 MHz.\n\nCredits to Ethan Nicholas (gcn-recomp), Pokemon-Channel-Decomp, PokemonChannelGCNRecomp, Rinnegatamante (vitaShaRK, math-neon), bythos14 (SceShaccCgExt), VitaSDK, and Dolphin Emulator.",
-    "homebrew_id": "pokemon-channel",
-    "homebrew_authors": [
-      "hypnomalice"
-    ],
-    "homebrew_version": "1.0.1",
-    "catalog_apps": [
-      {
-        "id": "pokemon-channel",
-        "name": "Pokemon Channel",
-        "icon": "https://raw.githubusercontent.com/hypnomalice/Pokemon-Channel-Vita/v1.0/packaging/sce_sys/icon0.png",
-        "category": "ports",
-        "description": "Unofficial native PS Vita static recompilation port of Pokemon Channel (GameCube) with 16:9 widescreen, 60 FPS gameplay, Pichu Bros. anime, and playable Pokemon Mini.",
-        "long_description": "Unofficial native ARMv7 PS Vita static recompilation port of Pokemon Channel (GameCube, USA GPAE01), built on gcn-recomp with a custom VitaGXM (sceGxm + vitaShaRK) renderer, VitaInput, and freestanding GCC 15.2 Vita PGO.\n\nRuns at locked 60 FPS at stock 444 MHz across the Bedroom (including live zoomed-out TV channels), all 6 outdoor stages (including Cobalt Coast), Nice Cards Album, and Pokemon Mini. Features native 16:9 Hor+ widescreen (960 x 544) with proper 4:3 UI/TV framing, custom NEON HVQM4 playback for the full Pichu Bros. anime (locked 30 FPS fullscreen and 60 FPS bedroom with synced 30 FPS TV when zoomed out), and a full-speed C++ S1C88 Pokemon Mini HLE with ergonomic Vita controls.\n\nIncludes custom anti-aliased PS Vita button glyphs across HUD and dialogue text, front touchscreen cursor and tap/two-finger tap support, an in-game Vita Settings Menu (L + R + SELECT) for cursor sensitivity (40%-150%) and optional Performance HUD, Vita RTC clock sync, persistent Memory Card A saves (ux0:data/pokechan/memcard_a.raw), and 203 precompiled GXP shaders bundled in the VPK.\n\nGBA Link Cable / Jirachi transfer is not implemented. Heavy Cobalt Coast fishing camera angles can briefly dip to ~56-59 FPS at stock 444 MHz.\n\nCredits to Ethan Nicholas (gcn-recomp), Pokemon-Channel-Decomp, PokemonChannelGCNRecomp, Rinnegatamante (vitaShaRK, math-neon), bythos14 (SceShaccCgExt), VitaSDK, and Dolphin Emulator.",
-        "version": "1.0.1",
-        "version_date": "2027-01-02",
-        "author_ids": [
-          "hypnomalice"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/releases/download/v1.0.1/Pokemon.Channel.vpk",
-            "size": 3972950,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Data Files",
-            "url": "https://archive.org/download/pkch00001/pokechan.zip",
-            "size": 918214253,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "pokechan"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita"
-          },
-          {
-            "type": "Documentation",
-            "name": "Installation guide",
-            "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/blob/v1.0/README.md#installation-v10"
-          },
-          {
-            "type": "Issues",
-            "name": "Report a bug",
-            "url": "https://github.com/hypnomalice/Pokemon-Channel-Vita/issues"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.1",
-    "catalog_version": "1.0.1",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
   },
   {
     "platform": "github",
@@ -836,150 +1662,6 @@
     "catalog_update_status": "uptodate",
     "catalog_update_detail": "PSVitaAlive 0.3.1",
     "catalog_version": "0.3.1",
-    "archive_current_link": "",
-    "archive_media_item": "",
-    "backup_status": "missing",
-    "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "kygol304/broforce-vita",
-    "release_id": "506977655",
-    "tag": "v1.0.2",
-    "name": "Broforce for PS Vita v1.0.2",
-    "url": "https://github.com/kygol304/broforce-vita/releases/tag/v1.0.2",
-    "published": "2027-01-01T22:34:10Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "The unofficial Broforce port for PS Vita and PS TV.\n\n**New in 1.0.2:** the ground and the walls no longer disappear after \"Restart level\" in the pause menu. To update, **just install the new `broforce.vpk`**: no need to convert the game again. The converter also leaves out `Compat.browser`, a file the game does not use and that could not be copied to one console.\n\n*New in 1.0.1: the Windows converter works with nothing to install.*\n\n[![Trailer](https://raw.githubusercontent.com/kygol304/broforce-vita/main/docs/images/cover.jpg)](https://www.youtube.com/watch?v=o9kAfuu79Ug)\n\n## Download\n\n| Your PC | File |\n|---|---|\n| **Windows** | `broforce-vita-windows.zip` |\n| **Linux** | `broforce-vita-linux.zip` |\n\nEach zip contains the converter **and** the VPK. `broforce.vpk` is also available alone, if your game is already converted.\n\n## Install\n\n1. Extract the zip, then double-click `convert.bat` (Windows) or run `sh convert.sh` (Linux).\n2. Copy `output/ux0/data/broforce` to `ux0:data/` on the console.\n3. Install `broforce.vpk` with VitaShell.\n\nYou need `kubridge.skprx` and `libshacccg.suprx` on the console, and Python 3.11 to 3.14 on Linux (nothing to install on Windows): see the [full guide](https://github.com/kygol304/broforce-vita#installation).\n\n**You need your own copy of Broforce, in its Linux version.** On Windows, [here is how to get it](https://github.com/kygol304/broforce-vita#on-windows-get-the-linux-version-of-the-game).\n\n## Good to know\n\n- The game runs on a real PS TV. A player runs it on a handheld PS Vita 2000, with a few freezes whose cause is not known yet.\n- The fix of this version has been checked in the Vita3K emulator, not on a console yet.\n- 30 FPS is not stable yet: heavy fights slow down.\n- No online play.\n\nSomething wrong? Open an issue and attach `ux0:data/broforce/log.txt`.\n\n",
-    "assets": [
-      {
-        "name": "broforce-vita-linux.zip",
-        "size": 35266921,
-        "download_url": "https://github.com/kygol304/broforce-vita/releases/download/v1.0.2/broforce-vita-linux.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "broforce-vita-windows.zip",
-        "size": 35573139,
-        "download_url": "https://github.com/kygol304/broforce-vita/releases/download/v1.0.2/broforce-vita-windows.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "broforce.vpk",
-        "size": 4126040,
-        "download_url": "https://github.com/kygol304/broforce-vita/releases/download/v1.0.2/broforce.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "kygol304",
-    "homebrew_name": "Broforce",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-broforce-vita-brof00001/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Unofficial native port of Broforce for PS Vita and PS TV. Bring your own copy of the game.",
-    "homebrew_long_description": "They said the Vita was dead. Nobody told the bros.",
-    "homebrew_id": "broforce-vita",
-    "homebrew_authors": [
-      "kygol304"
-    ],
-    "homebrew_version": "1.0.2",
-    "catalog_apps": [
-      {
-        "id": "broforce-vita",
-        "name": "Broforce",
-        "icon": "https://archive.org/download/psvitaalive-broforce-vita-brof00001/icon0.png",
-        "category": "ports",
-        "description": "Unofficial native port of Broforce for PS Vita and PS TV. Bring your own copy of the game.",
-        "long_description": "They said the Vita was dead. Nobody told the bros.",
-        "version": "1.0.2",
-        "version_date": "2027-01-01",
-        "author_ids": [
-          "kygol304"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/kygol304/broforce-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-broforce-vita-brof00001/broforce-vita%20v1.0.2.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.0.2",
-    "catalog_version": "1.0.2",
-    "archive_current_link": "https://archive.org/download/psvitaalive-broforce-vita-brof00001/broforce-vita%20v1.0.2.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "samicocm12/pukey-vita",
-    "release_id": "506934210",
-    "tag": "v1.07",
-    "name": "PukeyVita 1.07",
-    "url": "https://github.com/samicocm12/pukey-vita/releases/tag/v1.07",
-    "published": "2027-01-01T21:40:49Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "Update of the port: two fixes.\r\n\r\n**If you installed 1.00 to 1.06:** install this VPK over it. Your saves, settings and `data` folder are kept: you do not need new data. The first start may take a little longer.\r\n\r\n**Fixed**\r\n\r\n- The praying hands movie was never shown when making a pact with a soul. If it is still missing for you, please tell me.\r\n- Femme's limit on the board could keep its old value after \"One Drink, One Chat\", when the night went up a level. Only the display was wrong.\r\n\r\nThanks to the players who reported these problems.\r\n\r\n**PukeyVita.vpk** is the port only. It does not work without files made from your own copy of the game, and the tool that makes them is not available yet.\r\n\r\nSHA-256: `F39E8206480DE6C7F3148892247FBE8D75E4A7C24AE61CCDBACAAD09B763941E`",
-    "assets": [
-      {
-        "name": "PukeyVita.vpk",
-        "size": 2680678,
-        "download_url": "https://github.com/samicocm12/pukey-vita/releases/download/v1.07/PukeyVita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "samicocm12",
-    "homebrew_name": "PUKEY GODDESS SHOT TRICK",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/pukey-vita/a9ff663a57b62de1c8634d2fe1d6ac4c703873d831740f23b072a0cb35e1a8c9.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "PUKEY GODDESS SHOT TRICK port for PS Vita (port only, game files not included).",
-    "homebrew_long_description": "An unofficial PS Vita port of **PUKEY GODDESS SHOT TRICK** by **Alliance Arts** and **WHO YOU** (*Drunken Goddess Reflux* on the English Steam page). The program is new, written for the console: it runs the game's own scripts and draws the game with vitaGL.",
-    "homebrew_id": "pukey-vita",
-    "homebrew_authors": [
-      "samicocm12"
-    ],
-    "homebrew_version": "1.07",
-    "catalog_apps": [
-      {
-        "id": "pukey-vita",
-        "name": "PUKEY GODDESS SHOT TRICK",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/apps/media/pukey-vita/a9ff663a57b62de1c8634d2fe1d6ac4c703873d831740f23b072a0cb35e1a8c9.png",
-        "category": "ports",
-        "description": "PUKEY GODDESS SHOT TRICK port for PS Vita (port only, game files not included).",
-        "long_description": "An unofficial PS Vita port of **PUKEY GODDESS SHOT TRICK** by **Alliance Arts** and **WHO YOU** (*Drunken Goddess Reflux* on the English Steam page). The program is new, written for the console: it runs the game's own scripts and draws the game with vitaGL.",
-        "version": "1.07",
-        "version_date": "2027-01-01",
-        "author_ids": [
-          "samicocm12"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/samicocm12/pukey-vita"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://github.com/samicocm12/pukey-vita/releases/download/v1.07/PukeyVita.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.07",
-    "catalog_version": "1.07",
     "archive_current_link": "",
     "archive_media_item": "",
     "backup_status": "missing",
@@ -2059,264 +2741,6 @@
     "catalog_update_detail": "PSVitaAlive 3.7.0",
     "catalog_version": "3.7.0",
     "archive_current_link": "https://archive.org/download/psvitaalive-autoplugin-rt3-rtap00001/autoplugin-rt3%20v3.7.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "TomorrowX6/AliceHub",
-    "release_id": "506127369",
-    "tag": "0019f2e",
-    "name": "AliceHub 0019f2e",
-    "url": "https://github.com/TomorrowX6/AliceHub/releases/tag/0019f2e",
-    "published": "2027-01-01T04:35:16Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "### 更新内容\n\n- 修复《兰斯 10》部队经验加成与属性修改在界面/读档重算时被还原及上限被截断为 100% 的问题，新增“恢复自动重算”重置入口（#512）\n- Switch 端新增物理键按住快进（默认 ZR 按住快进、松手即停）并支持按 B 键直接停止局内菜单常驻「Ctrl 快进」（覆盖 System 3 / System 3.5 / System 4）（#511）\n- 修复《亲子乱馆》《娇妻》《超昂神骑 Ixseal》修改器判定与数值上限问题，补全汉化版音量分组与滑块显示，修复影片与图像解码中的两处未定义位移（#510）\n- 修复手柄确认键偶发触发取消、隐藏对话框及按住时重复点击的问题（#509）\n- 为经典《兰斯 I / II / III》（原版）新增全平台修改器支持（满 HP/MP/气力、金钱、经验、敌方 1 HP 秒杀），并补全 iOS 简体中文词条（#508、#513）\n- 修复《大番长》片头/片尾动画（PlayDemo）无法播放的问题，实现流式解码、音频同步与按键跳过（#507）\n- 修复 Android 端 System 3.5 游戏 MIDI 音色异常，切换为与桌面/掌机/iOS 一致的 TinySoundFont 软件合成器并内置 TimGM6mb 音色库（#506）\n- 修复 PS Vita 端 `libshacccg.suprx` 检测误报（先尝试加载并在 Hub 目录保留备份）与主界面操作卡顿；修复《兰斯 10》“眩晕和DOWN 无效”被动不生效及读档后剧情不可用角色不自动下场的问题，并修正多款游戏修改器范围与 System 3 / 3.5 细节（#505）\n\n### 附件\n\n- `AliceHub-0019f2e-arm64-v8a.apk`：Android\n- `AliceHub-0019f2e-ios-unsigned.ipa`：iOS（未签名）\n- `AliceHub-0019f2e-ohos-unsigned.hap`：HarmonyOS NEXT（未签名，需开发者模式或自签名安装）\n- `AliceHub-0019f2e-macos-arm64.zip`：macOS（Apple Silicon，macOS 13+）\n- `AliceHub-0019f2e-macos-x86_64.zip`：macOS（Intel，macOS 13+）\n- `AliceHub-0019f2e-switch.zip`：Switch\n- `AliceHub-0019f2e-psvita.vpk`：PlayStation Vita（单包多 SELF .vpk；System 4 需安装 libshacccg.suprx）\n- `AliceHub-0019f2e-steamdeck-x86_64.AppImage`：Steam Deck（SDL / 手柄版 AppImage）\n- `AliceHub-0019f2e-linux-x86_64.flatpak`：Linux 桌面版（KDE，Flatpak）\n- `AliceHub-0019f2e-windows-x86_64-setup.exe`：Windows 安装版（Windows 10 19041+ / 11，x64）\n- `AliceHub-0019f2e-web-wasm.zip`：Web / 浏览器版（WASM 离线包，支持 System 1–4）\n- `SHA256SUMS.txt`：SHA-256 校验和（sha256sum -c SHA256SUMS.txt）\n",
-    "assets": [
-      {
-        "name": "AliceHub-0019f2e-arm64-v8a.apk",
-        "size": 36171000,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-arm64-v8a.apk",
-        "content_type": "application/vnd.android.package-archive"
-      },
-      {
-        "name": "AliceHub-0019f2e-ios-unsigned.ipa",
-        "size": 33861940,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-ios-unsigned.ipa",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "AliceHub-0019f2e-linux-x86_64.flatpak",
-        "size": 28613456,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-linux-x86_64.flatpak",
-        "content_type": "application/vnd.flatpak"
-      },
-      {
-        "name": "AliceHub-0019f2e-macos-arm64.zip",
-        "size": 36534070,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-macos-arm64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AliceHub-0019f2e-macos-x86_64.zip",
-        "size": 37530128,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-macos-x86_64.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AliceHub-0019f2e-ohos-unsigned.hap",
-        "size": 41037288,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-ohos-unsigned.hap",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "AliceHub-0019f2e-psvita.vpk",
-        "size": 39682972,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-psvita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "AliceHub-0019f2e-steamdeck-x86_64.AppImage",
-        "size": 31726072,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-steamdeck-x86_64.AppImage",
-        "content_type": "application/vnd.appimage"
-      },
-      {
-        "name": "AliceHub-0019f2e-switch.zip",
-        "size": 44322401,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-switch.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AliceHub-0019f2e-web-wasm.zip",
-        "size": 25461780,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-web-wasm.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "AliceHub-0019f2e-windows-x86_64-setup.exe",
-        "size": 82867053,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/AliceHub-0019f2e-windows-x86_64-setup.exe",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 1102,
-        "download_url": "https://github.com/TomorrowX6/AliceHub/releases/download/0019f2e/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "AliceHub",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-alicehub-alhb00001/icon0.png",
-    "homebrew_category": "utilities",
-    "homebrew_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
-    "homebrew_long_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
-    "homebrew_id": "alicehub",
-    "homebrew_authors": [
-      "tomorrowx6"
-    ],
-    "homebrew_version": "2cfff7c",
-    "catalog_apps": [
-      {
-        "id": "alicehub",
-        "name": "AliceHub",
-        "icon": "https://archive.org/download/psvitaalive-alicehub-alhb00001/icon0.png",
-        "category": "utilities",
-        "description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
-        "long_description": "开源跨平台 AliceSoft System 1–4 游戏原生运行环境",
-        "version": "2cfff7c",
-        "version_date": "2026-12-18",
-        "author_ids": [
-          "tomorrowx6"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/TomorrowX6/AliceHub"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-alicehub-alhb00001/alicehub%202cfff7c--021922fa910fb8d975d0c7df.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 2cfff7c → release 0019f2e",
-    "catalog_version": "2cfff7c",
-    "archive_current_link": "https://archive.org/download/psvitaalive-alicehub-alhb00001/alicehub%202cfff7c--021922fa910fb8d975d0c7df.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "Anezium/MikuPan-PSVita",
-    "release_id": "506114725",
-    "tag": "v2.4.1",
-    "name": "Project Zero (Fatal Frame) for PS Vita — v2.4.1 (EU)",
-    "url": "https://github.com/Anezium/MikuPan-PSVita/releases/tag/v2.4.1",
-    "published": "2027-01-01T04:13:21Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## PS Vita Changelog\n\n- Chinese subtitles now work in movies, cutscenes, tapes and ghost scenes.\n- Keep your ChineseText.bin; no new data to install.\n- Other languages are unchanged.\n\n## Full Changelog\n\n### Project Zero EU 2.4.1\n\n- **Simplified Chinese subtitles:** movies, real-time cutscenes, tapes, Mafuyu events, ghosts and priests now show Chinese subtitles when Simplified Chinese is on. Before, the menus and in-game text were Chinese but these subtitles stayed in the European language you had selected.\n- They follow the same timing as before, with the European voices or the Japanese Undub.\n- The subtitle text is inside the game program. The font still comes from your existing `ChineseText.bin`. Without that file, subtitles stay in your European language.\n- English, French, German, Spanish and Italian subtitles are unchanged.\n\n### 更新说明\n\n- 过场动画、实时剧情、录音带、真冬事件、幽灵与神官的语音字幕现已支持简体中文。\n- 直接更新即可，请保留 `ux0:data/MikuPan/ChineseText.bin`，无需重新制作数据。\n- 若尚未开启，请在 **Settings → Special → Simplified Chinese** 中开启并重启游戏。\n\n### Updating\n\n- **From `v1.1.0`–`v2.4.0`:** accept the update from the title screen. Your game data, saves, photo albums, settings, Xbox costumes, `JapaneseText.bin` and `ChineseText.bin` stay untouched.\n- **From `v1.00 Beta`:** install `Project-Zero-EU-25th.vpk` once over your existing bubble with VitaShell. Do not delete the bubble.\n- If Simplified Chinese is already on, the subtitles are Chinese at the next launch. Otherwise enable **Settings → Special → Simplified Chinese** and restart.\n\n### New installations\n\nPrepare the data from your own European PS2 copy (`SLES-50821`) with `VitaDataKit-EU-v2.4.1.zip`. `INSTALL.md` has the steps in French and English.\n\nThe matching GNU AGPL-3.0 source is in `Project-Zero-EU-v2.4.1-Source.zip`. Check downloads against `SHA256SUMS.txt`.\n\nThanks to [kasumi-ko](https://github.com/kasumi-ko/MikuPan-SimplifiedChinese) for the AGPL-3.0 Chinese voice captions and UI base, **非高汉化团** for the PS2 Simplified Chinese fan translation used for the font, in-game text and cutscene subtitles, and wagrenier and the Mikompilation team for [MikuPan](https://github.com/Mikompilation/MikuPan).\n",
-    "assets": [
-      {
-        "name": "INSTALL.md",
-        "size": 9025,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.1/INSTALL.md",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "Project-Zero-EU-25th.vpk",
-        "size": 11911713,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.1/Project-Zero-EU-25th.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "Project-Zero-EU-v2.4.1-Source.zip",
-        "size": 15859751,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.1/Project-Zero-EU-v2.4.1-Source.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 360,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.1/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "VitaDataKit-EU-v2.4.1.zip",
-        "size": 766039,
-        "download_url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.4.1/VitaDataKit-EU-v2.4.1.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "Anezium",
-    "homebrew_name": "Project Zero (Fatal Frame)",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this native 960 × 544 PS Vita port of the European PS2 game.",
-    "homebrew_long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis native PS Vita port runs at 960 × 544 via a custom SCE GXM renderer (71 precompiled shaders) with full MikuPan v1.0.0+ parity, locked 30 FPS across all Story chapters and Battle Mode stages, runtime 3D resolution scaling, GPU-accelerated FMVs, optional gyro aiming, an experimental 60 FPS mode, and an in-game auto-updater.\n\nChoose English, French, German, Italian or Spanish at startup. With the full EU + JP data pack, you can also enable Japanese voices, Japanese cutscenes, and original PS2 Japanese game text while keeping menus or subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
-    "homebrew_id": "project-zero",
-    "homebrew_authors": [
-      "anezium"
-    ],
-    "homebrew_version": "2.4.1",
-    "catalog_apps": [
-      {
-        "id": "project-zero",
-        "name": "Project Zero (Fatal Frame)",
-        "icon": "https://archive.org/download/psvitaalive-project-zero/icon0.png",
-        "category": "ports",
-        "description": "Explore Himuro Mansion and use the Camera Obscura to fight ghosts in this native 960 × 544 PS Vita port of the European PS2 game.",
-        "long_description": "Miku Hinasaki enters Himuro Mansion to find her missing brother. Your only defense is the Camera Obscura. Let a spirit get close, line up the shot and release the shutter.\n\nThis native PS Vita port runs at 960 × 544 via a custom SCE GXM renderer (71 precompiled shaders) with full MikuPan v1.0.0+ parity, locked 30 FPS across all Story chapters and Battle Mode stages, runtime 3D resolution scaling, GPU-accelerated FMVs, optional gyro aiming, an experimental 60 FPS mode, and an in-game auto-updater.\n\nChoose English, French, German, Italian or Spanish at startup. With the full EU + JP data pack, you can also enable Japanese voices, Japanese cutscenes, and original PS2 Japanese game text while keeping menus or subtitles in your chosen language.\n\nUnofficial PS Vita port by Anezium, based on MikuPan and Himuro by Mikompilation.",
-        "version": "2.4.1",
-        "version_date": "2027-01-01",
-        "author_ids": [
-          "anezium"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v2.4.1.vpk",
-            "size": 11911713,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "EU + JP + JP Text (ATM.rip)",
-            "url": "https://atm.rip/99495dd3ad09d583c449619eb9c9306e.zip",
-            "size": 4554159503,
-            "extract_path": "ux0:data/MikuPan/",
-            "installed_paths": [
-              "MikuPan"
-            ]
-          },
-          {
-            "type": "Game Files",
-            "name": "EU + JP + JP Text (Linx)",
-            "url": "https://linx.sny.sh/selif/psv-project-zero-data.zip",
-            "size": 4554159503,
-            "extract_path": "ux0:data/MikuPan/",
-            "installed_paths": [
-              "MikuPan"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/Anezium/MikuPan-PSVita"
-          },
-          {
-            "type": "Documentation",
-            "name": "Installation guide",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/blob/v2.0.0/README.md#installation--updating"
-          },
-          {
-            "type": "Other",
-            "name": "VitaDataKit for PC and Mac",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/releases/download/v2.0.0/VitaDataKit-EU-v2.0.0.zip"
-          },
-          {
-            "type": "Issues",
-            "name": "Report a bug",
-            "url": "https://github.com/Anezium/MikuPan-PSVita/issues"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 2.4.1",
-    "catalog_version": "2.4.1",
-    "archive_current_link": "https://archive.org/download/psvitaalive-project-zero/project-zero%20v2.4.1.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -6440,77 +6864,6 @@
   },
   {
     "platform": "github",
-    "repo": "Eurycake/Modernflow",
-    "release_id": "504039490",
-    "tag": "v0.6.8",
-    "name": "ModernFlow v0.6.8",
-    "url": "https://github.com/Eurycake/Modernflow/releases/tag/v0.6.8",
-    "published": "2026-12-30T14:21:28Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "### What's New\n- Added an on-demand **Check Size** button in Game Details > Info for Vita apps and folder-based games, running asynchronously on a low-priority thread and saving results to `game_sizes.dat`.\n\n### Fixes\n- Fixed game renaming freezing/stuttering and losing assigned artwork. Renames now update only the display title and sort order in place, while keeping the original title/identifier for artwork lookups, downloads, and RetroFlow import.\n- Fixed category overrides not keeping original title and rename entries in sync across category moves, and added a cross-system guard in `cache_original_title()`.\n- Updated Sega Game Gear cartridge cutout and plastic mask to follow the shell's molded top corners.\n- Fixed alphabetical sorting in per-system categories ignoring custom renamed titles on startup and after RetroFlow import.\n- Fixed GPU crashes when browsing large libraries in Cartridge view by extending deferred texture free delay and lowering the texture VRAM cap for extra CDRAM headroom.",
-    "assets": [
-      {
-        "name": "modernflow_v0.6.8.vpk",
-        "size": 14799327,
-        "download_url": "https://github.com/Eurycake/Modernflow/releases/download/v0.6.8/modernflow_v0.6.8.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "Eurycake",
-    "homebrew_name": "ModernFlow",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-modernflow/icon0.png",
-    "homebrew_category": "utilities",
-    "homebrew_description": "Native C PS Vita game launcher with PSish, DECKish, Flixish, Cartridge, Xish, and NSWish views.",
-    "homebrew_long_description": "ModernFlow is a native C game launcher for PlayStation Vita with six customizable view styles (PSish, DECKish, Flixish, Cartridge, Xish, and NSWish), custom-made 3D cartridges and discs, Hidden Games category with 4-digit PIN lock, direct Vita/emulator/Adrenaline launching, Visual Artwork Picker (Libretro, local RetroArch thumbnails, RetroFlow, HexFlow, LaunchBox, and SteamGridDB with QR phone key setup), Easy RetroFlow Migration, Crop & Adjust, and built-in plugin management.",
-    "homebrew_id": "modernflow",
-    "homebrew_authors": [
-      "eurycake"
-    ],
-    "homebrew_version": "0.6.8",
-    "catalog_apps": [
-      {
-        "id": "modernflow",
-        "name": "ModernFlow",
-        "icon": "https://archive.org/download/psvitaalive-modernflow/icon0.png",
-        "category": "utilities",
-        "description": "Native C PS Vita game launcher with PSish, DECKish, Flixish, Cartridge, Xish, and NSWish views.",
-        "long_description": "ModernFlow is a native C game launcher for PlayStation Vita with six customizable view styles (PSish, DECKish, Flixish, Cartridge, Xish, and NSWish), custom-made 3D cartridges and discs, Hidden Games category with 4-digit PIN lock, direct Vita/emulator/Adrenaline launching, Visual Artwork Picker (Libretro, local RetroArch thumbnails, RetroFlow, HexFlow, LaunchBox, and SteamGridDB with QR phone key setup), Easy RetroFlow Migration, Crop & Adjust, and built-in plugin management.",
-        "version": "0.6.8",
-        "version_date": "2026-12-30",
-        "author_ids": [
-          "eurycake"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-modernflow/modernflow%20v0.6.8.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Official Website",
-            "name": "Release Page",
-            "url": "https://github.com/Eurycake/Modernflow/releases/tag/v0.6.6"
-          },
-          {
-            "type": "Repository",
-            "name": "Repository",
-            "url": "https://github.com/Eurycake/Modernflow"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.6.8",
-    "catalog_version": "0.6.8",
-    "archive_current_link": "https://archive.org/download/psvitaalive-modernflow/modernflow%20v0.6.8.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
     "repo": "vitarchy/fifa-street-vita",
     "release_id": "503915010",
     "tag": "v1.1.1",
@@ -7259,72 +7612,6 @@
     "archive_media_item": "",
     "backup_status": "missing",
     "backup_detail": "El VPK actual todavía no está enlazado desde Archive.org"
-  },
-  {
-    "platform": "github",
-    "repo": "theheroGAC/AmigaNexus",
-    "release_id": "502840184",
-    "tag": "1.06",
-    "name": "1.06",
-    "url": "https://github.com/theheroGAC/AmigaNexus/releases/tag/1.06",
-    "published": "2026-12-29T18:31:22Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Fix Save states thumbnails\r\n- Added new slots for adf and hdf\r\n- Fix Custom Category Feature\r\n- Fix A500 Virtual Keyboard\r\nand more\r\n",
-    "assets": [
-      {
-        "name": "AmigaNexus.vpk",
-        "size": 7561930,
-        "download_url": "https://github.com/theheroGAC/AmigaNexus/releases/download/1.06/AmigaNexus.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "theheroGAC",
-    "homebrew_name": "AmigaNexus",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-amiganexus-amgnxs001/icon0.png",
-    "homebrew_category": "emulators",
-    "homebrew_description": "AmigaNexus is an exclusive PlayStation Vita Amiga emulator and game launcher featuring an **Amiga Vision-inspired dual-pane interface without tabs",
-    "homebrew_long_description": "AmigaNexus** is an exclusive PlayStation Vita Amiga emulator and game launcher featuring an **Amiga Vision-inspired dual-pane interface without tabs**, built on the UAE4ALL2 HD Vita core.",
-    "homebrew_id": "amiganexus",
-    "homebrew_authors": [
-      "theherogac"
-    ],
-    "homebrew_version": "1.06",
-    "catalog_apps": [
-      {
-        "id": "amiganexus",
-        "name": "AmigaNexus",
-        "icon": "https://archive.org/download/psvitaalive-amiganexus-amgnxs001/icon0.png",
-        "category": "emulators",
-        "description": "AmigaNexus is an exclusive PlayStation Vita Amiga emulator and game launcher featuring an **Amiga Vision-inspired dual-pane interface without tabs",
-        "long_description": "AmigaNexus** is an exclusive PlayStation Vita Amiga emulator and game launcher featuring an **Amiga Vision-inspired dual-pane interface without tabs**, built on the UAE4ALL2 HD Vita core.",
-        "version": "1.06",
-        "version_date": "2026-12-29",
-        "author_ids": [
-          "theherogac"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/theheroGAC/AmigaNexus"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-amiganexus-amgnxs001/amiganexus%20v1.06.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.06",
-    "catalog_version": "1.06",
-    "archive_current_link": "https://archive.org/download/psvitaalive-amiganexus-amgnxs001/amiganexus%20v1.06.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
   },
   {
     "platform": "github",
@@ -8096,86 +8383,6 @@
     "catalog_update_detail": "PSVitaAlive 8.8.0",
     "catalog_version": "8.8.0",
     "archive_current_link": "https://archive.org/download/psvitaalive-retroflow-launcher/retroflow-launcher%20v8.8.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "ShayVD/kh1-vita",
-    "release_id": "501501415",
-    "tag": "v0.4.6",
-    "name": "kh1-vita-remix v0.4.6",
-    "url": "https://github.com/ShayVD/kh1-vita/releases/tag/v0.4.6",
-    "published": "2026-12-28T21:31:27Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "# kh1-vita v0.4.6\n\nFixes for what players reported since v0.4.5: dialogue, black rooms, wide screen and skipping scenes. In normal play the\nspeed is the same as v0.4.5's, about 30 pictures a second.\n\n## Fixed\n\n- **Pops, gaps and silent lines in dialogue (#469).** v0.4.5 moved the voices to the Vita's audio chip, which could not\n  follow a voice line while the game was still loading it. The sound is mixed as in v0.4.0 again.\n- **The start of lines cut off (#383).** A line could lose its first 0.16 seconds, in cutscenes and in battle. This was\n  also in v0.4.0 and earlier.\n- **Black rooms (#413, #389).** Monstro's chambers had black walls and floors when one of them was the first such room\n  after starting the game. The same happened in two rooms of Agrabah and in one each of Hollow Bastion and End of the\n  World. A stray piece of the picture at the top left in Monstro is gone as well (#543).\n- **A crash when skipping the weapon choice (#536).** At the start of a new game, a skip now stops at each question so\n  that you can answer it.\n- **Munny and EXP (#538)** show their numbers again.\n- **More than 64 saves (#535).** The load and save lists show all of them, up to 99. Some were missing from the lists\n  before; none was lost.\n- **Speech bubbles and the HP gauge (#466)** no longer vanish in busy rooms, such as the Traverse Town hotel.\n- **The green bar of the triangle action (#539)**, for example over a save point, has all of its colour.\n- **A rare hang on a black screen at the start (#514).**\n\n## Wide screen\n\n- **Atlantica (#414)** fills the screen.\n- **Effects (#540):** explosions, munny, orbs and spray no longer vanish at the old 4:3 edges.\n- **The pause, save and load menus (#465)** use the whole width.\n\n## Skipping scenes\n\n- The black screen after a skip is shorter. It used to last until every sound and voice line had ended (#521, #524).\n- The first scene in Traverse Town can be skipped.\n\n## New\n\n- **Camera left / right (#537):** Normal or Inverted, in the port's menu under Gameplay, beside up / down.\n\n## Faster\n\n- **The ending's flashback after a skipped scene:** about 28 pictures a second on a Vita, 3 to 5 before (#333, #526).\n- **The item menu:** 55 pictures a second on a Vita, 44 without the change (#516).\n\n## Tested\n\n- On one Vita without CapUnlocker (three cores) and in the Vita3K emulator. This version has not been run on a Vita with\n  the fourth core unlocked.\n- The dialogue fixes are checked in tests and in the emulator. Please report what you hear on your Vita.\n- Tried in the emulator only: the camera setting, the lists with more than 64 saves, and skipping the weapon choice from\n  the pause menu.\n\n## Known issues\n\n- Atlantica can still drop below 30 pictures a second in its busiest places (#414).\n\n## Updating\n\nInstall the VPK over the old version. Your saves, settings and shaders in `ux0:data/kh1` stay, and an existing\n`config.txt` keeps working.\n\n## Settings\n\nEverything above is on by default. To compare, in `ux0:data/kh1/config.txt`: `sndnax=0` (the cut starts), `clutcpu=0`\n(the black rooms), `widemenu=0` (the menus at 4:3), `tintgpu=0` (the ending). `sndngs=1` plays the music and effects on\nthe audio chip again; voice lines stay off it.\n\nIf you still hear gaps on a Vita with CapUnlocker, try these one at a time, and send `kh1.log`: `sndcore=3` (the sound\non the fourth core, as in v0.4.0) or `recprio=0` (the picture's recording thread no longer goes before the sound).\n\nThanks to zeovita, ulrich5000, migyanari and SYLOKdefiled for the reports.\n\nSHA-256 of `KH_VITA_REMIX_v0.4.6.vpk`: `1586c0ed83b9ee1c163f1d0faa0569cb767d4140b31d5308cb58413643226f14`\n",
-    "assets": [
-      {
-        "name": "KH_VITA_REMIX_v0.4.6.vpk",
-        "size": 4599266,
-        "download_url": "https://github.com/ShayVD/kh1-vita/releases/download/v0.4.6/KH_VITA_REMIX_v0.4.6.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "ShayVD",
-    "no_stable_release": true,
-    "homebrew_name": "Kingdom Hearts - VITA REMIX",
-    "homebrew_icon": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2)",
-    "homebrew_long_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2), built from the kh1-decomp matching decompilation.",
-    "homebrew_id": "kingdom-hearts-vita-remix",
-    "homebrew_authors": [
-      "ggdrn",
-      "shayvd"
-    ],
-    "homebrew_version": "0.4.6",
-    "catalog_apps": [
-      {
-        "id": "kingdom-hearts-vita-remix",
-        "name": "Kingdom Hearts - VITA REMIX",
-        "icon": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2)",
-        "long_description": "A native PS Vita port of Kingdom Hearts Final Mix (PS2), built from the kh1-decomp matching decompilation.",
-        "version": "0.4.6",
-        "version_date": "2026-12-28",
-        "author_ids": [
-          "ggdrn",
-          "shayvd"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/kingdom-hearts-vita-remix%20v0.4.6.vpk",
-            "size": 4599266,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 3543348019,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "kh1"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/ShayVD/kh1-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.4.6",
-    "catalog_version": "0.4.6",
-    "archive_current_link": "https://archive.org/download/kingdom-hearts-final-mix-ps2-ps-vita/kingdom-hearts-vita-remix%20v0.4.6.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
@@ -10476,127 +10683,6 @@
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "xmoezzz/ethornell-rs",
-    "release_id": "499684598",
-    "tag": "pre-release",
-    "name": "ethornell rolling (1bb0673)",
-    "url": "https://github.com/xmoezzz/ethornell-rs/releases/tag/pre-release",
-    "published": "2026-12-27T15:14:58Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "Rolling build from commit 1bb067313b1d9b2460221fac26c205f69b6ee948.",
-    "assets": [
-      {
-        "name": "ethornell-android.apk",
-        "size": 79156911,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-android.apk",
-        "content_type": "application/vnd.android.package-archive"
-      },
-      {
-        "name": "ethornell-ios-unsigned.ipa",
-        "size": 11214870,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-ios-unsigned.ipa",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "ethornell-linux-aarch64.tar.gz",
-        "size": 16522476,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-aarch64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "ethornell-linux-x86_64.tar.gz",
-        "size": 16617628,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-linux-x86_64.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "ethornell-macos-universal.tar.gz",
-        "size": 27386460,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.tar.gz",
-        "content_type": "application/x-gtar"
-      },
-      {
-        "name": "ethornell-macos-universal.zip",
-        "size": 27388828,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-macos-universal.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "ethornell-psvita.vpk",
-        "size": 7282696,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-psvita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "ethornell-switch.nro",
-        "size": 10127088,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-switch.nro",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "ethornell-web.zip",
-        "size": 7724280,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-web.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "ethornell-windows-x86_64.zip",
-        "size": 14069156,
-        "download_url": "https://github.com/xmoezzz/ethornell-rs/releases/download/pre-release/ethornell-windows-x86_64.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "no_stable_release": true,
-    "homebrew_name": "Ethornell",
-    "homebrew_icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
-    "homebrew_category": "games",
-    "homebrew_description": "ethornell-rs is a reimplementation of the Ethornell / BURIKO General Interpreter (a.k.a. \"BGI\") visual novel engine.",
-    "homebrew_long_description": "The runtime detects the native game identifier from the comparison in `system.arc:ipl._bp`. If detection is unavailable, the identifier falls back to `Tayutama2TV`. For example:",
-    "homebrew_id": "ethornell-rs",
-    "homebrew_authors": [
-      "xmoezzz"
-    ],
-    "homebrew_version": "pre-release",
-    "catalog_apps": [
-      {
-        "id": "ethornell-rs",
-        "name": "Ethornell",
-        "icon": "https://raw.githubusercontent.com/VegettoSan/PSVitaAlive/main/categories/icons/games.png",
-        "category": "games",
-        "description": "ethornell-rs is a reimplementation of the Ethornell / BURIKO General Interpreter (a.k.a. \"BGI\") visual novel engine.",
-        "long_description": "The runtime detects the native game identifier from the comparison in `system.arc:ipl._bp`. If detection is unavailable, the identifier falls back to `Tayutama2TV`. For example:",
-        "version": "pre-release",
-        "version_date": "2026-12-02",
-        "author_ids": [
-          "xmoezzz"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/xmoezzz/ethornell-rs"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-ethornell-rs/ethornell-rs%20pre-release--edb240e72ac9293bdfd0459a.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive pre-release",
-    "catalog_version": "pre-release",
-    "archive_current_link": "https://archive.org/download/psvitaalive-ethornell-rs/ethornell-rs%20pre-release--edb240e72ac9293bdfd0459a.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
   },
   {
     "platform": "github",
@@ -37415,93 +37501,6 @@
   },
   {
     "platform": "github",
-    "repo": "BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita",
-    "release_id": "460310172",
-    "tag": "Pre-release",
-    "name": "Pre-release 1.0",
-    "url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita/releases/tag/Pre-release",
-    "published": "2026-11-27T08:06:16Z",
-    "prerelease": true,
-    "draft": false,
-    "body": "**Installation:**\r\nDownload **pwaatvita.vpk** via VitaShell and follow the [Instructions](https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita#installation)\r\n\r\n**** The game might have glitches, lags, artefacts and even C2-12828-1 crashes! English and Russian work OK.\r\n\r\nPre-releasing because I don't have enough testers to test my game and I don't have a real PS Vuta yet.",
-    "assets": [
-      {
-        "name": "pwaatvita.vpk",
-        "size": 19678176,
-        "download_url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita/releases/download/Pre-release/pwaatvita.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "PWAATVitaConverter-macOS-Linux.zip",
-        "size": 40879604,
-        "download_url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita/releases/download/Pre-release/PWAATVitaConverter-macOS-Linux.zip",
-        "content_type": "application/x-zip-compressed"
-      },
-      {
-        "name": "PWAATVitaConverter-Windows.zip",
-        "size": 118674039,
-        "download_url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita/releases/download/Pre-release/PWAATVitaConverter-Windows.zip",
-        "content_type": "application/x-zip-compressed"
-      }
-    ],
-    "author": "BekaLife08",
-    "no_stable_release": true,
-    "homebrew_name": "Phoenix Wright: Ace Attorney Trilogy",
-    "homebrew_icon": "https://archive.org/download/pwace-attorney-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Decompilation of the PC remake of the game.",
-    "homebrew_long_description": "Phoenix Wright: Ace Attorney is a visual novel adventure game developed by Capcom where you play as defense attorney Phoenix Wright, investigating crime scenes and defending clients in court. Originally released in Japan in 2001 for the Game Boy Advance, the game reached global audiences with its 2005 Nintendo DS port and later modern remasters like Phoenix Wright: Ace Attorney Trilogy.",
-    "homebrew_id": "phoenix-wright-ace-attorney-trilogy",
-    "homebrew_authors": [
-      "bekalife08"
-    ],
-    "homebrew_version": "1.0.0",
-    "catalog_apps": [
-      {
-        "id": "phoenix-wright-ace-attorney-trilogy",
-        "name": "Phoenix Wright: Ace Attorney Trilogy",
-        "icon": "https://archive.org/download/pwace-attorney-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "Decompilation of the PC remake of the game.",
-        "long_description": "Phoenix Wright: Ace Attorney is a visual novel adventure game developed by Capcom where you play as defense attorney Phoenix Wright, investigating crime scenes and defending clients in court. Originally released in Japan in 2001 for the Game Boy Advance, the game reached global audiences with its 2005 Nintendo DS port and later modern remasters like Phoenix Wright: Ace Attorney Trilogy.",
-        "version": "1.0.0",
-        "version_date": "2026-11-15",
-        "author_ids": [
-          "bekalife08"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/pwace-attorney-ps-vita/phoenix-wright-ace-attorney-trilogy%20v1.0.0.vpk",
-            "size": 20971520,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Media Folder",
-            "url": "https://archive.org/download/media_20261127/Media.zip",
-            "size": 1610612736,
-            "extract_path": "ux0:app/OBJECTION/"
-          },
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/BekaLife08/Phoenix-Wright-Ace-Attorney-Trilogy-Port-to-PS-Vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "pending",
-    "catalog_update_detail": "PSVitaAlive 1.0.0 → release Pre-release",
-    "catalog_version": "1.0.0",
-    "archive_current_link": "https://archive.org/download/pwace-attorney-ps-vita/phoenix-wright-ace-attorney-trilogy%20v1.0.0.vpk",
-    "archive_media_item": "",
-    "backup_status": "review",
-    "backup_detail": "La versión de GitHub/GitLab es ambigua; revisar respaldo de Archive.org"
-  },
-  {
-    "platform": "github",
     "repo": "PoissMi/turbo-green-vita",
     "release_id": "460145659",
     "tag": "v0.4.3",
@@ -43884,349 +43883,6 @@
     "catalog_update_detail": "PSVitaAlive 1.0.1",
     "catalog_version": "1.0.1",
     "archive_current_link": "https://archive.org/download/psvitaalive-chess-online-vita/chess-online-vita%20v1.0.1.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "Rinnegatamante/colosseum-vita",
-    "release_id": "443457894",
-    "tag": "v.1.1",
-    "name": "v.1.1",
-    "url": "https://github.com/Rinnegatamante/colosseum-vita/releases/tag/v.1.1",
-    "published": "2026-11-12T20:26:01Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "- Added experimental PAL languages (Italian, French, German, Spanish) support.\r\n- Fixed a bug causing black screens after entering certain rooms in the game.\r\n- Added several more new shaders in the built-in cache: this will make pop-in issues more rare.\r\n- Fixed a memleak that caused, after a certain amount of time, performance losses first and crashes further in.\r\n- Fixed a few rooms causing crashes when attempting to enter them.\r\n- Added a check on boot for CapUnlocker installation to prevent game booting without it.",
-    "assets": [
-      {
-        "name": "PokemonColosseum.vpk",
-        "size": 5100366,
-        "download_url": "https://github.com/Rinnegatamante/colosseum-vita/releases/download/v.1.1/PokemonColosseum.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "setup.zip",
-        "size": 24244577,
-        "download_url": "https://github.com/Rinnegatamante/colosseum-vita/releases/download/v.1.1/setup.zip",
-        "content_type": "application/x-zip-compressed"
-      }
-    ],
-    "author": "Rinnegatamante",
-    "homebrew_name": "Pokemon Colosseum",
-    "homebrew_icon": "https://archive.org/download/pokemon-colosseum-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Port of Pokemon Colosseum for PSVita based off the decompilation of the Gamecube version.",
-    "homebrew_long_description": "Port of Pokemon Colosseum for PSVita based off the decompilation of the Gamecube version.",
-    "homebrew_id": "pokemon-colosseum",
-    "homebrew_authors": [
-      "rinnegatamante"
-    ],
-    "homebrew_version": "1.1",
-    "catalog_apps": [
-      {
-        "id": "pokemon-colosseum",
-        "name": "Pokemon Colosseum",
-        "icon": "https://archive.org/download/pokemon-colosseum-vita/icon0.png",
-        "category": "ports",
-        "description": "Port of Pokemon Colosseum for PSVita based off the decompilation of the Gamecube version.",
-        "long_description": "Port of Pokemon Colosseum for PSVita based off the decompilation of the Gamecube version.",
-        "version": "1.1",
-        "version_date": "2026-11-12",
-        "author_ids": [
-          "rinnegatamante"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/pokemon-colosseum-vita/pokemon-colosseum%20v1.1.vpk",
-            "size": 5100366,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/pokemon-colosseum-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 736624640,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "colosseum"
-            ]
-          },
-          {
-            "type": "Plugin",
-            "name": "CapUnlocker 1.4 (Recommended)",
-            "url": "https://archive.org/download/plugins-ps-vita/CapUnlocker.skprx",
-            "size": 5222,
-            "extract_path": "ur0:tai/",
-            "section": "*KERNEL",
-            "line": "ur0:tai/CapUnlocker.skprx",
-            "required": true
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/Rinnegatamante/colosseum-vita"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.1",
-    "catalog_version": "1.1",
-    "archive_current_link": "https://archive.org/download/pokemon-colosseum-vita/pokemon-colosseum%20v1.1.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "hamburger101/VivoTube",
-    "release_id": "443103826",
-    "tag": "v1.3.4",
-    "name": "VivoTube 1.3.4",
-    "url": "https://github.com/hamburger101/VivoTube/releases/tag/v1.3.4",
-    "published": "2026-11-12T15:03:04Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "## What's new\n\n- **Sign-in screen:** clearer help when Google shows a warning. If Google says it hasn't verified VivoTube, choose Continue. If it says the app is blocked, use your own Google client (see the README).\n- **Privacy:** your Google sign-in is now used only for YouTube's official Data API (your subscriptions, likes and playlists). VivoTube no longer sends it to YouTube's Home feed, which never accepted it anyway. \"For you\" works as before.\n- The privacy policy is updated to match.\n\n## About signing in\n\nThe built-in Google sign-in is waiting for Google's verification. Until Google approves it, only accounts added as testers can use it, and Google shows everyone else \"This app is blocked\". In the meantime you can use your own OAuth client; the README explains how (about ten minutes).\n\n## Installing\n\nUpdate from inside VivoTube (side menu → Check for updates), or install `VivoTube.vpk` with VitaShell.\n",
-    "assets": [
-      {
-        "name": "VivoTube.vpk",
-        "size": 6889676,
-        "download_url": "https://github.com/hamburger101/VivoTube/releases/download/v1.3.4/VivoTube.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "hamburger101",
-    "homebrew_name": "VivoTube",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-vivotube/icon0.png",
-    "homebrew_category": "media",
-    "homebrew_description": "Unofficial YouTube client for the PlayStation Vita (homebrew)",
-    "homebrew_long_description": "An unofficial YouTube client for the PlayStation Vita, written from scratch as homebrew. It talks to YouTube's InnerTube API straight from the console (no companion server) and plays videos with the Vita's hardware H.264 and AAC decoders.",
-    "homebrew_id": "vivotube",
-    "homebrew_authors": [
-      "hamburger101"
-    ],
-    "homebrew_version": "1.3.4",
-    "catalog_apps": [
-      {
-        "id": "vivotube",
-        "name": "VivoTube",
-        "icon": "https://archive.org/download/psvitaalive-vivotube/icon0.png",
-        "category": "media",
-        "description": "Unofficial YouTube client for the PlayStation Vita (homebrew)",
-        "long_description": "An unofficial YouTube client for the PlayStation Vita, written from scratch as homebrew. It talks to YouTube's InnerTube API straight from the console (no companion server) and plays videos with the Vita's hardware H.264 and AAC decoders.",
-        "version": "1.3.4",
-        "version_date": "2026-11-12",
-        "author_ids": [
-          "hamburger101"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/hamburger101/VivoTube"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-vivotube/vivotube%20v1.3.4.vpk",
-            "recommended": true
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 1.3.4",
-    "catalog_version": "1.3.4",
-    "archive_current_link": "https://archive.org/download/psvitaalive-vivotube/vivotube%20v1.3.4.vpk",
-    "archive_media_item": "",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
-  },
-  {
-    "platform": "github",
-    "repo": "ZekLab/TMNT-2003-PSVita-Port",
-    "release_id": "442826668",
-    "tag": "v0.5",
-    "name": "v0.5",
-    "url": "https://github.com/ZekLab/TMNT-2003-PSVita-Port/releases/tag/v0.5",
-    "published": "2026-11-12T11:04:48Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "New in this release:\n- The left/right area choice on the start screen of a cleared stage is now a menu option, \"Stage area choice\" (Select + Start). It is off by default.\n\n`tmnt_code.so` from v0.4 keeps working with this version.\n\nSaves in `ux0:data/TMNT2003/` are kept when you install over an older version.\n\nSee the [README](https://github.com/ZekLab/TMNT-2003-PSVita-Port#installation) for installation.\n\nIf you enjoy the port, you can [buy me a coffee](https://buymeacoffee.com/tavasiberiu).\n",
-    "assets": [
-      {
-        "name": "TMNT2003-Vita-Builder-Mac-AppleSilicon.zip",
-        "size": 68612256,
-        "download_url": "https://github.com/ZekLab/TMNT-2003-PSVita-Port/releases/download/v0.5/TMNT2003-Vita-Builder-Mac-AppleSilicon.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "TMNT2003-Vita-Builder-Mac-Intel.zip",
-        "size": 74054824,
-        "download_url": "https://github.com/ZekLab/TMNT-2003-PSVita-Port/releases/download/v0.5/TMNT2003-Vita-Builder-Mac-Intel.zip",
-        "content_type": "application/zip"
-      },
-      {
-        "name": "TMNTVita.vpk",
-        "size": 926073,
-        "download_url": "https://github.com/ZekLab/TMNT-2003-PSVita-Port/releases/download/v0.5/TMNTVita.vpk",
-        "content_type": "application/octet-stream"
-      }
-    ],
-    "author": "github-actions[bot]",
-    "homebrew_name": "Teenage Mutant Ninja Turtles (2003)",
-    "homebrew_icon": "https://archive.org/download/teenage-mutant-ninja-turtles-2003-ps-vita/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "An unofficial port of Teenage Mutant Ninja Turtles (Konami, 2003, PC version) to the PS Vita.",
-    "homebrew_long_description": "An unofficial port of Teenage Mutant Ninja Turtles (Konami, 2003, PC version) to the PS Vita.",
-    "homebrew_id": "teenage-mutant-ninja-turtles-2003",
-    "homebrew_authors": [
-      "zeklab"
-    ],
-    "homebrew_version": "0.5",
-    "catalog_apps": [
-      {
-        "id": "teenage-mutant-ninja-turtles-2003",
-        "name": "Teenage Mutant Ninja Turtles (2003)",
-        "icon": "https://archive.org/download/teenage-mutant-ninja-turtles-2003-ps-vita/icon0.png",
-        "category": "ports",
-        "description": "An unofficial port of Teenage Mutant Ninja Turtles (Konami, 2003, PC version) to the PS Vita.",
-        "long_description": "An unofficial port of Teenage Mutant Ninja Turtles (Konami, 2003, PC version) to the PS Vita.",
-        "version": "0.5",
-        "version_date": "2026-11-12",
-        "author_ids": [
-          "zeklab"
-        ],
-        "links": [
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/teenage-mutant-ninja-turtles-2003-ps-vita/teenage-mutant-ninja-turtles-2003%20v0.5.vpk",
-            "size": 926073,
-            "recommended": true
-          },
-          {
-            "type": "Game Files",
-            "name": "Game Files",
-            "url": "https://archive.org/download/teenage-mutant-ninja-turtles-2003-ps-vita/Game%20Files%20for%20PSVA.zip",
-            "size": 1717986918,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "TMNT2003"
-            ]
-          },
-          {
-            "type": "Repository",
-            "name": "Github",
-            "url": "https://github.com/ZekLab/TMNT-2003-PSVita-Port"
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.5",
-    "catalog_version": "0.5",
-    "archive_current_link": "https://archive.org/download/teenage-mutant-ninja-turtles-2003-ps-vita/teenage-mutant-ninja-turtles-2003%20v0.5.vpk",
-    "backup_status": "matched",
-    "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)",
-    "archive_media_item": ""
-  },
-  {
-    "platform": "github",
-    "repo": "mattthw/QuakespasmSolitude",
-    "release_id": "442746445",
-    "tag": "v0.1.0",
-    "name": "Solitude v0.1.0 (beta)",
-    "url": "https://github.com/mattthw/QuakespasmSolitude/releases/tag/v0.1.0",
-    "published": "2026-11-12T09:45:41Z",
-    "prerelease": false,
-    "draft": false,
-    "body": "# Solitude v0.1.0 (beta)\n\nFirst public build of the PS Vita port of Quakespasm **with** the Solitude\ncampaign — all 140+ maps, textures, models, sounds and the custom QuakeC,\nready to sideload.\n\n## What's in this release\n\n- `quakehalo.vpk` — the Vita executable (Quakespasm fork, built from\n  `83641fa3`; title id `SOLITUDE0`).\n- `Solitude-v0.1.0.zip` — the game data. Extract its **contents** into\n  `ux0:/data/Quakespasm/Solitude/` (1,834 files, 163 MB compressed).\n- `quakespasm.pak` — engine defaults, goes in `ux0:/data/Quakespasm/`.\n- `SHA256SUMS.txt` — checksums for the four files above (`shasum -a 256 -c SHA256SUMS.txt`).\n\n**You do not need the original Quake `pak0.pak`.** Solitude ships its own\nPAK1/PAK2 and everything its code references; the census of the shipped\n`progs.dat` (337 asset paths) resolves entirely inside the Solitude tree.\nIf you already own Quake on the Vita, sharing `id1` causes no harm, but the\ngame will run without it.\n\n## Install (10 minutes)\n\n1. Copy `quakehalo.vpk` to the Vita (VitaShell FTP or SD card) and install it.\n2. Create `ux0:/data/Quakespasm/` and place `quakespasm.pak` in it.\n3. Create `ux0:/data/Quakespasm/Solitude/`, extract **the zip's contents**\n   (not the folder) into it.\n4. Launch *Solitude* from the live area.\n\nFull details and troubleshooting in `README.md`.\n\n## Known issues in this beta\n\n- The Vita HUD overlay (buttons/bind icons) has resolution-scaling issues —\n  a rework is in progress on branch `hud-wip`.\n- `highground` gate button near spawn may not open its door — under\n  investigation.\n- Mac/Linux builds of this engine exist for map authoring only; Vita is the\n  supported runtime.\n\n## Changelog vs the 2024 device build\n\n- Weapon-cycle crash fixed (pressing the cycle key with no weapons owned\n  caused a runaway loop / host error).\n- Shotgun negative-ammo bug fixed.\n- All maps now compile from repo-relative WAD paths; three maps rebuilt with\n  zero external textures (Makkon subset wad).\n- Build reproducibility: engine builds clean from source with vitasdk;\n  `progs.dat` builds clean with fteqcc.\n",
-    "assets": [
-      {
-        "name": "quakehalo.vpk",
-        "size": 1991186,
-        "download_url": "https://github.com/mattthw/QuakespasmSolitude/releases/download/v0.1.0/quakehalo.vpk",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "quakespasm.pak",
-        "size": 558584,
-        "download_url": "https://github.com/mattthw/QuakespasmSolitude/releases/download/v0.1.0/quakespasm.pak",
-        "content_type": "application/octet-stream"
-      },
-      {
-        "name": "SHA256SUMS.txt",
-        "size": 247,
-        "download_url": "https://github.com/mattthw/QuakespasmSolitude/releases/download/v0.1.0/SHA256SUMS.txt",
-        "content_type": "text/plain; charset=utf-8"
-      },
-      {
-        "name": "Solitude-v0.1.0.zip",
-        "size": 162708793,
-        "download_url": "https://github.com/mattthw/QuakespasmSolitude/releases/download/v0.1.0/Solitude-v0.1.0.zip",
-        "content_type": "application/zip"
-      }
-    ],
-    "author": "mattthw",
-    "homebrew_name": "Solitude",
-    "homebrew_icon": "https://archive.org/download/psvitaalive-quakespasmsolitude/icon0.png",
-    "homebrew_category": "ports",
-    "homebrew_description": "Remaster of Solitude for PS Vita",
-    "homebrew_long_description": "QuakespasmSolitude is a port of Solitude for the vita, built ontop of Quakespasm-spiked (a Quake engine ported to Vita by Rinnegatamante).",
-    "homebrew_id": "quakespasmsolitude",
-    "homebrew_authors": [
-      "mattthw"
-    ],
-    "homebrew_version": "0.1.0",
-    "catalog_apps": [
-      {
-        "id": "quakespasmsolitude",
-        "name": "Solitude",
-        "icon": "https://archive.org/download/psvitaalive-quakespasmsolitude/icon0.png",
-        "category": "ports",
-        "description": "Remaster of Solitude for PS Vita",
-        "long_description": "QuakespasmSolitude is a port of Solitude for the vita, built ontop of Quakespasm-spiked (a Quake engine ported to Vita by Rinnegatamante).",
-        "version": "0.1.0",
-        "version_date": "2026-11-12",
-        "author_ids": [
-          "mattthw"
-        ],
-        "links": [
-          {
-            "type": "Repository",
-            "name": "GitHub",
-            "url": "https://github.com/mattthw/QuakespasmSolitude"
-          },
-          {
-            "type": "Download",
-            "name": "VPK",
-            "url": "https://archive.org/download/psvitaalive-quakespasmsolitude/quakespasmsolitude%20v0.1.0.vpk",
-            "recommended": true
-          },
-          {
-            "type": "Data Files",
-            "name": "QuakeSpasm Engine Data",
-            "url": "https://archive.org/download/psvitaalive-quakespasmsolitude/Data%20Files%20for%20PSVA.zip",
-            "size": 1150561,
-            "extract_path": "ux0:data/",
-            "installed_paths": [
-              "Quakespasm/quakespasm.pak",
-              "Quakespasm/psvitaalive-solitude"
-            ]
-          }
-        ]
-      }
-    ],
-    "catalog_update_status": "uptodate",
-    "catalog_update_detail": "PSVitaAlive 0.1.0",
-    "catalog_version": "0.1.0",
-    "archive_current_link": "https://archive.org/download/psvitaalive-quakespasmsolitude/quakespasmsolitude%20v0.1.0.vpk",
     "archive_media_item": "",
     "backup_status": "matched",
     "backup_detail": "Descarga principal en Archive.org con nombre de versión coincidente (no verificado)"
